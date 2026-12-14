@@ -14,7 +14,7 @@ Este documento trata da arquitetura e da operação. A especificação de implem
 
 ### 2.1 Nós
 
-Cada **nó produtivo** (unidade coletiva ou cooperativa) mantém um banco de dados local com: estoques de produtos e insumos; capacidade instalada e disponível; Lista de Materiais e coeficientes técnicos de cada item; tempos de processo; horas por trabalhador (contabilidade das pessoas, local) e horas totais (contabilidade do nó, pública); paradas e incidentes; consumo de energia, água e materiais; emissões e resíduos; ordens recebidas, início e fim de operações, entregas e recebimentos; conformidade de qualidade.
+Cada **nó produtivo** (unidade coletiva ou cooperativa) mantém um banco de dados local com: estoques de produtos e insumos; capacidade instalada e disponível; Lista de Materiais e coeficientes técnicos de cada item; tempos de processo; horas por trabalhador (contabilidade das pessoas, local) e horas totais (contabilidade do nó, com proteção dos agregados que identifiquem pessoas); paradas e incidentes; consumo de energia, água e materiais; emissões e resíduos; ordens recebidas, início e fim de operações, entregas e recebimentos; conformidade de qualidade.
 
 Cada **ponto de distribuição** registra a retirada de bens e serviços pela população (destruição de VT), agregada por bem, período e região antes de ser transmitida.
 
@@ -29,13 +29,13 @@ Cada **ponto de distribuição** registra a retirada de bens e serviços pela po
 
 - Internet com protocolos padrão (HTTPS, mensageria assíncrona) ou rede dedicada; os protocolos de mensagem são públicos e versionados.
 - Cada nó publica suas atualizações e assina os lançamentos com sua chave; cada nó consulta os dados dos nós de sua cadeia (a montante e a jusante).
-- Os dados da contabilidade dos nós são **públicos**: qualquer cidadão, conselho ou corpo técnico pode consultá-los. Os dados individuais nunca saem do nó e do dispositivo do titular senão como totais com compromissos criptográficos ([Governança e Privacidade](Governanca%20e%20Privacidade.md)).
+- Os dados da contabilidade dos nós são **públicos** na granularidade permitida pela [proteção das pessoas](Governanca%20e%20Privacidade.md#21-contabilidade-dos-nós-pública). Assim, qualquer cidadão, conselho ou corpo técnico pode consultá-los. Os dados individuais nunca saem do nó e do dispositivo do titular senão como totais com compromissos criptográficos ([Governança e Privacidade](Governanca%20e%20Privacidade.md)).
 
 ### 2.4 Computação
 
 O sistema central mantém:
 
-- A **matriz de coeficientes técnicos A** (insumo por unidade de produto), derivada das Listas de Materiais e atualizada pelos coeficientes observados.
+- A **matriz de coeficientes técnicos A** (insumo por unidade de produto), derivada das Listas de Materiais e atualizada pelos coeficientes observados. A [Contabilidade Social Geral](Contabilidade%20Social%20Geral.md) distingue o previsto, o apurado com uma base comum e o efeito de recalcular as horas dos fornecedores.
 - O vetor de **horas diretas** l por unidade de produto e as **horas embutidas** H = l(I − A)⁻¹.
 - O **grafo produtivo** (nós e fluxos), com identificação de pontos de articulação (nós críticos sem redundância).
 - O **plano vigente**: vetor de produção final y, produção bruta x, ordens, janelas, prioridades, limites, custos de plano e de equilíbrio.

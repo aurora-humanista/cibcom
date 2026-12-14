@@ -20,7 +20,7 @@ Se o SACCI é o sistema nervoso da economia, quem escreve o otimizador, escolhe 
 - As contestações e suas decisões são públicas e alimentam a revisão das regras.
 
 ### 1.4 Corpo técnico do SACCI
-- Escolhido como os demais corpos técnicos (eleição pelos conselhos profissionais ou sorteio entre habilitados), com **mandato curto** (referência: 2 anos), **rotação obrigatória** e **recall**.
+- Para a manutenção do SACCI, a esfera pode adotar eleição pelos conselhos profissionais ou sorteio entre habilitados, com mandato curto (referência de dois anos), rotação e revogação. Essa escolha vale apenas para a infraestrutura. Os [conselhos técnicos que elaboram o plano](Elaboracao%20Democratica%20do%20Plano.md) seguem o sorteio obrigatório por função após prova de aptidão.
 - Não tem poder sobre parâmetros nem sobre a função objetivo; apenas implementa o que foi votado e mantém a infraestrutura.
 - Sua atuação é registrada (mudanças de código, intervenções operacionais) e auditável.
 
@@ -32,7 +32,7 @@ A infraestrutura é centralizada no sentido de haver um cálculo consistente par
 Um sistema que registrasse cada hora e cada ato de consumo de cada pessoa em um banco central seria o maior aparato de vigilância já construído. O modelo separa, por arquitetura, o que o plano precisa saber do que ninguém precisa saber.
 
 ### 2.1 Contabilidade dos nós (pública)
-Produção, estoques, capacidade, fluxos entre nós, horas **totais** por nó, coeficientes técnicos, consumo de energia e materiais, emissões, ordens, entregas, conformidade. É sobre ela que operam a partida dobrada, a comparação de coeficientes, a auditoria pelos nós a jusante e o cálculo do plano.
+Produção, estoques, capacidade, fluxos entre nós, horas **totais** por nó, coeficientes técnicos, consumo de energia e materiais, emissões, ordens, entregas, conformidade. É sobre ela que operam a partida dobrada, a comparação de coeficientes, a auditoria pelos nós a jusante e o cálculo do plano. Quando um total ou a diferença entre publicações permitir deduzir a jornada de uma pessoa, a [Contabilidade Social Geral](Contabilidade%20Social%20Geral.md) agrupa unidades ou períodos antes de divulgar as horas. A mesma proteção vale para as parcelas de um lote, as consultas ao histórico e as retificações. Publicam-se o nível de agregação e a cobertura.
 
 ### 2.2 Contabilidade das pessoas (privada)
 Quem trabalhou quantas horas, quem consumiu o quê, quem poupou, quem comprometeu vales em que proposta, quem votou em quê. Regras:

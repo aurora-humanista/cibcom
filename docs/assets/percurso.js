@@ -1,0 +1,148 @@
+/* Recorte de um plano anual em quantidades de um dia representativo.
+   O município tem duas padarias, um moinho e uma lavanderia.
+   Gramas, Wh e milésimos de hora evitam arredondamento entre etapas. */
+"use strict";
+const Percurso = ((urna) => {
+  const moradores = { norte: 500, sul: 300 };
+  const cota = 2;
+  const energiaComum = 80;
+  const forno = { norte: 1000, sul: 900 };
+  const sulAvulsos = 200;
+  const pedidos = 200;
+  const centesimosVT = 4;
+  const lei = { ...urna.regras, eleitores: 600 };
+  const quorum = Math.ceil(lei.eleitores * lei.quorum / 100);
+  const etapas = ["diretrizes", "cestas", "procura", "minuta", "emenda", "votacao",
+    "bairro", "conselhos", "transporte", "assembleia", "moinho", "padaria", "retirada", "revisao"];
+
+  function inicial() {
+    return {
+      ciclo: 1, teto: 72, moinho: 96, norte: 400, sul: 250,
+      observadas: 100, periodo: 0.5, minuta: "B", emenda: 100, voto: "BA",
+      participacao: 500, maioria: "igual", rodada: 1,
+      ordem: "padaria", folga: 1, desvio: 0, aceite: "", recebimento: "confere",
+      jornada: 0, extras: null, fim: 1, janela: 1, anterior: null,
+    };
+  }
+
+  function insumos(lote) {
+    return { farinha: lote * 60 / 1000, energia: lote * 40 / 1000 };
+  }
+
+  function conta(lote, cedo, transporte = 0, jornada = 0) {
+    const desgaste = 2;
+    const materiais = lote * (12 + 2 + 1); // por mil pães, farinha, energia e outros
+    const frete = (cedo ? 5 : 4) + transporte;
+    const direto = (cedo ? 11 : 14) + jornada;
+    const insumos = (materiais + frete * 1000) / 1000;
+    const total = (materiais + (desgaste + frete + direto) * 1000) / 1000;
+    return { desgaste, frete, insumos, direto, total };
+  }
+
+  function opcao(norte, sul, cedo) {
+    const total = norte + sul;
+    const farinha = insumos(total).farinha;
+    const energia = insumos(total).energia;
+    const lavanderia = (energiaComum * 1000 - total * 40) / 1000;
+    const horasNorte = conta(norte, cedo).total;
+    const horasSul = conta(sul, false).total;
+    const horas = Math.round((horasNorte + horasSul) * 1000) / 1000;
+    return { norte, sul, total, farinha, energia, lavanderia, horasNorte, horasSul, horas,
+      horario: cedo ? "8h" : "10h" };
+  }
+
+  function apurar(s) {
+    // Uma abstenção registrada e uma cédula do visitante. As demais são fictícias.
+    const lado = (s.participacao - 2) / 2;
+    const vantagem = { A: 50, igual: 0, B: -50 }[s.maioria];
+    const votos = [...Array(lado + vantagem).fill("AB"), ...Array(lado - vantagem).fill("BA"), "", s.voto];
+    return urna.apurar(["A", "B"], votos, s.rodada, lei);
+  }
+
+  function preparar(s) {
+    const piso = s.norte * cota;
+    const pisoSul = s.sul * cota;
+    const avulsos = s.periodo ? s.observadas / s.periodo : pedidos;
+    const demanda = piso + avulsos;
+    const demandaSul = pisoSul + sulAvulsos;
+    const pedido = demanda + demandaSul;
+    const porFarinha = Math.floor(s.moinho * 1000 / 60);
+    const porEnergia = Math.floor(s.teto * 1000 / 40);
+    const capacidade = Math.min(porFarinha, porEnergia);
+    if (piso > forno.norte || pisoSul > forno.sul || piso + pisoSul > capacidade) {
+      throw new RangeError("Os dois pisos precisam caber antes de se oferecerem avulsos");
+    }
+
+    // A protege pelo menos 16 kWh para a lavanderia. B pode usar todo o teto
+    // já autorizado para a panificação. As minutas atendem a fila do Sul primeiro.
+    function minuta(limite, cedo) {
+      const teto = Math.min(capacidade, limite);
+      const sul = Math.min(demandaSul, forno.sul, teto - piso);
+      const norte = Math.min(demanda, forno.norte, teto - sul);
+      return opcao(norte, sul, cedo);
+    }
+    const A = minuta((energiaComum - 16) * 1000 / 40, false);
+    const original = minuta(capacidade, true);
+    const transferivel = Math.min(original.sul - pisoSul, demanda - original.norte,
+      forno.norte - original.norte);
+    const transferida = Math.min(s.emenda, transferivel);
+    const B = opcao(original.norte + transferida, original.sul - transferida, true);
+    return { piso, pisoSul, avulsos, demanda, demandaSul, pedido, porFarinha, porEnergia,
+      capacidade, A, original, B, transferida, transferivel, necessario: insumos(pedido) };
+  }
+
+  function calcular(s) {
+    const geral = preparar(s);
+    const ata = apurar(s);
+    const plano = ata.plano;
+    const inicio = { ...geral, ata, plano };
+    if (!plano) return { ...inicio, bloqueio: "votacao" };
+
+    const eleito = geral[plano];
+    const lote = eleito.norte;
+    const { farinha, energia } = insumos(lote);
+    const previsto = eleito.horasNorte;
+    const extra = Math.max(0, s.desvio - s.folga);
+    if (extra && !s.aceite) {
+      return { ...inicio, eleito, lote, farinha, energia, previsto, extra, bloqueio: "assembleia" };
+    }
+    const apoio = extra > 0 && s.aceite === "nao";
+    const acrescimo = extra && !apoio ? extra : 0;
+    // Uma segunda equipe já tem capacidade livre para assumir a rota.
+    // O deslocamento a partir de outra garagem requer mais uma hora.
+    const transporte = s.desvio + (apoio ? 1 : 0);
+    const recebido = s.recebimento === "pendente" ? (lote * 60 - 2000) / 1000 : farinha;
+    const ordem = { ...inicio, eleito, lote, farinha, energia, previsto, extra, acrescimo,
+      apoio, transporte, recebido };
+    if (recebido !== farinha) return { ...ordem, bloqueio: "moinho" };
+
+    const trabalho = conta(lote, plano === "B", transporte, s.jornada);
+    const oferta = lote - geral.piso;
+    const extras = Math.min(oferta, s.extras ?? oferta);
+    const sobra = oferta - extras;
+    const vales = extras * centesimosVT / 100;
+    const fim = !oferta ? 0 : sobra > 0 ? 1 : s.fim;
+    const sinal = extras ? extras / fim : null;
+    // Um dia isolado não fixa a próxima meta. A simulação separa um sinal
+    // da loja de uma consulta posterior que confirma o pedido para a minuta.
+    const confirmado = s.janela === 90 && sinal !== null;
+    const novoPedido = confirmado ? sinal : geral.avulsos;
+    const revisao = geral.piso + novoPedido;
+    return { ...ordem, ...trabalho, oferta, extras, sobra, vales, fim, sinal, confirmado,
+      novoPedido, revisao };
+  }
+
+  function proxima(s) {
+    const d = calcular(s);
+    if (d.bloqueio) throw new Error("Conclua a votação e a entrega antes da próxima minuta");
+    return { ...inicial(), ciclo: s.ciclo + 1, teto: s.teto, moinho: s.moinho,
+      norte: s.norte, sul: s.sul, observadas: d.confirmado ? d.extras : s.observadas,
+      periodo: d.confirmado ? d.fim : s.periodo, emenda: 0,
+      anterior: { plano: d.plano, lote: d.lote, realizado: d.total, retirados: d.piso + d.extras,
+        revisao: d.revisao, confirmado: d.confirmado } };
+  }
+
+  return { inicial, calcular, preparar, proxima, insumos, etapas, moradores, cota, energiaComum, forno,
+    sulAvulsos, pedidos, centesimosVT, quorum, lei };
+})(typeof module === "undefined" ? Votacao : require("./votacao.js"));
+if (typeof module !== "undefined") module.exports = Percurso;

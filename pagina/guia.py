@@ -5,6 +5,9 @@ from pathlib import Path
 import re
 import unicodedata
 
+import contabilidade
+import organizacao
+
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 CONTEUDO = AQUI / "conteudo"
@@ -18,10 +21,10 @@ class Capitulo:
 
 
 GUIA = (
-    Capitulo("como-funciona", "A proposta", ("README", "Mínimos Cibercomunistas/introducao")),
-    Capitulo("democracia", "Democracia direta", ("Democracia Direta Digital", "VoteSystem", "Quorum Minimo", "Parametros")),
+    Capitulo("como-funciona", "A proposta", ("README", "Mínimos Cibercomunistas/introducao", "Elaboracao Democratica do Plano")),
+    Capitulo("democracia", "Democracia direta", ("Democracia Direta Digital", "Elaboracao Democratica do Plano", "Provas de Aptidao", "VoteSystem", "Quorum Minimo", "Parametros")),
     Capitulo("planejamento", "Plano de produção", ("Planos de Producao", "Algoritmos", "Comercio Exterior")),
-    Capitulo("trabalho", "Conselhos e cooperativas", ("Cooperativas", "SACCI", "Verificacao e Incentivos")),
+    Capitulo("trabalho", "Conselhos e cooperativas", ("Cooperativas", "SACCI", "Verificacao e Incentivos", "Elaboracao Democratica do Plano", "Contabilidade Social Geral")),
     Capitulo("distribuicao", "Consumo e vales", ("Distribuicao", "tokens-valor", "Mínimos Cibercomunistas/introducao")),
     Capitulo("sacci", "Informação e ajuste", ("SACCI", "SACCI-Core", "NodeClient", "Replanejamento do Consumo")),
     Capitulo("investimentos", "Investimento e inovação", ("Investimento e Responsabilidade", "Inovacao e Entrada")),
@@ -48,14 +51,18 @@ def pagina(ativo, titulo, descricao, corpo, *, estilos=(), scripts=(), evidencia
     """Um único cabeçalho para a mesa, o guia, o glossário e o caderno de testes."""
     nav = []
     for chave, destino, rotulo in [
+        ("percurso", "passo-a-passo.html", "Passo a passo"),
         ("guia", "como-funciona.html", "Como funciona"),
         ("mesa", "index.html#mesa", "Mesa"),
+        ("assembleia", "assembleia.html", "Assembleia"),
         ("experimentos", "experimentos.html", "Experimentos"),
         ("glossario", "glossario.html", "Glossário"),
     ]:
         atributo = ' aria-current="page"' if ativo == chave else ""
         if ativo == "comparacao" and chave == "experimentos":
             atributo = ' aria-current="location"'
+        if chave == "guia":
+            rotulo = '<span class="nome-guia">Como funciona</span><span class="guia-curto">Guia</span>'
         if ativo == "mesa" and chave == "mesa":
             destino = "#mesa"
         nav.append(f'<a href="{destino}"{atributo}>{rotulo}</a>')
@@ -158,6 +165,12 @@ def capitulo(pos, c):
     if pos == 0:
         html.append(ler("fluxo.html.in"))
     secao = ""
+    exemplos = {
+        ("democracia", "quem-participa-da-decisao"): lambda: ler("esferas.html.in"),
+        ("planejamento", "decisoes-em-diferentes-prazos"): prazos,
+        ("trabalho", "contabilidade-social-geral"): contabilidade.apuracao,
+        ("trabalho", "como-emendar-o-plano"): contabilidade.emenda,
+    }
     for bloco in blocos:
         if bloco.startswith("## "):
             secao = identificador(bloco[3:])
@@ -168,8 +181,9 @@ def capitulo(pos, c):
             html.append(votos(bloco))
         else:
             html.append(f'<p>{linha(" ".join(bloco.splitlines()))}</p>')
-        if c.chave == "planejamento" and secao == "decisoes-em-diferentes-prazos" and not bloco.startswith("#"):
-            html.append(prazos())
+        exemplo = exemplos.get((c.chave, secao))
+        if exemplo and not bloco.startswith("#"):
+            html.append(exemplo())
             secao = ""
     ant = GUIA[pos-1] if pos else None
     prox = GUIA[pos+1] if pos+1 < len(GUIA) else None
@@ -178,7 +192,8 @@ def capitulo(pos, c):
     html.append(f'<nav class="avanco" aria-label="Percorrer o guia"><a href="{volta[0]}.html">← {volta[1]}</a><a href="{segue[0]}.html">{segue[1]} →</a></nav>')
     corpo = f'<div class="livro largura">{sumario(c.chave)}<article class="capitulo" id="leitura">' + "\n".join(html) + "</article></div>"
     descricao = unescape(re.sub(r"<[^>]+>", "", linha(abertura)))
-    return pagina("guia", titulo + " · Cibcom", descricao, corpo, estilos=("leitura",))
+    scripts = ("contabilidade",) if c.chave == "trabalho" else ()
+    return pagina("guia", titulo + " · Cibcom", descricao, corpo, estilos=("leitura",), scripts=scripts)
 
 
 
@@ -238,8 +253,27 @@ def glossario():
     return pagina("glossario", "Glossário · Cibcom", descricao, corpo, estilos=("leitura",))
 
 
+def assembleia():
+    corpo = ler("assembleia.html.in").replace("@@moinho@@", ler("moinho.html.in"))
+    corpo = corpo.replace("@@organogramas@@", organizacao.organogramas())
+    return pagina("assembleia", "Assembleia do pão · Cibcom",
+                  "Simule a divisão da farinha entre dois bairros. Apresente uma emenda, ordene os planos e confira cada voto.",
+                  corpo, estilos=("assembleia",), scripts=("votacao", "assembleia"))
+
+
+def percurso():
+    corpo = ler("passo-a-passo.html.in").replace("@@vila@@", ler("vila.html.in"))
+    corpo = corpo.replace("@@rede@@", ler("municipio.html.in"))
+    return pagina("percurso", "Como nasce o plano · Passo a passo · Cibcom",
+                  "Simule um plano municipal em 14 etapas. Mude as cestas e os recursos, proponha uma emenda, vote e acompanhe a entrega de pão até a revisão anual.",
+                  corpo, estilos=("percurso",), scripts=("votacao", "percurso", "vila"))
+
+
 def paginas():
     return {
+        "passo-a-passo.html": percurso(),
+        "assembleia.html": assembleia(),
         **{c.chave + ".html": capitulo(i, c) for i, c in enumerate(GUIA)},
         "glossario.html": glossario(),
+        "dados-contabilidade.csv": contabilidade.planilha(),
     }

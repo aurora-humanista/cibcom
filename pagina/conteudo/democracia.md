@@ -2,6 +2,8 @@
 
 O Cibcom propõe uma democracia direta digital. As pessoas afetadas por uma decisão escolhem entre alternativas. A equipe técnica prepara opções, a população vota e o corpo executivo cumpre o mandato recebido.
 
+Experimente a [Assembleia do pão](assembleia.md). Há 100 kg de farinha para pedidos de 120 kg. Você pode propor uma divisão, preencher a cédula e conferir se o plano aprovado foi cumprido. Os [organogramas interativos](assembleia.md#organogramas) mostram quem participa e quem fiscaliza cada etapa.
+
 ## Quem participa da decisão
 
 Uma **célula** reúne pessoas que compartilham um entorno, como um bairro. Se a mudança de horário de uma padaria só afeta seu bairro, a deliberação pode ficar ali. Se o mesmo moinho abastece várias comunidades e a mudança desloca farinha de uma para outra, o alcance da escolha é maior.
@@ -10,11 +12,31 @@ A regra proposta considera tanto os fluxos de produção quanto os efeitos sobre
 
 ## De onde vêm as opções
 
-O Corpo Deliberativo Técnico prepara alternativas acompanhadas de suas consequências. Grupos da população também podem apresentar propostas com apoio suficiente. Um grupo de cidadãos sorteados examina as opções e divulga uma recomendação antes do voto. Os mandatos técnicos e executivos podem ser revogados.
+Os conselhos técnicos de cada setor formam o **Corpo Deliberativo Técnico (CDT)**. O CDT elabora o plano e responde por conciliar as alternativas. Se a saúde e o transporte contarem com as mesmas horas de oficina, as equipes dos dois setores precisam rever os cronogramas e mostrar o efeito sobre os serviços.
+
+Antes de fechar as opções, o CDT publica uma minuta. Um [conselho de trabalhadores](trabalho.md#como-emendar-o-plano) ou uma assembleia do bairro pode propor uma mudança. O SACCI calcula os efeitos sobre as unidades envolvidas. O CDT publica a emenda, a conta e as razões para acolher, adaptar ou recusar o pedido.
+
+A assembleia pode pedir a revisão de uma omissão ou de um erro de cálculo. Com as assinaturas exigidas, um grupo de cidadãos também pode levar uma alternativa própria à votação, mesmo que o CDT discorde. Um grupo sorteado de cidadãos examina as opções e publica uma recomendação antes do voto.
+
+## Quem ocupa os conselhos técnicos
+
+Cada vaga é [sorteada entre os habilitados](glossario.md#prova-de-aptidao) para a função. Quem atingiu o mínimo exigido tem a mesma chance de quem acertou a prova inteira. Os mandatos são curtos, com renovação parcial. Com as assinaturas exigidas, a população atendida pode votar a destituição de uma pessoa ou do conselho técnico de um setor inteiro. No primeiro caso, assume o suplente. No segundo, há novo sorteio.
+
+O [organograma da seleção](assembleia.md#mapa-selecao) mostra o caminho da prova ao sorteio e à revogação.
+
+## Quem prepara e fiscaliza as provas
+
+A população aprova as competências exigidas. Qualquer pessoa pode apontar ao painel de fiscalização uma exigência acrescentada ao edital sem autorização. Trabalhadores do setor e especialistas de unidades diferentes são sorteados para elaborar tarefas práticas. Duas pessoas corrigem cada resposta de forma independente, por código. Uma terceira resolve divergências. Outra banca julga os recursos. O CDT em exercício fica fora dessas etapas.
+
+> O moinho tem 100 kg de farinha. As padarias Norte e Sul pedem 70 e 50 kg. O plano garante no mínimo 50 kg ao Norte e 40 kg ao Sul. Duas entregas respeitam os limites. A primeira destina 60 kg ao Norte e 40 kg ao Sul. A segunda destina 50 kg a cada padaria. Quem faz a prova deve mostrar onde faltam os 20 kg em cada caso.
+
+Se um corretor exigir que a falta se divida igualmente, estará acrescentando uma preferência à prova. O erro exige rever todas as respostas afetadas, inclusive as de quem não recorreu. Um [painel de cidadãos sorteados](glossario.md#painel-cidadao-de-fiscalizacao) pode suspender a etapa irregular e exigir a correção. A banca técnica continua responsável pela avaliação.
 
 ## Como se vota
 
 O sistema de votação deve permitir que cada pessoa confira se seu voto entrou na contagem e preservar o sigilo da escolha. Quem muda de opinião pode votar de novo até o encerramento. Vale o último voto. Para o plano e a lei de parâmetros, cada célula deve oferecer também a opção de votar em papel.
+
+Na [cédula de exemplo](assembleia.md#votar), escolha primeiro o plano que prefere. Você pode ordenar todos ou parar antes. As opções omitidas empatam abaixo das indicadas. O voto em branco dá preferência a nenhuma das opções. Uma abstenção registrada conta para o quórum sem favorecer nenhum plano.
 
 ## Como se valida uma escolha
 
@@ -34,8 +56,10 @@ A proposta também exige **quórum e adesão**. Neste exemplo, valem os limites 
 
 > Com 120 eleitores, os 100 votos representam 83,3% de participação. B tem 35% das primeiras escolhas e seria aprovado. Se os mesmos votos viessem de um eleitorado de 240 pessoas, a participação seria de 41,7% e faltaria quórum.
 
+Na [apuração interativa](assembleia.md#apuracao), selecione B contra A e depois B contra C. Os pontos representam as mesmas pessoas. O que muda é a pergunta feita a cada cédula.
+
 ## Quando falta acordo
 
-Se nenhuma opção satisfaz as condições, as propostas voltam para revisão. Depois de um número de rodadas definido de antemão, o corpo técnico responsável é renovado. O plano vigente continua durante a deliberação. Se o novo corpo técnico esgotar outra sequência de rodadas, uma regra pública de comparação entre os planos permite uma escolha provisória.
+Se nenhuma opção satisfaz as condições, as propostas voltam para revisão. Depois de um número de rodadas definido de antemão, o CDT é dissolvido. Um novo sorteio entre habilitados recompõe os conselhos técnicos. O plano vigente continua durante a deliberação. Se o segundo CDT também esgotar suas rodadas, uma regra pública permite uma escolha provisória e há novo sorteio.
 
 Para reduzir a carga de votações, decisões de rotina podem seguir por padrão durante um prazo de contestação. O plano de produção e a lei de parâmetros exigem voto direto. Já a organização dos turnos cabe ao [conselho da unidade](trabalho.md).

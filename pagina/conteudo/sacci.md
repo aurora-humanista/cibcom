@@ -1,6 +1,6 @@
 # Como corrigir faltas e sobras?
 
-O Sistema Automatizado de Coleta e Computação de Informação, ou **SACCI**, reúne dados das unidades, calcula alternativas e devolve instruções de produção e suprimento. Os resultados de cada entrega entram na revisão seguinte.
+O Sistema Automatizado de Coleta e Computação de Informação, ou **SACCI**, reúne dados das unidades, calcula alternativas e devolve instruções de produção e suprimento. Os resultados de cada entrega entram na revisão seguinte. No [passo a passo da Vila Norte](passo-a-passo.md#revisao), compare uma falta isolada com um pedido confirmado na janela de observação.
 
 ## Uma falta que o total esconde
 

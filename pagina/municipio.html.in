@@ -1,0 +1,91 @@
+<svg class="rede" viewBox="0 0 810 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rede-title rede-desc" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <title id="rede-title">Como o plano liga os dois bairros</title>
+  <desc id="rede-desc">A rede reparte energia entre a lavanderia e as padarias. A farinha do moinho e a energia limitam o total de pães. Os pedidos do Norte e do Sul são comparados com esse limite antes do voto.</desc>
+  <defs>
+    <pattern id="grade-rede" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="var(--planta)" stroke="none" opacity=".48"/>
+    </pattern>
+    <pattern id="hachura-rede" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M0 0v6" stroke-width="1.2" stroke="var(--planta)"/>
+    </pattern>
+    <g id="casa-rede">
+      <path fill="var(--tela)" d="M0 0v-36l21-21 22 21V0ZM43-36h36V0H43Z"/>
+      <path class="cobertura" d="m21-57 39 0 22 21H43Z"/>
+      <path d="m-4-32 25-25 25 25M12-1v-21h16v21m24-29h17v18H52Zm8 1v16m-8-9h17"/>
+      <circle cx="21" cy="-35" r="4"/>
+    </g>
+    <g id="arvore-rede">
+      <path d="M0-8c-27 1-6-46 0-46S26-7 0-8Z" fill="var(--tela)"/>
+      <path d="M0 0v-35m-6 10 6 7 6-10"/>
+    </g>
+    <g id="poste-rede">
+      <path d="M-22 0 0-96 22 0M-15-27h30l-24-22H9l-21 22M-21-3l36-24M21-3l-36-24M-14-69h28m-7 0-7 9-6-9"/>
+      <path fill="var(--tela)" d="M-25-76h50l-6 7h-38ZM-36-55h72l-8 6h-56Z"/>
+      <path d="M-20-69v7m40-7v7m-48 13v8m56-8v8"/>
+    </g>
+    <g id="tulha-rede">
+      <path fill="var(--tela)" d="M-20 0v-63L0-79l20 16V0Z"/>
+      <path class="cobertura" d="M-22-62 0-79l22 17Z"/>
+      <path d="M-20-57h40M-20-12h40M-13-53v36M-7-53v36M-1-53v36"/>
+    </g>
+    <g id="maquina-rede">
+      <path fill="var(--tela)" d="M-21 0v-55h42V0Z"/>
+      <path d="M-21-42h42m-36-7h11m13 0h4"/>
+      <circle cy="-22" r="14"/>
+      <path d="M-13-22q6-6 13 0t13 0" stroke="var(--luz)"/>
+    </g>
+    <g id="sacada-rede">
+      <path fill="var(--tela)" d="M0 0v-90h61V0Zm-4-90v-6h68v6Z"/>
+      <path d="M-3-61h67M-3-33h67M18 0v-24h24V0m-12 0v-24"/>
+      <path class="cobertura" d="M10-70v-10h11v10Zm29 0v-10h11v10ZM10-43v-10h11v10Zm29 0v-10h11v10Z"/>
+    </g>
+    <g id="derivacao"><circle r="5.4" fill="var(--tela)"/></g>
+  </defs>
+  <path fill="url(#grade-rede)" stroke="none" d="M0 0h810v540H0Z"/>
+  <g stroke="var(--planta)" stroke-width="1.35">
+    <path d="M0 91q37-42 90-20t98 15 89-22 95 12 91-10 116 9 98-10 133 20M0 99q36-35 89-16t105 9 88-18 86 12 115-15 101 15 85-10 143 19"/>
+    <path d="M36 40h32m-47 8h78M503 29h61m-81 8h45M209 42h38m-52 7h87m417-21h45m-26 8h56M52 356h72m-57 9h41m311 18h82m-92 8h76m233-40h57"/>
+    <path d="M-5 404q98-73 184-14t145 16 132 5 109-2 141 2 109-24M-5 419q98-73 184-14t145 16 132 5 109-2 141 2 109-24"/>
+    <path d="M20 123H250m-218 6h86m189-6h197m-121 6h105m69-6h234m-171 6h92M87 437h253m124 0h262M21 445h106m157 0h114m201 0h181"/>
+    <path d="M18 17h12m-6-6v12m756-6h12m-6-6v12M18 519h12m-6-6v12m756-6h12m-6-6v12"/>
+  </g>
+  <g class="infra">
+    <path stroke-width="1.6" d="M0 54q69 23 126-1m-126 22q60 17 120-1m44-21q55 12 116 0m-110 15q63 5 108-4"/>
+    <use href="#poste-rede" transform="translate(145 122)"/>
+    <use href="#poste-rede" transform="translate(63 122) scale(.65)"/>
+    <path class="cobertura" d="M174 105l13-34h63l-12 34Z"/>
+    <path d="M185 105v17m39-17v17m-45-34h64m-43-17-12 34m29-34-12 34m29-34-12 34M172 122h77"/>
+    <use href="#tulha-rede" x="352" y="122"/><use href="#tulha-rede" x="392" y="122"/>
+    <path fill="var(--tela)" d="M409 122V32h47v90Zm-6-90v-8h58v8Z"/>
+    <path d="M416 44h31m-31 9h31m-31 9h31M427 122v-26h16v26m-28-34h36m-41-47-20-7-38 4"/>
+    <path fill="var(--tela)" d="M447 122V77l44 12v33Z"/>
+    <path class="cobertura" d="m445 77 48 14v-7l-48-14Z"/>
+    <path d="M459 121v-21h20v21m-20-14h20m-20 7h20"/>
+    <path fill="var(--tela)" d="M601 122V60h140v62ZM606 57V30h15v22"/>
+    <path class="cobertura" d="m592 61 28-21h100l30 21Z"/>
+    <path d="M579 122V79m0 2q43 21 103-3m-75 9-5 18-11-3 4-18m28 5v19m-12 0V89"/>
+    <use href="#maquina-rede" x="657" y="122"/><use href="#maquina-rede" x="699" y="122"/>
+    <use href="#arvore-rede" x="755" y="122"/>
+  </g>
+  <g class="circuitos" stroke-width="3">
+    <path d="M145 205v37q0 15 15 15h115m130-52v13m0 89v10q0 12-13 12H218q-13 0-13 14v14m200-40q0 12 13 12h174q13 0 13 14v14"/>
+    <path d="M145 217h520q10 0 10-12" stroke-dasharray="4 7" stroke-width="2"/>
+    <use href="#derivacao" x="145" y="205"/><use href="#derivacao" x="405" y="205"/><use href="#derivacao" x="675" y="205"/>
+    <path d="M256 250l9 7-9 7M197 347l8 10 8-10m384 0 8 10 8-10"/>
+    <use href="#derivacao" x="405" y="329"/>
+  </g>
+  <g>
+    <use href="#arvore-rede" x="108" y="435"/>
+    <use href="#sacada-rede" transform="translate(144 435) scale(.91)"/>
+    <use href="#casa-rede" x="122" y="435"/>
+    <use href="#casa-rede" transform="translate(214 435) scale(1.17)"/>
+    <use href="#arvore-rede" transform="translate(326 435) scale(1.22)"/>
+    <use href="#arvore-rede" transform="translate(489 435) scale(.96)"/>
+    <use href="#arvore-rede" transform="translate(508 435) scale(1.18)"/>
+    <use href="#sacada-rede" transform="translate(610 435) scale(.89)"/>
+    <use href="#casa-rede" transform="translate(527 435) scale(1.07)"/>
+    <use href="#casa-rede" transform="translate(632 435) scale(.86)"/>
+    <use href="#arvore-rede" x="718" y="435"/>
+    <path d="M77 435h261m136 0h273M41 378q7-6 14 0 5-8 13-6m665-11q7-6 14 0 5-8 13-6M382 404q8-6 14 0 5-8 14-6"/>
+  </g>
+</svg>

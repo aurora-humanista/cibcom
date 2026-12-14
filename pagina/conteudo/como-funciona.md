@@ -12,9 +12,11 @@ Uma família recebe os alimentos previstos no piso sem gastar vales. Para escolh
 
 ## Quem faz o quê
 
-A população vota as prioridades e os limites do plano. As equipes técnicas apresentam alternativas e calculam suas consequências. Os conselhos de trabalhadores informam a capacidade das unidades e decidem como organizar as tarefas.
+A população vota as prioridades e os limites do plano. Os [conselhos técnicos de cada setor](democracia.md#quem-ocupa-os-conselhos-tecnicos) elaboram as opções em conjunto. Antes do voto, os bairros e os conselhos de trabalhadores podem [propor mudanças](trabalho.md#como-emendar-o-plano) e acompanhar a resposta. O conselho de trabalhadores de cada unidade organiza as tarefas e os turnos.
 
-Nesse arranjo, a padaria recebe farinha porque sua produção faz parte do plano aprovado. Para comparar duas maneiras de abastecê-la, a comunidade pode examinar o trabalho necessário, a disponibilidade de trigo e as distâncias de transporte. As oficinas e os moinhos não precisam negociar preços entre si.
+Nesse arranjo, a padaria recebe farinha porque sua produção faz parte do plano aprovado. Para comparar duas maneiras de abastecê-la, a comunidade pode [conferir a conta em horas](trabalho.md#contabilidade-social-geral), a disponibilidade de trigo e as distâncias de transporte. As oficinas e os moinhos não precisam negociar preços entre si.
+
+Em [Como nasce o plano](passo-a-passo.md), acompanhe a escolha das cestas, a elaboração das metas e a execução na padaria. Na [Assembleia do pão](assembleia.md), experimente outra divisão de farinha e confira a apuração voto a voto.
 
 ## Por que cibernético?
 

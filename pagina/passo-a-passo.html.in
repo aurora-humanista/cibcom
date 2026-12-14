@@ -1,0 +1,482 @@
+<article class="largura percurso">
+  <header class="abertura">
+    <div>
+      <h1>Como nasce o plano</h1>
+      <p>Dois bairros dividem um moinho. Decida como repartir os recursos e acompanhe o pão até a próxima revisão.</p>
+    </div>
+    <div class="edicao interativo">
+      <span>Ciclo <b data-dado="ciclo">01</b></span>
+      <button type="button" data-reiniciar>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>
+        Recomeçar
+      </button>
+    </div>
+  </header>
+  <nav class="escalas" aria-label="Partes do percurso">
+    <a href="#diretrizes"><span>01–06</span> Plano central</a>
+    <a href="#bairro"><span>07–14</span> Execução e revisão</a>
+  </nav>
+  <div class="dupla" id="percurso">
+    <figure class="atlas" aria-label="Do plano municipal à Vila Norte">
+      <div id="municipio" class="municipio-plano">
+        <div class="prancha">
+          @@rede@@
+          <div class="fontes">
+            <div><span>Energia do pão</span><b data-dado="redeEnergia">até 72 kWh</b></div>
+            <div><span>Moinho</span><b data-dado="redeMoinho">96 kg</b></div>
+            <div><span>Lavanderia</span><b data-dado="redeLavagem">mín. 8 kWh</b></div>
+          </div>
+          <div class="centro-rede">
+            <span data-dado="redeLegenda">Limite conjunto</span>
+            <b data-dado="redeTotal">1.600 pães</b>
+          </div>
+          <div class="bairros">
+            <div><span>Vila Norte</span><b data-dado="redeNorte">500 moradores</b></div>
+            <div><span>Vila Sul</span><b data-dado="redeSul">300 moradores</b></div>
+          </div>
+        </div>
+        <nav class="atalhos-plano" aria-label="Elaboração do plano">
+          <a href="#diretrizes"><b>01</b>Diretrizes</a>
+          <a href="#cestas"><b>02</b>Cestas</a>
+          <a href="#procura"><b>03</b>Procura</a>
+          <a href="#minuta"><b>04</b>Minuta</a>
+          <a href="#emenda"><b>05</b>Emenda</a>
+          <a href="#votacao"><b>06</b>Voto</a>
+        </nav>
+      </div>
+      <div class="mapa" id="mapa">
+        @@vila@@
+        <div class="selo" aria-hidden="true">
+          <svg aria-hidden="true" viewBox="0 0 110 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M24 29Q19 24 25 16C36 0 69 1 82 14Q92 23 85 29Q53 32 24 29Z" class="pao"/>
+            <path d="M37 8q8 3 8 10M51 5q8 3 8 10M65 6q8 3 8 10M30 25h3m4 0h6M12 24h-10m13-6-7-5m90 11h10m-13-6 7-5"/>
+          </svg>
+          <strong data-dado="selo">1.000 pães</strong>
+          <span data-dado="legenda">Meta do Norte</span>
+        </div>
+        <nav class="paradas" aria-label="Paradas no mapa">
+          <a href="#bairro" style="left:17.407%;top:27.544%" aria-label="7. Bairro · Estimar a procura"><b>7</b><span>Bairro</span></a>
+          <a href="#conselhos" style="left:50.000%;top:27.544%" aria-label="8. Conselhos · Preparar a minuta"><b>8</b><span>Conselhos</span></a>
+          <a href="#transporte" style="left:82.593%;top:27.544%" aria-label="9. Transporte · Avaliar a emenda"><b>9</b><span>Transporte</span></a>
+          <a href="#assembleia" style="left:82.593%;top:59.825%" aria-label="10. Assembleia · Escolher o plano"><b>10</b><span>Assembleia</span></a>
+          <a href="#moinho" style="left:82.593%;top:92.105%" aria-label="11. Moinho · Conferir a entrega"><b>11</b><span>Moinho</span></a>
+          <a href="#padaria" style="left:50.000%;top:92.105%" aria-label="12. Padaria · Apurar as horas"><b>12</b><span>Padaria</span></a>
+          <a href="#retirada" style="left:17.407%;top:92.105%" aria-label="13. Retirada · Distribuir o lote"><b>13</b><span>Retirada</span></a>
+          <a href="#revisao" style="left:17.407%;top:59.825%" aria-label="14. SACCI · Rever o plano"><b>14</b><span>SACCI</span></a>
+        </nav>
+      </div>
+      <nav class="lista" id="lista" aria-label="Índice das etapas" hidden>
+        <ol>
+          <li><a href="#diretrizes"><b>01</b><span><strong>Diretrizes</strong><small>Prazos do plano</small></span><em></em></a></li>
+          <li><a href="#cestas"><b>02</b><span><strong>Cestas</strong><small>Piso garantido</small></span><em></em></a></li>
+          <li><a href="#procura"><b>03</b><span><strong>Procura</strong><small>Pedidos avulsos</small></span><em></em></a></li>
+          <li><a href="#minuta"><b>04</b><span><strong>Minuta</strong><small>Balanço material</small></span><em></em></a></li>
+          <li><a href="#emenda"><b>05</b><span><strong>Emenda</strong><small>Revisão pública</small></span><em></em></a></li>
+          <li><a href="#votacao"><b>06</b><span><strong>Voto</strong><small>Plano municipal</small></span><em></em></a></li>
+          <li><a href="#bairro"><b>07</b><span><strong>Bairro</strong><small>Ordens do plano</small></span><em></em></a></li>
+          <li><a href="#conselhos"><b>08</b><span><strong>Conselhos</strong><small>Escala local</small></span><em></em></a></li>
+          <li><a href="#transporte"><b>09</b><span><strong>Transporte</strong><small>Mudança de rota</small></span><em></em></a></li>
+          <li><a href="#assembleia"><b>10</b><span><strong>Assembleia</strong><small>Jornada da equipe</small></span><em></em></a></li>
+          <li><a href="#moinho"><b>11</b><span><strong>Moinho</strong><small>Conferir a entrega</small></span><em></em></a></li>
+          <li><a href="#padaria"><b>12</b><span><strong>Padaria</strong><small>Apurar as horas</small></span><em></em></a></li>
+          <li><a href="#retirada"><b>13</b><span><strong>Retirada</strong><small>Distribuir o lote</small></span><em></em></a></li>
+          <li><a href="#revisao"><b>14</b><span><strong>SACCI</strong><small>Revisão do plano</small></span><em></em></a></li>
+        </ol>
+      </nav>
+      <section id="memoria" class="memoria" aria-label="Memória de cálculo da meta" hidden>
+        <div class="cabecalho-conta">
+          <h2>De onde vem a meta?</h2>
+          <div class="botoes-vila" role="group" aria-label="Bairro da conta">
+            <button type="button" data-vila="norte" aria-pressed="true">Norte</button>
+            <button type="button" data-vila="sul" aria-pressed="false">Sul</button>
+          </div>
+        </div>
+        <ol>
+          <li><a href="#cestas">Cestas com pão</a><b data-dado="rPiso">400 × 2 = 800</b></li>
+          <li><a href="#procura">Avulsos pedidos</a><b data-dado="rAvulsos">100 ÷ 0,5 = 200</b></li>
+          <li><a href="#minuta">Pedido diário</a><b data-dado="rPedido">800 + 200 = 1.000</b></li>
+          <li><a href="#minuta">Minuta A</a><b data-dado="rA">900 pães</b></li>
+          <li><a href="#emenda">B com a emenda</a><b data-dado="rB">900 + 100 = 1.000</b></li>
+        </ol>
+        <div class="apurado">
+          <a href="#votacao" data-dado="rMandato">Com o voto em B</a>
+          <strong data-dado="rMeta">1.000 pães</strong>
+        </div>
+        <div class="faixa-conta" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p data-dado="rSaldo">800 garantidos e 200 avulsos. Todos os pedidos foram cobertos.</p>
+      </section>
+      <figcaption>
+        <span class="dica-mapa">Escolha uma etapa ou siga na ordem.</span>
+        <div class="modos interativo" role="group" aria-label="Visualização do percurso">
+          <button type="button" aria-pressed="true" aria-controls="municipio mapa"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m2 5 5-3 6 3 5-3v13l-5 3-6-3-5 3ZM7 2v13m6 3V5"/></svg>Mapa</button>
+          <button type="button" aria-pressed="false" aria-controls="memoria"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="1.5" width="14" height="17" rx="1.5"/><path d="M6 5h8M6 9h1m3 0h0m3 0h1M6 12h1m3 0h0m3 0h1M6 15h1m3 0h0m3 0h1"/></svg>Conta</button>
+          <button type="button" aria-pressed="false" aria-controls="lista"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h1m4 0h9M3 10h1m4 0h9M3 15h1m4 0h9"/></svg>Lista</button>
+        </div>
+      </figcaption>
+    </figure>
+    <div class="leitor">
+      <noscript><p>As 14 etapas abaixo mostram um ciclo de exemplo. Com JavaScript, você pode alterar as quantidades e as decisões.</p></noscript>
+      <div class="etapas">
+        <section class="etapa" id="diretrizes" data-segue="Ouvir os bairros">
+          <p class="posicao"><span>01 / 14</span> Diretrizes · Prazos do plano</p>
+          <h2 tabindex="-1">O que vem antes da meta?</h2>
+          <p>Nos ciclos anteriores, os conselhos técnicos apresentaram alternativas e a população votou os limites e as obras. Mude essas escolhas para ver o que cabe no plano anual de hoje.</p>
+          <fieldset>
+            <legend>5 a 10 anos · Limite diário de energia para pão</legend>
+            <div class="escolhas interativo" data-campo="teto">
+              <button type="button" data-valor="64">64 kWh</button>
+              <button type="button" data-valor="72">72 kWh</button>
+            </div>
+            <p data-dado="energiaComum">Dos 80 kWh compartilhados, pelo menos 8 kWh ficam para a lavanderia.</p>
+          </fieldset>
+          <fieldset>
+            <legend>2 a 3 anos · Investimento no moinho</legend>
+            <div class="escolhas interativo" data-campo="moinho">
+              <button type="button" data-valor="96">Manter · 96 kg</button>
+              <button type="button" data-valor="108">Ampliar · 108 kg</button>
+            </div>
+          </fieldset>
+          <p class="resposta" data-dado="capacidade">Hoje a farinha rende 1.600 pães e a energia permite 1.800. O moinho limita a produção.</p>
+          <details class="saber"><summary>Quem preparou as opções?</summary>
+            <p>A população define os compromissos gerais, como garantir a alimentação e respeitar os limites ambientais. Os conselhos técnicos de cada setor são sorteados entre pessoas habilitadas em prova de aptidão. Seus mandatos são revogáveis.</p>
+            <p>Reunidos no Corpo Deliberativo Técnico (CDT), eles combinam as propostas de todos os setores. Uma obra aprovada a médio prazo só amplia a oferta quando fica pronta. Aqui comparamos dois passados possíveis, ambos com a obra escolhida já concluída.</p>
+          </details>
+          <a class="aprofundar" href="planejamento.html#decisoes-em-diferentes-prazos">Quais são os prazos do plano? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="cestas" data-segue="Somar os avulsos">
+          <p class="posicao"><span>02 / 14</span> Cestas · Piso garantido</p>
+          <h2 tabindex="-1">De onde vêm os 800 pães?</h2>
+          <p>A população aprovou uma cesta para todos. Nesta consulta, cada morador escolhe uma das duas composições. Uma inclui <strong>dois pães por dia</strong>. A outra inclui milho no lugar do pão.</p>
+          <div class="ajuste interativo">
+            <label for="norte">Com pão · Vila Norte</label>
+            <output for="norte" data-dado="moradoresNorte">400 de 500</output>
+            <input type="range" id="norte" min="350" max="450" step="50" value="400">
+          </div>
+          <div class="ajuste interativo">
+            <label for="sul">Com pão · Vila Sul</label>
+            <output for="sul" data-dado="moradoresSul">250 de 300</output>
+            <input type="range" id="sul" min="200" max="300" step="50" value="250">
+          </div>
+          <div class="leitura resposta">
+            <p class="conta" data-dado="contaPiso">Norte · 400 × 2 = 800 pães</p>
+            <p data-dado="contaSul">No Sul, 250 × 2 = 500. São 1.300 pães garantidos e 150 cestas com milho.</p>
+          </div>
+          <a class="aprofundar" href="distribuicao.html#um-piso-material-para-todos">O que o piso garante? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="procura" data-segue="Calcular a minuta">
+          <p class="posicao"><span>03 / 14</span> Procura · Pedidos avulsos</p>
+          <h2 tabindex="-1">E quem quer levar mais?</h2>
+          <p>As células de bairro informam também a procura por pães avulsos, retirados com vales. A Vila Sul registrou 200 pedidos. <span data-dado="observacao">Na Norte, saíram 100 pães avulsos na metade do expediente.</span></p>
+          <fieldset class="interativo">
+            <legend>Quanto tempo havia pão avulso na Vila Norte?</legend>
+            <div class="escolhas" data-campo="periodo">
+              <button type="button" data-valor="0.5">Metade do dia</button>
+              <button type="button" data-valor="1">Dia inteiro</button>
+              <button type="button" data-valor="0">Sem estoque</button>
+            </div>
+          </fieldset>
+          <div class="leitura resposta">
+            <div class="turno" aria-hidden="true"><i></i></div>
+            <p data-dado="previsao">Se o ritmo se mantiver, 100 retiradas em meio dia indicam 200 avulsos no dia inteiro.</p>
+            <p class="conta" data-dado="demanda">800 + 200 = 1.000 pães</p>
+          </div>
+          <p class="anterior-ciclo" data-dado="anterior" hidden></p>
+          <a class="aprofundar" href="sacci.html#uma-falta-que-o-total-esconde">Como estimar a procura? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="minuta" data-segue="Propor uma emenda">
+          <p class="posicao"><span>04 / 14</span> Minuta · Balanço material</p>
+          <h2 tabindex="-1">Os dois pedidos cabem?</h2>
+          <p>Os conselhos técnicos de setor formam o <strong>Corpo Deliberativo Técnico (CDT)</strong>. O CDT elabora o plano anual. O SACCI calcula os recursos necessários para os dois bairros.</p>
+          <fieldset class="interativo">
+            <legend>Qual opção do CDT examinar?</legend>
+            <div class="escolhas" data-campo="minuta">
+              <button type="button" data-valor="A">A · Lavanderia</button>
+              <button type="button" data-valor="B">B · Panificação</button>
+            </div>
+          </fieldset>
+          <div class="tabela-material">
+            <table>
+              <caption data-dado="tituloMinuta">Um dia do plano anual · B</caption>
+              <thead><tr><th scope="col">Recurso</th><th scope="col">Pedido</th><th scope="col">Limite</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Farinha</th><td data-dado="farinhaPedida">102 kg</td><td data-dado="farinhaLimite">96 kg</td></tr>
+                <tr><th scope="row">Energia</th><td data-dado="energiaPedida">68 kWh</td><td data-dado="energiaLimite">72 kWh</td></tr>
+                <tr><th scope="row">Pães</th><td data-dado="pedidoTotal">1.700</td><td data-dado="limiteReal">1.600</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="resposta" data-dado="minuta">Faltam 100 pães. O CDT protege os dois pisos e atende primeiro a fila de avulsos do Sul. B pode usar até 72 kWh para pão.</p>
+          <details class="saber">
+            <summary>Conferir a conta e ajustar recursos</summary>
+            <p>Mil pães usam 60 kg de farinha e 40 kWh. A padaria do Norte comporta 1.000 pães e a do Sul, 900. A cota de energia vale para as duas juntas. A reserva pelo menos 16 kWh à lavanderia e abre o ponto do Norte às 10h. B pode usar até o teto de energia para pão e abre o ponto às 8h.</p>
+            <p><a href="#diretrizes">Mudar os limites</a> ou <a href="#cestas">rever as cestas</a>.</p>
+          </details>
+          <a class="aprofundar" href="planejamento.html#da-quantidade-final-aos-insumos">Como se calculam os insumos? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="emenda" data-segue="Comparar e votar">
+          <p class="posicao"><span>05 / 14</span> Emenda · Revisão pública</p>
+          <h2 tabindex="-1">Como se altera a minuta?</h2>
+          <p>Em assembleia, a Vila Norte pode pedir ao CDT uma mudança na opção B. Experimente transferir parte dos avulsos do Sul para o Norte. O SACCI calcula se a proposta cabe.</p>
+          <fieldset class="interativo">
+            <legend>Quantos pães a assembleia do Norte solicita?</legend>
+            <div class="escolhas" data-campo="emenda">
+              <button type="button" data-valor="0">Sem emenda</button>
+              <button type="button" data-valor="50">50</button>
+              <button type="button" data-valor="100">100</button>
+              <button type="button" data-valor="200">200</button>
+            </div>
+          </fieldset>
+          <table class="versoes">
+            <thead><tr><th scope="col">Plano B</th><th scope="col">Norte</th><th scope="col">Sul</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Minuta</th><td data-dado="antesNorte">900</td><td data-dado="antesSul">700</td></tr>
+              <tr><th scope="row">Após revisão</th><td data-dado="depoisNorte">1.000</td><td data-dado="depoisSul">600</td></tr>
+            </tbody>
+          </table>
+          <p class="resposta" data-dado="parecer">O CDT acolhe os 100 pães. O Sul mantém 500 garantidos e 100 avulsos. A decisão cabe ao município.</p>
+          <details class="saber"><summary>Quem pode contestar?</summary>
+            <p>A assembleia registra a emenda. O SACCI refaz a conta e o CDT publica sua resposta. Um painel de cidadãos sorteados pode exigir o registro de uma omissão ou o recálculo de um erro. Uma opção com as assinaturas exigidas também pode ir à cédula por iniciativa popular.</p>
+          </details>
+          <a class="aprofundar" href="assembleia.html#organogramas">Quem elabora e fiscaliza? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="votacao" data-segue="Seguir a ordem">
+          <p class="posicao"><span>06 / 14</span> Voto · Plano municipal</p>
+          <h2 tabindex="-1">Qual plano o município escolhe?</h2>
+          <p>Os moradores votam o plano e suas regras em conjunto. Para abrir às 8h no Norte, a padaria poupa 3 h de trabalho e o frete leva 1 h a mais. As duas equipes deram seu acordo.</p>
+          <table class="eleicao">
+            <thead><tr><th scope="col">Por dia</th><th scope="col">A · 10h</th><th scope="col">B · 8h</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Pães no Norte</th><td data-dado="an">900</td><td data-dado="depoisNorte">1.000</td></tr>
+              <tr><th scope="row">Pães no Sul</th><td data-dado="as">700</td><td data-dado="depoisSul">600</td></tr>
+              <tr><th scope="row">Lavanderia</th><td data-dado="la">16 kWh</td><td data-dado="lb">16 kWh</td></tr>
+              <tr><th scope="row">Horas do pão</th><td data-dado="ha">64 h</td><td data-dado="hb">62 h</td></tr>
+            </tbody>
+          </table>
+          <fieldset class="interativo">
+            <legend>Ordene as duas opções na última cédula</legend>
+            <div class="escolhas" data-campo="voto">
+              <button type="button" data-valor="AB">A antes de B</button>
+              <button type="button" data-valor="BA">B antes de A</button>
+            </div>
+            <label class="checkbox"><input type="checkbox" id="baixa">Simular participação abaixo do quórum</label>
+          </fieldset>
+          <p class="resposta" data-dado="apuracao">Com 500 participantes entre 600 eleitores, B vence por 250 a 249. Uma pessoa registrou abstenção.</p>
+          <details class="saber"><summary>Como os outros votos mudam o resultado?</summary>
+            <fieldset class="interativo">
+              <legend>Preferência entre as demais cédulas</legend>
+              <div class="escolhas" data-campo="maioria">
+                <button type="button" data-valor="A">Mais A</button>
+                <button type="button" data-valor="igual">Empate</button>
+                <button type="button" data-valor="B">Mais B</button>
+              </div>
+            </fieldset>
+            <p data-dado="cedulas">Há 249 votos para cada opção antes da sua cédula e uma abstenção registrada. O quórum é de 300 pessoas.</p>
+            <p>O plano vencedor também supera a opção de rejeitar ambos e tem ao menos 30% das primeiras preferências. Na simulação, o quórum pode faltar na primeira rodada. A segunda ilustra uma retomada com mais participação.</p>
+          </details>
+          <a class="aprofundar" href="assembleia.html#votar">Experimentar a cédula completa <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="bairro" data-segue="Organizar a equipe">
+          <p class="posicao"><span>07 / 14</span> Bairro · Ordens do plano</p>
+          <h2 tabindex="-1">Como a meta chega à padaria?</h2>
+          <p>O corpo executivo cumpre o plano <strong data-dado="plano">B</strong>. O SACCI desdobra a decisão em ordens de produção e de suprimento. Examine a parte da Vila Norte.</p>
+          <div class="numeros">
+            <div><small>Garantidos</small><b data-dado="piso">800</b></div>
+            <div><small>Avulsos</small><b data-dado="oferta">200</b></div>
+            <div><small>Meta diária</small><b data-dado="lote">1.000 pães</b></div>
+          </div>
+          <fieldset class="interativo">
+            <legend>Qual unidade recebeu a ordem?</legend>
+            <div class="escolhas" data-campo="ordem">
+              <button type="button" data-valor="padaria">Padaria</button>
+              <button type="button" data-valor="moinho">Moinho</button>
+              <button type="button" data-valor="energia">Rede elétrica</button>
+            </div>
+          </fieldset>
+          <p class="resposta" data-dado="instrucao">A Padaria Norte deve entregar 1.000 pães por dia, com retirada a partir das 8h. A cesta garantida tem prioridade.</p>
+          <p class="pendencia" data-dado="naoAtendidos">No município, 100 pedidos avulsos do Sul ficaram sem cobertura.</p>
+          <a class="aprofundar" href="planejamento.html#limites-que-a-conta-precisa-respeitar">O que o plano deve respeitar? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="conselhos" data-segue="Conferir a rota">
+          <p class="posicao"><span>08 / 14</span> Conselhos · Escala local</p>
+          <h2 tabindex="-1">Quem organiza a escala?</h2>
+          <p>O conselho de trabalhadores da padaria escolhe a sequência das fornadas. O conselho do transporte organiza as rotas para que os ingredientes cheguem a tempo.</p>
+          <div class="numeros">
+            <div><small>Atendimento</small><b data-dado="horario">8h</b></div>
+            <div><small>Frete previsto</small><b data-dado="freteBase">5 h</b></div>
+            <div><small>Equipe local</small><b data-dado="localBase">11 h</b></div>
+          </div>
+          <fieldset class="interativo">
+            <legend>Quantas horas da equipe de transporte estão livres dentro da escala aprovada?</legend>
+            <div class="escolhas" data-campo="folga">
+              <button type="button" data-valor="0">Nenhuma</button>
+              <button type="button" data-valor="1">1 h</button>
+              <button type="button" data-valor="2">2 h</button>
+            </div>
+          </fieldset>
+          <p class="resposta" data-dado="escala">A equipe pode absorver 1 h de trabalho sem mudar a jornada. O atendimento das outras unidades fica preservado.</p>
+          <a class="aprofundar" href="trabalho.html#uma-padaria-recebe-uma-encomenda">Quem organiza a unidade? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="transporte" data-segue="Ver a decisão local">
+          <p class="posicao"><span>09 / 14</span> Transporte · Mudança de rota</p>
+          <h2 tabindex="-1">E se a estrada fechar?</h2>
+          <p>O caminhão teria de tomar outra rota. O SACCI consulta as equipes disponíveis e recalcula o frete. Neste exemplo há como sair mais cedo e manter o horário de entrega.</p>
+          <fieldset class="interativo">
+            <legend>Trabalho adicional causado pelo desvio</legend>
+            <div class="escolhas" data-campo="desvio">
+              <button type="button" data-valor="0">Sem desvio</button>
+              <button type="button" data-valor="1">1 h</button>
+              <button type="button" data-valor="2">2 h</button>
+              <button type="button" data-valor="3">3 h</button>
+            </div>
+          </fieldset>
+          <div class="numeros">
+            <div><small>Rota original</small><b data-dado="freteBase">5 h</b></div>
+            <div><small>Com desvio</small><b data-dado="freteNovo">5 h</b></div>
+            <div><small>Fora da escala</small><b data-dado="extra">0 h</b></div>
+          </div>
+          <p class="resposta" data-dado="rota">A rota está livre. Segue a ordem original.</p>
+          <a class="aprofundar" href="sacci.html#o-que-muda-na-padaria-e-no-moinho">Quais mudanças o SACCI pode fazer? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="assembleia" data-segue="Conferir a entrega">
+          <p class="posicao"><span>10 / 14</span> Assembleia · Jornada da equipe</p>
+          <h2 tabindex="-1">É preciso votar outra vez?</h2>
+          <p>O município já decidiu as metas. Se a nova rota exigir mais tempo ou intensidade de trabalho, cabe ao conselho da equipe afetada aceitar ou recusar a mudança.</p>
+          <p class="instrucao-local" data-dado="solicitacao">A rota cabe na escala aprovada. A equipe pode executá-la dentro do mandato.</p>
+          <button type="button" class="abrir-pedido interativo" data-pedido>Testar um desvio de 3 h</button>
+          <fieldset class="interativo" id="aceite" hidden>
+            <legend>Decisão do conselho de transporte</legend>
+            <div class="escolhas" data-campo="aceite">
+              <button type="button" data-valor="sim">Aceitar o pedido</button>
+              <button type="button" data-valor="nao">Recusar</button>
+            </div>
+          </fieldset>
+          <p class="resposta" data-dado="acordo">O frete continua em 5 h. A meta e o horário aprovados ficam mantidos.</p>
+          <a class="aprofundar" href="trabalho.html#quem-pode-mudar-a-jornada">Quem pode mudar a jornada? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="moinho" data-segue="Iniciar a fornada">
+          <p class="posicao"><span>11 / 14</span> Moinho · Conferir a entrega</p>
+          <h2 tabindex="-1">A farinha chegou?</h2>
+          <p>O moinho registra a saída. A padaria pesa a carga e registra a entrada por conta própria.</p>
+          <div class="remessa">
+            <div><small>O moinho enviou</small><b data-dado="farinha">60 kg</b></div>
+            <svg viewBox="0 0 96 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M2 32h92M84 27l10 5-10 5M16 27V5h34v22H16Zm34-17h13l10 11v6H50Zm6 0v10h15M7 15h5m-9 6h9"/>
+              <g fill="var(--papel)"><circle cx="26" cy="28" r="4"/><circle cx="37" cy="28" r="4"/><circle cx="62" cy="28" r="4"/></g>
+            </svg>
+            <div><small>A padaria recebeu</small><b data-dado="recebido">60 kg</b></div>
+          </div>
+          <fieldset class="interativo">
+            <legend>Primeira pesagem na padaria</legend>
+            <div class="escolhas" data-campo="recebimento">
+              <button type="button" data-valor="confere">Peso correto</button>
+              <button type="button" data-valor="pendente">2 kg a menos</button>
+            </div>
+          </fieldset>
+          <p class="resposta" data-dado="carga">Os dois registros conferem. A equipe pode iniciar a fornada.</p>
+          <a class="aprofundar" href="verificacao.html#o-moinho-e-a-padaria-contam-a-mesma-historia">Quem verifica os registros? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="padaria" data-segue="Distribuir os pães">
+          <p class="posicao"><span>12 / 14</span> Padaria · Apurar as horas</p>
+          <h2 tabindex="-1">Quanto trabalho entrou no pão?</h2>
+          <p>O conselho organiza as fornadas. Na Contabilidade Social Geral, a equipe soma a parte do forno usada no lote, os insumos e o trabalho direto. O frete já entra nos insumos.</p>
+          <div class="numeros parcelas">
+            <div><small>Desgaste</small><b>2 h</b></div>
+            <div><small>Insumos</small><b data-dado="insumos">20 h</b></div>
+            <div><small>Trabalho direto</small><b data-dado="direto">11 h</b></div>
+          </div>
+          <div class="ajuste interativo">
+            <label for="jornada">Variação das horas da padaria dentro da escala</label>
+            <output for="jornada" data-dado="jornada">0 h</output>
+            <input id="jornada" type="range" min="-2" max="2" step="1" value="0">
+          </div>
+          <div class="resposta">
+            <p class="soma" data-dado="formula">(2 + 20) + 11 = 33 h</p>
+            <p data-dado="realizado">A equipe apurou 33 h para o lote, como previsto no plano B.</p>
+          </div>
+          <a class="aprofundar" href="trabalho.html#contabilidade-social-geral">Ver a conta das três padarias <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="retirada" data-segue="Rever a procura">
+          <p class="posicao"><span>13 / 14</span> Retirada · Distribuir o lote</p>
+          <h2 tabindex="-1">Quem retira os pães?</h2>
+          <p>As famílias recebem os <strong><span data-dado="piso">800</span> pães do piso</strong> sem gastar vales. Cada pão avulso custa 0,04 vale-trabalho (VT) neste exemplo. Os vales usados são cancelados na retirada.</p>
+          <div class="ajuste interativo">
+            <label for="extras">Pães avulsos retirados</label>
+            <output for="extras" data-dado="extras">200 de 200</output>
+            <input id="extras" type="range" min="0" max="200" step="10" value="200">
+          </div>
+          <div class="partilha" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="legenda-partilha"><span>Piso</span><span>Avulsos</span><span>Sobra</span></div>
+          <p class="resposta" data-dado="distribuicao">Saíram 1.000 pães e foram cancelados 8 VT. O estoque acabou.</p>
+          <a class="aprofundar" href="distribuicao.html#como-funcionam-os-vales-trabalho">Como funcionam os vales? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="revisao" data-segue="Nova minuta anual">
+          <p class="posicao"><span>14 / 14</span> SACCI · Revisão do plano</p>
+          <h2 tabindex="-1">O que volta ao plano?</h2>
+          <p>O ponto de retirada envia ao SACCI apenas totais e horários. Um dia de falta pede investigação. A revisão da cesta considera um período maior.</p>
+          <fieldset class="interativo" id="estoque-final">
+            <legend>Quando acabou o pão avulso?</legend>
+            <div class="escolhas" data-campo="fim">
+              <button type="button" data-valor="0.5">No meio do dia</button>
+              <button type="button" data-valor="1">Ao fechar</button>
+            </div>
+          </fieldset>
+          <fieldset class="interativo">
+            <legend>O que o bairro conseguiu confirmar?</legend>
+            <div class="escolhas" data-campo="janela">
+              <button type="button" data-valor="1">Só este dia</button>
+              <button type="button" data-valor="90">90 dias e consulta</button>
+            </div>
+          </fieldset>
+          <p class="resposta" data-dado="balanco">A loja registrou 200 avulsos. Um dia isolado não muda o pedido anual de 1.000 pães por dia.</p>
+          <details class="balanco">
+            <summary>Conferir o balanço do ciclo</summary>
+            <dl>
+              <div><dt><a href="#procura">Pedido do Norte</a></dt><dd data-dado="pedidoNorte">1.000 pães</dd></div>
+              <div><dt><a href="#emenda">Emenda em B</a></dt><dd data-dado="troca">100 pães</dd></div>
+              <div><dt><a href="#votacao">Plano eleito</a></dt><dd data-dado="decisao">B · 8h</dd></div>
+              <div><dt><a href="#bairro">Lote do Norte</a></dt><dd data-dado="lote">1.000 pães</dd></div>
+              <div><dt><a href="#bairro">Lote do Sul</a></dt><dd data-dado="eleitoSul">600 pães</dd></div>
+              <div><dt><a href="#moinho">Farinha recebida</a></dt><dd data-dado="peso">60 kg</dd></div>
+              <div><dt><a href="#padaria">Trabalho previsto</a></dt><dd data-dado="previsto">33 h</dd></div>
+              <div><dt><a href="#padaria">Trabalho realizado</a></dt><dd data-dado="total">33 h</dd></div>
+              <div><dt><a href="#retirada">Piso e avulsos</a></dt><dd data-dado="retirados">800 + 200 pães</dd></div>
+              <div><dt><a href="#retirada">Sobra para a cozinha</a></dt><dd data-dado="sobra">0 pães</dd></div>
+              <div><dt><a href="#retirada">Vales cancelados</a></dt><dd data-dado="vales">8 VT</dd></div>
+              <div><dt><a href="#procura">Pedido para a nova minuta</a></dt><dd data-dado="revisao">1.000 pães</dd></div>
+            </dl>
+            <p data-dado="naoAtendidos">No município, 100 pedidos avulsos do Sul ficaram sem cobertura.</p>
+          </details>
+          <a class="aprofundar" href="sacci.html#o-que-muda-na-padaria-e-no-moinho">Como o SACCI revê o plano? <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+      <div class="passagem interativo">
+        <a class="anterior" rel="prev" href="#diretrizes">← Voltar</a>
+        <a class="seguinte" rel="next" href="#cestas">Ouvir os bairros →</a>
+        <button type="button" class="seguinte" data-acao hidden>Conferir a carga</button>
+      </div>
+      <div role="status" aria-atomic="true" class="somente" id="anuncio"></div>
+    </div>
+  </div>
+  <aside class="notas" aria-label="Hipóteses e limites do exemplo">
+    <p>Dados fictícios. As decisões ficam nesta página.</p>
+    <details>
+      <summary>O que o exemplo calcula e o que fica de fora?</summary>
+      <div>
+        <h2>Um recorte do plano central</h2>
+        <p>Acompanhamos o abastecimento de duas vilas em um dia representativo. As escolhas de longo e médio prazo simulam decisões de ciclos anteriores. Ampliar um moinho leva anos. A farinha indicada já desconta as reservas e os demais usos. Os 80 kWh correspondem à parcela da energia que os dois serviços partilham.</p>
+        <p>Os demais setores, o abastecimento de milho, as condições ambientais, as horas disponíveis e as regras de distribuição são dados como viáveis e iguais nas duas opções. O exercício não resolve a matriz de toda a economia nem testa o equilíbrio entre vales e bens. A cesta com dois pães é uma convenção do exemplo.</p>
+        <h2>Da consulta à votação</h2>
+        <p>As unidades informam técnicas, estoques e horas. Os conselhos técnicos de setor são sorteados entre os habilitados em prova de aptidão e têm mandatos revogáveis. Juntos, elaboram a minuta. O Sistema Automatizado de Coleta e Computação de Informação (SACCI) calcula as consequências das propostas.</p>
+        <p>As assembleias podem emendar o plano. O CDT responde antes do voto. No exemplo, as duas versões iniciais atendem primeiro a fila de avulsos do Sul. A preserva ao menos 16 kWh para a lavanderia. B permite empregar todo o teto de energia aprovado para pão e garante retirada mais cedo no Norte. A emenda altera B. A <a href="democracia.html#como-se-vota">votação ordenada</a> abrange o plano e a lei de parâmetros.</p>
+        <p>Na <a href="assembleia.html">Assembleia do pão</a>, outro exemplo permite testar assinaturas, impasses e uma cédula com três opções. Nos <a href="assembleia.html#organogramas">organogramas</a>, consulte quem prepara e fiscaliza as decisões.</p>
+        <h2>Contar uma hora uma vez</h2>
+        <p>Na <a href="trabalho.html#contabilidade-social-geral">conta da Padaria Norte</a>, o total <strong>T = (F + C) + L</strong> soma desgaste (F), insumos e serviços (C) e trabalho direto (L). Para mil pães, farinha, energia e demais ingredientes incorporam 12 h, 2 h e 1 h. Essas parcelas variam com a quantidade. O desgaste vale 2 h por lote em cada padaria.</p>
+        <p>Na rota usual, são 4 h de frete e 14 h de trabalho na padaria por lote. Para oferecer pão às 8h no Norte, as equipes concordaram antes do voto com 5 h de frete e 11 h na padaria. O Sul mantém a rota usual. As horas das opções cobrem o pão dos dois bairros. A conferência posterior acompanha apenas a Padaria Norte.</p>
+        <p>O desvio testa uma mudança posterior. Uma equipe de apoio tem folga e parte de uma garagem mais distante. As horas de trabalho contam o esforço das equipes, mesmo quando trabalham em paralelo. O ajuste na padaria usa a capacidade já aprovada. A taxa de 0,04 VT por pão avulso ilustra o cancelamento dos vales. A cozinha comunitária recebe as sobras.</p>
+        <h2>Revisar uma previsão</h2>
+        <p>A estimativa por horário supõe chegadas a ritmo constante. A loja acompanha a disponibilidade diariamente. A proposta de referência admite revisar a cesta a cada 180 dias com uma janela de 90 dias. O <a href="experimentos.html#estabilidade">experimento de ajuste</a> examina o cálculo conjunto de vários bens.</p>
+        <p>Aqui, uma consulta à comunidade pode confirmar a estimativa observada ao longo da janela. Esse pedido segue para outra minuta anual e passa de novo pelas restrições e pelo voto. A simulação conserva as escolhas estruturais e as preferências de cesta. Emenda, cédula e execução voltam a ser ilustrativas.</p>
+      </div>
+    </details>
+  </aside>
+</article>

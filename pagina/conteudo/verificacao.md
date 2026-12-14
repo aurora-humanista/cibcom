@@ -8,11 +8,11 @@ Cada transferência gera dois lançamentos independentes. O moinho registra a fa
 
 > Se o moinho registra 500 kg e a padaria confirma 480 kg, há 20 kg a esclarecer. Os dois registros ainda não identificam a causa da diferença.
 
-Quando os registros coincidem, ainda resta saber se a farinha tinha a qualidade combinada. Para serviços, a confirmação de quem recebeu o atendimento acrescenta uma segunda observação. Reclamações e auditorias físicas continuam necessárias.
+Quando os registros coincidem, ainda resta saber se a farinha tinha a qualidade combinada. Para serviços, a confirmação de quem recebeu o atendimento acrescenta uma segunda observação. Reclamações e auditorias físicas continuam necessárias. Enquanto houver uma diferença sem explicação, a [conta da produção](trabalho.md#contabilidade-social-geral) fica provisória. Uma correção preserva o registro anterior e mostra o que mudou.
 
 ## O que deve ficar público
 
-Estoques, fluxos entre unidades, capacidade produtiva e horas totais permitem acompanhar o plano. Os horários de uma pessoa, suas retiradas e seus votos exigem outro tratamento. A proposta prevê identidades separadas para trabalho, consumo e voto. O sistema de planejamento deve receber totais agregados.
+Estoques, fluxos entre unidades, capacidade produtiva e horas totais permitem acompanhar o plano. Os horários de uma pessoa, suas retiradas e seus votos exigem outro tratamento. A proposta prevê identidades separadas para trabalho, consumo e voto. Se um total por turno revelar as horas de uma pessoa, é preciso agrupar mais turnos ou unidades. A mesma verificação vale para a diferença entre dois relatórios.
 
 Os objetivos do cálculo e os parâmetros que alteram prioridades são escolhas públicas. Implementações independentes devem conseguir reproduzir os resultados a partir dos mesmos dados. Uma unidade pode pedir que se explique a origem de uma ordem e contestá-la perante a esfera competente.
 

@@ -1,0 +1,85 @@
+<figure class="moinho">
+  <svg viewBox="0 0 672 304" role="img" aria-labelledby="moinho-title moinho-desc" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <title id="moinho-title">Um moinho abastece dois bairros</title>
+    <desc id="moinho-desc">Os cem quilos disponíveis passam por uma rota comum até a divisão entre as padarias Norte e Sul.</desc>
+    <defs>
+      <pattern id="hachura" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-2 2 2-2M0 7 7 0M5 9 9 5" stroke-width="1.2" stroke="var(--planta)"/></pattern>
+      <pattern id="pontos" patternUnits="userSpaceOnUse" width="22" height="22" x="4" y="6"><circle cx="1" cy="1" r="1" fill="var(--planta)" stroke="none"/></pattern>
+      <g id="casinha">
+        <path fill="var(--tela)" d="M0 64V25L23 4l24 21v39zM47 64V25L23 4h45l19 21v39z"/>
+        <path fill="url(#hachura)" d="M47 25 23 4h45l19 21z"/>
+        <path d="M47 25h40M12 64V44h13v20M35 42v8M58 37v10m10-10v10m10-10v10M-3 25 23 1l26 24"/>
+        <circle cx="23" cy="25" r="4"/>
+      </g>
+      <g id="arvore">
+        <path fill="var(--tela)" d="M0 49C-23 49-6 0 0 0s23 49 0 49Z"/>
+        <path d="M0 26v37m0-22 5-9M0 35l-5-7"/>
+      </g>
+      <g id="padaria">
+        <path fill="var(--tela)" d="M0 81V20L15 2h78l17 18v61z"/>
+        <path fill="url(#hachura)" d="M-2 20 14 0h80l18 20z"/>
+        <path d="M-2 20h114M10 81V51h17v30M38 52h62v20H38zm32 0v20M53 52v20m32-20v20"/>
+        <path fill="var(--tela)" d="M0 32h110l5 10c-3 8-12 8-15 0-3 8-12 8-15 0-3 8-12 8-15 0-3 8-12 8-15 0-3 8-12 8-15 0-3 8-12 8-15 0-3 8-12 8-15 0-3 8-12 8-15 0z"/>
+        <path d="m13 32-3 10m17-10-2 10m16-10-1 10m15-10v10m14-10 1 10m13-10 2 10m12-10 3 10M44 26h21"/>
+      </g>
+      <g id="saco">
+        <path fill="var(--tela)" d="M-8 0H8L4 8c6 4 15 26 7 29h-22c-8-3 1-25 7-29z"/>
+        <path d="M-6 8H6M0 16v15m0-7-5-4m5 9-5-4m5-1 5-4m-5 9 5-4"/>
+      </g>
+      <g id="asa">
+        <path d="M0 0V-66"/>
+        <path fill="var(--tela)" d="M1-25h15l4-41H1z"/>
+        <path d="M1-34h15M1-44h16M1-55h17M9-26l2-40" stroke-width="1.4"/>
+      </g>
+    </defs>
+    <path d="M12 12h648v280H12z" fill="url(#pontos)" stroke="none" opacity=".33"/>
+    <g stroke="var(--planta)" stroke-width="1.45">
+      <path d="M8 152q70-58 137-26t151-16m73 15q97 19 163-11t132 11M8 171q114 10 143-8t91-18m210-7q53-21 111 9t101 7M102 180q75-70 165-24m177-8q112 0 138 40"/>
+      <path d="M38 72h94m-80-6h61m-18-5h56m370 7h92m-62-7h84M55 147l46-30m-24 32 47-29m-23 29 41-25m-24 33 43-23M530 113l32 31m-13-36 45 49m-28-52 45 46m-22-45 41 39"/>
+      <path d="M18 285h636M22 293h96m440 0h89M241 284q46-45 95-41t90 41M279 284q22-29 52-29t62 29m-89-2q28-25 56 0"/>
+      <path d="M18 188h66m490-5h82m-493 6h76m170-1h101" stroke-dasharray="2 7"/>
+      <path d="M190 60q9-5 15 4 4-9 14-8m-70 30q8-6 12 1 4-8 12-7m347 9q7-5 14 2 5-8 13-6"/>
+    </g>
+    <g>
+      <path d="M238 155h188"/>
+      <path fill="var(--tela)" d="M286 155v-36l23-25h64l18 25v36z"/>
+      <path d="M307 95h65l21 24h-86z" fill="url(#hachura)"/>
+      <path d="M325 155v-24h20v24m8-23h24v10h-24zm12 0v10m-30-11v24"/>
+      <path fill="var(--tela)" d="M258 154l15-83 16-20 18 20 14 83z"/>
+      <path d="m267 71 22-26 23 26zm8 83v-23q13-13 25 0v23m-16-45h10v11h-10zM260 145h13m25 0h19"/>
+      <g transform="translate(289 76) rotate(33)">
+        <use href="#asa"/><use href="#asa" transform="rotate(90)"/><use href="#asa" transform="rotate(180)"/><use href="#asa" transform="rotate(270)"/>
+        <circle r="6" fill="var(--luz)"/>
+      </g>
+      <use href="#saco" x="407" y="117"/><use href="#saco" x="245" y="117"/>
+      <path d="M357 72h16v12h108" stroke="var(--planta)"/>
+      <g fill="var(--luz)" stroke="none">
+        <text x="384" y="43" font-size="21" font-weight="500">Moinho</text>
+        <text x="382" y="75" font-size="33" font-weight="680">100 kg</text>
+      </g>
+    </g>
+    <g stroke="var(--luz)" stroke-width="3.5">
+      <path d="M336 156v21m0 0H142q-10 0-10 10v14m204-24h194q10 0 10 10v14M124 193l8 9 8-9m392 0 8 9 8-9"/>
+      <circle cx="336" cy="177" r="6" fill="var(--tela)"/>
+    </g>
+    <g>
+      <use href="#arvore" x="35" y="187"/><use href="#arvore" x="55" y="197"/>
+      <use href="#casinha" x="12" y="220"/>
+      <use href="#arvore" x="230" y="199"/>
+      <use href="#arvore" x="251" y="221"/>
+      <use href="#casinha" x="157" y="220"/>
+      <use href="#padaria" x="77" y="203"/>
+      <use href="#casinha" x="420" y="220"/>
+      <use href="#arvore" x="421" y="221"/>
+      <use href="#arvore" x="610" y="183"/><use href="#arvore" x="630" y="196"/>
+      <use href="#casinha" x="563" y="220"/>
+      <use href="#padaria" x="485" y="203"/>
+      <path d="M6 285h256m148 0h250"/>
+    </g>
+  </svg>
+  <figcaption>
+    <div><strong>Norte</strong><b data-quilos="norte">70 kg</b><i class="estoque" data-estoque="norte" aria-hidden="true" hidden><i></i></i><span data-pedido="norte">Pedido · mínimo de 50 kg</span></div>
+    <div><strong>Sul</strong><b data-quilos="sul">50 kg</b><i class="estoque" data-estoque="sul" aria-hidden="true" hidden><i></i></i><span data-pedido="sul">Pedido · mínimo de 40 kg</span></div>
+    <small class="leitura-barra" hidden>O contorno indica o pedido inicial. O traço marca o mínimo.</small>
+  </figcaption>
+</figure>

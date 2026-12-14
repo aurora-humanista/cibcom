@@ -29,20 +29,20 @@ A esfera padrão é a **menor esfera que contém todas as células identificadas
 
 ### 4.1 Corpo Deliberativo Técnico (CDT)
 
-- Composto por especialistas escolhidos por meio dos conselhos profissionais e setoriais (saúde, educação, engenharia, transporte, energia etc.), à maneira de um conjunto de ministérios **sem poder legislativo**.
-- Função: elaborar as **opções** submetidas a voto — planos de produção, leis, parâmetros — com sua simulação pelo SACCI.
-- Método de escolha: eleição pelos conselhos setoriais ou sorteio entre os habilitados; a esfera decide o método. Mandato curto, com rotação obrigatória. Depois de uma dissolução automática, a escolha se faz no prazo T_e, e, vencido o prazo, um sorteio entre os habilitados completa o corpo ([Quórum Mínimo](Quorum%20Minimo.md) §2).
-- **Recall**: qualquer membro pode ser destituído a qualquer momento por voto da esfera que o escolheu, mediante iniciativa com número mínimo de assinaturas.
-- **Dissolução automática**: ver [Quórum Mínimo](Quorum%20Minimo.md).
+- Os **conselhos técnicos setoriais** de cada esfera compõem o CDT. Cada conselho prepara alternativas para seu setor. O CDT concilia demandas e recursos entre setores e responde pelas opções completas de plano, leis e parâmetros. A população decide por voto direto.
+- Antes da publicação das opções de plano, os conselhos de trabalhadores e as células territoriais podem apresentar [emendas à minuta](Elaboracao%20Democratica%20do%20Plano.md#3-direito-de-emenda). O CDT deve publicar o cálculo do SACCI e justificar o destino de cada emenda. A iniciativa popular continua disponível (§6).
+- **Sorteio por função.** A [prova prática de aptidão](Provas%20de%20Aptidao.md) habilita os candidatos. Entre os habilitados, o sorteio é público e sem peso por nota. Os mandatos são curtos e há rotação obrigatória. O CDT em exercício não nomeia as bancas nem escolhe sucessores.
+- **Revogação a qualquer momento.** A população da esfera atendida pode destituir um integrante ou todo o conselho técnico de um setor, por petição e voto pessoal. A [reposição](Elaboracao%20Democratica%20do%20Plano.md#2-composição-e-mandato) respeita o sorteio por função.
+- **Dissolução automática.** Após R rodadas sem decisão, a recomposição por sorteio alcança todo o CDT da esfera ([Quórum Mínimo](Quorum%20Minimo.md) §2).
 
 ### 4.2 Corpo Executivo
 
 - Executa as decisões e planos aprovados, dentro dos limites por eles fixados. Não decide metas nem parâmetros.
-- Escolhido por eleição na esfera, com poder limitado, prestação de contas contínua (os dados de execução são os do SACCI) e recall nas mesmas condições do CDT.
+- Eleito pela esfera, presta contas continuamente. Uma petição com o mínimo de assinaturas pode iniciar a revogação individual por voto pessoal dos eleitores da esfera.
 
 ### 4.3 Corpo técnico do SACCI
 
-O corpo responsável pela manutenção do SACCI é um corpo técnico como os demais: eleito, revogável, com mandato curto e rotação. Suas atribuições e limites estão em [Governança e Privacidade](Governanca%20e%20Privacidade.md).
+A equipe que mantém o SACCI tem mandato curto, rotação e revogação, conforme as [regras próprias de governança](Governanca%20e%20Privacidade.md#14-corpo-técnico-do-sacci). Não ocupa por isso assentos nos conselhos técnicos setoriais.
 
 ## 5. O que é votado
 
@@ -56,7 +56,7 @@ Decisões microeconômicas (execução, sequenciamento, turnos, mix dentro das j
 
 ## 6. Enquadramento das opções
 
-Quem escreve as opções influencia o resultado. Três regras limitam esse poder:
+O CDT apresenta pelo menos duas opções completas. A [revisão da minuta](Elaboracao%20Democratica%20do%20Plano.md) permite questionar premissas e propor mudanças antes da publicação. As regras seguintes se aplicam à formação da cédula e à votação.
 
 1. **Opção de origem popular.** Qualquer proposta que reúna, na esfera, um número mínimo de assinaturas (parâmetro, fração do eleitorado) entra na cédula ao lado das opções do CDT, com o mesmo direito à simulação pelo SACCI. Se a votação vai a nova rodada, a opção popular que já esteve na cédula continua sem novas assinaturas e pode ser revista pelo grupo proponente ([Quórum Mínimo](Quorum%20Minimo.md) §2).
 2. **Simulação obrigatória.** Cada opção é acompanhada de sua simulação: consequências projetadas em horas de trabalho, insumos, limites físicos, taxa de dedução d, renda básica B e nível de atendimento por setor. A simulação é executada por **todas as implementações independentes** do SACCI e publicada lado a lado; divergência entre implementações é alerta público. O grupo proponente de uma opção popular pode submeter a própria execução do modelo, com os dados públicos, que aparece na cédula ao lado das oficiais.
@@ -108,4 +108,4 @@ A especificação do software está em [VoteSystem](VoteSystem.md); a apuração
 
 ## 10. Processo digital
 
-O processo é digital de ponta a ponta: a publicação de opções, simulações e recomendações, o voto, a contestação, a delegação e o recall são operações no mesmo sistema, com notificação ao cidadão. A janela de votação de uma rodada de plano transcorre em dias, e a rodada inteira, com a publicação das opções, a janela das opções populares e o minipúblico, em 20 a 25 dias; um ciclo completo de R rodadas com dissolução leva de 60 a 75 dias, mais o prazo T_e da escolha do novo CDT ([Quórum Mínimo](Quorum%20Minimo.md) §2 e §4).
+O [sistema de votação](VoteSystem.md) registra a minuta, as emendas e as respostas antes da votação, além das opções, simulações, recomendações, contestações e pedidos de revogação. O prazo T_m da revisão antecede a publicação oficial. A partir dela, cada rodada dura de 20 a 25 dias nos valores de referência. O [calendário completo](Quorum%20Minimo.md#4-prazos) inclui a revisão, eventuais correções e o novo sorteio em caso de dissolução.

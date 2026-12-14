@@ -23,8 +23,8 @@ Todas as entidades são públicas, exceto onde indicado. Nenhuma entidade conté
 
 - **Node**: `Id`, `PublicKey`, `Type` (coletiva | cooperativa | ponto de distribuição), `CellId`, `SphereIds[]`, `Critical` (bool), `SpecialRegimeSince`.
 - **Item**: `Code`, `Name`, `Unit`, `ConsumptionGood` (bool), `ImpactClass` (para FAA), `MinimumDomain` (Mínimos, opcional).
-- **Coefficient**: `OutputItem`, `InputItem`, `NodeId`, `Declared`, `Observed`, `Period` — de onde A é agregado (média ponderada pela produção, por item).
-- **DirectHours**: `Item`, `NodeId`, `HoursPerUnit`, `Period` — de onde l é agregado.
+- **Coefficient**: `OutputItem`, `InputItem`, `NodeId`, `Declared`, `Observed`, `Period` — com indicação de consumo corrente ou desgaste. A agregação por item usa os totais físicos e a produção aceita (§8).
+- **DirectHours**: `Item`, `NodeId`, `HoursPerUnit`, `Period` — para agregação de l. Se a quantidade aceita for zero, `HoursPerUnit` fica nulo e a conta conserva as horas totais (§8).
 - **LedgerEntry**: `NodeId`, `Seq`, `PreviousHash`, `Type` (Production | TransferOut | TransferIn | Service | Capacity | Stock | Hours), `Payload`, `Signature`, `ReceivedAt`.
 - **Transfer**: as duas pontas casadas; `Status` (Pending | Confirmed | Discrepant); `Discrepancy`.
 - **Plan**: `Id`, `Horizon`, `VotedAt`, `Parameters` (lei de parâmetros), `ObjectiveFunction`, `FinalDemand y`, `Constraints`, `Minimums`.
@@ -71,8 +71,8 @@ Todos os payloads têm schema público e versionado; mudanças de schema seguem 
 | **Ingestão** | contínua | validação, ledger, casamento de transferências |
 | **Replanejamento operacional** | horário/diário | atualiza x e ordens dentro das janelas e limites; ativa substitutos; gera `ChangeRequest`s quando a alteração excede as janelas |
 | **Custos** | por período de apuração (diário) | compara procura estimada com entregas, atualiza P, registra a razão P/P* e sinaliza períodos sem observação |
-| **Coeficientes** | semanal | recomputa A e l observados; anomalias de coeficiente e capacidade; ρ(A) |
-| **Fechamento** | mensal | d, ΔS, validações do fechamento |
+| **Coeficientes** | semanal | recalcula A e l com as últimas contas fechadas, indica a cobertura e a data de corte, publica as estimativas provisórias em separado e verifica anomalias e ρ(A) |
+| **Fechamento** | mensal | conciliação das horas diretas, d, ΔS e validações do fechamento |
 | **Plano e cesta** | por votação, com revisão da cesta no intervalo votado | calcula a nova `PlanVersion` seguindo o [Replanejamento do Consumo](Replanejamento%20do%20Consumo.md) e verifica fechamento, janelas e aprovações antes de despachar |
 | **Choque** | por evento | recomputação imediata (ver [SACCI](SACCI.md) §5) |
 | **Comparação** | a cada `PlanVersion` | hashes das implementações independentes; divergência > tolerância bloqueia a distribuição de ordens |
@@ -95,3 +95,15 @@ Cada implementação é um serviço completo (§1) mantido por um corpo técnico
 - Recebe uma opção (variação de y, de A, de parâmetros ou de restrições) e devolve uma `PlanVersion` hipotética com x, H, d, B, nível de atendimento por setor, uso de limites físicos e carga de atenção.
 - Recebe um cenário de choque (remoção de nó, variação de demanda, corte de importação) e devolve a trajetória de recomputação (tempo até novo plano, déficits por nó e data, substitutos ativados, `ChangeRequest`s gerados).
 - É o mesmo código do planejador, executado sobre uma cópia do estado; os resultados são públicos.
+
+## 8. Contabilidade Social Geral
+
+O núcleo mantém uma conta por unidade ou agregado, produto, especificação de qualidade, etapa de entrega, período e versão da base de horas. O [fechamento](Contabilidade%20Social%20Geral.md#2-do-registro-ao-fechamento) conserva os seguintes dados.
+
+- `ProductionAccount` reúne `PlanVersion`, `BasisVersion`, `Period`, `Scope`, `Item`, `Quality`, `DeliveryStage`, `AcceptedQuantity`, `DeliveredQuantity`, `OnTimeQuantity`, `WearHours`, `InputHours`, `DirectHoursTotal` e referências aos saldos, critérios de rateio e lançamentos de origem. As quantidades de entrada e desgaste e os coeficientes da base permitem refazer F e C.
+- `Status` distingue apuração provisória de fechada. `Coverage` informa o conjunto abrangido e as pendências. `Revision`, `Replaces`, data e motivo identificam uma retificação. Em cada versão conta-se uma única vez cada lançamento válido.
+- `GET /api/v1/accounts/{item}?period=&basis=&revision=` devolve os agregados publicáveis, a memória de cálculo e as referências à versão do plano. As [restrições de privacidade](Governanca%20e%20Privacidade.md#21-contabilidade-dos-nós-pública) abrangem a consulta e os registros de origem.
+
+Para cada conjunto comparável, o núcleo soma as horas e as quantidades físicas antes de dividir pela produção aceita. Se o divisor for zero, conserva os totais e deixa o valor unitário nulo. As perdas do período atribuídas ao produto entram no numerador. As contas pendentes ficam identificadas na cobertura. Uma média parcial nunca substitui silenciosamente a base do plano.
+
+As simulações de emenda referenciam a mesma base e versão de partida. O núcleo publica as consequências por unidade, incluindo o efeito no atendimento. A previsão e a posterior apuração ficam separadas.

@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="pt-BR" class="sem-js" data-tinta="azul">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simule um plano municipal em 14 etapas. Mude as cestas e os recursos, proponha uma emenda, vote e acompanhe a entrega de pão até a revisão anual.">
+  <meta property="og:title" content="Como nasce o plano · Passo a passo · Cibcom">
+  <meta property="og:description" content="Simule um plano municipal em 14 etapas. Mude as cestas e os recursos, proponha uma emenda, vote e acompanhe a entrega de pão até a revisão anual.">
+  <meta property="og:site_name" content="Cibcom">
+  <meta property="og:locale" content="pt_BR">
+  <title>Como nasce o plano · Passo a passo · Cibcom</title>
+  <link rel="icon" type="image/svg+xml" href="assets/sinal.svg">
+  <link rel="stylesheet" href="assets/comum.css">
+  <link rel="stylesheet" href="assets/percurso.css">
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/votacao.js"></script>
+  <script defer src="assets/percurso.js"></script>
+  <script defer src="assets/vila.js"></script>
+</head>
+<body id="inicio" class="pagina-percurso">
+  <a class="pular" href="#conteudo">Ir ao conteúdo</a>
+  <header class="expediente largura">
+    <a class="nome" href="index.html" aria-label="Cibcom, página inicial"><svg xmlns="http://www.w3.org/2000/svg" class="assinatura" role="img" aria-label="Cibcom" width="727" height="135" viewBox="0 0 727 135">
+  <title>Cibcom</title>
+  <g class="simbolo" transform="scale(1.35)" fill="currentColor" color="#184aab" fill-rule="evenodd"><g transform="translate(50 50)"><g class="bancadas"><path d="M1.65 -47.972A48 48 0 0 1 22.557 -42.37L17.853 -34.223A38.6 38.6 0 0 0 1.65 -38.565ZM25.415 -40.72A48 48 0 0 1 40.72 -25.415L32.573 -20.711A38.6 38.6 0 0 0 20.711 -32.573ZM42.37 -22.557A48 48 0 0 1 47.972 -1.65L38.565 -1.65A38.6 38.6 0 0 0 34.223 -17.853ZM47.972 1.65A48 48 0 0 1 42.37 22.557L34.223 17.853A38.6 38.6 0 0 0 38.565 1.65ZM40.72 25.415A48 48 0 0 1 25.415 40.72L20.711 32.573A38.6 38.6 0 0 0 32.573 20.711ZM22.557 42.37A48 48 0 0 1 1.65 47.972L1.65 38.565A38.6 38.6 0 0 0 17.853 34.223ZM-1.65 47.972A48 48 0 0 1 -22.557 42.37L-17.853 34.223A38.6 38.6 0 0 0 -1.65 38.565ZM-25.415 40.72A48 48 0 0 1 -40.72 25.415L-32.573 20.711A38.6 38.6 0 0 0 -20.711 32.573ZM-42.37 22.557A48 48 0 0 1 -47.972 1.65L-38.565 1.65A38.6 38.6 0 0 0 -34.223 17.853ZM-47.972 -1.65A48 48 0 0 1 -42.37 -22.557L-34.223 -17.853A38.6 38.6 0 0 0 -38.565 -1.65ZM-40.72 -25.415A48 48 0 0 1 -25.415 -40.72L-20.711 -32.573A38.6 38.6 0 0 0 -32.573 -20.711ZM-22.557 -42.37A48 48 0 0 1 -1.65 -47.972L-1.65 -38.565A38.6 38.6 0 0 0 -17.853 -34.223Z"/><path d="M-15.784 -31.239A35 35 0 0 1 15.784 -31.239L11.776 -24.297A27 27 0 0 0 -11.776 -24.297ZM19.162 -29.289A35 35 0 0 1 34.946 -1.95L26.929 -1.95A27 27 0 0 0 15.153 -22.347ZM34.946 1.95A35 35 0 0 1 19.162 29.289L15.153 22.347A27 27 0 0 0 26.929 1.95ZM15.784 31.239A35 35 0 0 1 -15.784 31.239L-11.776 24.297A27 27 0 0 0 11.776 24.297ZM-19.162 29.289A35 35 0 0 1 -34.946 1.95L-26.929 1.95A27 27 0 0 0 -15.153 22.347ZM-34.946 -1.95A35 35 0 0 1 -19.162 -29.289L-15.153 -22.347A27 27 0 0 0 -26.929 -1.95Z"/></g><g class="ligacoes"><path d="M0 0L0 -18.15M0 0L15.718 -9.075M0 0L15.718 9.075M0 0L0 18.15M0 0L-15.718 9.075M0 0L-15.718 -9.075" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"/></g><g class="participantes"><circle cx="0" cy="-18.15" r="5.45"/><circle cx="15.718" cy="-9.075" r="5.45"/><circle cx="15.718" cy="9.075" r="5.45"/><circle cx="0" cy="18.15" r="5.45"/><circle cx="-15.718" cy="9.075" r="5.45"/><circle cx="-15.718" cy="-9.075" r="5.45"/></g><g class="sacci"><circle cx="0" cy="0" r="7.25"/></g></g></g>
+  <path class="letreiro" transform="translate(166 17.5)" fill="#19243a" d="M102.79 60.59Q101.43 72.4 94.67 81.26Q87.92 90.12 76.87 95.06Q65.82 100 51.56 100Q36.06 100 24.47 94.26Q12.88 88.53 6.44 78.19Q0 67.85 0 54.09Q0 40.32 6.44 29.98Q12.88 19.64 24.47 13.91Q36.06 8.17 51.56 8.17Q65.82 8.17 76.87 13.11Q87.92 18.05 94.67 26.9Q101.43 35.75 102.79 47.58H75.42Q74.32 42.52 71.21 38.94Q68.11 35.35 63.15 33.45Q58.18 31.54 51.53 31.54Q44.04 31.54 38.64 34.23Q33.25 36.92 30.37 42Q27.49 47.08 27.49 54.09Q27.49 61.09 30.37 66.12Q33.25 71.15 38.64 73.89Q44.04 76.63 51.53 76.63Q58.18 76.63 63.15 74.83Q68.11 73.03 71.21 69.43Q74.32 65.84 75.42 60.59ZM110.26 29.67 123.68 32.38 137.09 29.67V97.99H110.26ZM123.64 25.19Q116.82 25.19 112.6 21.81Q108.39 18.43 108.39 12.6Q108.39 6.77 112.6 3.38Q116.82 0 123.64 0Q130.65 0 134.81 3.38Q138.96 6.77 138.96 12.6Q138.96 18.43 134.81 21.81Q130.65 25.19 123.64 25.19ZM146.96 7.84H173.8V49.22L170.42 55.98V74.36L173.8 80.5V97.99H146.96ZM165.55 64.48Q166.94 53.57 171.67 45.6Q176.4 37.63 183.9 33.25Q191.4 28.87 200.84 28.87Q210.74 28.87 218.14 33.31Q225.54 37.74 229.71 45.76Q233.88 53.78 233.88 64.48Q233.88 75.06 229.71 83.1Q225.54 91.13 218.14 95.56Q210.74 100 200.84 100Q191.31 100 183.85 95.57Q176.4 91.15 171.71 83.17Q167.03 75.18 165.55 64.48ZM206.81 64.48Q206.81 60.06 205 56.6Q203.18 53.15 199.93 51.17Q196.67 49.19 192.43 49.19Q188.1 49.19 184.11 51.17Q180.12 53.15 177.14 56.6Q174.17 60.06 172.72 64.48Q174.17 68.91 177.14 72.31Q180.12 75.72 184.11 77.7Q188.1 79.68 192.43 79.68Q196.67 79.68 199.93 77.7Q203.18 75.72 205 72.31Q206.81 68.91 206.81 64.48ZM322.96 69.07Q322.07 78.3 316.33 85.26Q310.59 92.23 301.42 96.11Q292.24 100 280.77 100Q268.17 100 258.56 95.52Q248.95 91.03 243.56 83Q238.18 74.97 238.18 64.48Q238.18 53.9 243.56 45.91Q248.95 37.93 258.56 33.4Q268.17 28.87 280.77 28.87Q292.24 28.87 301.42 32.76Q310.59 36.64 316.33 43.56Q322.07 50.48 322.96 59.82H296.38Q295.21 54.3 291.02 51.44Q286.83 48.58 280.77 48.58Q276.08 48.58 272.55 50.4Q269.01 52.21 267.13 55.76Q265.24 59.31 265.24 64.48Q265.24 69.63 267.13 73.14Q269.01 76.66 272.55 78.47Q276.08 80.29 280.77 80.29Q286.85 80.29 291.04 77.22Q295.24 74.15 296.38 69.07ZM370.71 100Q357.64 100 347.81 95.56Q337.99 91.13 332.52 83.08Q327.06 75.04 327.06 64.47Q327.06 53.78 332.52 45.76Q337.99 37.74 347.83 33.31Q357.67 28.87 370.74 28.87Q383.81 28.87 393.63 33.31Q403.46 37.74 408.92 45.75Q414.39 53.76 414.39 64.47Q414.39 75.06 408.92 83.1Q403.46 91.13 393.62 95.56Q383.78 100 370.71 100ZM370.74 80.29Q376.02 80.29 379.7 78.41Q383.39 76.54 385.36 72.97Q387.32 69.4 387.32 64.48Q387.32 59.42 385.36 55.88Q383.39 52.33 379.7 50.46Q376.02 48.58 370.74 48.58Q365.55 48.58 361.8 50.46Q358.06 52.33 356.09 55.88Q354.12 59.42 354.12 64.43Q354.12 69.45 356.09 72.99Q358.06 76.54 361.8 78.41Q365.55 80.29 370.74 80.29ZM420.74 30.88H447.57L452.11 58.6V97.99H425.28V54.51ZM474.71 28.87Q484.05 28.87 490.62 32.76Q497.19 36.64 500.64 43.7Q504.09 50.76 504.09 60.31V97.99H477.26V64.18Q477.26 57.6 474.18 54.1Q471.1 50.6 465.3 50.6Q461.2 50.6 458.21 52.43Q455.23 54.27 453.67 57.69Q452.11 61.11 452.11 65.86L444.01 61.72Q445.54 50.85 449.95 43.55Q454.36 36.24 460.79 32.56Q467.22 28.87 474.71 28.87ZM526.57 28.87Q535.91 28.87 542.54 32.76Q549.16 36.64 552.62 43.7Q556.07 50.76 556.07 60.31V97.99H529.24V64.18Q529.24 57.6 526.16 54.1Q523.08 50.6 517.28 50.6Q513.18 50.6 510.19 52.43Q507.21 54.27 505.65 57.69Q504.09 61.11 504.09 65.86L495.99 61.72Q497.51 50.85 501.88 43.55Q506.25 36.24 512.67 32.56Q519.1 28.87 526.57 28.87Z"/>
+</svg></a>
+    <nav aria-label="Navegação principal">
+      <a href="passo-a-passo.html" aria-current="page">Passo a passo</a>
+      <a href="como-funciona.html"><span class="nome-guia">Como funciona</span><span class="guia-curto">Guia</span></a>
+      <a href="index.html#mesa">Mesa</a>
+      <a href="assembleia.html">Assembleia</a>
+      <a href="experimentos.html">Experimentos</a>
+      <a href="glossario.html">Glossário</a>
+    </nav>
+    <div class="amostras" role="group" aria-label="Cores da página">
+      <span aria-hidden="true">Cores</span>
+      <button type="button" data-cor="azul" title="Azul" aria-label="Azul" aria-pressed="true"></button>
+      <button type="button" data-cor="carmim" title="Carmim" aria-label="Carmim" aria-pressed="false"></button>
+      <button type="button" data-cor="noite" title="Noturna" aria-label="Noturna" aria-pressed="false"></button>
+    </div>
+  </header>
+  <main id="conteudo">
+    <article class="largura percurso">
+  <header class="abertura">
+    <div>
+      <h1>Como nasce o plano</h1>
+      <p>Dois bairros dividem um moinho. Decida como repartir os recursos e acompanhe o pão até a próxima revisão.</p>
+    </div>
+    <div class="edicao interativo">
+      <span>Ciclo <b data-dado="ciclo">01</b></span>
+      <button type="button" data-reiniciar>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>
+        Recomeçar
+      </button>
+    </div>
+  </header>
+  <nav class="escalas" aria-label="Partes do percurso">
+    <a href="#diretrizes"><span>01–06</span> Plano central</a>
+    <a href="#bairro"><span>07–14</span> Execução e revisão</a>
+  </nav>
+  <div class="dupla" id="percurso">
+    <figure class="atlas" aria-label="Do plano municipal à Vila Norte">
+      <div id="municipio" class="municipio-plano">
+        <div class="prancha">
+          <svg class="rede" viewBox="0 0 810 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rede-title rede-desc" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+  <title id="rede-title">Como o plano liga os dois bairros</title>
+  <desc id="rede-desc">A rede reparte energia entre a lavanderia e as padarias. A farinha do moinho e a energia limitam o total de pães. Os pedidos do Norte e do Sul são comparados com esse limite antes do voto.</desc>
+  <defs>
+    <pattern id="grade-rede" width="23" height="23" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.1" fill="var(--planta)" stroke="none" opacity=".48"/>
+    </pattern>
+    <pattern id="hachura-rede" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M0 0v6" stroke-width="1.2" stroke="var(--planta)"/>
+    </pattern>
+    <g id="casa-rede">
+      <path fill="var(--tela)" d="M0 0v-36l21-21 22 21V0ZM43-36h36V0H43Z"/>
+      <path class="cobertura" d="m21-57 39 0 22 21H43Z"/>
+      <path d="m-4-32 25-25 25 25M12-1v-21h16v21m24-29h17v18H52Zm8 1v16m-8-9h17"/>
+      <circle cx="21" cy="-35" r="4"/>
+    </g>
+    <g id="arvore-rede">
+      <path d="M0-8c-27 1-6-46 0-46S26-7 0-8Z" fill="var(--tela)"/>
+      <path d="M0 0v-35m-6 10 6 7 6-10"/>
+    </g>
+    <g id="poste-rede">
+      <path d="M-22 0 0-96 22 0M-15-27h30l-24-22H9l-21 22M-21-3l36-24M21-3l-36-24M-14-69h28m-7 0-7 9-6-9"/>
+      <path fill="var(--tela)" d="M-25-76h50l-6 7h-38ZM-36-55h72l-8 6h-56Z"/>
+      <path d="M-20-69v7m40-7v7m-48 13v8m56-8v8"/>
+    </g>
+    <g id="tulha-rede">
+      <path fill="var(--tela)" d="M-20 0v-63L0-79l20 16V0Z"/>
+      <path class="cobertura" d="M-22-62 0-79l22 17Z"/>
+      <path d="M-20-57h40M-20-12h40M-13-53v36M-7-53v36M-1-53v36"/>
+    </g>
+    <g id="maquina-rede">
+      <path fill="var(--tela)" d="M-21 0v-55h42V0Z"/>
+      <path d="M-21-42h42m-36-7h11m13 0h4"/>
+      <circle cy="-22" r="14"/>
+      <path d="M-13-22q6-6 13 0t13 0" stroke="var(--luz)"/>
+    </g>
+    <g id="sacada-rede">
+      <path fill="var(--tela)" d="M0 0v-90h61V0Zm-4-90v-6h68v6Z"/>
+      <path d="M-3-61h67M-3-33h67M18 0v-24h24V0m-12 0v-24"/>
+      <path class="cobertura" d="M10-70v-10h11v10Zm29 0v-10h11v10ZM10-43v-10h11v10Zm29 0v-10h11v10Z"/>
+    </g>
+    <g id="derivacao"><circle r="5.4" fill="var(--tela)"/></g>
+  </defs>
+  <path fill="url(#grade-rede)" stroke="none" d="M0 0h810v540H0Z"/>
+  <g stroke="var(--planta)" stroke-width="1.35">
+    <path d="M0 91q37-42 90-20t98 15 89-22 95 12 91-10 116 9 98-10 133 20M0 99q36-35 89-16t105 9 88-18 86 12 115-15 101 15 85-10 143 19"/>
+    <path d="M36 40h32m-47 8h78M503 29h61m-81 8h45M209 42h38m-52 7h87m417-21h45m-26 8h56M52 356h72m-57 9h41m311 18h82m-92 8h76m233-40h57"/>
+    <path d="M-5 404q98-73 184-14t145 16 132 5 109-2 141 2 109-24M-5 419q98-73 184-14t145 16 132 5 109-2 141 2 109-24"/>
+    <path d="M20 123H250m-218 6h86m189-6h197m-121 6h105m69-6h234m-171 6h92M87 437h253m124 0h262M21 445h106m157 0h114m201 0h181"/>
+    <path d="M18 17h12m-6-6v12m756-6h12m-6-6v12M18 519h12m-6-6v12m756-6h12m-6-6v12"/>
+  </g>
+  <g class="infra">
+    <path stroke-width="1.6" d="M0 54q69 23 126-1m-126 22q60 17 120-1m44-21q55 12 116 0m-110 15q63 5 108-4"/>
+    <use href="#poste-rede" transform="translate(145 122)"/>
+    <use href="#poste-rede" transform="translate(63 122) scale(.65)"/>
+    <path class="cobertura" d="M174 105l13-34h63l-12 34Z"/>
+    <path d="M185 105v17m39-17v17m-45-34h64m-43-17-12 34m29-34-12 34m29-34-12 34M172 122h77"/>
+    <use href="#tulha-rede" x="352" y="122"/><use href="#tulha-rede" x="392" y="122"/>
+    <path fill="var(--tela)" d="M409 122V32h47v90Zm-6-90v-8h58v8Z"/>
+    <path d="M416 44h31m-31 9h31m-31 9h31M427 122v-26h16v26m-28-34h36m-41-47-20-7-38 4"/>
+    <path fill="var(--tela)" d="M447 122V77l44 12v33Z"/>
+    <path class="cobertura" d="m445 77 48 14v-7l-48-14Z"/>
+    <path d="M459 121v-21h20v21m-20-14h20m-20 7h20"/>
+    <path fill="var(--tela)" d="M601 122V60h140v62ZM606 57V30h15v22"/>
+    <path class="cobertura" d="m592 61 28-21h100l30 21Z"/>
+    <path d="M579 122V79m0 2q43 21 103-3m-75 9-5 18-11-3 4-18m28 5v19m-12 0V89"/>
+    <use href="#maquina-rede" x="657" y="122"/><use href="#maquina-rede" x="699" y="122"/>
+    <use href="#arvore-rede" x="755" y="122"/>
+  </g>
+  <g class="circuitos" stroke-width="3">
+    <path d="M145 205v37q0 15 15 15h115m130-52v13m0 89v10q0 12-13 12H218q-13 0-13 14v14m200-40q0 12 13 12h174q13 0 13 14v14"/>
+    <path d="M145 217h520q10 0 10-12" stroke-dasharray="4 7" stroke-width="2"/>
+    <use href="#derivacao" x="145" y="205"/><use href="#derivacao" x="405" y="205"/><use href="#derivacao" x="675" y="205"/>
+    <path d="M256 250l9 7-9 7M197 347l8 10 8-10m384 0 8 10 8-10"/>
+    <use href="#derivacao" x="405" y="329"/>
+  </g>
+  <g>
+    <use href="#arvore-rede" x="108" y="435"/>
+    <use href="#sacada-rede" transform="translate(144 435) scale(.91)"/>
+    <use href="#casa-rede" x="122" y="435"/>
+    <use href="#casa-rede" transform="translate(214 435) scale(1.17)"/>
+    <use href="#arvore-rede" transform="translate(326 435) scale(1.22)"/>
+    <use href="#arvore-rede" transform="translate(489 435) scale(.96)"/>
+    <use href="#arvore-rede" transform="translate(508 435) scale(1.18)"/>
+    <use href="#sacada-rede" transform="translate(610 435) scale(.89)"/>
+    <use href="#casa-rede" transform="translate(527 435) scale(1.07)"/>
+    <use href="#casa-rede" transform="translate(632 435) scale(.86)"/>
+    <use href="#arvore-rede" x="718" y="435"/>
+    <path d="M77 435h261m136 0h273M41 378q7-6 14 0 5-8 13-6m665-11q7-6 14 0 5-8 13-6M382 404q8-6 14 0 5-8 14-6"/>
+  </g>
+</svg>
+          <div class="fontes">
+            <div><span>Energia do pão</span><b data-dado="redeEnergia">até 72 kWh</b></div>
+            <div><span>Moinho</span><b data-dado="redeMoinho">96 kg</b></div>
+            <div><span>Lavanderia</span><b data-dado="redeLavagem">mín. 8 kWh</b></div>
+          </div>
+          <div class="centro-rede">
+            <span data-dado="redeLegenda">Limite conjunto</span>
+            <b data-dado="redeTotal">1.600 pães</b>
+          </div>
+          <div class="bairros">
+            <div><span>Vila Norte</span><b data-dado="redeNorte">500 moradores</b></div>
+            <div><span>Vila Sul</span><b data-dado="redeSul">300 moradores</b></div>
+          </div>
+        </div>
+        <nav class="atalhos-plano" aria-label="Elaboração do plano">
+          <a href="#diretrizes"><b>01</b>Diretrizes</a>
+          <a href="#cestas"><b>02</b>Cestas</a>
+          <a href="#procura"><b>03</b>Procura</a>
+          <a href="#minuta"><b>04</b>Minuta</a>
+          <a href="#emenda"><b>05</b>Emenda</a>
+          <a href="#votacao"><b>06</b>Voto</a>
+        </nav>
+      </div>
+      <div class="mapa" id="mapa">
+        <svg class="municipio" viewBox="0 0 810 570" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="municipio-title municipio-desc" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2">
+  <title id="municipio-title">O percurso do pão na Vila Norte</title>
+  <desc id="municipio-desc">As setas ligam o bairro aos conselhos, ao transporte e à assembleia. Depois da votação, a farinha sai do moinho para a padaria. As retiradas alimentam o SACCI e o bairro revê a procura.</desc>
+  <defs>
+    <pattern id="lavoura" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path stroke="var(--sulco)" d="M1 0v11m4 0V0" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="telha" width="6" height="7" patternUnits="userSpaceOnUse" patternTransform="skewX(-32)">
+      <path stroke="currentColor" d="M1 0v7" stroke-width="1" opacity=".62"/>
+    </pattern>
+    <pattern id="ondas" width="23" height="29" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+      <path stroke="var(--folha)" stroke-width="1.5" d="M3 6v6m12 1v12"/>
+    </pattern>
+    <g id="arvore">
+      <ellipse cy="1" rx="12" ry="3" class="sombra"/>
+      <path class="folha" d="M0-8c-18 0-11-30-4-37 4-5 9-2 12 8 5 13 6 29-8 29Z"/>
+      <path d="M0 0v-33m0 19 6-7m-6-1-5-5"/>
+    </g>
+    <g id="copa">
+      <ellipse rx="15" ry="3" class="sombra"/>
+      <path class="folha" d="M-4-10q-13 1-12-10 0-7 6-8-1-11 10-11 10 0 10 9 7 0 6 7 5 13-12 13Z"/>
+      <path d="M0 0v-26m0 14 8-7m-8 2-6-5"/>
+    </g>
+    <g id="juncos" stroke-width="1.35"><path d="M0 0h13m-6 0L3-5m4 5 3-8m-3 8 6-4"/></g>
+    <g id="espiga" stroke-width="1.25">
+      <path d="M0 0v-25M0-6l-4-5m4 3 4-5m-4-1-4-5m4 3 4-5"/>
+    </g>
+    <g id="trigo">
+      <use href="#espiga"/><use href="#espiga" x="10" y="-4"/><use href="#espiga" x="20"/><use href="#espiga" x="30" y="-5"/><use href="#espiga" x="40"/>
+      <path d="M-6 0h53m-45 5h24"/>
+    </g>
+    <g id="pessoa" stroke-width="1.65">
+      <circle cy="-28" r="4.6" class="papel"/>
+      <path class="corpo" d="M-5-21q5-4 10 0l2 12H-7Z"/>
+      <path d="M-3-9V0m6-9V0m-9-19-4 8m15-8 5 8"/>
+    </g>
+    <g id="porta"><path class="tinta" d="M0 0v-23h13V0Z"/><path class="vidro" d="M3-20h7v9H3Z"/></g>
+    <g id="janela"><path class="vidro" d="M0 0v-14h13V0Z"/><path stroke-width="1.45" d="M6.5-14V0M0-8h13M-2 1h17"/></g>
+    <g id="casa">
+      <path class="sombra" d="M-4 0h82l12 7H5Z"/>
+      <path class="parede" d="M0-36h75V0H0Z"/>
+      <path class="papel" d="M0 0v-38l21-23 21 23V0Z"/>
+      <path class="teto" d="m21-61 38 0 21 24H42Z"/>
+      <path fill="url(#telha)" d="m21-61 38 0 21 24H42Z"/>
+      <path d="m-5-34 26-28 25 28M54-60v-10h9v13"/>
+      <circle cx="21" cy="-40" r="4" class="vidro"/>
+      <use href="#porta" x="14"/><use href="#janela" x="52" y="-11"/>
+    </g>
+    <g id="saco">
+      <path class="papel" d="M-10 0q-6-3 0-15l7-9-4-7H7l-4 7q14 15 9 24Z"/>
+      <path stroke-width="1.5" d="M-5-23H5M0-4v-14m0 9-4-4m4 2 4-4"/>
+    </g>
+    <g id="pao" stroke-width="1.8">
+      <path class="pao" d="M-18 0q-6-4 0-11c9-10 34-6 37 3q3 5-2 8Z"/>
+      <path d="m-12-14 4 6m4-8 4 6m4-6 4 6"/>
+    </g>
+    <g id="caixa">
+      <path class="parede" d="M-14-17h28V0h-28Z"/>
+      <path d="M-14-13h28m-28 9h28m-16-9v9m-12-9 10 9m18-9-10 9"/>
+    </g>
+    <g id="roda"><circle r="9" class="tinta"/><circle r="4.4" class="papel"/></g>
+    <g id="rua"><path stroke-width="2" d="M-104 0h208"/><path stroke-width="1.25" d="M-82 5h49m6 0h11m42 0h34m6 0h25M-46 10H8"/></g>
+    <g id="ponte" stroke-width="1.75">
+      <path class="papel" d="M-30-11h60v22h-60Z"/>
+      <path d="M-29-11v22m7-22v22m7-22v22m7-22v22m7-22v22m7-22v22m7-22v22m7-22v22m7-22v22m-60-19h66m-66 16h66"/>
+    </g>
+    <path id="rio" d="M225-18C230 55 314 74 266 173S228 245 265 302S321 342 290 415 215 511 280 590"/>
+    <path id="canal" d="M797 397c-71 35-153-63-230-18s-111 90-188 63-56-76-92-74"/>
+    <path id="ida-1" d="M141 157H405"/>
+    <path id="ida-2" d="M405 157H669"/>
+    <path id="ida-3" d="M669 157H757Q787 157 787 187V311Q787 341 757 341H669"/>
+    <path id="ida-4" d="M669 341H757Q787 341 787 371V495Q787 525 757 525H669"/>
+    <path id="ida-5" d="M669 525H405"/>
+    <path id="ida-6" d="M405 525H141"/>
+    <path id="ida-7" d="M141 525H53Q23 525 23 495V371Q23 341 53 341H141"/>
+    <path id="ida-8" d="M141 341H53Q23 341 23 311V187Q23 157 53 157H141"/>
+    <g id="caminho"><use href="#ida-1"/><use href="#ida-2"/><use href="#ida-3"/><use href="#ida-4"/><use href="#ida-5"/><use href="#ida-6"/><use href="#ida-7"/><use href="#ida-8"/></g>
+    <g id="flecha" stroke="none"><path d="M-9-8 7 0-9 8Z"/></g>
+  </defs>
+  <g class="paisagem">
+    <g stroke-width="1.25">
+      <path class="terra" d="M0 77 74 28 190 66l17 69L0 143ZM251 0h198l118 65-67 69-196-14ZM533 0h283v114L678 84l-95 39-64-44ZM0 256l117-61 115 42-36 76H-5ZM290 197l132-45 154 70-10 122-254 47-51-67ZM563 302l125-106 137 18v97l-83 43ZM-4 422l96-48 95 26 39 90-233 18ZM209 566l154-170 160 59 24 113ZM574 569l-69-115 153-84 152 67v133Z"/>
+      <g fill="url(#lavoura)" stroke="var(--sulco)">
+        <path d="m-12 173 115 19-84 38-34-9Zm112 19 86-10 28 25-64 16Z"/>
+        <path d="m273 199 98-27 40 46-89 39-58-22Zm245-13 41 13 38 76-57 27-59-78ZM520 345l59-41 49 16-74 44ZM485 393l-86 1-45-29 84-50 94 40Z"/>
+        <path d="m584 34 84-32h127l-54 42-99 16ZM2 518l111 15 54 44H2ZM604 539l121-20 91 21v31H675Z"/>
+      </g>
+      <g stroke="var(--sulco)">
+        <path d="M13 29q47-27 95-8T206 44M25 35q46-23 85-5T199 52M30 44q45-21 82-4l37 16M520 7q-54 48-4 85t91 5M529 8q-51 51-1 81t91-1M539 11q-44 45 0 72t86-11"/>
+        <path d="M0 368q47 24 122-7t160 55M8 358q39 24 113-6t150 32M83 492l171-13 58-26M10 510l228-24 72-20M544 560l-31-48 68-41m-26 80-27-33 67-40M789 225q-14-46-91-37m83 47q-12-47-102-34"/>
+        <path d="M311 116Q452 65 509 117T678 271M520 125Q557 177 595 177M540 526q49-103 0-163T515 69M353 90Q267 184 340 272T386 482" stroke-dasharray="3 5"/>
+      </g>
+      <use href="#canal" stroke="var(--agua)" stroke-width="12"/>
+      <use href="#canal" stroke="var(--fundo)" stroke-dasharray="15 11" stroke-width="1.8"/>
+      <use href="#rio" stroke="var(--fundo)" stroke-width="43"/>
+      <use href="#rio" stroke="var(--agua)" stroke-width="37"/>
+      <use href="#rio" stroke="url(#ondas)" stroke-width="34"/>
+      <use href="#rio" stroke="var(--fundo)" stroke-dasharray="12 14" stroke-width="1.4"/>
+      <use href="#ponte" x="273" y="157"/><use href="#ponte" x="246" y="525"/>
+    </g>
+    <g class="bosque" stroke-width="1.65">
+      <use href="#copa" x="210" y="42"/><use href="#arvore" x="226" y="61"/><use href="#arvore" x="191" y="60"/>
+      <use href="#arvore" x="558" y="113"/><use href="#copa" x="536" y="119"/>
+      <use href="#arvore" x="232" y="460"/><use href="#copa" x="246" y="469"/>
+      <use href="#arvore" x="558" y="437"/><use href="#arvore" x="571" y="447"/><use href="#copa" x="548" y="457"/>
+      <use href="#copa" x="556" y="271"/><use href="#arvore" x="542" y="296"/>
+      <use href="#juncos" x="251" y="105"/><use href="#juncos" x="251" y="205"/><use href="#juncos" x="206" y="364"/>
+      <use href="#juncos" x="233" y="409"/><use href="#juncos" x="284" y="470"/><use href="#juncos" x="322" y="360"/>
+      <use href="#juncos" x="525" y="393"/><use href="#juncos" x="756" y="200"/><use href="#juncos" x="528" y="60"/>
+      <use href="#trigo" x="351" y="206"/><use href="#trigo" x="573" y="325"/><use href="#trigo" x="439" y="402"/>
+    </g>
+  </g>
+  <g class="rotas">
+    <use href="#caminho" stroke="var(--fundo)" stroke-width="11"/>
+    <use href="#caminho" stroke="var(--trilho)" stroke-width="3" stroke-dasharray="5 7"/>
+    <g stroke="var(--rota)" stroke-width="5" class="linha-viva">
+      <use href="#ida-1"/><use href="#ida-2"/><use href="#ida-3"/><use href="#ida-4"/>
+      <use href="#ida-5"/><use href="#ida-6"/><use href="#ida-7"/><use href="#ida-8"/>
+    </g>
+    <g class="sentidos" fill="var(--trilho)">
+      <use href="#flecha" x="284" y="157"/><use href="#flecha" x="546" y="157"/>
+      <use href="#flecha" transform="translate(787 249) rotate(90)"/><use href="#flecha" transform="translate(787 433) rotate(90)"/>
+      <use href="#flecha" transform="translate(530 525) rotate(180)"/><use href="#flecha" transform="translate(266 525) rotate(180)"/>
+      <use href="#flecha" transform="translate(23 433) rotate(270)"/><use href="#flecha" transform="translate(23 249) rotate(270)"/>
+    </g>
+  </g>
+  <g class="locais" stroke-width="2.2">
+    <!-- Bairro -->
+    <g transform="translate(141 123)">
+      <use href="#arvore" transform="translate(-71 -3) scale(1.35)"/>
+      <use href="#arvore" transform="translate(85 -4) scale(1.38)"/>
+      <path class="sombra" d="M-63-6h126L78 2H-50Z"/>
+      <path class="papel" d="M-31-8v-85h52v85Z"/>
+      <path class="parede" d="M21-8v-85l23 8v77Z"/>
+      <path class="teto" d="M-35-96h60l23 8v8l-23-8h-60Z"/>
+      <path class="papel" d="M-19-96v-9H9v9Z"/>
+      <path d="M-6-105v-10m-8 4H3m-35 47h52M32-77v10m0 10v10"/>
+      <use href="#janela" x="-23" y="-69"/><use href="#janela" x="0" y="-69"/>
+      <use href="#janela" x="-23" y="-45"/><use href="#janela" x="0" y="-45"/>
+      <use href="#casa" transform="translate(-76 0) scale(.97)"/>
+      <use href="#casa" transform="translate(9 0) scale(.92)"/>
+      <use href="#copa" x="-86"/><use href="#pessoa" x="2"/><use href="#pessoa" transform="translate(-10) scale(.68)"/>
+      <path d="M-65-79q7-5 13 1 5-9 14-7m87 15q4-5 9 0 4-7 10-5"/>
+      <use href="#rua"/>
+    </g>
+    <!-- Minuta dos conselhos de setor -->
+    <g transform="translate(405 123)">
+      <use href="#arvore" transform="translate(-85 -1) scale(1.6)"/><use href="#copa" x="80"/>
+      <path class="sombra" d="M-77-3H77L95 4H-65Z"/>
+      <path class="papel" d="M-70 0v-75H69V0Z"/>
+      <path class="parede" d="M-69-70H69v10H-69Z"/>
+      <path class="teto" d="M-78-74v-11H54l22 5v6Z"/>
+      <path class="papel" d="M-55-85v-11H3v11Z"/>
+      <path d="M-69-64H69M-62-88v-22m0 2h25l-3 5 3 6h-25"/>
+      <use href="#janela" x="-59" y="-38"/><use href="#janela" x="46" y="-38"/>
+      <path class="parede" d="M-37-64H37V0H-37Z"/>
+      <path class="papel" d="M-32-59H32v43h-64Z"/>
+      <path d="m-25-38 13-9 9 6 15-11 12 7m-49 22v-7m11 7v-13m11 13v-8M8-23v-14m11 14v-17"/>
+      <use href="#pessoa" transform="translate(-16) scale(1.07)"/><use href="#pessoa" x="2"/><use href="#pessoa" x="20"/>
+      <path class="teto" d="M-31-15H35v6H-31Z"/>
+      <path d="M-26-8V0m56-8V0"/>
+      <use href="#pessoa" transform="translate(-51) scale(.89)"/><use href="#arvore" x="66"/>
+      <use href="#rua"/>
+    </g>
+    <!-- Garagem -->
+    <g transform="translate(669 123)">
+      <use href="#arvore" x="-82" y="-5"/>
+      <path class="papel" d="M-46-7v-67l30-17 30 17v-17l32 17v-17l34 17v67Z"/>
+      <path class="teto" d="m-51-77 35-21v7l-35 21Zm35-21 30 17v7l-30-17Zm30 0 32 17v7L14-91Zm32 0 38 20v7L46-91Z"/>
+      <path class="vidro" d="M-36-68H69v13H-36Z"/>
+      <path d="M-11-68v13m28-13v13m25-13v13M-41-47H77"/>
+      <path class="parede" d="M32-7v-33h36v33Z"/>
+      <path d="M32-31h36m-36 8h36m-36 8h36"/>
+      <g transform="translate(-17 -1)">
+        <path class="sombra" d="M-69-4H62L77 3H-66Z"/>
+        <path class="papel" d="M-68-14v-42H9v42Z"/>
+        <path class="teto" d="M9-13v-35h25l10 21 13 3v13H9Z"/>
+        <path class="vidro" d="M17-42h14l7 15H17Z"/>
+        <path class="parede" d="M-70-17h127v8H-70Z"/>
+        <path stroke-width="1.45" d="M-58-48v25m8-25v25m8-25v25m8-25v25m8-25v25m8-25v25m8-25v25m8-25v25m18 2h7"/>
+        <use href="#roda" x="-53" y="-9"/><use href="#roda" x="-32" y="-9"/><use href="#roda" x="37" y="-9"/>
+      </g>
+      <use href="#pessoa" x="54"/><use href="#caixa" x="80"/>
+      <use href="#rua"/>
+    </g>
+    <!-- Plenária -->
+    <g transform="translate(669 307)">
+      <use href="#arvore" transform="translate(80 -5) scale(1.45)"/><use href="#arvore" transform="translate(-83 -3) scale(1.53)"/>
+      <path class="sombra" d="M-89-2H83L95 6H-75Z"/>
+      <path class="papel" d="M-72-19v-49H72v49Z"/>
+      <path class="parede" d="M-52-21v-47H52v47Z"/>
+      <path class="teto" d="m-84-69 84-34 84 34v8H-84Z"/>
+      <path class="papel" d="m-62-70 62-25 62 25Z"/>
+      <circle cy="-80" r="7" class="vidro"/>
+      <path d="M-68-60v31m7-31v28m122-28v28m7-28v31"/>
+      <use href="#pessoa" transform="translate(0 -21) scale(1.05)"/>
+      <path class="papel" d="M-15-36h30v13h-30Z"/>
+      <path class="teto" d="M-80-26Q0-5 80-26V-15Q0 10-80-15Z"/>
+      <use href="#pessoa" transform="translate(-64 -19) scale(.82)"/>
+      <use href="#pessoa" transform="translate(-45 -14) scale(.84)"/>
+      <use href="#pessoa" transform="translate(-26 -10) scale(.89)"/>
+      <use href="#pessoa" transform="translate(26 -10) scale(.89)"/>
+      <use href="#pessoa" transform="translate(45 -14) scale(.84)"/>
+      <use href="#pessoa" transform="translate(64 -19) scale(.82)"/>
+      <path class="papel" d="M-86-19Q0 10 86-19V-9Q0 22-86-9Z"/>
+      <path class="parede" d="M-17-1v-20h34v20Z"/>
+      <path class="papel" d="M-19-18v-6h38v6Z"/>
+      <path class="papel" d="m-7-23-5-12 16-6 7 15-7 3Z"/>
+      <path d="m-5-31 4 2 3-7"/>
+      <use href="#rua"/>
+    </g>
+    <!-- Moinho -->
+    <g transform="translate(669 491)">
+      <use href="#trigo" x="-91" y="-2"/>
+      <path class="sombra" d="M-53-3H77L91 4H-50Z"/>
+      <path class="papel" d="M10-4v-38h64v38Z"/>
+      <path class="teto" d="m6-43 15-20h40l18 20Z"/>
+      <path fill="url(#telha)" d="m6-43 15-20h40l18 20Z"/>
+      <use href="#janela" x="36" y="-18"/>
+      <path class="papel" d="m-51 0 16-86 33 2L17 0Z"/>
+      <path class="parede" d="m-51 0 2-11h62l4 11Z"/>
+      <path class="teto" d="m-42-82 24-23L5-82Z"/>
+      <path d="M-43-79H6m-49 41H6"/>
+      <path class="tinta" d="M-26 0v-17a9 9 0 0 1 18 0V0Z"/>
+      <g transform="translate(-18 -70)">
+        <g class="pas">
+          <path class="papel" d="m-7-3-41-21 7-11L-3-7Zm10-4 21-41 11 7L7-3ZM7 3l41 21-7 11L3 7ZM-3 7l-21 41-11-7L-7 3Z"/>
+          <path d="m-50-33 100 66M33-50l-66 100"/>
+          <path stroke-width="1.5" d="m-41-20 6-10m3 15 6-10m2 14 6-8m38-22 10 6m-15 3 10 6m-14 2 8 6m22 38-6 10m-3-15-6 10m-2-14-6 8m-38 22-10-6m15-3-10-6m14-2-8-6"/>
+          <circle r="7" class="teto"/><circle r="2" class="tinta"/>
+        </g>
+      </g>
+      <use href="#saco" x="63" y="-2"/><use href="#saco" x="80"/><use href="#rua"/>
+    </g>
+    <!-- Padaria -->
+    <g transform="translate(405 491)">
+      <use href="#arvore" transform="translate(-83) scale(1.33)"/><use href="#copa" x="78" y="-6"/>
+      <path class="sombra" d="M-75-2H70L87 6H-55Z"/>
+      <path class="parede" d="M-65 0v-59H64V0Z"/>
+      <path class="papel" d="M32-71v-27h16v42M29-98v-6h22v6Z"/>
+      <path class="teto" d="m-71-57 19-30H47l24 30Z"/>
+      <path fill="url(#telha)" d="m-71-57 19-30H47l24 30Z"/>
+      <path class="papel" d="M-38-48h76v37h-76Z"/>
+      <path d="M-38-30h76m-76 5h76"/>
+      <use href="#pao" transform="translate(-19 -31) scale(.74)"/>
+      <use href="#pao" transform="translate(15 -31) scale(.79)"/>
+      <use href="#pao" transform="translate(1 -12) scale(.65)"/>
+      <path class="papel" d="M-71-57H71l5 11q-9 13-19 0-9 13-19 0-9 13-19 0-9 13-19 0-9 13-19 0-9 13-19 0-9 13-19 0-9 13-19 0Z"/>
+      <path class="teto" d="m-53-57-4 11q10 13 19 0l2-11Zm35 0-1 11q10 13 19 0v-11Zm36 0 1 11q10 13 19 0l-2-11Zm35 0 4 11q10 13 19 0l-5-11Z"/>
+      <ellipse cy="-77" rx="32" ry="17" class="papel"/>
+      <use href="#pao" y="-69"/>
+      <use href="#pessoa" x="52"/><use href="#pessoa" x="74"/><use href="#saco" x="-53"/>
+      <use href="#rua"/>
+    </g>
+    <!-- Ponto de retirada -->
+    <g transform="translate(141 491)">
+      <use href="#arvore" transform="translate(80) scale(1.5)"/><use href="#copa" x="-78" y="-1"/>
+      <path class="sombra" d="M-70-4H59L83 3H-57Z"/>
+      <path class="papel" d="M-56-11v-60H56v60Z"/>
+      <path class="parede" d="M-48-14v-47H48v47Z"/>
+      <path class="teto" d="M-69-61l19-29H50l19 29v9H-69Z"/>
+      <path class="papel" d="m-36-90-12 29v9h20v-9l7-29Zm29 0-2 29v9H9v-9L7-90Zm28 0 7 29v9h20v-9L36-90Z"/>
+      <path d="M-69-61H69M-40-51v27m80-27v27"/>
+      <use href="#pessoa" x="19" y="-15"/>
+      <use href="#pao" transform="translate(-18 -23) scale(.86)"/>
+      <path class="papel" d="M-62-24H62V0H-62Z"/>
+      <path d="M-62-18H62m-86 0V0m48-18V0"/>
+      <use href="#caixa" x="-54"/><use href="#caixa" x="-29"/>
+      <use href="#pessoa" transform="translate(13 1) scale(1.18)"/><use href="#pessoa" x="35"/><use href="#pessoa" x="57"/>
+      <use href="#rua"/>
+    </g>
+    <!-- Registros voltam ao SACCI -->
+    <g transform="translate(141 307)">
+      <use href="#arvore" x="-81"/><use href="#copa" x="81" y="-7"/>
+      <path class="sombra" d="M-75-4H69L87 5H-54Z"/>
+      <path class="papel" d="M-69-1v-57H62V0Z"/>
+      <path class="teto" d="M-76-57v-10H68v10Z"/>
+      <path class="parede" d="M-56-67v-12H6v12Z"/>
+      <path d="M45-69 36-93 27-69m5-12h8"/>
+      <circle cx="36" cy="-93" r="4" class="tinta"/>
+      <path d="M27-101q-7 8 0 16m18 0q7-8 0-16m-24-5q-12 13 0 26m30 0q12-13 0-26M16-112q-18 19 0 38m40 0q18-19 0-38"/>
+      <path class="parede" d="M-60-49h29V0h-29ZM-23-49H50V0h-73Z"/>
+      <path class="tinta" d="M-16-43H43v31h-59Z"/>
+      <path stroke="var(--folha)" d="m-11-24 8-8 8 4 7-11 9 17 5-7h12M-9-17h44"/>
+      <path d="M-60-37h29m-29 12h29m-29 12h29m-22-29h2m-2 11h2m-2 11h2m-2 12h2"/>
+      <use href="#pessoa" x="66"/><use href="#rua"/>
+    </g>
+  </g>
+</svg>
+        <div class="selo" aria-hidden="true">
+          <svg aria-hidden="true" viewBox="0 0 110 36" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M24 29Q19 24 25 16C36 0 69 1 82 14Q92 23 85 29Q53 32 24 29Z" class="pao"/>
+            <path d="M37 8q8 3 8 10M51 5q8 3 8 10M65 6q8 3 8 10M30 25h3m4 0h6M12 24h-10m13-6-7-5m90 11h10m-13-6 7-5"/>
+          </svg>
+          <strong data-dado="selo">1.000 pães</strong>
+          <span data-dado="legenda">Meta do Norte</span>
+        </div>
+        <nav class="paradas" aria-label="Paradas no mapa">
+          <a href="#bairro" style="left:17.407%;top:27.544%" aria-label="7. Bairro · Estimar a procura"><b>7</b><span>Bairro</span></a>
+          <a href="#conselhos" style="left:50.000%;top:27.544%" aria-label="8. Conselhos · Preparar a minuta"><b>8</b><span>Conselhos</span></a>
+          <a href="#transporte" style="left:82.593%;top:27.544%" aria-label="9. Transporte · Avaliar a emenda"><b>9</b><span>Transporte</span></a>
+          <a href="#assembleia" style="left:82.593%;top:59.825%" aria-label="10. Assembleia · Escolher o plano"><b>10</b><span>Assembleia</span></a>
+          <a href="#moinho" style="left:82.593%;top:92.105%" aria-label="11. Moinho · Conferir a entrega"><b>11</b><span>Moinho</span></a>
+          <a href="#padaria" style="left:50.000%;top:92.105%" aria-label="12. Padaria · Apurar as horas"><b>12</b><span>Padaria</span></a>
+          <a href="#retirada" style="left:17.407%;top:92.105%" aria-label="13. Retirada · Distribuir o lote"><b>13</b><span>Retirada</span></a>
+          <a href="#revisao" style="left:17.407%;top:59.825%" aria-label="14. SACCI · Rever o plano"><b>14</b><span>SACCI</span></a>
+        </nav>
+      </div>
+      <nav class="lista" id="lista" aria-label="Índice das etapas" hidden>
+        <ol>
+          <li><a href="#diretrizes"><b>01</b><span><strong>Diretrizes</strong><small>Prazos do plano</small></span><em></em></a></li>
+          <li><a href="#cestas"><b>02</b><span><strong>Cestas</strong><small>Piso garantido</small></span><em></em></a></li>
+          <li><a href="#procura"><b>03</b><span><strong>Procura</strong><small>Pedidos avulsos</small></span><em></em></a></li>
+          <li><a href="#minuta"><b>04</b><span><strong>Minuta</strong><small>Balanço material</small></span><em></em></a></li>
+          <li><a href="#emenda"><b>05</b><span><strong>Emenda</strong><small>Revisão pública</small></span><em></em></a></li>
+          <li><a href="#votacao"><b>06</b><span><strong>Voto</strong><small>Plano municipal</small></span><em></em></a></li>
+          <li><a href="#bairro"><b>07</b><span><strong>Bairro</strong><small>Ordens do plano</small></span><em></em></a></li>
+          <li><a href="#conselhos"><b>08</b><span><strong>Conselhos</strong><small>Escala local</small></span><em></em></a></li>
+          <li><a href="#transporte"><b>09</b><span><strong>Transporte</strong><small>Mudança de rota</small></span><em></em></a></li>
+          <li><a href="#assembleia"><b>10</b><span><strong>Assembleia</strong><small>Jornada da equipe</small></span><em></em></a></li>
+          <li><a href="#moinho"><b>11</b><span><strong>Moinho</strong><small>Conferir a entrega</small></span><em></em></a></li>
+          <li><a href="#padaria"><b>12</b><span><strong>Padaria</strong><small>Apurar as horas</small></span><em></em></a></li>
+          <li><a href="#retirada"><b>13</b><span><strong>Retirada</strong><small>Distribuir o lote</small></span><em></em></a></li>
+          <li><a href="#revisao"><b>14</b><span><strong>SACCI</strong><small>Revisão do plano</small></span><em></em></a></li>
+        </ol>
+      </nav>
+      <section id="memoria" class="memoria" aria-label="Memória de cálculo da meta" hidden>
+        <div class="cabecalho-conta">
+          <h2>De onde vem a meta?</h2>
+          <div class="botoes-vila" role="group" aria-label="Bairro da conta">
+            <button type="button" data-vila="norte" aria-pressed="true">Norte</button>
+            <button type="button" data-vila="sul" aria-pressed="false">Sul</button>
+          </div>
+        </div>
+        <ol>
+          <li><a href="#cestas">Cestas com pão</a><b data-dado="rPiso">400 × 2 = 800</b></li>
+          <li><a href="#procura">Avulsos pedidos</a><b data-dado="rAvulsos">100 ÷ 0,5 = 200</b></li>
+          <li><a href="#minuta">Pedido diário</a><b data-dado="rPedido">800 + 200 = 1.000</b></li>
+          <li><a href="#minuta">Minuta A</a><b data-dado="rA">900 pães</b></li>
+          <li><a href="#emenda">B com a emenda</a><b data-dado="rB">900 + 100 = 1.000</b></li>
+        </ol>
+        <div class="apurado">
+          <a href="#votacao" data-dado="rMandato">Com o voto em B</a>
+          <strong data-dado="rMeta">1.000 pães</strong>
+        </div>
+        <div class="faixa-conta" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p data-dado="rSaldo">800 garantidos e 200 avulsos. Todos os pedidos foram cobertos.</p>
+      </section>
+      <figcaption>
+        <span class="dica-mapa">Escolha uma etapa ou siga na ordem.</span>
+        <div class="modos interativo" role="group" aria-label="Visualização do percurso">
+          <button type="button" aria-pressed="true" aria-controls="municipio mapa"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m2 5 5-3 6 3 5-3v13l-5 3-6-3-5 3ZM7 2v13m6 3V5"/></svg>Mapa</button>
+          <button type="button" aria-pressed="false" aria-controls="memoria"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="1.5" width="14" height="17" rx="1.5"/><path d="M6 5h8M6 9h1m3 0h0m3 0h1M6 12h1m3 0h0m3 0h1M6 15h1m3 0h0m3 0h1"/></svg>Conta</button>
+          <button type="button" aria-pressed="false" aria-controls="lista"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h1m4 0h9M3 10h1m4 0h9M3 15h1m4 0h9"/></svg>Lista</button>
+        </div>
+      </figcaption>
+    </figure>
+    <div class="leitor">
+      <noscript><p>As 14 etapas abaixo mostram um ciclo de exemplo. Com JavaScript, você pode alterar as quantidades e as decisões.</p></noscript>
+      <div class="etapas">
+        <section class="etapa" id="diretrizes" data-segue="Ouvir os bairros">
+          <p class="posicao"><span>01 / 14</span> Diretrizes · Prazos do plano</p>
+          <h2 tabindex="-1">O que vem antes da meta?</h2>
+          <p>Nos ciclos anteriores, os conselhos técnicos apresentaram alternativas e a população votou os limites e as obras. Mude essas escolhas para ver o que cabe no plano anual de hoje.</p>
+          <fieldset>
+            <legend>5 a 10 anos · Limite diário de energia para pão</legend>
+            <div class="escolhas interativo" data-campo="teto">
+              <button type="button" data-valor="64">64 kWh</button>
+              <button type="button" data-valor="72">72 kWh</button>
+            </div>
+            <p data-dado="energiaComum">Dos 80 kWh compartilhados, pelo menos 8 kWh ficam para a lavanderia.</p>
+          </fieldset>
+          <fieldset>
+            <legend>2 a 3 anos · Investimento no moinho</legend>
+            <div class="escolhas interativo" data-campo="moinho">
+              <button type="button" data-valor="96">Manter · 96 kg</button>
+              <button type="button" data-valor="108">Ampliar · 108 kg</button>
+            </div>
+          </fieldset>
+          <p class="resposta" data-dado="capacidade">Hoje a farinha rende 1.600 pães e a energia permite 1.800. O moinho limita a produção.</p>
+          <details class="saber"><summary>Quem preparou as opções?</summary>
+            <p>A população define os compromissos gerais, como garantir a alimentação e respeitar os limites ambientais. Os conselhos técnicos de cada setor são sorteados entre pessoas habilitadas em prova de aptidão. Seus mandatos são revogáveis.</p>
+            <p>Reunidos no Corpo Deliberativo Técnico (CDT), eles combinam as propostas de todos os setores. Uma obra aprovada a médio prazo só amplia a oferta quando fica pronta. Aqui comparamos dois passados possíveis, ambos com a obra escolhida já concluída.</p>
+          </details>
+          <a class="aprofundar" href="planejamento.html#decisoes-em-diferentes-prazos">Quais são os prazos do plano? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="cestas" data-segue="Somar os avulsos">
+          <p class="posicao"><span>02 / 14</span> Cestas · Piso garantido</p>
+          <h2 tabindex="-1">De onde vêm os 800 pães?</h2>
+          <p>A população aprovou uma cesta para todos. Nesta consulta, cada morador escolhe uma das duas composições. Uma inclui <strong>dois pães por dia</strong>. A outra inclui milho no lugar do pão.</p>
+          <div class="ajuste interativo">
+            <label for="norte">Com pão · Vila Norte</label>
+            <output for="norte" data-dado="moradoresNorte">400 de 500</output>
+            <input type="range" id="norte" min="350" max="450" step="50" value="400">
+          </div>
+          <div class="ajuste interativo">
+            <label for="sul">Com pão · Vila Sul</label>
+            <output for="sul" data-dado="moradoresSul">250 de 300</output>
+            <input type="range" id="sul" min="200" max="300" step="50" value="250">
+          </div>
+          <div class="leitura resposta">
+            <p class="conta" data-dado="contaPiso">Norte · 400 × 2 = 800 pães</p>
+            <p data-dado="contaSul">No Sul, 250 × 2 = 500. São 1.300 pães garantidos e 150 cestas com milho.</p>
+          </div>
+          <a class="aprofundar" href="distribuicao.html#um-piso-material-para-todos">O que o piso garante? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="procura" data-segue="Calcular a minuta">
+          <p class="posicao"><span>03 / 14</span> Procura · Pedidos avulsos</p>
+          <h2 tabindex="-1">E quem quer levar mais?</h2>
+          <p>As células de bairro informam também a procura por pães avulsos, retirados com vales. A Vila Sul registrou 200 pedidos. <span data-dado="observacao">Na Norte, saíram 100 pães avulsos na metade do expediente.</span></p>
+          <fieldset class="interativo">
+            <legend>Quanto tempo havia pão avulso na Vila Norte?</legend>
+            <div class="escolhas" data-campo="periodo">
+              <button type="button" data-valor="0.5">Metade do dia</button>
+              <button type="button" data-valor="1">Dia inteiro</button>
+              <button type="button" data-valor="0">Sem estoque</button>
+            </div>
+          </fieldset>
+          <div class="leitura resposta">
+            <div class="turno" aria-hidden="true"><i></i></div>
+            <p data-dado="previsao">Se o ritmo se mantiver, 100 retiradas em meio dia indicam 200 avulsos no dia inteiro.</p>
+            <p class="conta" data-dado="demanda">800 + 200 = 1.000 pães</p>
+          </div>
+          <p class="anterior-ciclo" data-dado="anterior" hidden></p>
+          <a class="aprofundar" href="sacci.html#uma-falta-que-o-total-esconde">Como estimar a procura? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="minuta" data-segue="Propor uma emenda">
+          <p class="posicao"><span>04 / 14</span> Minuta · Balanço material</p>
+          <h2 tabindex="-1">Os dois pedidos cabem?</h2>
+          <p>Os conselhos técnicos de setor formam o <strong>Corpo Deliberativo Técnico (CDT)</strong>. O CDT elabora o plano anual. O SACCI calcula os recursos necessários para os dois bairros.</p>
+          <fieldset class="interativo">
+            <legend>Qual opção do CDT examinar?</legend>
+            <div class="escolhas" data-campo="minuta">
+              <button type="button" data-valor="A">A · Lavanderia</button>
+              <button type="button" data-valor="B">B · Panificação</button>
+            </div>
+          </fieldset>
+          <div class="tabela-material">
+            <table>
+              <caption data-dado="tituloMinuta">Um dia do plano anual · B</caption>
+              <thead><tr><th scope="col">Recurso</th><th scope="col">Pedido</th><th scope="col">Limite</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Farinha</th><td data-dado="farinhaPedida">102 kg</td><td data-dado="farinhaLimite">96 kg</td></tr>
+                <tr><th scope="row">Energia</th><td data-dado="energiaPedida">68 kWh</td><td data-dado="energiaLimite">72 kWh</td></tr>
+                <tr><th scope="row">Pães</th><td data-dado="pedidoTotal">1.700</td><td data-dado="limiteReal">1.600</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="resposta" data-dado="minuta">Faltam 100 pães. O CDT protege os dois pisos e atende primeiro a fila de avulsos do Sul. B pode usar até 72 kWh para pão.</p>
+          <details class="saber">
+            <summary>Conferir a conta e ajustar recursos</summary>
+            <p>Mil pães usam 60 kg de farinha e 40 kWh. A padaria do Norte comporta 1.000 pães e a do Sul, 900. A cota de energia vale para as duas juntas. A reserva pelo menos 16 kWh à lavanderia e abre o ponto do Norte às 10h. B pode usar até o teto de energia para pão e abre o ponto às 8h.</p>
+            <p><a href="#diretrizes">Mudar os limites</a> ou <a href="#cestas">rever as cestas</a>.</p>
+          </details>
+          <a class="aprofundar" href="planejamento.html#da-quantidade-final-aos-insumos">Como se calculam os insumos? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="emenda" data-segue="Comparar e votar">
+          <p class="posicao"><span>05 / 14</span> Emenda · Revisão pública</p>
+          <h2 tabindex="-1">Como se altera a minuta?</h2>
+          <p>Em assembleia, a Vila Norte pode pedir ao CDT uma mudança na opção B. Experimente transferir parte dos avulsos do Sul para o Norte. O SACCI calcula se a proposta cabe.</p>
+          <fieldset class="interativo">
+            <legend>Quantos pães a assembleia do Norte solicita?</legend>
+            <div class="escolhas" data-campo="emenda">
+              <button type="button" data-valor="0">Sem emenda</button>
+              <button type="button" data-valor="50">50</button>
+              <button type="button" data-valor="100">100</button>
+              <button type="button" data-valor="200">200</button>
+            </div>
+          </fieldset>
+          <table class="versoes">
+            <thead><tr><th scope="col">Plano B</th><th scope="col">Norte</th><th scope="col">Sul</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Minuta</th><td data-dado="antesNorte">900</td><td data-dado="antesSul">700</td></tr>
+              <tr><th scope="row">Após revisão</th><td data-dado="depoisNorte">1.000</td><td data-dado="depoisSul">600</td></tr>
+            </tbody>
+          </table>
+          <p class="resposta" data-dado="parecer">O CDT acolhe os 100 pães. O Sul mantém 500 garantidos e 100 avulsos. A decisão cabe ao município.</p>
+          <details class="saber"><summary>Quem pode contestar?</summary>
+            <p>A assembleia registra a emenda. O SACCI refaz a conta e o CDT publica sua resposta. Um painel de cidadãos sorteados pode exigir o registro de uma omissão ou o recálculo de um erro. Uma opção com as assinaturas exigidas também pode ir à cédula por iniciativa popular.</p>
+          </details>
+          <a class="aprofundar" href="assembleia.html#organogramas">Quem elabora e fiscaliza? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="votacao" data-segue="Seguir a ordem">
+          <p class="posicao"><span>06 / 14</span> Voto · Plano municipal</p>
+          <h2 tabindex="-1">Qual plano o município escolhe?</h2>
+          <p>Os moradores votam o plano e suas regras em conjunto. Para abrir às 8h no Norte, a padaria poupa 3 h de trabalho e o frete leva 1 h a mais. As duas equipes deram seu acordo.</p>
+          <table class="eleicao">
+            <thead><tr><th scope="col">Por dia</th><th scope="col">A · 10h</th><th scope="col">B · 8h</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Pães no Norte</th><td data-dado="an">900</td><td data-dado="depoisNorte">1.000</td></tr>
+              <tr><th scope="row">Pães no Sul</th><td data-dado="as">700</td><td data-dado="depoisSul">600</td></tr>
+              <tr><th scope="row">Lavanderia</th><td data-dado="la">16 kWh</td><td data-dado="lb">16 kWh</td></tr>
+              <tr><th scope="row">Horas do pão</th><td data-dado="ha">64 h</td><td data-dado="hb">62 h</td></tr>
+            </tbody>
+          </table>
+          <fieldset class="interativo">
+            <legend>Ordene as duas opções na última cédula</legend>
+            <div class="escolhas" data-campo="voto">
+              <button type="button" data-valor="AB">A antes de B</button>
+              <button type="button" data-valor="BA">B antes de A</button>
+            </div>
+            <label class="checkbox"><input type="checkbox" id="baixa">Simular participação abaixo do quórum</label>
+          </fieldset>
+          <p class="resposta" data-dado="apuracao">Com 500 participantes entre 600 eleitores, B vence por 250 a 249. Uma pessoa registrou abstenção.</p>
+          <details class="saber"><summary>Como os outros votos mudam o resultado?</summary>
+            <fieldset class="interativo">
+              <legend>Preferência entre as demais cédulas</legend>
+              <div class="escolhas" data-campo="maioria">
+                <button type="button" data-valor="A">Mais A</button>
+                <button type="button" data-valor="igual">Empate</button>
+                <button type="button" data-valor="B">Mais B</button>
+              </div>
+            </fieldset>
+            <p data-dado="cedulas">Há 249 votos para cada opção antes da sua cédula e uma abstenção registrada. O quórum é de 300 pessoas.</p>
+            <p>O plano vencedor também supera a opção de rejeitar ambos e tem ao menos 30% das primeiras preferências. Na simulação, o quórum pode faltar na primeira rodada. A segunda ilustra uma retomada com mais participação.</p>
+          </details>
+          <a class="aprofundar" href="assembleia.html#votar">Experimentar a cédula completa <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="bairro" data-segue="Organizar a equipe">
+          <p class="posicao"><span>07 / 14</span> Bairro · Ordens do plano</p>
+          <h2 tabindex="-1">Como a meta chega à padaria?</h2>
+          <p>O corpo executivo cumpre o plano <strong data-dado="plano">B</strong>. O SACCI desdobra a decisão em ordens de produção e de suprimento. Examine a parte da Vila Norte.</p>
+          <div class="numeros">
+            <div><small>Garantidos</small><b data-dado="piso">800</b></div>
+            <div><small>Avulsos</small><b data-dado="oferta">200</b></div>
+            <div><small>Meta diária</small><b data-dado="lote">1.000 pães</b></div>
+          </div>
+          <fieldset class="interativo">
+            <legend>Qual unidade recebeu a ordem?</legend>
+            <div class="escolhas" data-campo="ordem">
+              <button type="button" data-valor="padaria">Padaria</button>
+              <button type="button" data-valor="moinho">Moinho</button>
+              <button type="button" data-valor="energia">Rede elétrica</button>
+            </div>
+          </fieldset>
+          <p class="resposta" data-dado="instrucao">A Padaria Norte deve entregar 1.000 pães por dia, com retirada a partir das 8h. A cesta garantida tem prioridade.</p>
+          <p class="pendencia" data-dado="naoAtendidos">No município, 100 pedidos avulsos do Sul ficaram sem cobertura.</p>
+          <a class="aprofundar" href="planejamento.html#limites-que-a-conta-precisa-respeitar">O que o plano deve respeitar? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="conselhos" data-segue="Conferir a rota">
+          <p class="posicao"><span>08 / 14</span> Conselhos · Escala local</p>
+          <h2 tabindex="-1">Quem organiza a escala?</h2>
+          <p>O conselho de trabalhadores da padaria escolhe a sequência das fornadas. O conselho do transporte organiza as rotas para que os ingredientes cheguem a tempo.</p>
+          <div class="numeros">
+            <div><small>Atendimento</small><b data-dado="horario">8h</b></div>
+            <div><small>Frete previsto</small><b data-dado="freteBase">5 h</b></div>
+            <div><small>Equipe local</small><b data-dado="localBase">11 h</b></div>
+          </div>
+          <fieldset class="interativo">
+            <legend>Quantas horas da equipe de transporte estão livres dentro da escala aprovada?</legend>
+            <div class="escolhas" data-campo="folga">
+              <button type="button" data-valor="0">Nenhuma</button>
+              <button type="button" data-valor="1">1 h</button>
+              <button type="button" data-valor="2">2 h</button>
+            </div>
+          </fieldset>
+          <p class="resposta" data-dado="escala">A equipe pode absorver 1 h de trabalho sem mudar a jornada. O atendimento das outras unidades fica preservado.</p>
+          <a class="aprofundar" href="trabalho.html#uma-padaria-recebe-uma-encomenda">Quem organiza a unidade? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="transporte" data-segue="Ver a decisão local">
+          <p class="posicao"><span>09 / 14</span> Transporte · Mudança de rota</p>
+          <h2 tabindex="-1">E se a estrada fechar?</h2>
+          <p>O caminhão teria de tomar outra rota. O SACCI consulta as equipes disponíveis e recalcula o frete. Neste exemplo há como sair mais cedo e manter o horário de entrega.</p>
+          <fieldset class="interativo">
+            <legend>Trabalho adicional causado pelo desvio</legend>
+            <div class="escolhas" data-campo="desvio">
+              <button type="button" data-valor="0">Sem desvio</button>
+              <button type="button" data-valor="1">1 h</button>
+              <button type="button" data-valor="2">2 h</button>
+              <button type="button" data-valor="3">3 h</button>
+            </div>
+          </fieldset>
+          <div class="numeros">
+            <div><small>Rota original</small><b data-dado="freteBase">5 h</b></div>
+            <div><small>Com desvio</small><b data-dado="freteNovo">5 h</b></div>
+            <div><small>Fora da escala</small><b data-dado="extra">0 h</b></div>
+          </div>
+          <p class="resposta" data-dado="rota">A rota está livre. Segue a ordem original.</p>
+          <a class="aprofundar" href="sacci.html#o-que-muda-na-padaria-e-no-moinho">Quais mudanças o SACCI pode fazer? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="assembleia" data-segue="Conferir a entrega">
+          <p class="posicao"><span>10 / 14</span> Assembleia · Jornada da equipe</p>
+          <h2 tabindex="-1">É preciso votar outra vez?</h2>
+          <p>O município já decidiu as metas. Se a nova rota exigir mais tempo ou intensidade de trabalho, cabe ao conselho da equipe afetada aceitar ou recusar a mudança.</p>
+          <p class="instrucao-local" data-dado="solicitacao">A rota cabe na escala aprovada. A equipe pode executá-la dentro do mandato.</p>
+          <button type="button" class="abrir-pedido interativo" data-pedido>Testar um desvio de 3 h</button>
+          <fieldset class="interativo" id="aceite" hidden>
+            <legend>Decisão do conselho de transporte</legend>
+            <div class="escolhas" data-campo="aceite">
+              <button type="button" data-valor="sim">Aceitar o pedido</button>
+              <button type="button" data-valor="nao">Recusar</button>
+            </div>
+          </fieldset>
+          <p class="resposta" data-dado="acordo">O frete continua em 5 h. A meta e o horário aprovados ficam mantidos.</p>
+          <a class="aprofundar" href="trabalho.html#quem-pode-mudar-a-jornada">Quem pode mudar a jornada? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="moinho" data-segue="Iniciar a fornada">
+          <p class="posicao"><span>11 / 14</span> Moinho · Conferir a entrega</p>
+          <h2 tabindex="-1">A farinha chegou?</h2>
+          <p>O moinho registra a saída. A padaria pesa a carga e registra a entrada por conta própria.</p>
+          <div class="remessa">
+            <div><small>O moinho enviou</small><b data-dado="farinha">60 kg</b></div>
+            <svg viewBox="0 0 96 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M2 32h92M84 27l10 5-10 5M16 27V5h34v22H16Zm34-17h13l10 11v6H50Zm6 0v10h15M7 15h5m-9 6h9"/>
+              <g fill="var(--papel)"><circle cx="26" cy="28" r="4"/><circle cx="37" cy="28" r="4"/><circle cx="62" cy="28" r="4"/></g>
+            </svg>
+            <div><small>A padaria recebeu</small><b data-dado="recebido">60 kg</b></div>
+          </div>
+          <fieldset class="interativo">
+            <legend>Primeira pesagem na padaria</legend>
+            <div class="escolhas" data-campo="recebimento">
+              <button type="button" data-valor="confere">Peso correto</button>
+              <button type="button" data-valor="pendente">2 kg a menos</button>
+            </div>
+          </fieldset>
+          <p class="resposta" data-dado="carga">Os dois registros conferem. A equipe pode iniciar a fornada.</p>
+          <a class="aprofundar" href="verificacao.html#o-moinho-e-a-padaria-contam-a-mesma-historia">Quem verifica os registros? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="padaria" data-segue="Distribuir os pães">
+          <p class="posicao"><span>12 / 14</span> Padaria · Apurar as horas</p>
+          <h2 tabindex="-1">Quanto trabalho entrou no pão?</h2>
+          <p>O conselho organiza as fornadas. Na Contabilidade Social Geral, a equipe soma a parte do forno usada no lote, os insumos e o trabalho direto. O frete já entra nos insumos.</p>
+          <div class="numeros parcelas">
+            <div><small>Desgaste</small><b>2 h</b></div>
+            <div><small>Insumos</small><b data-dado="insumos">20 h</b></div>
+            <div><small>Trabalho direto</small><b data-dado="direto">11 h</b></div>
+          </div>
+          <div class="ajuste interativo">
+            <label for="jornada">Variação das horas da padaria dentro da escala</label>
+            <output for="jornada" data-dado="jornada">0 h</output>
+            <input id="jornada" type="range" min="-2" max="2" step="1" value="0">
+          </div>
+          <div class="resposta">
+            <p class="soma" data-dado="formula">(2 + 20) + 11 = 33 h</p>
+            <p data-dado="realizado">A equipe apurou 33 h para o lote, como previsto no plano B.</p>
+          </div>
+          <a class="aprofundar" href="trabalho.html#contabilidade-social-geral">Ver a conta das três padarias <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="retirada" data-segue="Rever a procura">
+          <p class="posicao"><span>13 / 14</span> Retirada · Distribuir o lote</p>
+          <h2 tabindex="-1">Quem retira os pães?</h2>
+          <p>As famílias recebem os <strong><span data-dado="piso">800</span> pães do piso</strong> sem gastar vales. Cada pão avulso custa 0,04 vale-trabalho (VT) neste exemplo. Os vales usados são cancelados na retirada.</p>
+          <div class="ajuste interativo">
+            <label for="extras">Pães avulsos retirados</label>
+            <output for="extras" data-dado="extras">200 de 200</output>
+            <input id="extras" type="range" min="0" max="200" step="10" value="200">
+          </div>
+          <div class="partilha" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="legenda-partilha"><span>Piso</span><span>Avulsos</span><span>Sobra</span></div>
+          <p class="resposta" data-dado="distribuicao">Saíram 1.000 pães e foram cancelados 8 VT. O estoque acabou.</p>
+          <a class="aprofundar" href="distribuicao.html#como-funcionam-os-vales-trabalho">Como funcionam os vales? <span aria-hidden="true">↗</span></a>
+        </section>
+        <section class="etapa" id="revisao" data-segue="Nova minuta anual">
+          <p class="posicao"><span>14 / 14</span> SACCI · Revisão do plano</p>
+          <h2 tabindex="-1">O que volta ao plano?</h2>
+          <p>O ponto de retirada envia ao SACCI apenas totais e horários. Um dia de falta pede investigação. A revisão da cesta considera um período maior.</p>
+          <fieldset class="interativo" id="estoque-final">
+            <legend>Quando acabou o pão avulso?</legend>
+            <div class="escolhas" data-campo="fim">
+              <button type="button" data-valor="0.5">No meio do dia</button>
+              <button type="button" data-valor="1">Ao fechar</button>
+            </div>
+          </fieldset>
+          <fieldset class="interativo">
+            <legend>O que o bairro conseguiu confirmar?</legend>
+            <div class="escolhas" data-campo="janela">
+              <button type="button" data-valor="1">Só este dia</button>
+              <button type="button" data-valor="90">90 dias e consulta</button>
+            </div>
+          </fieldset>
+          <p class="resposta" data-dado="balanco">A loja registrou 200 avulsos. Um dia isolado não muda o pedido anual de 1.000 pães por dia.</p>
+          <details class="balanco">
+            <summary>Conferir o balanço do ciclo</summary>
+            <dl>
+              <div><dt><a href="#procura">Pedido do Norte</a></dt><dd data-dado="pedidoNorte">1.000 pães</dd></div>
+              <div><dt><a href="#emenda">Emenda em B</a></dt><dd data-dado="troca">100 pães</dd></div>
+              <div><dt><a href="#votacao">Plano eleito</a></dt><dd data-dado="decisao">B · 8h</dd></div>
+              <div><dt><a href="#bairro">Lote do Norte</a></dt><dd data-dado="lote">1.000 pães</dd></div>
+              <div><dt><a href="#bairro">Lote do Sul</a></dt><dd data-dado="eleitoSul">600 pães</dd></div>
+              <div><dt><a href="#moinho">Farinha recebida</a></dt><dd data-dado="peso">60 kg</dd></div>
+              <div><dt><a href="#padaria">Trabalho previsto</a></dt><dd data-dado="previsto">33 h</dd></div>
+              <div><dt><a href="#padaria">Trabalho realizado</a></dt><dd data-dado="total">33 h</dd></div>
+              <div><dt><a href="#retirada">Piso e avulsos</a></dt><dd data-dado="retirados">800 + 200 pães</dd></div>
+              <div><dt><a href="#retirada">Sobra para a cozinha</a></dt><dd data-dado="sobra">0 pães</dd></div>
+              <div><dt><a href="#retirada">Vales cancelados</a></dt><dd data-dado="vales">8 VT</dd></div>
+              <div><dt><a href="#procura">Pedido para a nova minuta</a></dt><dd data-dado="revisao">1.000 pães</dd></div>
+            </dl>
+            <p data-dado="naoAtendidos">No município, 100 pedidos avulsos do Sul ficaram sem cobertura.</p>
+          </details>
+          <a class="aprofundar" href="sacci.html#o-que-muda-na-padaria-e-no-moinho">Como o SACCI revê o plano? <span aria-hidden="true">↗</span></a>
+        </section>
+      </div>
+      <div class="passagem interativo">
+        <a class="anterior" rel="prev" href="#diretrizes">← Voltar</a>
+        <a class="seguinte" rel="next" href="#cestas">Ouvir os bairros →</a>
+        <button type="button" class="seguinte" data-acao hidden>Conferir a carga</button>
+      </div>
+      <div role="status" aria-atomic="true" class="somente" id="anuncio"></div>
+    </div>
+  </div>
+  <aside class="notas" aria-label="Hipóteses e limites do exemplo">
+    <p>Dados fictícios. As decisões ficam nesta página.</p>
+    <details>
+      <summary>O que o exemplo calcula e o que fica de fora?</summary>
+      <div>
+        <h2>Um recorte do plano central</h2>
+        <p>Acompanhamos o abastecimento de duas vilas em um dia representativo. As escolhas de longo e médio prazo simulam decisões de ciclos anteriores. Ampliar um moinho leva anos. A farinha indicada já desconta as reservas e os demais usos. Os 80 kWh correspondem à parcela da energia que os dois serviços partilham.</p>
+        <p>Os demais setores, o abastecimento de milho, as condições ambientais, as horas disponíveis e as regras de distribuição são dados como viáveis e iguais nas duas opções. O exercício não resolve a matriz de toda a economia nem testa o equilíbrio entre vales e bens. A cesta com dois pães é uma convenção do exemplo.</p>
+        <h2>Da consulta à votação</h2>
+        <p>As unidades informam técnicas, estoques e horas. Os conselhos técnicos de setor são sorteados entre os habilitados em prova de aptidão e têm mandatos revogáveis. Juntos, elaboram a minuta. O Sistema Automatizado de Coleta e Computação de Informação (SACCI) calcula as consequências das propostas.</p>
+        <p>As assembleias podem emendar o plano. O CDT responde antes do voto. No exemplo, as duas versões iniciais atendem primeiro a fila de avulsos do Sul. A preserva ao menos 16 kWh para a lavanderia. B permite empregar todo o teto de energia aprovado para pão e garante retirada mais cedo no Norte. A emenda altera B. A <a href="democracia.html#como-se-vota">votação ordenada</a> abrange o plano e a lei de parâmetros.</p>
+        <p>Na <a href="assembleia.html">Assembleia do pão</a>, outro exemplo permite testar assinaturas, impasses e uma cédula com três opções. Nos <a href="assembleia.html#organogramas">organogramas</a>, consulte quem prepara e fiscaliza as decisões.</p>
+        <h2>Contar uma hora uma vez</h2>
+        <p>Na <a href="trabalho.html#contabilidade-social-geral">conta da Padaria Norte</a>, o total <strong>T = (F + C) + L</strong> soma desgaste (F), insumos e serviços (C) e trabalho direto (L). Para mil pães, farinha, energia e demais ingredientes incorporam 12 h, 2 h e 1 h. Essas parcelas variam com a quantidade. O desgaste vale 2 h por lote em cada padaria.</p>
+        <p>Na rota usual, são 4 h de frete e 14 h de trabalho na padaria por lote. Para oferecer pão às 8h no Norte, as equipes concordaram antes do voto com 5 h de frete e 11 h na padaria. O Sul mantém a rota usual. As horas das opções cobrem o pão dos dois bairros. A conferência posterior acompanha apenas a Padaria Norte.</p>
+        <p>O desvio testa uma mudança posterior. Uma equipe de apoio tem folga e parte de uma garagem mais distante. As horas de trabalho contam o esforço das equipes, mesmo quando trabalham em paralelo. O ajuste na padaria usa a capacidade já aprovada. A taxa de 0,04 VT por pão avulso ilustra o cancelamento dos vales. A cozinha comunitária recebe as sobras.</p>
+        <h2>Revisar uma previsão</h2>
+        <p>A estimativa por horário supõe chegadas a ritmo constante. A loja acompanha a disponibilidade diariamente. A proposta de referência admite revisar a cesta a cada 180 dias com uma janela de 90 dias. O <a href="experimentos.html#estabilidade">experimento de ajuste</a> examina o cálculo conjunto de vários bens.</p>
+        <p>Aqui, uma consulta à comunidade pode confirmar a estimativa observada ao longo da janela. Esse pedido segue para outra minuta anual e passa de novo pelas restrições e pelo voto. A simulação conserva as escolhas estruturais e as preferências de cesta. Emenda, cédula e execução voltam a ser ilustrativas.</p>
+      </div>
+    </details>
+  </aside>
+</article>
+  </main>
+  <footer class="rodape largura">
+    <a class="marca" href="index.html">Cibcom</a>
+    <a href="https://github.com/aurora-humanista/cibcom">Repositório no GitHub <span aria-hidden="true">↗</span></a>
+    <a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+  </footer>
+
+</body>
+</html>

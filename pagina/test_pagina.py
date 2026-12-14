@@ -11,6 +11,7 @@ from urllib.parse import unquote
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
+import contabilidade
 import gerar
 import guia
 
@@ -301,8 +302,8 @@ class Achados(unittest.TestCase):
                    if nome.endswith(".html") and "/" not in nome}
         self.assertEqual(set(paginas), {
             "index.html", "como-funciona.html", "democracia.html", "planejamento.html",
-            "trabalho.html", "distribuicao.html", "sacci.html", "investimentos.html",
-            "verificacao.html", "glossario.html", "experimentos.html", "comparacao.html",
+            "trabalho.html", "distribuicao.html", "sacci.html", "investimentos.html", "assembleia.html",
+            "passo-a-passo.html", "verificacao.html", "glossario.html", "experimentos.html", "comparacao.html",
         })
         for nome, conteudo in paginas.items():
             self.assertIn('<nav aria-label="Navegação principal">', conteudo, nome)
@@ -380,6 +381,103 @@ class Achados(unittest.TestCase):
                     self.assertEqual(valor, row["Valor " + letra])
         for k in ("linha", "gpu", "previsoes"):
             self.assertEqual(pauta[k], self.data[k])
+
+    def test_contabilidade_das_padarias(self):
+        planilha = self.site["dados-contabilidade.csv"].decode("utf-8-sig")
+        linhas = list(csv.DictReader(io.StringIO(planilha), delimiter=";"))
+        self.assertEqual(len(linhas), 13)
+        plano, norte, centro, sul, conjunto, minuta, *rotas = linhas
+        self.assertEqual([r["Total (h)"] for r in (plano, norte, minuta)], ["32", "35", "35"])
+        self.assertEqual([r["Período"] for r in (plano, norte, minuta)], ["Encerrado", "Encerrado", "Próximo"])
+        for linha in linhas:
+            total = sum(int(linha[k]) for k in ("F (h)", "C com transporte (h)", "L (h)"))
+            self.assertEqual(total, int(linha["Total (h)"]))
+            minutos = 60 * total / int(linha["Pães"])
+            self.assertEqual(linha["Minutos por pão"], f"{minutos:.2f}".replace(".", ","))
+        for campo in ("Pães", "F (h)", "C com transporte (h)", "L (h)", "Total (h)"):
+            self.assertEqual(int(conjunto[campo]), sum(int(c[campo]) for c in (norte, centro, sul)))
+        self.assertEqual((conjunto["Pães"], conjunto["Total (h)"], conjunto["Minutos por pão"]),
+                         ("3000", "90", "1,80"))
+
+        html = self.site["trabalho.html"].decode()
+        self.assertIn("dados-contabilidade.csv", Leitura(html).links)
+        self.assertIn("assets/contabilidade.js", Leitura(html).links)
+        self.assertIn('<td data-conta="total">33 h</td>', html)
+        self.assertIn("<td>3.000</td><td>90 h</td><td>1,80</td>", html)
+        opcoes = re.findall(r'<input type="radio" name="frete" [^>]+>', html)
+        self.assertEqual(len(opcoes), 7)
+        for extra, (linha, opcao) in enumerate(zip(rotas, opcoes, strict=True)):
+            self.assertEqual(linha["Transporte adicional (h)"], str(extra))
+            self.assertEqual(linha["L (h)"], "11")
+            self.assertEqual(linha["Total (h)"], str(32 + extra))
+            self.assertEqual(linha["Horas poupadas ante a minuta"], str(3 - extra))
+            self.assertIn(f'value="{extra}"', opcao)
+            self.assertIn(f'data-insumos="{19 + extra}"', opcao)
+            self.assertIn(f'data-total="{32 + extra}"', opcao)
+            self.assertEqual(" checked" in opcao, extra == 1)
+
+    def test_perda_sem_saida_aceita(self):
+        perda = contabilidade.Conta(0, 1, 2, 3)
+        self.assertIsNone(perda.minutos)
+        self.assertEqual(contabilidade.minutos(perda), "")
+        total = contabilidade.consolidar(iter([perda, contabilidade.NORTE]))
+        self.assertEqual((total.paes, total.total, contabilidade.minutos(total)), (1000, 41, "2,46"))
+        with self.assertRaises(ValueError):
+            contabilidade.Conta(1000, 1, -1, 1)
+
+    def test_passo_a_passo(self):
+        pagina = self.site["passo-a-passo.html"].decode()
+        leitura = Leitura(pagina)
+        for nome in ("votacao.js", "percurso.js", "vila.js", "percurso.css"):
+            self.assertIn("assets/" + nome, leitura.links)
+            self.assertIn("assets/" + nome, gerar.RECURSOS)
+        self.assertIn('href="passo-a-passo.html" aria-current="page"', pagina)
+        self.assertIn('class="conhecer" href="passo-a-passo.html"', self.home)
+        for nome, html in self.site.items():
+            if nome.endswith(".html") and "/" not in nome:
+                self.assertIn("passo-a-passo.html", Leitura(html.decode()).links, nome)
+        self.assertEqual(pagina.count('<section class="etapa"'), 14)
+        passos = ("diretrizes", "cestas", "procura", "minuta", "emenda", "votacao",
+                  "bairro", "conselhos", "transporte", "assembleia", "moinho", "padaria", "retirada", "revisao")
+        self.assertEqual(tuple(re.findall(r'<section class="etapa" id="([^"]+)"', pagina)), passos)
+        for id_ in passos:
+            self.assertIn(f'<section class="etapa" id="{id_}"', pagina)
+            self.assertIn("#" + id_, leitura.links)
+        self.assertIn('aria-labelledby="municipio-title municipio-desc"', pagina)
+        self.assertIn('aria-labelledby="rede-title rede-desc"', pagina)
+        for trecho in ("400 × 2 = 800 pães", "800 + 200 = 1.000 pães", "102 kg", "1.600 pães",
+                       "B vence por 250 a 249", "(2 + 20) + 11 = 33 h", "8 VT"):
+            self.assertIn(trecho, pagina)
+
+    def test_assembleia_e_organogramas(self):
+        pagina = self.site["assembleia.html"].decode()
+        leitura = Leitura(pagina)
+        for nome in ("votacao.js", "assembleia.js", "assembleia.css"):
+            self.assertIn("assets/" + nome, leitura.links)
+            self.assertIn("assets/" + nome, gerar.RECURSOS)
+        self.assertIn('href="assembleia.html" aria-current="page"', pagina)
+        self.assertIn("assembleia.html", Leitura(self.home).links)
+        self.assertIn("assembleia.html#organogramas", Leitura(self.home).links)
+        democracia = self.site["democracia.html"].decode()
+        for alvo in ("votar", "apuracao", "mapa-selecao", "organogramas"):
+            self.assertIn("assembleia.html#" + alvo, Leitura(democracia).links)
+        self.assertEqual(democracia.count('name="alcance"'), 3)
+        self.assertEqual(len(re.findall(r'id="escala-(?:unidade|bairro|municipio)"', democracia)), 3)
+        self.assertEqual(len([i for i in leitura.ids if i.startswith("papel-")]), 16)
+        for cargo in ("eleitores", "cdt", "iniciativa", "sacci", "executivo", "recurso", "painel", "sorteio"):
+            self.assertIn("#papel-" + cargo, leitura.links)
+        self.assertEqual(pagina.count('class="organograma"'), 2)
+        self.assertEqual(pagina.count('class="linha-nos"'), 8)
+        self.assertIn("58 a 42", pagina)
+        self.assertIn("77 a 23", pagina)
+        desenho = re.search(r"<svg .*?</svg>", guia.ler("moinho.html.in"), re.S)[0]
+        moinho = ElementTree.fromstring(desenho)
+        self.assertEqual(moinho.get("role"), "img")
+        self.assertEqual([moinho.find("title").get("id"), moinho.find("desc").get("id")],
+                         moinho.get("aria-labelledby").split())
+        for nome, html in self.site.items():
+            if nome.endswith(".html") and "/" not in nome:
+                self.assertIn("assembleia.html", Leitura(html.decode()).links, nome)
 
     def test_marcacao_limitada(self):
         self.assertEqual(guia.linha("<img>"), "&lt;img&gt;")

@@ -1,0 +1,67 @@
+<div class="assembleia largura">
+  <header class="edicao">
+    <div>
+      <h1>Assembleia do pão</h1>
+      <p>Da proposta à entrega, simule uma votação do plano de abastecimento.</p>
+    </div>
+    <div class="atalhos">
+      <a href="#organogramas">Quem faz o quê?</a>
+      <button type="button" data-acao="reiniciar" hidden>Recomeçar</button>
+    </div>
+  </header>
+  <section class="sessao" id="sessao" aria-label="Simulação de uma decisão" tabindex="-1">
+    <nav class="trilha" aria-label="Etapas da votação" hidden>
+      <ol>
+        <li><button data-ir="0">Proposta</button></li>
+        <li><button data-ir="1">Emenda</button></li>
+        <li><button data-ir="2">Opções</button></li>
+        <li id="votar"><button data-ir="3">Seu voto</button></li>
+        <li id="apuracao"><button data-ir="4">Apuração</button></li>
+        <li><button data-ir="5">Resultado</button></li>
+      </ol>
+    </nav>
+    <p class="serie" hidden></p>
+    <div id="cena">
+      <div class="dupla partida">
+        <div class="fala">
+          <h2 tabindex="-1">Como dividir a farinha?</h2>
+          <p>O moinho tem <strong>100 kg</strong>. A padaria do Norte pediu 70 kg e a do Sul, 50 kg. Faltam 20 kg. Quem vai receber menos?</p>
+          <p>O plano garante pelo menos 50 kg ao Norte e 40 kg ao Sul. Os conselhos técnicos preparam duas opções dentro desses limites.</p>
+          <p>Como a escolha afeta os dois bairros, votam os <strong>120 eleitores do município</strong>. Você ocupa um desses lugares.</p>
+          <div class="acoes" hidden>
+            <button class="principal" data-ir="1">Examinar a minuta</button>
+            <button class="texto" data-acao="atalho">Ir direto ao voto</button>
+          </div>
+        </div>
+        @@moinho@@
+      </div>
+    </div>
+    <div class="leitura-fixa">
+      <h2>Um exemplo completo</h2>
+      <p>O Corpo Deliberativo Técnico (CDT) propõe dar 60 kg ao Norte e 40 kg ao Sul ou dividir a farinha igualmente. Uma emenda acolhida muda a segunda divisão para 55 e 45 kg. Três moradores assinam uma iniciativa e a divisão igual volta à cédula.</p>
+      <p>Na ordem Norte e Sul, A propõe 60 e 40 kg, B propõe 55 e 45 kg e C propõe 50 e 50 kg. Cada eleitor ordena os planos. Dos 100 participantes, 42 preferem A, B, C nessa ordem, 35 preferem B, C, A e 23 preferem C, B, A.</p>
+      <p>B vence A por 58 a 42 e C por 77 a 23. A participação supera metade do eleitorado e B aparece em primeiro em 35% das cédulas. O plano aprovado destina 55 kg ao Norte e 45 kg ao Sul. Os dois bairros conferem as entregas.</p>
+      <p>Se faltar maioria, quórum ou adesão, o plano vigente permanece durante a revisão. Depois de três rodadas sem decisão, há novo sorteio do CDT. Ao fim de outra série sem acordo, aplica-se a regra provisória.</p>
+      <noscript>Ative o JavaScript para propor mudanças e testar sua cédula. Os organogramas abaixo funcionam como índices.</noscript>
+    </div>
+    <div class="apoio">
+      <p>Exercício com dados fictícios. Nenhum voto é enviado ou salvo.</p>
+      <details>
+        <summary>Quais regras usamos?</summary>
+        <p>O exemplo isola a divisão de um único insumo. Suponha que as demais entregas, as horas disponíveis e os limites ambientais sejam os mesmos nos planos. As respostas do CDT e as preferências dos demais eleitores são hipóteses didáticas.</p>
+        <p>O voto de plano é pessoal. A simulação usa 120 eleitores, 2% para a iniciativa, 50% de quórum e duas formas de adesão. São necessários 30% em primeiro lugar ou 50% entre os dois primeiros. Cada série permite três rodadas. A população pode mudar esses parâmetros.</p>
+        <p>Na votação proposta pelo Cibcom há sigilo, conferência da inclusão e apurações independentes. Aqui a contagem ocorre apenas neste navegador. Consulte as <a href="democracia.html#como-se-vota">regras do voto</a> e a <a href="trabalho.html#contabilidade-social-geral">conta das padarias</a>.</p>
+      </details>
+    </div>
+  </section>
+  <section class="organizacao" id="organogramas" aria-labelledby="quem">
+    <h2 id="quem">Quem faz o quê?</h2>
+    <p>Escolha uma função no organograma para conhecer suas atribuições e seus limites.</p>
+    <div class="chaves-mapa" hidden role="group" aria-label="Escolher organograma">
+      <button aria-controls="mapa-plano" aria-pressed="true">Decisão do plano</button>
+      <button aria-controls="mapa-selecao" aria-pressed="false">Seleção e fiscalização</button>
+    </div>
+    @@organogramas@@
+    <div class="saidas"><a href="#sessao">Voltar à assembleia</a><a href="passo-a-passo.html">Seguir um lote de pão pelo bairro</a><a href="democracia.html">Ler o guia de democracia direta</a></div>
+  </section>
+</div>

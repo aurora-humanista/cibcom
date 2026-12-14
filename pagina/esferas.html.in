@@ -1,0 +1,21 @@
+<fieldset class="esferas">
+  <legend>Quem decide em cada caso?</legend>
+  <div class="casos">
+    <input type="radio" name="alcance" id="fornadas" aria-describedby="escala-unidade" checked>
+    <label for="fornadas">Ordem das fornadas</label>
+    <input type="radio" name="alcance" id="bairro" aria-describedby="escala-bairro">
+    <label for="bairro">Plano do bairro</label>
+    <input type="radio" name="alcance" id="farinha" aria-describedby="escala-municipio">
+    <label for="farinha">Divisão da farinha</label>
+    <div class="territorio" aria-hidden="true">
+      <b>Município</b>
+      <div class="celula norte"><b>Bairro Norte</b><span>Padaria Norte</span></div>
+      <div class="celula"><b>Bairro Sul</b><span>Padaria Sul</span></div>
+    </div>
+    <div class="decide" aria-live="polite" aria-atomic="true">
+      <p id="escala-unidade"><strong>Decide o conselho de trabalhadores.</strong> A padaria pode inverter duas fornadas sem mudar a jornada, a qualidade ou o horário das entregas. A equipe organiza a execução dentro do plano.</p>
+      <p id="escala-bairro"><strong>Vota a população do Norte.</strong> O plano local define quanto pão enviar a cada ponto de retirada do próprio bairro. Neste caso, os recursos e as entregas das outras células permanecem iguais.</p>
+      <p id="escala-municipio"><strong>Vota a população do município.</strong> Com a mesma farinha, aumentar a parcela do Norte reduz a do Sul. A menor esfera que reúne os dois bairros é o município. Experimente a <a href="assembleia.html">Assembleia do pão</a>.</p>
+    </div>
+  </div>
+</fieldset>

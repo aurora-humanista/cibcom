@@ -20,7 +20,7 @@ O protocolo criptográfico concreto deve ser de código aberto, auditado e escol
 ## 2. Papéis
 
 - **Célula**: emite e revoga credenciais de voto (uma por cidadão), mantém o eleitorado E da sua esfera, opera a votação presencial em papel.
-- **CDT**: publica opções com simulação.
+- **CDT**: registra a minuta, as emendas e suas respostas, concilia os setores e publica as opções com simulação.
 - **Grupo proponente**: publica opção popular (com assinaturas) e, opcionalmente, sua própria execução da simulação.
 - **Minipúblico**: sorteado por esfera para cada votação de plano/lei de parâmetros; publica recomendação.
 - **Implementações do SACCI**: executam simulações e apuração.
@@ -28,7 +28,7 @@ O protocolo criptográfico concreto deve ser de código aberto, auditado e escol
 
 ## 3. Modelo de dados
 
-- **Ballot**: `Id`, `SphereId`, `Type` (Plano | LeiParametros | Lei | Contestação | Recall | Dissolução | Veto | Iniciativa), `Options[]`, `OpensAt`, `ClosesAt`, `Round` (1..R), `Parameters` (q, a, a', R), `Status`.
+- **Ballot**: `Id`, `SphereId`, `Type` (Plano | LeiParametros | Lei | Contestação | Recall | Dissolução | Veto | Iniciativa), `Options[]`, `OpensAt`, `ClosesAt`, `Series` (1 ou 2), `Round` (1..R em cada série), `Parameters` (q, a, a', R), `Status`.
 - **Option**: `Id`, `Origin` (CDT | Popular), `Text`, `Simulations[] {ImplementationId, PlanVersionHash, Summary}`, `Recommendation` (do minipúblico), `Signatures` (para opção popular).
 - **Vote** (cifrado): `BallotId`, `Ranking[]` (ordenação parcial), `Timestamp` — publicado cifrado; o último por credencial prevalece na apuração.
 - **Delegation**: `DelegatorCredential`, `DelegateId` (público), `Topic`, `ValidFrom`, `RevokedAt` — a lista de delegações por delegado é pública (quantidade e temas); o delegante não é revelado.
@@ -41,14 +41,14 @@ O protocolo criptográfico concreto deve ser de código aberto, auditado e escol
 
 ### 4.1 Votação de plano / lei de parâmetros
 ```
-1. CDT publica opções (≥ 2) + simulações por todas as implementações        [T−15 d]
+1. CDT publica opções (≥ 2), simulações e respostas às emendas              [T−15 d]
 2. janela para opções populares (assinaturas ≥ limiar) + suas simulações      [T−15 … T−8 d]
 3. sorteio do minipúblico (semente pública); deliberação; recomendação        [T−12 … T−2 d]
 4. votação aberta: preferência ordenada; revoto permitido; papel nas células  [T … T+T_r]
 5. consolidação do papel; apuração por todas as implementações; publicação    [T+T_r]
-6. se SemDecisão: CDT revisa opções → rodada seguinte, que repete os passos 1–5 (opção popular já na cédula continua sem novas assinaturas); após R rodadas, dissolução
+6. se SemDecisão: revisão (§9) e nova rodada, sem exigir novas assinaturas de opções populares já admitidas. Após R rodadas, aplica-se §4.4.
 ```
-Durante a ausência de decisão sobre um novo plano, o plano vigente continua; o passo 1 da primeira rodada antecede o fim do seu período em R rodadas, e, passado esse fim, as ordens saem do plano de médio prazo vigente ([Quórum Mínimo](Quorum%20Minimo.md) §4).
+Antes do passo 1, a [revisão da minuta](Elaboracao%20Democratica%20do%20Plano.md#4-calendário-e-responsabilidade) segue o §9. O calendário prevê essa etapa e R rodadas antes do fim do período do plano vigente. Durante o impasse, vale a regra de continuidade do [Quórum Mínimo](Quorum%20Minimo.md#4-prazos).
 
 ### 4.2 Decisão por exceção
 ```
@@ -63,8 +63,8 @@ Durante a ausência de decisão sobre um novo plano, o plano vigente continua; o
 - Os votos dos delegados são públicos por cédula.
 
 ### 4.4 Recall e dissolução
-- Recall: petição com assinaturas ≥ limiar → cédula de recall na esfera que escolheu o membro; maioria simples com quórum q.
-- Dissolução automática: disparada pelo sistema após R rodadas sem decisão; convoca eleição/sorteio do novo CDT na esfera, com prazo T_e; vencido o prazo, o sistema sorteia entre os habilitados os membros que faltam.
+- **Revogação por petição.** `Target` identifica a pessoa e o mandato ou o conselho técnico setorial inteiro e sua composição. Atingido o limiar de assinaturas, a população da esfera atendida decide por voto pessoal, com quórum q e maioria simples dos votos válidos. Empate conserva o mandato. No CDT, a destituição individual chama o suplente da função e a coletiva leva a novo sorteio do setor. Os destituídos não participam da reposição imediata.
+- **Dissolução automática.** Após R rodadas sem decisão, encerra-se a série e convoca-se novo sorteio para todo o CDT no prazo T_e. A série seguinte retoma a contagem de rodadas em 1. Se também se esgotar, aplica-se a escolha provisória e recompõe-se o CDT por sorteio ([Quórum Mínimo](Quorum%20Minimo.md#2-rodadas-e-dissolução)).
 
 ### 4.5 Veto na esteira de entrada
 - Veto fundamentado a uma proposta de experimentação ([Inovação e Entrada](Inovacao%20e%20Entrada.md) §2) é publicado como `DefaultDecision` invertida: o veto só se sustenta se votado; silêncio mantém o direito de uso.
@@ -86,3 +86,18 @@ O sistema calcula, com o SACCI, as votações esperadas por cidadão por mês ([
 ## 8. Publicação
 
 Por cédula: opções, simulações, recomendações, matriz par a par, participação, adesão, resultado, hashes das implementações, prova de apuração, cédulas cifradas. Por esfera: eleitorado, delegações por delegado, decisões por exceção vigentes e contestadas, petições abertas.
+
+## 9. Revisão da minuta e composição técnica
+
+A emenda da assembleia antecede a cédula. Seu registro não exige as assinaturas de uma `OpçãoPopular`. Se o grupo proponente decidir levar uma alternativa completa a voto pela via popular, aplicam-se os §§3 e 4.1.
+
+| Registro | Conteúdo verificável |
+| --- | --- |
+| `Minuta` | Esfera, versão, premissas, compromissos, prazo T_m e calendário de propostas, respostas e recursos |
+| `Emenda` | Identificador, versão da minuta, assembleia proponente, deliberação coletiva, texto original, data e comprovante público |
+| `Resposta` | Emenda, simulações comparáveis, efeitos sobre outras unidades, pareceres, decisão do CDT, justificativa, versão adaptada se houver, discordância e vínculo com as opções finais |
+| `Revisao` | Emenda, motivo, painel sorteado, prazo, decisão, cálculo corrigido e confirmação do cumprimento |
+
+A assembleia recebe comprovante no ato do registro. Se o texto faltar na lista pública, o comprovante permite reclamar a omissão. A publicação oficial exige resposta a cada emenda e cumprimento das correções determinadas pelo painel. Uma retificação preserva as versões anteriores. Na reabertura por novo compromisso, o sistema preserva a série, a rodada, os vínculos e as assinaturas válidas.
+
+O registro de seleção de cada [conselho técnico](Provas%20de%20Aptidao.md) identifica esfera, setor, função, edição do edital, vagas, ordem, impedimentos resolvidos, lista fechada de códigos, semente, titulares, suplência e mandatos. A divulgação das listas por código segue o [sorteio por função](Algoritmos.md#12-sorteio-dos-conselhos-técnicos-setoriais). Os códigos de exame e de seleção são distintos entre si e não reutilizam credenciais de voto, trabalho ou consumo. Os pareceres individuais não integram o registro público.

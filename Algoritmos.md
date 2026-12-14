@@ -29,12 +29,12 @@ Com l o vetor de horas diretas por unidade, as horas embutidas H satisfazem H = 
 ```
 H ← l
 repita
+    anterior ← cópia(H)
     para j = 1..n:
-        H_j^novo ← l_j + Σ_i H_i · a_ij     # soma sobre a coluna j de A (não nulos)
-    H ← H^novo
-até max_j |H_j^novo − H_j| / max(ε, H_j) < ε_H
+        H_j ← l_j + Σ_i anterior_i · a_ij   # coluna j de A (não nulos)
+até max_j (|H_j − anterior_j| / max(H_j, anterior_j)) < ε_H   # 0/0 vale 0
 ```
-A reposição dos meios de produção desgastados entra em A como coeficiente de depreciação física (unidades de máquina consumidas por unidade de produto), de modo que H já inclui a reposição. Horas de formação entram como l de um "bem" formação consumido pelo trabalho qualificado, quando a LM do item o declara.
+O incremento é calculado entre duas iterações distintas, com A e l não negativos. Registra-se também o resíduo H − l − HA. A reposição dos meios de produção desgastados entra em A como coeficiente de depreciação física (unidades de máquina consumidas por unidade de produto), de modo que H já inclui a reposição. A [Contabilidade Social Geral](Contabilidade%20Social%20Geral.md#5-como-a-conta-local-se-liga-ao-plano-inteiro) explicita como agregar as horas e verificar Hy = lx. Horas de formação entram como l de um "bem" formação consumido pelo trabalho qualificado, quando a LM do item o declara.
 
 ## 3. Otimização sob restrições (programação linear)
 
@@ -120,7 +120,7 @@ Há no máximo uma opção validada. Se nenhuma, não há decisão. **Mais próx
 
 ## 7. Sorteios auditáveis
 
-Todo sorteio (minipúblicos, fila de experimentação e fundo geral, corpos técnicos por sorteio, auditorias por sorteio, funções com mais candidatos qualificados do que o plano pede) usa uma semente pública verificável: hash da concatenação de contribuições publicadas com antecedência por várias partes (esferas, implementações do SACCI), revelada após o fechamento das inscrições. O sorteio é reproduzível por qualquer pessoa.
+Todo sorteio (minipúblicos, fila de experimentação e fundo geral, conselhos técnicos setoriais, bancas e painéis de fiscalização, auditorias, funções com mais candidatos qualificados do que o plano pede) usa uma semente pública verificável: hash da concatenação de contribuições publicadas com antecedência por várias partes (esferas, implementações do SACCI), revelada após o fechamento das inscrições. O sorteio é reproduzível por qualquer pessoa.
 
 **Sorteio ponderado sem reposição** (fila de experimentação): pesos w_i = w_min + C_i, com C_i o compromisso em horas: VT comprometidos_i mais as horas da parte da tiragem que os nós a jusante com pedido registrado se comprometem a receber ([Inovação e Entrada](Inovacao%20e%20Entrada.md) §3, onde esse pedido equivale ao pré-compromisso e é limitado à quantidade do insumo substituído que o plano já destina ao nó no período da tiragem); sorteia-se sequencialmente com probabilidade w_i / Σ w, removendo o sorteado. Antes das extrações, os projetos seguintes de inovadores premiados aprovados nos testes recebem orçamento até a fração f_p, e o que eles não usam entra nas extrações; o fundo geral (fração f_g) faz as suas próprias extrações, pela mesma regra, entre as propostas que atravessam setores e as aprovadas que não saíram no seu setor ([Inovação e Entrada](Inovacao%20e%20Entrada.md) §§1 e 7). **Funções disputadas** ([Cooperativas](Cooperativas.md) §3.5.1): primeiro os candidatos qualificados vindos de setor que encolhe, depois os demais, cada grupo em extrações sem peso e sem reposição até preencher as vagas.
 
@@ -131,7 +131,7 @@ Grafo G com nós produtivos e arestas de fluxo (i → j se i fornece a j). Nó c
 ## 9. Detecção de anomalias
 
 - **Partida dobrada.** Para cada `Transfer` de saída sem entrada correspondente (ou com quantidade divergente acima de tolerância) após o prazo de confirmação: anomalia, atribuída a ambos os nós até auditoria.
-- **Coeficientes.** Para cada bem produzido por ≥ 3 nós e cada insumo: mediana e desvio absoluto mediano (MAD) dos coeficientes observados; nó com |coef − mediana| > k_c · MAD é sinalizado (k_c parâmetro; referência 3). Coeficientes observados = insumos consumidos / produto entregue no período.
+- **Coeficientes.** Para cada bem produzido por ≥ 3 nós e cada insumo: mediana e desvio absoluto mediano (MAD) dos coeficientes observados; nó com |coef − mediana| > k_c · MAD é sinalizado (k_c parâmetro; referência 3). Para o mesmo produto e etapa de entrega, o coeficiente observado é o consumo atribuído à produção concluída no período dividido pela quantidade aceita. Com quantidade aceita zero, o coeficiente fica em aberto e a ocorrência é apurada em separado.
 - **Capacidade.** Capacidade declarada < máximo observado nos últimos p períodos → anomalia; capacidade declarada > 1,5 × máximo observado sem alteração de LM ou de equipamento registrada → sinalização para auditoria.
 - **Giro.** Estoque acima de k_s períodos de consumo planejado → superprodução; custo de equilíbrio no limite superior com estoque zero por ≥ 2 períodos → subplanejamento (diagnóstico de mercado informal).
 
@@ -142,3 +142,13 @@ Para uma proposta que altera o vetor y ou A, o SACCI calcula Δx (diferença de 
 ## 11. Teto de atenção
 
 Votações esperadas por cidadão por mês na esfera = (votações de plano e lei de parâmetros + contestações esperadas + recalls e iniciativas esperadas) / meses, com as contestações estimadas pela taxa histórica de contestação das decisões por exceção. Publicado com o plano; comparado a V_max.
+
+## 12. Sorteio dos conselhos técnicos setoriais
+
+Cada função tem vagas, uma lista de códigos de [habilitados](Provas%20de%20Aptidao.md) e uma ordem de processamento fixada no edital. A verificação de unicidade abrange todas as funções da mesma seleção. O código de inscrição vale só para esse processo. Os códigos elegíveis e os impedimentos por código são publicados após o encerramento dos recursos e antes da revelação da semente (§7).
+
+1. Para cada função na ordem publicada, retire os códigos já selecionados, ordene os restantes por código e gere uma permutação uniforme sem reposição. Use a semente pública com identificação da edição, função e etapa. Preencha as vagas na ordem obtida.
+2. Depois de preencher os titulares de todas as funções, repita o procedimento para os suplentes, observando o limite de suplências publicado por função. Cada pessoa só pode ocupar uma posição nessa seleção.
+3. Publique as entradas, a versão do algoritmo, as permutações e o resultado por código. Registre vagas descobertas e convoque nova habilitação. Na substituição individual use a ordem de suplência da função. Aplica-se [novo sorteio](Elaboracao%20Democratica%20do%20Plano.md#2-composição-e-mandato) na destituição coletiva.
+
+Entre os códigos ainda elegíveis na mesma extração a chance é igual. As notas, o local de trabalho e a prioridade de realocação de postos produtivos (§7) não alteram a probabilidade. A ordem de funções pode afetar quem concorre a várias delas, por isso é fixada antes das inscrições.
