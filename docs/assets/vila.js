@@ -45,6 +45,7 @@
   let atual = 0;
   let modo = "formacao municipio mapa";
   let vila = "norte";
+  const acompanhar = montarCentral(um("#central"));
   const formacao = montarFormacao(raiz, mostrar, anunciar, apresentar);
 
   const mesaSetorial = criarMesaSetorial({ um, todos, dar, regua, n, paes, h, kwh, kg });
@@ -208,9 +209,6 @@
     dar("sobra", paes(d.sobra));
     dar("vales", n(d.vales) + " VT");
     dar("revisao", paes(d.revisao));
-    const central = um("#abrir-central");
-    const cor = location.protocol === "file:" ? "?cor=" + document.documentElement.dataset.tinta : "";
-    central.href = "central.html" + cor + "#plano=" + Horizonte.codigo(s, d);
     um("#estoque-final").hidden = d.sobra > 0 || !d.oferta;
     um('[data-campo="janela"]').parentElement.hidden = d.sinal === null;
     if (d.sinal === null) {
@@ -401,6 +399,12 @@
     memoria(d);
     visualizar();
     if (atual >= inicioPlano) formacao.atalho();
+    const nome = secoes[atual].querySelector(".posicao").lastChild.textContent.split("·")[0].trim();
+    for (const link of todos("[data-retomar-etapa]")) {
+      link.href = "#" + etapas[atual];
+      link.textContent = `↑ Voltar à etapa ${String(atual + 1).padStart(2, "0")} · ${nome}`;
+    }
+    acompanhar(estado, d, trava, atual < id("votacao"));
     return bloqueado;
   }
 
@@ -427,12 +431,13 @@
     }
   }
 
-  function ir(i, registrar = true) {
+  function ir(i, registrar = true, conciliar = false) {
     if (i < 0) return;
     if (modo === "lista" && (i < inicioPlano || atual < inicioPlano)) modo = "formacao municipio mapa";
     if (i === id("minuta")) {
       modo = "formacao municipio mapa";
-      if (i !== atual) estado.mesa = estado.lavagem === "consulta" ? 1 : atual > i ? 2 : 0;
+      if (conciliar || estado.lavagem === "consulta") estado.mesa = 1;
+      else if (i !== atual) estado.mesa = atual > i ? 2 : 0;
     }
     atual = i;
     const bloqueado = mostrar();
@@ -488,13 +493,13 @@
     um("#aceite button").focus();
   });
   for (const alvo of todos('a[href^="#"]')) {
-    if (indice(alvo.hash) < 0) continue;
+    if (indice(alvo.hash) < 0 && !alvo.matches("[data-retomar-etapa], #resolver-plano")) continue;
     alvo.addEventListener("click", e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
       if (alvo.matches(".anterior") && atual === id("minuta") && estado.mesa > 0) {
         alterar("mesa", estado.mesa - 1);
-      } else ir(indice(alvo.hash));
+      } else ir(indice(alvo.hash), true, alvo.hasAttribute("data-conciliar"));
     });
   }
   for (const botao of todos(".modos button")) {

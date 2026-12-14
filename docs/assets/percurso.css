@@ -419,6 +419,8 @@
 @media print{
   .atlas .memoria{display:none}
 }
+.abertura p a{font-weight:620;text-decoration:none;color:var(--cor)}
+.abertura p a:hover{text-decoration:underline;text-underline-offset:.16em}
 .saida-central{border-block:var(--borda);margin-top:1em;padding:.83em 0}
 .saida-central a{color:var(--cor);font-weight:670}
 .saida-central p{font-size:.91em;margin-top:.32em;color:var(--apoio)}

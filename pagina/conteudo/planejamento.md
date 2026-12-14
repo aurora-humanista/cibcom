@@ -30,11 +30,13 @@ Uma comunidade pode precisar de uma entrega já no próximo mês e de um novo mo
 
 ## Qual obra vem primeiro?
 
-Na [Central de acompanhamento](central.md), uma só equipe pode ampliar o moinho ou reforçar a rede elétrica. Cada obra ocupa dois anos. Escolha a meta de 1.800 pães por dia no ano 6. Use **Ver evolução** para acompanhar a projeção. Ao fechar um ano, a Central registra as decisões e conserva as entregas daquele período.
+A [Central de acompanhamento](passo-a-passo.md#central) fica abaixo das etapas e usa as escolhas do percurso. Uma só equipe pode ampliar o moinho ou reforçar a rede elétrica. Cada obra ocupa dois anos. Para comparar as duas ordens, abra o [exemplo com triagem](passo-a-passo.md#central-exemplo) e escolha a meta de 1.800 pães por dia no ano 6. Use **Ver evolução** para acompanhar a projeção. Ao fechar um ano, a Central registra as decisões e conserva as entregas daquele período.
 
 Se o moinho vier primeiro, a farinha adicional começa a chegar no terceiro ano. Nessa altura, os pedidos já somam 1.740 pães por dia. A energia permite produzir 1.700 sem deixar roupa na fila. Se a rede vier primeiro, ainda faltará farinha e o município produzirá 1.600. As duas sequências chegam à mesma capacidade no quinto ano, mas os moradores receberam quantidades diferentes até lá.
 
-> No cenário inicial, antecipar o moinho permite entregar 100 pães a mais por dia durante dois anos de 300 dias. São 60 mil pães na simulação. Para conferir, experimente as duas ordens no gráfico e compare os anos 3 e 4.
+> No exemplo com triagem, antecipar o moinho permite entregar 100 pães a mais por dia durante dois anos de 300 dias. São 60 mil pães na simulação. Compare os anos 3 e 4 no gráfico.
+
+No início do percurso, a lavanderia usa cargas separadas. Com oito pedidos das famílias e oito lotes do abrigo, ela precisa de 16 dos 80 kWh diários. Sobram 64 kWh para assar 1.600 pães. Nesse caso, ampliar o moinho primeiro só aumenta as entregas depois que a rede também estiver pronta. A decisão da equipe sobre a triagem muda o resultado das obras.
 
 ## Limites que a conta precisa respeitar
 

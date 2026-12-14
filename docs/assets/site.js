@@ -1,5 +1,12 @@
 (() => {
   "use strict";
+  // Links anteriores à integração do painel, inclusive no pacote offline.
+  if (document.body.classList.contains("pagina-atalho-central")) {
+    const entrada = location.hash;
+    const destino = entrada === "#triagem" || entrada.startsWith("#plano=") ? entrada : "#central-exemplo";
+    location.replace("passo-a-passo.html" + location.search + destino);
+    return;
+  }
   const raiz = document.documentElement;
   const amostras = [...document.querySelectorAll("[data-cor]")];
   const local = location.protocol === "file:";

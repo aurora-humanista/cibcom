@@ -1,14 +1,14 @@
 /* O gráfico e o cronograma compartilham as seis colunas de ano. */
 .sem-js .central .ao-vivo{display:none}
-.central{--fio:1px solid var(--friso);--mel:#ffc66b;--aqua:#81eff0;--escala-c:clamp(1rem,1.17vw,1.2rem);font-size:var(--escala-c);line-height:1.46}
+.central{position:relative;border-top:2px solid var(--tinta);--fio:1px solid var(--friso);--mel:#ffc66b;--aqua:#81eff0;--escala-c:clamp(1rem,1.17vw,1.2rem);font-size:var(--escala-c);line-height:1.46}
 [data-tinta=carmim] .central{--mel:#ffbf71;--aqua:#a3eee0}
 [data-tinta=noite] .central{--mel:#ffc478;--aqua:#c4b7ff}
 .central button{font-weight:625}
 .central button:disabled{cursor:default}
-.central h1,.central h2,.central h3{font:600 clamp(2rem,2.8vw,3rem)/1.05 var(--livro);letter-spacing:-.026em;text-wrap:balance}
-.central h1{font-size:clamp(2.8rem,4.55vw,4.85rem);letter-spacing:-.037em;margin:0 0 .1em}
-.central h3{font-size:clamp(1.52rem,1.91vw,2.1rem)}
-.central h2:focus{outline:0}
+.central h2,.central h3,.central h4{font:600 clamp(2rem,2.8vw,3rem)/1.05 var(--livro);letter-spacing:-.026em;text-wrap:balance}
+.central h2{font-size:clamp(2.6rem,3.65vw,3.76rem);letter-spacing:-.037em;margin:.12em 0 .1em}
+.central h4{font-size:clamp(1.52rem,1.91vw,2.1rem);margin:0;break-after:avoid}
+.central h3:focus{outline:0}
 .central p{max-width:80ch}
 .central .texto-link,.central a,.central summary{color:var(--cor);font-weight:615}
 .central .texto-link,.central summary{text-align:left}
@@ -20,7 +20,16 @@
 .origem-central label,.epoca,.relogio,.rotulo-dia,.serie figcaption>span{font:500 .81em/1.4 var(--tecnica);text-transform:uppercase;letter-spacing:.045em}
 .origem-central label{display:block;margin-bottom:.36em;color:var(--apoio)}
 .origem-central select{min-height:2.73em;padding:.38em .82em;border-radius:2px;border:1px solid var(--riscas);background:var(--papel);font-weight:600}
-.aviso-origem{margin-bottom:1rem}
+.central:focus{outline:none}
+.ancora-central{position:absolute;inset:0 auto auto 0}
+.central .retorno-etapa{display:inline-block;font-size:.88em;line-height:1.65;text-decoration:none}
+.origem-central select{max-width:18em}
+.aviso-origem{margin-bottom:1rem;padding:.9em 1em;border-left:3px solid var(--cor);background:var(--mancha)}
+#motivo-espera{margin-bottom:.45em}
+#resolver-plano{display:inline-block}
+.central .rodape-central{flex-wrap:wrap}
+.rodape-central a{text-decoration:none}
+#sessao{font-size:.95em}
 .faixas-central{border-top:1.5px solid var(--tinta);border-bottom:var(--fio);justify-content:space-between;gap:.5rem;scroll-margin-top:.25rem}
 .faixas-central>div{gap:1.95em}
 .faixas-central button{font-size:1em;min-height:3.12em;padding:.5em .08em;color:var(--apoio);align-self:stretch}
@@ -30,13 +39,13 @@
 .painel-central{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(23rem,1fr);gap:clamp(2rem,3.38vw,3.6rem);padding:1.5em 0}
 .visual,.decisoes{min-width:0}
 .visual{--eixo:clamp(5rem,6.9vw,7.25rem)}
-.serie,.folha{
+.serie,.folha-dia{
   --foco:var(--luz);color:var(--visor);background-color:var(--tela);position:relative;isolation:isolate;
   background-image:linear-gradient(90deg,color-mix(in srgb,var(--planta) 10%,transparent) 1px,transparent 1px),
     linear-gradient(color-mix(in srgb,var(--planta) 10%,transparent) 1px,transparent 1px);
   background-size:27px 27px;
 }
-.serie::after,.folha::after{content:"";position:absolute;inset:0;opacity:.09;mix-blend-mode:screen;pointer-events:none;background:url("grao.svg")}
+.serie::after,.folha-dia::after{content:"";position:absolute;inset:0;opacity:.09;mix-blend-mode:screen;pointer-events:none;background:url("grao.svg")}
 .serie figcaption{justify-content:space-between;border-bottom:1px solid var(--planta);padding:0 1.1em 0 .42em;gap:.25em}
 .serie figcaption>span{color:var(--desenho)}
 .metricas{gap:.4em}
@@ -83,8 +92,8 @@
 .leitura-ano .texto-link{font-size:.93em;padding:.46em 0}
 .decisoes p{line-height:1.44}
 .decisoes{display:flex;flex-direction:column}
-.decisoes h2{margin:.44em 0 .29em}
-.decisoes h3{margin:.7em 0 .35em}
+.decisoes h3{margin:.44em 0 .29em}
+.decisoes h4{margin:.7em 0 .35em}
 .central fieldset{border:none;margin:1em 0 0;min-width:0;padding:0}
 .central legend{font-weight:670;padding:0;line-height:1.35}
 .central legend small{font-size:.88em;font-weight:465;color:var(--apoio)}
@@ -121,7 +130,7 @@
 .balanco-dia td{font:500 1em/1.4 var(--tecnica)}
 .balanco-dia td:last-child{color:var(--aqua)}
 .balanco-dia td.diferente{color:var(--mel)}
-.folha>p:last-child{padding:.9em 1.15em;font-size:.96em;font-weight:590}
+.folha-dia>p:last-child{padding:.9em 1.15em;font-size:.96em;font-weight:590}
 .conta-dia{font-size:.94em;padding:.82em 0;border-bottom:var(--fio)}
 .escolha-dia{margin-top:1em}
 .rotulo-opcao,.opcoes-dia button{display:grid;grid-template-columns:1.2fr 1fr .9fr}
@@ -154,7 +163,7 @@
 .rodape-central,.rodape-central>div{gap:.46em 1.4em;flex-wrap:wrap}
 .rodape-central{border-top:1px solid var(--tinta);padding:1em 0;color:var(--apoio);font-size:.89em;justify-content:space-between}
 .notas-central{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:clamp(1rem,5vw,6rem);padding:1.65em 0 2.75em;font-size:.95em;border-top:var(--fio)}
-.notas-central h2{font-size:1.8em;line-height:1.1}
+.notas-central h3{font-size:1.8em;line-height:1.1}
 .notas-central p,.leitura-fixa p{margin-top:.78em}
 .notas-central details{padding:.8em 0;border-bottom:var(--fio)}
 .notas-central details:first-child{padding-top:0}
@@ -169,7 +178,7 @@
   .linhas-chave{gap:1em;font-size:.83em}
 }
 @media(max-width:885px){
-  .central h1{font-size:2.7rem}
+  .central h2{font-size:2.7rem}
   .painel-central{grid-template-columns:minmax(0,1fr);gap:1.18em;padding:1.2em 0}
   .obras svg{display:block;width:2.5em}
   .notas-central{grid-template-columns:1fr;gap:1.56em}
@@ -181,8 +190,9 @@
   .capa-central p{font-size:.94em}
 }
 @media(max-width:705px){
-  .capa-central{display:block;padding:1.1em 0}
-  .capa-central h1{font-size:clamp(2.17rem,6.92vw,2.67rem)}
+  .capa-central{display:block;padding:.7em 0 1.1em}
+  .central .retorno-etapa{line-height:2.5rem}
+  .capa-central h2{font-size:clamp(2.17rem,6.92vw,2.67rem)}
   .origem-central{display:flex;align-items:center;gap:1em;margin-top:.76em}
   .origem-central label{margin-bottom:0}
   .origem-central select{flex:1;min-width:0;font-size:.94em;max-width:22rem}
@@ -219,7 +229,7 @@
   .balanco-dia th,.balanco-dia td{font-size:.86em;padding:.6em .64em}
   .balanco-dia td{white-space:nowrap}
   .opcoes-dia button span:first-child::before{left:.4em}
-  .rotulo-dia,.folha>p:last-child{padding:.92em .78em}
+  .rotulo-dia,.folha-dia>p:last-child{padding:.92em .78em}
   .ficha-central div{font-size:.9em}
 }
 @media(max-width:390px){
@@ -231,8 +241,8 @@
   .opcoes-dia button span:first-child::before{left:.25em}
 }
 @media print{
-  .serie,.folha,.obra{print-color-adjust:exact}
-  .central .faixas-central,.origem-central,.central .acoes-centrais,.rodape-central,.central .texto-link,#baixar,.notas-central{display:none}
+  .serie,.folha-dia,.obra{print-color-adjust:exact}
+  .central .retorno-etapa,.central .faixas-central,.origem-central,.central .acoes-centrais,.rodape-central,.central .texto-link,#baixar,.notas-central{display:none}
   .central{font-size:10pt}
   .central #historico[hidden]{display:block!important}
   .central .painel-central:not([hidden]){display:block}
@@ -252,7 +262,7 @@
 #aviso-previa{color:var(--cor);font-weight:590}
 @media screen and (min-width:886px) and (max-height:890px){
   .capa-central{padding:.86em 0 .82em}
-  .capa-central h1{font-size:clamp(2.8rem,3.67vw,3.82rem)}
+  .capa-central h2{font-size:clamp(2.8rem,3.67vw,3.82rem)}
   .capa-central p{font-size:.93em}
   .faixas-central button{min-height:2.67rem}
   .painel-central{padding:1.05em 0}
@@ -261,7 +271,7 @@
   .linhas-chave{padding-block:.64em .1em}
   .obra span,.obra b,.eixo-anos span,.eixo-anos button{min-height:2.32rem}
   .calendario p{padding-block:.52em}
-  .decisoes h2{margin-top:.31em}
+  .decisoes h3{margin-top:.31em}
   .acoes-centrais,.leitura-ano{padding-top:.78em}
   .leitura-ano{margin-top:0}
   .nota-central{margin-top:.87em}

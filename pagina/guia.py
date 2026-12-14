@@ -52,7 +52,7 @@ def pagina(ativo, titulo, descricao, corpo, *, estilos=(), scripts=(), evidencia
     nav = []
     for chave, destino, rotulo in [
         ("percurso", "passo-a-passo.html", "Passo a passo"),
-        ("central", "central.html", "Central"),
+        ("central", "passo-a-passo.html#central", "Central"),
         ("guia", "como-funciona.html", "Como funciona"),
         ("mesa", "index.html#mesa", "Mesa"),
         ("assembleia", "assembleia.html", "Assembleia"),
@@ -64,6 +64,8 @@ def pagina(ativo, titulo, descricao, corpo, *, estilos=(), scripts=(), evidencia
             atributo = ' aria-current="location"'
         if chave == "guia":
             rotulo = '<span class="nome-guia">Como funciona</span><span class="guia-curto">Guia</span>'
+        if ativo == "percurso" and chave in ("percurso", "central"):
+            destino = "#" + chave
         if ativo == "mesa" and chave == "mesa":
             destino = "#mesa"
         nav.append(f'<a href="{destino}"{atributo}>{rotulo}</a>')
@@ -267,23 +269,29 @@ def percurso():
     corpo = corpo.replace("@@rede@@", ler("municipio.html.in"))
     corpo = corpo.replace("@@formacao@@", ler("formacao.html.in"))
     corpo = corpo.replace("@@balanco@@", ler("balanco-setorial.html.in"))
+    corpo = corpo.replace("@@central@@", ler("central.html.in"))
     return pagina("percurso", "Como nasce o plano · Passo a passo · Cibcom",
-                  "Forme os conselhos técnicos, concilie pedidos de pão e de roupa limpa, vote e confira a execução do plano municipal em 18 etapas.",
-                  corpo, estilos=("percurso", "formacao", "conciliacao"),
-                  scripts=("votacao", "percurso", "selecao", "mandatos", "formacao", "conciliacao", "horizonte", "vila"))
+                  "Forme os conselhos, vote o plano municipal em 18 etapas e acompanhe seis anos de produção, obras e filas na mesma página.",
+                  corpo, estilos=("percurso", "formacao", "conciliacao", "central"),
+                  scripts=("votacao", "percurso", "selecao", "mandatos", "formacao", "conciliacao", "horizonte", "central", "vila"))
 
 
-def central():
-    return pagina("central", "Central de acompanhamento · Cibcom",
-                  "Simule um plano municipal de seis anos. Compare investimentos, acompanhe a produção e corrija a fila da lavanderia.",
-                  ler("central.html.in"), estilos=("central",),
-                  scripts=("votacao", "percurso", "horizonte", "central"))
+def atalho_central():
+    """Mantém os endereços anteriores acessíveis, inclusive sem JavaScript."""
+    return pagina("atalho-central", "Central de acompanhamento · Cibcom",
+                  "A Central de acompanhamento fica abaixo do passo a passo.",
+                  """<section class="largura">
+      <h1>Central de acompanhamento</h1>
+      <p>Acompanhe a produção no <a href="passo-a-passo.html#central">painel abaixo do passo a passo</a>.</p>
+      <p>Exemplos disponíveis · <a href="passo-a-passo.html#central-exemplo">Plano com triagem</a>
+        · <a href="passo-a-passo.html#triagem">Falha na lavanderia</a></p>
+    </section>""")
 
 
 def paginas():
     return {
         "passo-a-passo.html": percurso(),
-        "central.html": central(),
+        "central.html": atalho_central(),
         "assembleia.html": assembleia(),
         **{c.chave + ".html": capitulo(i, c) for i, c in enumerate(GUIA)},
         "glossario.html": glossario(),
