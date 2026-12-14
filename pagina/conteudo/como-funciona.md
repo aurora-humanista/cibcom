@@ -16,7 +16,7 @@ A população vota as prioridades e os limites do plano. Os [conselhos técnicos
 
 Nesse arranjo, a padaria recebe farinha porque sua produção faz parte do plano aprovado. Para comparar duas maneiras de abastecê-la, a comunidade pode [conferir a conta em horas](trabalho.md#contabilidade-social-geral), a disponibilidade de trigo e as distâncias de transporte. As oficinas e os moinhos não precisam negociar preços entre si.
 
-Em [Como nasce o plano](passo-a-passo.md), acompanhe a escolha das cestas, a elaboração das metas e a execução na padaria. Na [Assembleia do pão](assembleia.md), experimente outra divisão de farinha e confira a apuração voto a voto.
+Em [Como nasce o plano](passo-a-passo.md), forme os conselhos técnicos e acompanhe a escolha das cestas, a elaboração das metas e a execução na padaria. Na [Assembleia do pão](assembleia.md), experimente outra divisão de farinha e confira a apuração voto a voto.
 
 ## Por que cibernético?
 
