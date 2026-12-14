@@ -1,0 +1,1103 @@
+phase=cpu-par run=loop side=java mode=jgs-par n=10000000 warmup=1 loop_ms=24126.866 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=10000000 warmup=2 loop_ms=24033.273 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=10000000 density=sparse rep=1 loop_ms=23389.146 passes=30 sum_val=611978647020.640700 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=10000000 density=sparse rep=2 loop_ms=22873.843 passes=30 sum_val=611978647020.640700 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=10000000 density=sparse rep=3 loop_ms=23268.360 passes=30 sum_val=611978647020.640700 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=10000000 density=sparse rep=4 loop_ms=21845.474 passes=30 sum_val=611978647020.640700 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=10000000 density=sparse rep=5 loop_ms=21776.674 passes=30 sum_val=611978647020.640700 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=10000000 rep=0 proc_ms=187177 exit=0
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000000 warmup=1 loop_ms=9970.081 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000000 warmup=2 loop_ms=9484.929 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000000 density=sparse rep=1 loop_ms=9553.799 passes=20 eps=1.0E-6 sum_val=6771945.022062 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000000 density=sparse rep=2 loop_ms=9672.351 passes=20 eps=1.0E-6 sum_val=6771945.022062 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000000 density=sparse rep=3 loop_ms=10079.335 passes=20 eps=1.0E-6 sum_val=6771945.022062 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000000 density=sparse rep=4 loop_ms=9678.346 passes=20 eps=1.0E-6 sum_val=6771945.022062 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000000 density=sparse rep=5 loop_ms=10308.158 passes=20 eps=1.0E-6 sum_val=6771945.022062 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000000 rep=0 proc_ms=99108 exit=0
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000000 warmup=1 loop_ms=10019.790 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000000 warmup=2 loop_ms=10028.953 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000000 density=sparse rep=1 loop_ms=9776.813 passes=20 eps=1.0E-6 sum_val=249740746975.057430 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000000 density=sparse rep=2 loop_ms=10187.698 passes=20 eps=1.0E-6 sum_val=249740746975.057430 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000000 density=sparse rep=3 loop_ms=10754.364 passes=20 eps=1.0E-6 sum_val=249740746975.057430 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000000 density=sparse rep=4 loop_ms=10737.089 passes=20 eps=1.0E-6 sum_val=249740746975.057430 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000000 density=sparse rep=5 loop_ms=11052.474 passes=20 eps=1.0E-6 sum_val=249740746975.057430 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000000 rep=0 proc_ms=94743 exit=0
+phase=uk run=original side=original mode=original n=128 rep=1 proc_ms=400 exit=0
+phase=uk run=original side=original mode=original n=128 rep=2 proc_ms=367 exit=0
+phase=uk run=original side=original mode=original n=128 rep=3 proc_ms=356 exit=0
+phase=uk run=original side=original mode=original n=128 rep=4 proc_ms=355 exit=0
+phase=uk run=original side=original mode=original-default n=128 rep=1 proc_ms=352 exit=0
+phase=uk run=original side=original mode=read n=128 read_ms=124.6
+phase=uk run=original side=original mode=read n=128 rep=1 proc_ms=329 exit=0
+phase=uk run=loop side=java mode=gs n=128 warmup=1 loop_ms=5.732
+phase=uk run=loop side=java mode=gs n=128 warmup=2 loop_ms=1.521
+phase=uk run=loop side=java mode=gs n=128 density=dense rep=1 loop_ms=0.936 passes=11 sum_val=6717448.362090
+phase=uk run=loop side=java mode=gs n=128 density=dense rep=2 loop_ms=0.884 passes=11 sum_val=6717448.362090
+phase=uk run=loop side=java mode=gs n=128 density=dense rep=3 loop_ms=0.889 passes=11 sum_val=6717448.362090
+phase=uk run=loop side=java mode=gs n=128 rep=0 proc_ms=203 exit=0
+phase=uk run=loop side=java mode=gs-transposed n=128 warmup=1 loop_ms=5.441
+phase=uk run=loop side=java mode=gs-transposed n=128 warmup=2 loop_ms=1.202
+phase=uk run=loop side=java mode=gs-transposed n=128 density=dense rep=1 loop_ms=0.717 passes=11 sum_val=6717448.362090
+phase=uk run=loop side=java mode=gs-transposed n=128 density=dense rep=2 loop_ms=0.710 passes=11 sum_val=6717448.362090
+phase=uk run=loop side=java mode=gs-transposed n=128 density=dense rep=3 loop_ms=0.728 passes=11 sum_val=6717448.362090
+phase=uk run=loop side=java mode=gs-transposed n=128 rep=0 proc_ms=228 exit=0
+phase=uk run=loop side=java mode=jacobi-rows n=128 warmup=1 loop_ms=4.884
+phase=uk run=loop side=java mode=jacobi-rows n=128 warmup=2 loop_ms=1.567
+phase=uk run=loop side=java mode=jacobi-rows n=128 density=dense rep=1 loop_ms=0.815 passes=11 sum_val=7557455.952481
+phase=uk run=loop side=java mode=jacobi-rows n=128 density=dense rep=2 loop_ms=0.468 passes=11 sum_val=7557455.952481
+phase=uk run=loop side=java mode=jacobi-rows n=128 density=dense rep=3 loop_ms=0.547 passes=11 sum_val=7557455.952481
+phase=uk run=loop side=java mode=jacobi-rows n=128 rep=0 proc_ms=213 exit=0
+phase=uk run=loop side=rust mode=dense-gs-blocks n=128 density=dense rep=1 loop_ms=4.311 passes=11 sum_val=6717448.362090
+phase=uk run=loop side=rust mode=dense-gs-blocks n=128 density=dense rep=2 loop_ms=2.801 passes=11 sum_val=6717448.362090
+phase=uk run=loop side=rust mode=dense-gs-blocks n=128 density=dense rep=3 loop_ms=2.540 passes=11 sum_val=6717448.362090
+phase=uk run=loop side=rust mode=dense-gs-blocks n=128 density=dense rep=4 loop_ms=2.352 passes=11 sum_val=6717448.362090
+phase=uk run=loop side=rust mode=dense-gs-blocks n=128 density=dense rep=5 loop_ms=2.505 passes=11 sum_val=6717448.362090
+phase=uk run=loop side=rust mode=dense-gs-blocks n=128 context_ms=154.2 read_ms=0.7 nvrtc_ms=441.4 upload_ms=7.8 download_ms=0.146 total_ms=623.3
+phase=uk run=loop side=rust mode=dense-gs-blocks n=128 rep=0 proc_ms=779 exit=0
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 density=dense rep=1 loop_ms=1.986 passes=11 sum_val=6717448.362090
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 context_ms=139.6 read_ms=0.8 nvrtc_ms=50.7 upload_ms=5.7 download_ms=0.083 total_ms=200.0
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 rep=1 proc_ms=329 exit=0
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 density=dense rep=1 loop_ms=1.977 passes=11 sum_val=6717448.362090
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 context_ms=148.2 read_ms=0.7 nvrtc_ms=58.2 upload_ms=5.4 download_ms=0.052 total_ms=215.6
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 rep=2 proc_ms=336 exit=0
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 density=dense rep=1 loop_ms=1.942 passes=11 sum_val=6717448.362090
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 context_ms=120.3 read_ms=0.6 nvrtc_ms=40.7 upload_ms=4.6 download_ms=0.047 total_ms=169.1
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 rep=3 proc_ms=299 exit=0
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 density=dense rep=1 loop_ms=1.942 passes=11 sum_val=6717448.362090
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 context_ms=136.1 read_ms=0.5 nvrtc_ms=40.9 upload_ms=4.2 download_ms=0.048 total_ms=184.4
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 rep=4 proc_ms=301 exit=0
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 density=dense rep=1 loop_ms=1.974 passes=11 sum_val=6717448.362090
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 context_ms=120.4 read_ms=0.6 nvrtc_ms=40.3 upload_ms=4.7 download_ms=0.048 total_ms=168.8
+phase=uk run=e2e side=rust mode=dense-gs-blocks n=128 rep=5 proc_ms=288 exit=0
+phase=uk run=loop side=rust mode=dense-jgs n=128 density=dense rep=1 loop_ms=5.463 passes=51 sum_val=6717651.939283
+phase=uk run=loop side=rust mode=dense-jgs n=128 density=dense rep=2 loop_ms=5.591 passes=51 sum_val=6717651.939283
+phase=uk run=loop side=rust mode=dense-jgs n=128 density=dense rep=3 loop_ms=5.693 passes=51 sum_val=6717651.939283
+phase=uk run=loop side=rust mode=dense-jgs n=128 density=dense rep=4 loop_ms=8.993 passes=51 sum_val=6717651.939283
+phase=uk run=loop side=rust mode=dense-jgs n=128 density=dense rep=5 loop_ms=6.124 passes=51 sum_val=6717651.939283
+phase=uk run=loop side=rust mode=dense-jgs n=128 context_ms=148.3 read_ms=0.7 nvrtc_ms=60.1 upload_ms=6.0 download_ms=0.051 total_ms=249.1
+phase=uk run=loop side=rust mode=dense-jgs n=128 rep=0 proc_ms=370 exit=0
+phase=uk run=e2e side=rust mode=dense-jgs n=128 density=dense rep=1 loop_ms=5.322 passes=51 sum_val=6717651.939283
+phase=uk run=e2e side=rust mode=dense-jgs n=128 context_ms=137.4 read_ms=0.6 nvrtc_ms=41.5 upload_ms=4.8 download_ms=0.025 total_ms=190.4
+phase=uk run=e2e side=rust mode=dense-jgs n=128 rep=1 proc_ms=312 exit=0
+phase=uk run=e2e side=rust mode=dense-jgs n=128 density=dense rep=1 loop_ms=4.978 passes=51 sum_val=6717651.939283
+phase=uk run=e2e side=rust mode=dense-jgs n=128 context_ms=140.4 read_ms=0.5 nvrtc_ms=36.9 upload_ms=4.4 download_ms=0.038 total_ms=188.1
+phase=uk run=e2e side=rust mode=dense-jgs n=128 rep=2 proc_ms=304 exit=0
+phase=uk run=e2e side=rust mode=dense-jgs n=128 density=dense rep=1 loop_ms=5.304 passes=51 sum_val=6717651.939283
+phase=uk run=e2e side=rust mode=dense-jgs n=128 context_ms=127.6 read_ms=0.5 nvrtc_ms=43.0 upload_ms=4.5 download_ms=0.042 total_ms=182.0
+phase=uk run=e2e side=rust mode=dense-jgs n=128 rep=3 proc_ms=301 exit=0
+phase=uk run=e2e side=rust mode=dense-jgs n=128 density=dense rep=1 loop_ms=5.409 passes=51 sum_val=6717651.939283
+phase=uk run=e2e side=rust mode=dense-jgs n=128 context_ms=129.3 read_ms=0.7 nvrtc_ms=55.1 upload_ms=5.5 download_ms=0.041 total_ms=197.1
+phase=uk run=e2e side=rust mode=dense-jgs n=128 rep=4 proc_ms=312 exit=0
+phase=uk run=e2e side=rust mode=dense-jgs n=128 density=dense rep=1 loop_ms=5.000 passes=51 sum_val=6717651.939283
+phase=uk run=e2e side=rust mode=dense-jgs n=128 context_ms=137.1 read_ms=0.6 nvrtc_ms=48.2 upload_ms=4.3 download_ms=0.026 total_ms=196.0
+phase=uk run=e2e side=rust mode=dense-jgs n=128 rep=5 proc_ms=317 exit=0
+phase=cockshott-dense run=original side=original mode=original n=129 rep=1 proc_ms=369 exit=0
+phase=cockshott-dense run=original side=original mode=original n=129 rep=2 proc_ms=368 exit=0
+phase=cockshott-dense run=original side=original mode=original n=129 rep=3 proc_ms=340 exit=0
+phase=cockshott-dense run=original side=original mode=original n=129 rep=4 proc_ms=341 exit=0
+phase=cockshott-dense run=original side=original mode=original-default n=129 rep=1 proc_ms=328 exit=0
+phase=cockshott-dense run=original side=original mode=read n=129 read_ms=131.5
+phase=cockshott-dense run=original side=original mode=read n=129 rep=1 proc_ms=330 exit=0
+phase=cockshott-dense run=loop side=java mode=gs n=129 warmup=1 loop_ms=5.089
+phase=cockshott-dense run=loop side=java mode=gs n=129 warmup=2 loop_ms=1.513
+phase=cockshott-dense run=loop side=java mode=gs n=129 density=dense rep=1 loop_ms=0.612 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=loop side=java mode=gs n=129 density=dense rep=2 loop_ms=0.486 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=loop side=java mode=gs n=129 density=dense rep=3 loop_ms=0.865 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=loop side=java mode=gs n=129 rep=0 proc_ms=216 exit=0
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=129 warmup=1 loop_ms=4.394
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=129 warmup=2 loop_ms=1.082
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=129 density=dense rep=1 loop_ms=0.560 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=129 density=dense rep=2 loop_ms=0.650 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=129 density=dense rep=3 loop_ms=0.658 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=129 rep=0 proc_ms=208 exit=0
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=129 warmup=1 loop_ms=5.602
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=129 warmup=2 loop_ms=1.320
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=129 density=dense rep=1 loop_ms=0.751 passes=11 sum_val=31081337.251833
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=129 density=dense rep=2 loop_ms=0.717 passes=11 sum_val=31081337.251833
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=129 density=dense rep=3 loop_ms=0.733 passes=11 sum_val=31081337.251833
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=129 rep=0 proc_ms=230 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=129 density=dense rep=1 loop_ms=1.991 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=129 density=dense rep=2 loop_ms=1.947 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=129 density=dense rep=3 loop_ms=1.964 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=129 density=dense rep=4 loop_ms=1.946 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=129 density=dense rep=5 loop_ms=1.947 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=129 context_ms=166.6 read_ms=0.6 nvrtc_ms=68.1 upload_ms=5.7 download_ms=0.058 total_ms=252.8
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=129 rep=0 proc_ms=382 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 density=dense rep=1 loop_ms=1.976 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 context_ms=147.3 read_ms=0.7 nvrtc_ms=38.1 upload_ms=4.3 download_ms=0.048 total_ms=193.3
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 rep=1 proc_ms=313 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 density=dense rep=1 loop_ms=1.952 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 context_ms=139.8 read_ms=0.6 nvrtc_ms=41.1 upload_ms=4.8 download_ms=0.047 total_ms=189.2
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 rep=2 proc_ms=299 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 density=dense rep=1 loop_ms=1.990 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 context_ms=145.8 read_ms=0.6 nvrtc_ms=38.5 upload_ms=4.7 download_ms=0.059 total_ms=192.6
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 rep=3 proc_ms=315 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 density=dense rep=1 loop_ms=1.980 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 context_ms=146.1 read_ms=0.6 nvrtc_ms=37.1 upload_ms=4.4 download_ms=0.046 total_ms=191.0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 rep=4 proc_ms=320 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 density=dense rep=1 loop_ms=1.979 passes=11 sum_val=28452966.479086
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 context_ms=124.4 read_ms=0.5 nvrtc_ms=36.8 upload_ms=4.2 download_ms=0.045 total_ms=168.8
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=129 rep=5 proc_ms=291 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=129 density=dense rep=1 loop_ms=2.533 passes=26 sum_val=28452966.481061
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=129 density=dense rep=2 loop_ms=2.606 passes=26 sum_val=28452966.481061
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=129 density=dense rep=3 loop_ms=2.526 passes=26 sum_val=28452966.481061
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=129 density=dense rep=4 loop_ms=2.506 passes=26 sum_val=28452966.481061
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=129 density=dense rep=5 loop_ms=2.579 passes=26 sum_val=28452966.481061
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=129 context_ms=136.5 read_ms=0.7 nvrtc_ms=49.6 upload_ms=4.4 download_ms=0.038 total_ms=205.2
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=129 rep=0 proc_ms=330 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 density=dense rep=1 loop_ms=2.797 passes=26 sum_val=28452966.481061
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 context_ms=136.0 read_ms=0.8 nvrtc_ms=55.8 upload_ms=5.2 download_ms=0.045 total_ms=201.6
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 rep=1 proc_ms=321 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 density=dense rep=1 loop_ms=3.042 passes=26 sum_val=28452966.481061
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 context_ms=135.5 read_ms=0.7 nvrtc_ms=49.2 upload_ms=4.5 download_ms=0.063 total_ms=193.9
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 rep=2 proc_ms=312 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 density=dense rep=1 loop_ms=3.279 passes=26 sum_val=28452966.481061
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 context_ms=139.3 read_ms=0.7 nvrtc_ms=41.3 upload_ms=4.4 download_ms=0.044 total_ms=190.0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 rep=3 proc_ms=311 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 density=dense rep=1 loop_ms=2.787 passes=26 sum_val=28452966.481061
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 context_ms=136.8 read_ms=0.7 nvrtc_ms=43.9 upload_ms=4.5 download_ms=0.025 total_ms=189.5
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 rep=4 proc_ms=308 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 density=dense rep=1 loop_ms=3.147 passes=26 sum_val=28452966.481061
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 context_ms=131.4 read_ms=0.8 nvrtc_ms=54.3 upload_ms=5.5 download_ms=0.041 total_ms=196.3
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=129 rep=5 proc_ms=328 exit=0
+phase=cockshott-dense run=original side=original mode=original n=256 rep=1 proc_ms=355 exit=0
+phase=cockshott-dense run=original side=original mode=original n=256 rep=2 proc_ms=411 exit=0
+phase=cockshott-dense run=original side=original mode=original n=256 rep=3 proc_ms=402 exit=0
+phase=cockshott-dense run=original side=original mode=original n=256 rep=4 proc_ms=397 exit=0
+phase=cockshott-dense run=original side=original mode=original-default n=256 rep=1 proc_ms=426 exit=0
+phase=cockshott-dense run=original side=original mode=read n=256 read_ms=168.5
+phase=cockshott-dense run=original side=original mode=read n=256 rep=1 proc_ms=359 exit=0
+phase=cockshott-dense run=loop side=java mode=gs n=256 warmup=1 loop_ms=8.040
+phase=cockshott-dense run=loop side=java mode=gs n=256 warmup=2 loop_ms=1.975
+phase=cockshott-dense run=loop side=java mode=gs n=256 density=dense rep=1 loop_ms=2.809 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=loop side=java mode=gs n=256 density=dense rep=2 loop_ms=3.284 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=loop side=java mode=gs n=256 density=dense rep=3 loop_ms=3.271 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=loop side=java mode=gs n=256 rep=0 proc_ms=219 exit=0
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=256 warmup=1 loop_ms=6.364
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=256 warmup=2 loop_ms=2.392
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=256 density=dense rep=1 loop_ms=0.799 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=256 density=dense rep=2 loop_ms=2.354 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=256 density=dense rep=3 loop_ms=2.349 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=256 rep=0 proc_ms=198 exit=0
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=256 warmup=1 loop_ms=6.321
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=256 warmup=2 loop_ms=2.669
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=256 density=dense rep=1 loop_ms=3.079 passes=11 sum_val=121397571.357994
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=256 density=dense rep=2 loop_ms=1.598 passes=11 sum_val=121397571.357994
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=256 density=dense rep=3 loop_ms=1.605 passes=11 sum_val=121397571.357994
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=256 rep=0 proc_ms=215 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=256 density=dense rep=1 loop_ms=3.690 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=256 density=dense rep=2 loop_ms=3.911 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=256 density=dense rep=3 loop_ms=3.963 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=256 density=dense rep=4 loop_ms=3.577 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=256 density=dense rep=5 loop_ms=3.577 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=256 context_ms=166.6 read_ms=1.1 nvrtc_ms=53.5 upload_ms=4.5 download_ms=0.077 total_ms=246.3
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=256 rep=0 proc_ms=364 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 density=dense rep=1 loop_ms=3.576 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 context_ms=133.6 read_ms=0.8 nvrtc_ms=39.9 upload_ms=4.5 download_ms=0.048 total_ms=183.5
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 rep=1 proc_ms=297 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 density=dense rep=1 loop_ms=3.599 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 context_ms=159.0 read_ms=1.2 nvrtc_ms=62.4 upload_ms=5.8 download_ms=0.078 total_ms=233.5
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 rep=2 proc_ms=363 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 density=dense rep=1 loop_ms=3.878 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 context_ms=126.7 read_ms=0.9 nvrtc_ms=44.1 upload_ms=5.1 download_ms=0.080 total_ms=182.4
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 rep=3 proc_ms=309 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 density=dense rep=1 loop_ms=3.648 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 context_ms=148.0 read_ms=0.8 nvrtc_ms=50.9 upload_ms=4.6 download_ms=0.119 total_ms=209.9
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 rep=4 proc_ms=339 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 density=dense rep=1 loop_ms=3.570 passes=11 sum_val=111697150.898789
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 context_ms=140.0 read_ms=0.9 nvrtc_ms=38.8 upload_ms=4.4 download_ms=0.079 total_ms=189.1
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=256 rep=5 proc_ms=311 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=256 density=dense rep=1 loop_ms=2.741 passes=25 sum_val=111697150.905104
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=256 density=dense rep=2 loop_ms=2.802 passes=25 sum_val=111697150.905104
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=256 density=dense rep=3 loop_ms=2.659 passes=25 sum_val=111697150.905104
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=256 density=dense rep=4 loop_ms=2.777 passes=25 sum_val=111697150.905104
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=256 density=dense rep=5 loop_ms=2.764 passes=25 sum_val=111697150.905104
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=256 context_ms=118.8 read_ms=1.0 nvrtc_ms=60.0 upload_ms=5.7 download_ms=0.041 total_ms=201.5
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=256 rep=0 proc_ms=322 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 density=dense rep=1 loop_ms=2.970 passes=25 sum_val=111697150.905104
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 context_ms=124.7 read_ms=0.8 nvrtc_ms=38.9 upload_ms=4.6 download_ms=0.042 total_ms=173.2
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 rep=1 proc_ms=297 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 density=dense rep=1 loop_ms=2.503 passes=25 sum_val=111697150.905104
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 context_ms=141.3 read_ms=0.9 nvrtc_ms=39.2 upload_ms=5.7 download_ms=0.043 total_ms=190.9
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 rep=2 proc_ms=313 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 density=dense rep=1 loop_ms=2.507 passes=25 sum_val=111697150.905104
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 context_ms=153.0 read_ms=1.1 nvrtc_ms=39.2 upload_ms=4.5 download_ms=0.027 total_ms=201.5
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 rep=3 proc_ms=323 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 density=dense rep=1 loop_ms=2.576 passes=25 sum_val=111697150.905104
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 context_ms=138.7 read_ms=1.0 nvrtc_ms=53.0 upload_ms=4.6 download_ms=0.068 total_ms=201.0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 rep=4 proc_ms=324 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 density=dense rep=1 loop_ms=2.576 passes=25 sum_val=111697150.905104
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 context_ms=149.1 read_ms=0.9 nvrtc_ms=52.4 upload_ms=4.9 download_ms=0.038 total_ms=211.1
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=256 rep=5 proc_ms=330 exit=0
+phase=cockshott-dense run=original side=original mode=original n=512 rep=1 proc_ms=511 exit=0
+phase=cockshott-dense run=original side=original mode=original n=512 rep=2 proc_ms=506 exit=0
+phase=cockshott-dense run=original side=original mode=original n=512 rep=3 proc_ms=434 exit=0
+phase=cockshott-dense run=original side=original mode=original n=512 rep=4 proc_ms=464 exit=0
+phase=cockshott-dense run=original side=original mode=original-default n=512 rep=1 proc_ms=427 exit=0
+phase=cockshott-dense run=original side=original mode=read n=512 read_ms=231.2
+phase=cockshott-dense run=original side=original mode=read n=512 rep=1 proc_ms=392 exit=0
+phase=cockshott-dense run=loop side=java mode=gs n=512 warmup=1 loop_ms=21.984
+phase=cockshott-dense run=loop side=java mode=gs n=512 warmup=2 loop_ms=12.708
+phase=cockshott-dense run=loop side=java mode=gs n=512 density=dense rep=1 loop_ms=10.413 passes=11 sum_val=432277573.150069
+phase=cockshott-dense run=loop side=java mode=gs n=512 density=dense rep=2 loop_ms=10.325 passes=11 sum_val=432277573.150069
+phase=cockshott-dense run=loop side=java mode=gs n=512 density=dense rep=3 loop_ms=10.406 passes=11 sum_val=432277573.150069
+phase=cockshott-dense run=loop side=java mode=gs n=512 rep=0 proc_ms=258 exit=0
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=512 warmup=1 loop_ms=15.638
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=512 warmup=2 loop_ms=23.275
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=512 density=dense rep=1 loop_ms=2.556 passes=11 sum_val=432277573.150069
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=512 density=dense rep=2 loop_ms=2.540 passes=11 sum_val=432277573.150069
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=512 density=dense rep=3 loop_ms=2.587 passes=11 sum_val=432277573.150069
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=512 rep=0 proc_ms=245 exit=0
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=512 warmup=1 loop_ms=16.874
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=512 warmup=2 loop_ms=10.592
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=512 density=dense rep=1 loop_ms=10.832 passes=11 sum_val=470071540.246321
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=512 density=dense rep=2 loop_ms=10.071 passes=11 sum_val=470071540.246321
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=512 density=dense rep=3 loop_ms=7.825 passes=11 sum_val=470071540.246321
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=512 rep=0 proc_ms=259 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=512 density=dense rep=1 loop_ms=6.955 passes=11 sum_val=432277573.150068
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=512 density=dense rep=2 loop_ms=6.952 passes=11 sum_val=432277573.150068
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=512 density=dense rep=3 loop_ms=6.949 passes=11 sum_val=432277573.150068
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=512 density=dense rep=4 loop_ms=6.974 passes=11 sum_val=432277573.150068
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=512 density=dense rep=5 loop_ms=6.979 passes=11 sum_val=432277573.150068
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=512 context_ms=157.8 read_ms=2.1 nvrtc_ms=45.0 upload_ms=5.8 download_ms=0.094 total_ms=249.2
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=512 rep=0 proc_ms=370 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 density=dense rep=1 loop_ms=6.927 passes=11 sum_val=432277573.150068
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 context_ms=141.6 read_ms=1.8 nvrtc_ms=36.6 upload_ms=4.6 download_ms=0.105 total_ms=193.7
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 rep=1 proc_ms=316 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 density=dense rep=1 loop_ms=6.931 passes=11 sum_val=432277573.150068
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 context_ms=119.4 read_ms=2.1 nvrtc_ms=58.4 upload_ms=5.2 download_ms=0.083 total_ms=194.5
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 rep=2 proc_ms=315 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 density=dense rep=1 loop_ms=6.925 passes=11 sum_val=432277573.150068
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 context_ms=131.1 read_ms=1.8 nvrtc_ms=46.4 upload_ms=4.8 download_ms=0.068 total_ms=193.0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 rep=3 proc_ms=308 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 density=dense rep=1 loop_ms=6.924 passes=11 sum_val=432277573.150068
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 context_ms=142.4 read_ms=1.8 nvrtc_ms=52.7 upload_ms=4.7 download_ms=0.045 total_ms=210.3
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 rep=4 proc_ms=335 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 density=dense rep=1 loop_ms=6.938 passes=11 sum_val=432277573.150068
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 context_ms=125.6 read_ms=2.1 nvrtc_ms=56.3 upload_ms=5.6 download_ms=0.093 total_ms=199.1
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=512 rep=5 proc_ms=317 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=512 density=dense rep=1 loop_ms=2.625 passes=25 sum_val=432277573.171117
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=512 density=dense rep=2 loop_ms=2.639 passes=25 sum_val=432277573.171117
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=512 density=dense rep=3 loop_ms=2.560 passes=25 sum_val=432277573.171117
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=512 density=dense rep=4 loop_ms=2.584 passes=25 sum_val=432277573.171117
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=512 density=dense rep=5 loop_ms=3.399 passes=25 sum_val=432277573.171117
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=512 context_ms=146.9 read_ms=1.8 nvrtc_ms=58.9 upload_ms=6.0 download_ms=0.044 total_ms=231.2
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=512 rep=0 proc_ms=349 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 density=dense rep=1 loop_ms=2.593 passes=25 sum_val=432277573.171117
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 context_ms=127.1 read_ms=1.8 nvrtc_ms=37.7 upload_ms=5.6 download_ms=0.042 total_ms=177.3
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 rep=1 proc_ms=300 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 density=dense rep=1 loop_ms=2.868 passes=25 sum_val=432277573.171117
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 context_ms=148.8 read_ms=1.7 nvrtc_ms=38.0 upload_ms=4.9 download_ms=0.042 total_ms=198.5
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 rep=2 proc_ms=318 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 density=dense rep=1 loop_ms=3.186 passes=25 sum_val=432277573.171117
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 context_ms=136.0 read_ms=2.2 nvrtc_ms=44.6 upload_ms=4.8 download_ms=0.042 total_ms=193.1
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 rep=3 proc_ms=320 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 density=dense rep=1 loop_ms=2.424 passes=25 sum_val=432277573.171117
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 context_ms=123.2 read_ms=1.8 nvrtc_ms=39.7 upload_ms=5.3 download_ms=0.040 total_ms=174.5
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 rep=4 proc_ms=296 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 density=dense rep=1 loop_ms=2.397 passes=25 sum_val=432277573.171117
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 context_ms=137.7 read_ms=1.8 nvrtc_ms=53.4 upload_ms=4.7 download_ms=0.026 total_ms=201.8
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=512 rep=5 proc_ms=385 exit=0
+phase=cockshott-dense run=original side=original mode=original n=1024 rep=1 proc_ms=717 exit=0
+phase=cockshott-dense run=original side=original mode=original n=1024 rep=2 proc_ms=737 exit=0
+phase=cockshott-dense run=original side=original mode=original n=1024 rep=3 proc_ms=702 exit=0
+phase=cockshott-dense run=original side=original mode=original n=1024 rep=4 proc_ms=760 exit=0
+phase=cockshott-dense run=original side=original mode=original-default n=1024 rep=1 proc_ms=688 exit=0
+phase=cockshott-dense run=original side=original mode=read n=1024 read_ms=438.5
+phase=cockshott-dense run=original side=original mode=read n=1024 rep=1 proc_ms=627 exit=0
+phase=cockshott-dense run=loop side=java mode=gs n=1024 warmup=1 loop_ms=80.480
+phase=cockshott-dense run=loop side=java mode=gs n=1024 warmup=2 loop_ms=85.089
+phase=cockshott-dense run=loop side=java mode=gs n=1024 density=dense rep=1 loop_ms=67.499 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=loop side=java mode=gs n=1024 density=dense rep=2 loop_ms=60.709 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=loop side=java mode=gs n=1024 density=dense rep=3 loop_ms=57.130 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=loop side=java mode=gs n=1024 rep=0 proc_ms=604 exit=0
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=1024 warmup=1 loop_ms=58.349
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=1024 warmup=2 loop_ms=10.950
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=1024 density=dense rep=1 loop_ms=9.256 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=1024 density=dense rep=2 loop_ms=28.832 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=1024 density=dense rep=3 loop_ms=18.137 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=1024 rep=0 proc_ms=355 exit=0
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=1024 warmup=1 loop_ms=46.861
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=1024 warmup=2 loop_ms=7.257
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=1024 density=dense rep=1 loop_ms=33.165 passes=11 sum_val=1871473564.297923
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=1024 density=dense rep=2 loop_ms=5.682 passes=11 sum_val=1871473564.297923
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=1024 density=dense rep=3 loop_ms=5.259 passes=11 sum_val=1871473564.297923
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=1024 rep=0 proc_ms=327 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=1024 density=dense rep=1 loop_ms=16.921 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=1024 density=dense rep=2 loop_ms=17.309 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=1024 density=dense rep=3 loop_ms=16.572 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=1024 density=dense rep=4 loop_ms=16.567 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=1024 density=dense rep=5 loop_ms=16.568 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=1024 context_ms=177.0 read_ms=5.3 nvrtc_ms=58.9 upload_ms=6.8 download_ms=0.070 total_ms=344.7
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=1024 rep=0 proc_ms=472 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 density=dense rep=1 loop_ms=14.852 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 context_ms=126.0 read_ms=4.6 nvrtc_ms=40.2 upload_ms=5.6 download_ms=0.089 total_ms=200.2
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 rep=1 proc_ms=323 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 density=dense rep=1 loop_ms=14.818 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 context_ms=141.0 read_ms=6.2 nvrtc_ms=59.4 upload_ms=6.6 download_ms=0.092 total_ms=239.1
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 rep=2 proc_ms=368 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 density=dense rep=1 loop_ms=14.830 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 context_ms=155.0 read_ms=6.2 nvrtc_ms=55.6 upload_ms=5.9 download_ms=0.099 total_ms=249.2
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 rep=3 proc_ms=381 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 density=dense rep=1 loop_ms=16.602 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 context_ms=115.5 read_ms=5.8 nvrtc_ms=60.6 upload_ms=7.3 download_ms=0.091 total_ms=218.4
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 rep=4 proc_ms=341 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 density=dense rep=1 loop_ms=16.591 passes=11 sum_val=1726867940.342737
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 context_ms=144.0 read_ms=5.9 nvrtc_ms=58.4 upload_ms=6.9 download_ms=0.080 total_ms=244.0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=1024 rep=5 proc_ms=363 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=1024 density=dense rep=1 loop_ms=3.698 passes=25 sum_val=1726867940.429315
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=1024 density=dense rep=2 loop_ms=3.570 passes=25 sum_val=1726867940.429315
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=1024 density=dense rep=3 loop_ms=3.616 passes=25 sum_val=1726867940.429315
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=1024 density=dense rep=4 loop_ms=3.568 passes=25 sum_val=1726867940.429315
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=1024 density=dense rep=5 loop_ms=3.566 passes=25 sum_val=1726867940.429315
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=1024 context_ms=118.4 read_ms=6.2 nvrtc_ms=67.3 upload_ms=6.1 download_ms=0.040 total_ms=229.3
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=1024 rep=0 proc_ms=342 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 density=dense rep=1 loop_ms=3.837 passes=25 sum_val=1726867940.429315
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 context_ms=144.3 read_ms=6.3 nvrtc_ms=51.2 upload_ms=6.7 download_ms=0.043 total_ms=222.9
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 rep=1 proc_ms=348 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 density=dense rep=1 loop_ms=4.284 passes=25 sum_val=1726867940.429315
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 context_ms=147.5 read_ms=5.9 nvrtc_ms=53.5 upload_ms=6.6 download_ms=0.073 total_ms=228.1
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 rep=2 proc_ms=361 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 density=dense rep=1 loop_ms=4.333 passes=25 sum_val=1726867940.429315
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 context_ms=137.6 read_ms=4.8 nvrtc_ms=51.6 upload_ms=5.8 download_ms=0.040 total_ms=213.5
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 rep=3 proc_ms=337 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 density=dense rep=1 loop_ms=3.672 passes=25 sum_val=1726867940.429315
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 context_ms=139.9 read_ms=4.8 nvrtc_ms=45.4 upload_ms=5.7 download_ms=0.025 total_ms=208.4
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 rep=4 proc_ms=331 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 density=dense rep=1 loop_ms=3.726 passes=25 sum_val=1726867940.429315
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 context_ms=126.2 read_ms=4.7 nvrtc_ms=37.3 upload_ms=5.6 download_ms=0.038 total_ms=186.5
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=1024 rep=5 proc_ms=302 exit=0
+phase=cockshott-dense run=original side=original mode=original n=2048 rep=1 proc_ms=1959 exit=0
+phase=cockshott-dense run=original side=original mode=original n=2048 rep=2 proc_ms=1843 exit=0
+phase=cockshott-dense run=original side=original mode=original n=2048 rep=3 proc_ms=1773 exit=0
+phase=cockshott-dense run=original side=original mode=original n=2048 rep=4 proc_ms=1846 exit=0
+phase=cockshott-dense run=original side=original mode=original-default n=2048 rep=1 proc_ms=1797 exit=0
+phase=cockshott-dense run=original side=original mode=read n=2048 read_ms=1204.6
+phase=cockshott-dense run=original side=original mode=read n=2048 rep=1 proc_ms=1434 exit=0
+phase=cockshott-dense run=loop side=java mode=gs n=2048 warmup=1 loop_ms=495.250
+phase=cockshott-dense run=loop side=java mode=gs n=2048 warmup=2 loop_ms=544.816
+phase=cockshott-dense run=loop side=java mode=gs n=2048 density=dense rep=1 loop_ms=475.376 passes=11 sum_val=6861458878.931481
+phase=cockshott-dense run=loop side=java mode=gs n=2048 density=dense rep=2 loop_ms=515.775 passes=11 sum_val=6861458878.931481
+phase=cockshott-dense run=loop side=java mode=gs n=2048 density=dense rep=3 loop_ms=513.242 passes=11 sum_val=6861458878.931481
+phase=cockshott-dense run=loop side=java mode=gs n=2048 rep=0 proc_ms=3065 exit=0
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=2048 warmup=1 loop_ms=67.520
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=2048 warmup=2 loop_ms=57.479
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=2048 density=dense rep=1 loop_ms=40.580 passes=11 sum_val=6861458878.931481
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=2048 density=dense rep=2 loop_ms=43.222 passes=11 sum_val=6861458878.931481
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=2048 density=dense rep=3 loop_ms=43.997 passes=11 sum_val=6861458878.931481
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=2048 rep=0 proc_ms=509 exit=0
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=2048 warmup=1 loop_ms=68.589
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=2048 warmup=2 loop_ms=63.786
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=2048 density=dense rep=1 loop_ms=29.867 passes=11 sum_val=7430695122.131809
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=2048 density=dense rep=2 loop_ms=29.815 passes=11 sum_val=7430695122.131809
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=2048 density=dense rep=3 loop_ms=26.868 passes=11 sum_val=7430695122.131809
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=2048 rep=0 proc_ms=497 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=2048 density=dense rep=1 loop_ms=34.075 passes=11 sum_val=6861458878.931480
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=2048 density=dense rep=2 loop_ms=34.301 passes=11 sum_val=6861458878.931480
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=2048 density=dense rep=3 loop_ms=33.653 passes=11 sum_val=6861458878.931480
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=2048 density=dense rep=4 loop_ms=32.853 passes=11 sum_val=6861458878.931480
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=2048 density=dense rep=5 loop_ms=30.235 passes=11 sum_val=6861458878.931480
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=2048 context_ms=157.8 read_ms=16.4 nvrtc_ms=50.1 upload_ms=11.7 download_ms=0.106 total_ms=449.1
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=2048 rep=0 proc_ms=576 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 density=dense rep=1 loop_ms=30.887 passes=11 sum_val=6861458878.931480
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 context_ms=135.4 read_ms=17.9 nvrtc_ms=62.6 upload_ms=14.2 download_ms=0.088 total_ms=323.8
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 rep=1 proc_ms=514 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 density=dense rep=1 loop_ms=31.036 passes=11 sum_val=6861458878.931480
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 context_ms=130.7 read_ms=15.4 nvrtc_ms=46.5 upload_ms=12.8 download_ms=0.074 total_ms=285.4
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 rep=2 proc_ms=412 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 density=dense rep=1 loop_ms=30.214 passes=11 sum_val=6861458878.931480
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 context_ms=140.4 read_ms=19.3 nvrtc_ms=55.3 upload_ms=11.5 download_ms=0.074 total_ms=304.9
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 rep=3 proc_ms=433 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 density=dense rep=1 loop_ms=33.636 passes=11 sum_val=6861458878.931480
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 context_ms=133.0 read_ms=17.2 nvrtc_ms=38.8 upload_ms=11.7 download_ms=0.087 total_ms=279.4
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 rep=4 proc_ms=403 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 density=dense rep=1 loop_ms=34.732 passes=11 sum_val=6861458878.931480
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 context_ms=129.6 read_ms=19.3 nvrtc_ms=53.5 upload_ms=13.2 download_ms=0.084 total_ms=309.5
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=2048 rep=5 proc_ms=433 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=2048 density=dense rep=1 loop_ms=5.868 passes=24 sum_val=6861458879.279450
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=2048 density=dense rep=2 loop_ms=5.975 passes=24 sum_val=6861458879.279450
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=2048 density=dense rep=3 loop_ms=6.002 passes=24 sum_val=6861458879.279450
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=2048 density=dense rep=4 loop_ms=5.992 passes=24 sum_val=6861458879.279450
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=2048 density=dense rep=5 loop_ms=5.953 passes=24 sum_val=6861458879.279450
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=2048 context_ms=156.3 read_ms=19.4 nvrtc_ms=66.4 upload_ms=13.5 download_ms=0.071 total_ms=347.6
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=2048 rep=0 proc_ms=476 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 density=dense rep=1 loop_ms=6.654 passes=24 sum_val=6861458879.279450
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 context_ms=142.7 read_ms=19.3 nvrtc_ms=55.9 upload_ms=14.0 download_ms=0.072 total_ms=299.2
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 rep=1 proc_ms=427 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 density=dense rep=1 loop_ms=5.744 passes=24 sum_val=6861458879.279450
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 context_ms=145.1 read_ms=15.8 nvrtc_ms=37.1 upload_ms=11.8 download_ms=0.039 total_ms=260.7
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 rep=2 proc_ms=389 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 density=dense rep=1 loop_ms=6.535 passes=24 sum_val=6861458879.279450
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 context_ms=122.3 read_ms=17.5 nvrtc_ms=40.4 upload_ms=14.1 download_ms=0.179 total_ms=246.6
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 rep=3 proc_ms=364 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 density=dense rep=1 loop_ms=5.910 passes=24 sum_val=6861458879.279450
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 context_ms=143.0 read_ms=17.9 nvrtc_ms=38.4 upload_ms=12.8 download_ms=0.049 total_ms=270.2
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 rep=4 proc_ms=399 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 density=dense rep=1 loop_ms=5.931 passes=24 sum_val=6861458879.279450
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 context_ms=129.8 read_ms=19.4 nvrtc_ms=46.2 upload_ms=12.5 download_ms=0.043 total_ms=261.5
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=2048 rep=5 proc_ms=394 exit=0
+phase=cockshott-dense run=original side=original mode=original n=4096 rep=1 proc_ms=6891 exit=0
+phase=cockshott-dense run=original side=original mode=original n=4096 rep=2 proc_ms=6395 exit=0
+phase=cockshott-dense run=original side=original mode=original n=4096 rep=3 proc_ms=6892 exit=0
+phase=cockshott-dense run=original side=original mode=original n=4096 rep=4 proc_ms=6217 exit=0
+phase=cockshott-dense run=original side=original mode=original-default n=4096 rep=1 proc_ms=6301 exit=0
+phase=cockshott-dense run=original side=original mode=read n=4096 read_ms=3876.7
+phase=cockshott-dense run=original side=original mode=read n=4096 rep=1 proc_ms=4211 exit=0
+phase=cockshott-dense run=loop side=java mode=gs n=4096 warmup=1 loop_ms=2647.596
+phase=cockshott-dense run=loop side=java mode=gs n=4096 warmup=2 loop_ms=2630.029
+phase=cockshott-dense run=loop side=java mode=gs n=4096 density=dense rep=1 loop_ms=2520.072 passes=11 sum_val=27373954780.275370
+phase=cockshott-dense run=loop side=java mode=gs n=4096 density=dense rep=2 loop_ms=2654.567 passes=11 sum_val=27373954780.275370
+phase=cockshott-dense run=loop side=java mode=gs n=4096 density=dense rep=3 loop_ms=2638.910 passes=11 sum_val=27373954780.275370
+phase=cockshott-dense run=loop side=java mode=gs n=4096 rep=0 proc_ms=14772 exit=0
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=4096 warmup=1 loop_ms=194.944
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=4096 warmup=2 loop_ms=183.307
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=4096 density=dense rep=1 loop_ms=158.880 passes=11 sum_val=27373954780.275370
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=4096 density=dense rep=2 loop_ms=166.792 passes=11 sum_val=27373954780.275370
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=4096 density=dense rep=3 loop_ms=161.257 passes=11 sum_val=27373954780.275370
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=4096 rep=0 proc_ms=1407 exit=0
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=4096 warmup=1 loop_ms=176.778
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=4096 warmup=2 loop_ms=161.595
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=4096 density=dense rep=1 loop_ms=122.893 passes=11 sum_val=29673867737.061275
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=4096 density=dense rep=2 loop_ms=122.369 passes=11 sum_val=29673867737.061275
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=4096 density=dense rep=3 loop_ms=117.394 passes=11 sum_val=29673867737.061275
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=4096 rep=0 proc_ms=1366 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=4096 density=dense rep=1 loop_ms=70.167 passes=11 sum_val=27373954780.275448
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=4096 density=dense rep=2 loop_ms=66.704 passes=11 sum_val=27373954780.275448
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=4096 density=dense rep=3 loop_ms=63.604 passes=11 sum_val=27373954780.275448
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=4096 density=dense rep=4 loop_ms=64.023 passes=11 sum_val=27373954780.275448
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=4096 density=dense rep=5 loop_ms=67.716 passes=11 sum_val=27373954780.275448
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=4096 context_ms=154.0 read_ms=60.6 nvrtc_ms=43.8 upload_ms=36.7 download_ms=0.088 total_ms=876.4
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=4096 rep=0 proc_ms=996 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 density=dense rep=1 loop_ms=63.741 passes=11 sum_val=27373954780.275448
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 context_ms=123.7 read_ms=68.5 nvrtc_ms=49.1 upload_ms=32.7 download_ms=0.095 total_ms=567.8
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 rep=1 proc_ms=704 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 density=dense rep=1 loop_ms=63.661 passes=11 sum_val=27373954780.275448
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 context_ms=155.0 read_ms=75.4 nvrtc_ms=60.0 upload_ms=35.8 download_ms=0.111 total_ms=647.6
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 rep=2 proc_ms=797 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 density=dense rep=1 loop_ms=62.847 passes=11 sum_val=27373954780.275448
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 context_ms=147.0 read_ms=79.4 nvrtc_ms=48.5 upload_ms=34.5 download_ms=0.081 total_ms=609.6
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 rep=3 proc_ms=747 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 density=dense rep=1 loop_ms=69.977 passes=11 sum_val=27373954780.275448
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 context_ms=153.3 read_ms=77.8 nvrtc_ms=57.0 upload_ms=35.3 download_ms=0.103 total_ms=662.2
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 rep=4 proc_ms=798 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 density=dense rep=1 loop_ms=70.231 passes=11 sum_val=27373954780.275448
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 context_ms=135.1 read_ms=63.8 nvrtc_ms=40.9 upload_ms=39.4 download_ms=0.103 total_ms=611.3
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=4096 rep=5 proc_ms=743 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=4096 density=dense rep=1 loop_ms=15.244 passes=24 sum_val=27373954781.687725
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=4096 density=dense rep=2 loop_ms=15.336 passes=24 sum_val=27373954781.687725
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=4096 density=dense rep=3 loop_ms=15.367 passes=24 sum_val=27373954781.687725
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=4096 density=dense rep=4 loop_ms=15.458 passes=24 sum_val=27373954781.687725
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=4096 density=dense rep=5 loop_ms=15.241 passes=24 sum_val=27373954781.687725
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=4096 context_ms=133.8 read_ms=60.1 nvrtc_ms=38.5 upload_ms=35.7 download_ms=0.065 total_ms=593.5
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=4096 rep=0 proc_ms=733 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 density=dense rep=1 loop_ms=15.133 passes=24 sum_val=27373954781.687725
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 context_ms=119.9 read_ms=69.8 nvrtc_ms=54.9 upload_ms=33.7 download_ms=0.067 total_ms=540.2
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 rep=1 proc_ms=685 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 density=dense rep=1 loop_ms=15.537 passes=24 sum_val=27373954781.687725
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 context_ms=134.3 read_ms=66.1 nvrtc_ms=57.2 upload_ms=35.3 download_ms=0.060 total_ms=545.8
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 rep=2 proc_ms=676 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 density=dense rep=1 loop_ms=15.450 passes=24 sum_val=27373954781.687725
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 context_ms=138.0 read_ms=82.0 nvrtc_ms=45.7 upload_ms=36.3 download_ms=0.045 total_ms=557.2
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 rep=3 proc_ms=694 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 density=dense rep=1 loop_ms=15.553 passes=24 sum_val=27373954781.687725
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 context_ms=137.7 read_ms=77.5 nvrtc_ms=56.5 upload_ms=35.7 download_ms=0.068 total_ms=603.1
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 rep=4 proc_ms=741 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 density=dense rep=1 loop_ms=15.695 passes=24 sum_val=27373954781.687725
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 context_ms=156.7 read_ms=81.1 nvrtc_ms=59.9 upload_ms=39.3 download_ms=0.059 total_ms=645.0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=4096 rep=5 proc_ms=779 exit=0
+phase=cockshott-dense run=original side=original mode=original n=8192 rep=1 proc_ms=29445 exit=0
+phase=cockshott-dense run=original side=original mode=original n=8192 rep=2 proc_ms=27323 exit=0
+phase=cockshott-dense run=original side=original mode=original n=8192 rep=3 proc_ms=28792 exit=0
+phase=cockshott-dense run=original side=original mode=original n=8192 rep=4 proc_ms=27826 exit=0
+phase=cockshott-dense run=original side=original mode=original-default n=8192 rep=1 proc_ms=15409 exit=1
+phase=cockshott-dense run=original side=original mode=read n=8192 read_ms=15624.6
+phase=cockshott-dense run=original side=original mode=read n=8192 rep=1 proc_ms=16414 exit=0
+phase=cockshott-dense run=loop side=java mode=gs n=8192 warmup=1 loop_ms=14531.611
+phase=cockshott-dense run=loop side=java mode=gs n=8192 warmup=2 loop_ms=14932.698
+phase=cockshott-dense run=loop side=java mode=gs n=8192 density=dense rep=1 loop_ms=14886.838 passes=11 sum_val=109536286478.665920
+phase=cockshott-dense run=loop side=java mode=gs n=8192 density=dense rep=2 loop_ms=14765.257 passes=11 sum_val=109536286478.665920
+phase=cockshott-dense run=loop side=java mode=gs n=8192 density=dense rep=3 loop_ms=14538.160 passes=11 sum_val=109536286478.665920
+phase=cockshott-dense run=loop side=java mode=gs n=8192 rep=0 proc_ms=79817 exit=0
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=8192 warmup=1 loop_ms=668.330
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=8192 warmup=2 loop_ms=681.596
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=8192 density=dense rep=1 loop_ms=649.218 passes=11 sum_val=109536286478.665920
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=8192 density=dense rep=2 loop_ms=634.182 passes=11 sum_val=109536286478.665920
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=8192 density=dense rep=3 loop_ms=605.819 passes=11 sum_val=109536286478.665920
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=8192 rep=0 proc_ms=4832 exit=0
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=8192 warmup=1 loop_ms=496.293
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=8192 warmup=2 loop_ms=487.041
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=8192 density=dense rep=1 loop_ms=426.955 passes=11 sum_val=118735890675.509380
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=8192 density=dense rep=2 loop_ms=488.858 passes=11 sum_val=118735890675.509380
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=8192 density=dense rep=3 loop_ms=504.973 passes=11 sum_val=118735890675.509380
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=8192 rep=0 proc_ms=4933 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=8192 density=dense rep=1 loop_ms=147.229 passes=11 sum_val=109536286478.665863
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=8192 density=dense rep=2 loop_ms=138.950 passes=11 sum_val=109536286478.665863
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=8192 density=dense rep=3 loop_ms=139.320 passes=11 sum_val=109536286478.665863
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=8192 density=dense rep=4 loop_ms=138.929 passes=11 sum_val=109536286478.665863
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=8192 density=dense rep=5 loop_ms=138.750 passes=11 sum_val=109536286478.665863
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=8192 context_ms=194.7 read_ms=278.5 nvrtc_ms=45.0 upload_ms=122.3 download_ms=0.092 total_ms=2461.2
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=8192 rep=0 proc_ms=2716 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 density=dense rep=1 loop_ms=148.611 passes=11 sum_val=109536286478.665863
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 context_ms=138.7 read_ms=279.3 nvrtc_ms=58.5 upload_ms=149.6 download_ms=0.201 total_ms=1847.1
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 rep=1 proc_ms=2106 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 density=dense rep=1 loop_ms=152.562 passes=11 sum_val=109536286478.665863
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 context_ms=129.0 read_ms=252.2 nvrtc_ms=49.9 upload_ms=131.0 download_ms=0.128 total_ms=1899.6
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 rep=2 proc_ms=2136 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 density=dense rep=1 loop_ms=150.918 passes=11 sum_val=109536286478.665863
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 context_ms=123.1 read_ms=316.4 nvrtc_ms=41.5 upload_ms=124.4 download_ms=0.107 total_ms=1854.0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 rep=3 proc_ms=2074 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 density=dense rep=1 loop_ms=150.683 passes=11 sum_val=109536286478.665863
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 context_ms=149.1 read_ms=291.1 nvrtc_ms=39.6 upload_ms=122.3 download_ms=0.095 total_ms=1823.8
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 rep=4 proc_ms=2040 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 density=dense rep=1 loop_ms=144.093 passes=11 sum_val=109536286478.665863
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 context_ms=138.9 read_ms=300.5 nvrtc_ms=55.6 upload_ms=123.0 download_ms=0.117 total_ms=1876.5
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=8192 rep=5 proc_ms=2158 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=8192 density=dense rep=1 loop_ms=53.757 passes=24 sum_val=109536286484.162384
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=8192 density=dense rep=2 loop_ms=49.047 passes=24 sum_val=109536286484.162384
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=8192 density=dense rep=3 loop_ms=47.708 passes=24 sum_val=109536286484.162384
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=8192 density=dense rep=4 loop_ms=47.457 passes=24 sum_val=109536286484.162384
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=8192 density=dense rep=5 loop_ms=47.492 passes=24 sum_val=109536286484.162384
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=8192 context_ms=143.7 read_ms=279.5 nvrtc_ms=50.8 upload_ms=121.7 download_ms=0.081 total_ms=2013.8
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=8192 rep=0 proc_ms=2256 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 density=dense rep=1 loop_ms=53.684 passes=24 sum_val=109536286484.162384
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 context_ms=136.4 read_ms=254.3 nvrtc_ms=40.2 upload_ms=126.7 download_ms=0.075 total_ms=1714.2
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 rep=1 proc_ms=1961 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 density=dense rep=1 loop_ms=53.853 passes=24 sum_val=109536286484.162384
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 context_ms=135.9 read_ms=285.9 nvrtc_ms=45.1 upload_ms=124.7 download_ms=0.102 total_ms=1857.8
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 rep=2 proc_ms=2105 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 density=dense rep=1 loop_ms=53.789 passes=24 sum_val=109536286484.162384
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 context_ms=158.9 read_ms=341.3 nvrtc_ms=57.5 upload_ms=126.4 download_ms=0.097 total_ms=1945.0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 rep=3 proc_ms=2218 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 density=dense rep=1 loop_ms=54.339 passes=24 sum_val=109536286484.162384
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 context_ms=143.6 read_ms=298.4 nvrtc_ms=53.3 upload_ms=134.1 download_ms=0.089 total_ms=1898.9
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 rep=4 proc_ms=2198 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 density=dense rep=1 loop_ms=53.846 passes=24 sum_val=109536286484.162384
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 context_ms=143.0 read_ms=288.6 nvrtc_ms=57.9 upload_ms=126.2 download_ms=0.091 total_ms=1896.2
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=8192 rep=5 proc_ms=2140 exit=0
+phase=cockshott-dense run=original side=original mode=original n=16384 rep=1 proc_ms=174589 exit=1
+phase=cockshott-dense run=original side=original mode=original-default n=16384 rep=1 proc_ms=70950 exit=1
+phase=cockshott-dense run=original side=original mode=read n=16384 rep=1 proc_ms=211251 exit=1
+phase=cockshott-dense run=loop side=java mode=gs n=16384 warmup=1 loop_ms=65006.177
+phase=cockshott-dense run=loop side=java mode=gs n=16384 warmup=2 loop_ms=64168.012
+phase=cockshott-dense run=loop side=java mode=gs n=16384 density=dense rep=1 loop_ms=63997.527 passes=11 sum_val=438458035745.031430
+phase=cockshott-dense run=loop side=java mode=gs n=16384 density=dense rep=2 loop_ms=63448.280 passes=11 sum_val=438458035745.031430
+phase=cockshott-dense run=loop side=java mode=gs n=16384 density=dense rep=3 loop_ms=63438.238 passes=11 sum_val=438458035745.031430
+phase=cockshott-dense run=loop side=java mode=gs n=16384 rep=0 proc_ms=343474 exit=0
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=16384 warmup=1 loop_ms=2785.570
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=16384 warmup=2 loop_ms=2690.259
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=16384 density=dense rep=1 loop_ms=2509.354 passes=11 sum_val=438458035745.031430
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=16384 density=dense rep=2 loop_ms=2537.586 passes=11 sum_val=438458035745.031430
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=16384 density=dense rep=3 loop_ms=2524.269 passes=11 sum_val=438458035745.031430
+phase=cockshott-dense run=loop side=java mode=gs-transposed n=16384 rep=0 proc_ms=18020 exit=0
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=16384 warmup=1 loop_ms=1863.914
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=16384 warmup=2 loop_ms=1747.168
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=16384 density=dense rep=1 loop_ms=1726.041 passes=11 sum_val=474901679573.322300
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=16384 density=dense rep=2 loop_ms=1747.673 passes=11 sum_val=474901679573.322300
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=16384 density=dense rep=3 loop_ms=1811.748 passes=11 sum_val=474901679573.322300
+phase=cockshott-dense run=loop side=java mode=jacobi-rows n=16384 rep=0 proc_ms=17880 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=16384 density=dense rep=1 loop_ms=339.151 passes=11 sum_val=438458035745.032410
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=16384 density=dense rep=2 loop_ms=339.350 passes=11 sum_val=438458035745.032410
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=16384 density=dense rep=3 loop_ms=338.829 passes=11 sum_val=438458035745.032410
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=16384 density=dense rep=4 loop_ms=340.333 passes=11 sum_val=438458035745.032410
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=16384 density=dense rep=5 loop_ms=338.757 passes=11 sum_val=438458035745.032410
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=16384 context_ms=163.3 read_ms=1097.1 nvrtc_ms=420.9 upload_ms=469.6 download_ms=0.107 total_ms=8005.1
+phase=cockshott-dense run=loop side=rust mode=dense-gs-blocks n=16384 rep=0 proc_ms=8507 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 density=dense rep=1 loop_ms=341.475 passes=11 sum_val=438458035745.032410
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 context_ms=125.8 read_ms=1157.6 nvrtc_ms=40.4 upload_ms=446.8 download_ms=0.230 total_ms=6562.7
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 rep=1 proc_ms=7020 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 density=dense rep=1 loop_ms=341.487 passes=11 sum_val=438458035745.032410
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 context_ms=128.9 read_ms=1218.9 nvrtc_ms=63.0 upload_ms=453.7 download_ms=0.140 total_ms=6845.0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 rep=2 proc_ms=7202 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 density=dense rep=1 loop_ms=341.300 passes=11 sum_val=438458035745.032410
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 context_ms=134.2 read_ms=1226.5 nvrtc_ms=40.3 upload_ms=566.6 download_ms=0.123 total_ms=6701.6
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 rep=3 proc_ms=7084 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 density=dense rep=1 loop_ms=342.142 passes=11 sum_val=438458035745.032410
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 context_ms=180.8 read_ms=1179.3 nvrtc_ms=57.2 upload_ms=494.7 download_ms=0.130 total_ms=6787.0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 rep=4 proc_ms=7278 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 density=dense rep=1 loop_ms=342.135 passes=11 sum_val=438458035745.032410
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 context_ms=138.2 read_ms=1149.8 nvrtc_ms=58.6 upload_ms=443.6 download_ms=0.138 total_ms=6548.7
+phase=cockshott-dense run=e2e side=rust mode=dense-gs-blocks n=16384 rep=5 proc_ms=6950 exit=0
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=16384 density=dense rep=1 loop_ms=183.991 passes=24 sum_val=438458035767.335205
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=16384 density=dense rep=2 loop_ms=181.466 passes=24 sum_val=438458035767.335205
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=16384 density=dense rep=3 loop_ms=182.624 passes=24 sum_val=438458035767.335205
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=16384 density=dense rep=4 loop_ms=183.332 passes=24 sum_val=438458035767.335205
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=16384 density=dense rep=5 loop_ms=183.796 passes=24 sum_val=438458035767.335205
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=16384 context_ms=186.6 read_ms=1199.1 nvrtc_ms=81.9 upload_ms=468.2 download_ms=0.109 total_ms=7299.0
+phase=cockshott-dense run=loop side=rust mode=dense-jgs n=16384 rep=0 proc_ms=7673 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 density=dense rep=1 loop_ms=184.645 passes=24 sum_val=438458035767.335205
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 context_ms=180.8 read_ms=1402.0 nvrtc_ms=50.3 upload_ms=498.3 download_ms=0.188 total_ms=6849.1
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 rep=1 proc_ms=7348 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 density=dense rep=1 loop_ms=183.656 passes=24 sum_val=438458035767.335205
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 context_ms=140.0 read_ms=1300.0 nvrtc_ms=45.4 upload_ms=465.1 download_ms=0.183 total_ms=6356.0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 rep=2 proc_ms=6825 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 density=dense rep=1 loop_ms=184.712 passes=24 sum_val=438458035767.335205
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 context_ms=126.2 read_ms=1204.4 nvrtc_ms=57.9 upload_ms=464.7 download_ms=0.100 total_ms=6509.4
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 rep=3 proc_ms=6923 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 density=dense rep=1 loop_ms=183.622 passes=24 sum_val=438458035767.335205
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 context_ms=141.4 read_ms=1547.0 nvrtc_ms=61.1 upload_ms=445.2 download_ms=0.097 total_ms=6874.3
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 rep=4 proc_ms=7265 exit=0
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 density=dense rep=1 loop_ms=183.791 passes=24 sum_val=438458035767.335205
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 context_ms=188.8 read_ms=1248.0 nvrtc_ms=55.1 upload_ms=506.9 download_ms=0.116 total_ms=6491.6
+phase=cockshott-dense run=e2e side=rust mode=dense-jgs n=16384 rep=5 proc_ms=6895 exit=0
+phase=sparse run=loop side=java mode=gs-sparse n=10000 warmup=1 loop_ms=14.683
+phase=sparse run=loop side=java mode=gs-sparse n=10000 warmup=2 loop_ms=6.553
+phase=sparse run=loop side=java mode=gs-sparse n=10000 density=sparse rep=1 loop_ms=10.995 passes=11 sum_val=449632136.092238
+phase=sparse run=loop side=java mode=gs-sparse n=10000 density=sparse rep=2 loop_ms=4.936 passes=11 sum_val=449632136.092238
+phase=sparse run=loop side=java mode=gs-sparse n=10000 density=sparse rep=3 loop_ms=5.592 passes=11 sum_val=449632136.092238
+phase=sparse run=loop side=java mode=gs-sparse n=10000 rep=0 proc_ms=256 exit=0
+phase=sparse run=loop side=rust mode=sparse-jgs n=10000 density=sparse rep=1 loop_ms=4.653 passes=32 sum_val=449632136.123104
+phase=sparse run=loop side=rust mode=sparse-jgs n=10000 density=sparse rep=2 loop_ms=4.694 passes=32 sum_val=449632136.123104
+phase=sparse run=loop side=rust mode=sparse-jgs n=10000 density=sparse rep=3 loop_ms=4.579 passes=32 sum_val=449632136.123104
+phase=sparse run=loop side=rust mode=sparse-jgs n=10000 density=sparse rep=4 loop_ms=4.540 passes=32 sum_val=449632136.123104
+phase=sparse run=loop side=rust mode=sparse-jgs n=10000 density=sparse rep=5 loop_ms=4.545 passes=32 sum_val=449632136.123104
+phase=sparse run=loop side=rust mode=sparse-jgs n=10000 context_ms=172.7 read_ms=2.5 prepare_ms=0.2 nvrtc_ms=54.9 upload_ms=6.3 download_ms=0.068 total_ms=261.5
+phase=sparse run=loop side=rust mode=sparse-jgs n=10000 rep=0 proc_ms=383 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 density=sparse rep=1 loop_ms=4.997 passes=32 sum_val=449632136.123104
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 context_ms=121.2 read_ms=2.0 prepare_ms=0.2 nvrtc_ms=52.6 upload_ms=6.3 download_ms=0.060 total_ms=188.3
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 rep=1 proc_ms=300 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 density=sparse rep=1 loop_ms=6.362 passes=32 sum_val=449632136.123104
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 context_ms=127.5 read_ms=2.5 prepare_ms=0.2 nvrtc_ms=61.3 upload_ms=6.2 download_ms=0.144 total_ms=205.3
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 rep=2 proc_ms=329 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 density=sparse rep=1 loop_ms=5.475 passes=32 sum_val=449632136.123104
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 context_ms=132.2 read_ms=2.3 prepare_ms=0.2 nvrtc_ms=38.4 upload_ms=5.1 download_ms=0.109 total_ms=185.0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 rep=3 proc_ms=299 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 density=sparse rep=1 loop_ms=4.419 passes=32 sum_val=449632136.123104
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 context_ms=131.4 read_ms=1.9 prepare_ms=0.1 nvrtc_ms=37.4 upload_ms=4.7 download_ms=0.062 total_ms=180.8
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 rep=4 proc_ms=288 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 density=sparse rep=1 loop_ms=4.336 passes=32 sum_val=449632136.123104
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 context_ms=119.0 read_ms=1.9 prepare_ms=0.1 nvrtc_ms=38.6 upload_ms=4.9 download_ms=0.048 total_ms=169.6
+phase=sparse run=e2e side=rust mode=sparse-jgs n=10000 rep=5 proc_ms=292 exit=0
+phase=sparse run=loop side=java mode=gs-sparse n=100000 warmup=1 loop_ms=99.682
+phase=sparse run=loop side=java mode=gs-sparse n=100000 warmup=2 loop_ms=92.474
+phase=sparse run=loop side=java mode=gs-sparse n=100000 density=sparse rep=1 loop_ms=61.555 passes=11 sum_val=5066330470.015101
+phase=sparse run=loop side=java mode=gs-sparse n=100000 density=sparse rep=2 loop_ms=67.261 passes=11 sum_val=5066330470.015101
+phase=sparse run=loop side=java mode=gs-sparse n=100000 density=sparse rep=3 loop_ms=77.620 passes=11 sum_val=5066330470.015101
+phase=sparse run=loop side=java mode=gs-sparse n=100000 rep=0 proc_ms=776 exit=0
+phase=sparse run=loop side=rust mode=sparse-jgs n=100000 density=sparse rep=1 loop_ms=15.321 passes=31 sum_val=5066330470.491188
+phase=sparse run=loop side=rust mode=sparse-jgs n=100000 density=sparse rep=2 loop_ms=14.036 passes=31 sum_val=5066330470.491188
+phase=sparse run=loop side=rust mode=sparse-jgs n=100000 density=sparse rep=3 loop_ms=14.129 passes=31 sum_val=5066330470.491188
+phase=sparse run=loop side=rust mode=sparse-jgs n=100000 density=sparse rep=4 loop_ms=14.208 passes=31 sum_val=5066330470.491188
+phase=sparse run=loop side=rust mode=sparse-jgs n=100000 density=sparse rep=5 loop_ms=14.251 passes=31 sum_val=5066330470.491188
+phase=sparse run=loop side=rust mode=sparse-jgs n=100000 context_ms=119.4 read_ms=11.8 prepare_ms=1.0 nvrtc_ms=40.5 upload_ms=10.7 download_ms=0.247 total_ms=258.1
+phase=sparse run=loop side=rust mode=sparse-jgs n=100000 rep=0 proc_ms=372 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 density=sparse rep=1 loop_ms=15.349 passes=31 sum_val=5066330470.491188
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 context_ms=129.0 read_ms=15.6 prepare_ms=1.2 nvrtc_ms=42.0 upload_ms=11.7 download_ms=0.234 total_ms=216.6
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 rep=1 proc_ms=337 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 density=sparse rep=1 loop_ms=15.403 passes=31 sum_val=5066330470.491188
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 context_ms=152.0 read_ms=16.1 prepare_ms=1.3 nvrtc_ms=58.5 upload_ms=11.9 download_ms=0.243 total_ms=257.0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 rep=2 proc_ms=385 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 density=sparse rep=1 loop_ms=15.086 passes=31 sum_val=5066330470.491188
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 context_ms=118.9 read_ms=11.7 prepare_ms=1.1 nvrtc_ms=41.4 upload_ms=10.4 download_ms=0.210 total_ms=200.3
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 rep=3 proc_ms=324 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 density=sparse rep=1 loop_ms=15.487 passes=31 sum_val=5066330470.491188
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 context_ms=139.0 read_ms=15.2 prepare_ms=1.2 nvrtc_ms=54.1 upload_ms=11.6 download_ms=0.217 total_ms=238.2
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 rep=4 proc_ms=354 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 density=sparse rep=1 loop_ms=15.549 passes=31 sum_val=5066330470.491188
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 context_ms=140.8 read_ms=11.8 prepare_ms=1.3 nvrtc_ms=52.6 upload_ms=11.8 download_ms=0.238 total_ms=235.7
+phase=sparse run=e2e side=rust mode=sparse-jgs n=100000 rep=5 proc_ms=360 exit=0
+phase=sparse run=loop side=java mode=gs-sparse n=1000000 warmup=1 loop_ms=1263.205
+phase=sparse run=loop side=java mode=gs-sparse n=1000000 warmup=2 loop_ms=1359.391
+phase=sparse run=loop side=java mode=gs-sparse n=1000000 density=sparse rep=1 loop_ms=1070.163 passes=11 sum_val=55934753997.993034
+phase=sparse run=loop side=java mode=gs-sparse n=1000000 density=sparse rep=2 loop_ms=1003.525 passes=11 sum_val=55934753997.993034
+phase=sparse run=loop side=java mode=gs-sparse n=1000000 density=sparse rep=3 loop_ms=1119.430 passes=11 sum_val=55934753997.993034
+phase=sparse run=loop side=java mode=gs-sparse n=1000000 rep=0 proc_ms=8276 exit=0
+phase=sparse run=loop side=rust mode=sparse-jgs n=1000000 density=sparse rep=1 loop_ms=116.313 passes=30 sum_val=55934754002.944809
+phase=sparse run=loop side=rust mode=sparse-jgs n=1000000 density=sparse rep=2 loop_ms=113.437 passes=30 sum_val=55934754002.944809
+phase=sparse run=loop side=rust mode=sparse-jgs n=1000000 density=sparse rep=3 loop_ms=105.687 passes=30 sum_val=55934754002.944809
+phase=sparse run=loop side=rust mode=sparse-jgs n=1000000 density=sparse rep=4 loop_ms=102.534 passes=30 sum_val=55934754002.944809
+phase=sparse run=loop side=rust mode=sparse-jgs n=1000000 density=sparse rep=5 loop_ms=101.726 passes=30 sum_val=55934754002.944809
+phase=sparse run=loop side=rust mode=sparse-jgs n=1000000 context_ms=157.9 read_ms=154.2 prepare_ms=8.3 nvrtc_ms=40.2 upload_ms=76.2 download_ms=2.987 total_ms=983.7
+phase=sparse run=loop side=rust mode=sparse-jgs n=1000000 rep=0 proc_ms=1137 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 density=sparse rep=1 loop_ms=103.449 passes=30 sum_val=55934754002.944809
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 context_ms=134.8 read_ms=142.7 prepare_ms=12.0 nvrtc_ms=57.4 upload_ms=79.8 download_ms=2.638 total_ms=536.4
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 rep=1 proc_ms=688 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 density=sparse rep=1 loop_ms=103.304 passes=30 sum_val=55934754002.944809
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 context_ms=141.2 read_ms=146.2 prepare_ms=8.6 nvrtc_ms=60.8 upload_ms=71.8 download_ms=2.504 total_ms=537.8
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 rep=2 proc_ms=684 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 density=sparse rep=1 loop_ms=103.556 passes=30 sum_val=55934754002.944809
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 context_ms=125.9 read_ms=137.3 prepare_ms=11.7 nvrtc_ms=73.9 upload_ms=73.8 download_ms=2.313 total_ms=531.6
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 rep=3 proc_ms=671 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 density=sparse rep=1 loop_ms=103.529 passes=30 sum_val=55934754002.944809
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 context_ms=133.9 read_ms=121.7 prepare_ms=9.4 nvrtc_ms=40.2 upload_ms=70.5 download_ms=2.554 total_ms=485.2
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 rep=4 proc_ms=648 exit=0
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 density=sparse rep=1 loop_ms=103.345 passes=30 sum_val=55934754002.944809
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 context_ms=149.0 read_ms=138.9 prepare_ms=9.3 nvrtc_ms=48.0 upload_ms=72.6 download_ms=2.578 total_ms=527.2
+phase=sparse run=e2e side=rust mode=sparse-jgs n=1000000 rep=5 proc_ms=675 exit=0
+phase=cibcom run=loop side=java mode=cibcom-h n=10000 warmup=1 loop_ms=23.496
+phase=cibcom run=loop side=java mode=cibcom-h n=10000 warmup=2 loop_ms=9.583
+phase=cibcom run=loop side=java mode=cibcom-h n=10000 density=sparse rep=1 loop_ms=3.908 passes=20 eps=1.0E-6 sum_val=6776.279865
+phase=cibcom run=loop side=java mode=cibcom-h n=10000 density=sparse rep=2 loop_ms=3.756 passes=20 eps=1.0E-6 sum_val=6776.279865
+phase=cibcom run=loop side=java mode=cibcom-h n=10000 density=sparse rep=3 loop_ms=3.784 passes=20 eps=1.0E-6 sum_val=6776.279865
+phase=cibcom run=loop side=java mode=cibcom-h n=10000 rep=0 proc_ms=238 exit=0
+phase=cibcom run=loop side=rust mode=cibcom-h n=10000 density=sparse rep=1 loop_ms=2.099 passes=20 sum_val=6776.279865
+phase=cibcom run=loop side=rust mode=cibcom-h n=10000 density=sparse rep=2 loop_ms=1.828 passes=20 sum_val=6776.279865
+phase=cibcom run=loop side=rust mode=cibcom-h n=10000 density=sparse rep=3 loop_ms=1.793 passes=20 sum_val=6776.279865
+phase=cibcom run=loop side=rust mode=cibcom-h n=10000 density=sparse rep=4 loop_ms=1.792 passes=20 sum_val=6776.279865
+phase=cibcom run=loop side=rust mode=cibcom-h n=10000 density=sparse rep=5 loop_ms=1.784 passes=20 sum_val=6776.279865
+phase=cibcom run=loop side=rust mode=cibcom-h n=10000 context_ms=131.6 read_ms=1.4 prepare_ms=2.6 nvrtc_ms=65.1 upload_ms=4.4 download_ms=0.072 total_ms=216.1
+phase=cibcom run=loop side=rust mode=cibcom-h n=10000 rep=0 proc_ms=331 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 density=sparse rep=1 loop_ms=1.870 passes=20 sum_val=6776.279865
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 context_ms=133.5 read_ms=1.5 prepare_ms=2.4 nvrtc_ms=35.9 upload_ms=4.6 download_ms=0.062 total_ms=180.4
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 rep=1 proc_ms=301 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 density=sparse rep=1 loop_ms=1.843 passes=20 sum_val=6776.279865
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 context_ms=129.5 read_ms=1.4 prepare_ms=2.6 nvrtc_ms=37.2 upload_ms=6.4 download_ms=0.067 total_ms=179.6
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 rep=2 proc_ms=294 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 density=sparse rep=1 loop_ms=1.856 passes=20 sum_val=6776.279865
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 context_ms=135.4 read_ms=1.6 prepare_ms=2.6 nvrtc_ms=35.1 upload_ms=4.5 download_ms=0.066 total_ms=181.8
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 rep=3 proc_ms=307 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 density=sparse rep=1 loop_ms=1.914 passes=20 sum_val=6776.279865
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 context_ms=118.1 read_ms=1.4 prepare_ms=2.5 nvrtc_ms=37.2 upload_ms=4.6 download_ms=0.078 total_ms=166.7
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 rep=4 proc_ms=291 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 density=sparse rep=1 loop_ms=1.972 passes=20 sum_val=6776.279865
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 context_ms=129.0 read_ms=1.8 prepare_ms=2.3 nvrtc_ms=35.6 upload_ms=4.3 download_ms=0.070 total_ms=175.9
+phase=cibcom run=e2e side=rust mode=cibcom-h n=10000 rep=5 proc_ms=300 exit=0
+phase=cibcom run=loop side=java mode=cibcom-x n=10000 warmup=1 loop_ms=12.427
+phase=cibcom run=loop side=java mode=cibcom-x n=10000 warmup=2 loop_ms=3.293
+phase=cibcom run=loop side=java mode=cibcom-x n=10000 density=sparse rep=1 loop_ms=3.193 passes=13 eps=1.0E-6 sum_val=249761713.762197
+phase=cibcom run=loop side=java mode=cibcom-x n=10000 density=sparse rep=2 loop_ms=2.121 passes=13 eps=1.0E-6 sum_val=249761713.762197
+phase=cibcom run=loop side=java mode=cibcom-x n=10000 density=sparse rep=3 loop_ms=2.039 passes=13 eps=1.0E-6 sum_val=249761713.762197
+phase=cibcom run=loop side=java mode=cibcom-x n=10000 rep=0 proc_ms=203 exit=0
+phase=cibcom run=loop side=rust mode=cibcom-x n=10000 density=sparse rep=1 loop_ms=1.919 passes=20 sum_val=249761609.904708
+phase=cibcom run=loop side=rust mode=cibcom-x n=10000 density=sparse rep=2 loop_ms=1.978 passes=20 sum_val=249761609.904708
+phase=cibcom run=loop side=rust mode=cibcom-x n=10000 density=sparse rep=3 loop_ms=1.986 passes=20 sum_val=249761609.904708
+phase=cibcom run=loop side=rust mode=cibcom-x n=10000 density=sparse rep=4 loop_ms=1.979 passes=20 sum_val=249761609.904708
+phase=cibcom run=loop side=rust mode=cibcom-x n=10000 density=sparse rep=5 loop_ms=1.905 passes=20 sum_val=249761609.904708
+phase=cibcom run=loop side=rust mode=cibcom-x n=10000 context_ms=120.4 read_ms=1.6 prepare_ms=6.5 nvrtc_ms=38.5 upload_ms=4.6 download_ms=0.103 total_ms=183.1
+phase=cibcom run=loop side=rust mode=cibcom-x n=10000 rep=0 proc_ms=309 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 density=sparse rep=1 loop_ms=1.967 passes=20 sum_val=249761609.904708
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 context_ms=141.5 read_ms=1.9 prepare_ms=6.8 nvrtc_ms=54.3 upload_ms=4.9 download_ms=0.074 total_ms=212.5
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 rep=1 proc_ms=326 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 density=sparse rep=1 loop_ms=1.789 passes=20 sum_val=249761609.904708
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 context_ms=144.3 read_ms=1.5 prepare_ms=6.8 nvrtc_ms=36.3 upload_ms=4.5 download_ms=0.059 total_ms=195.9
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 rep=2 proc_ms=308 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 density=sparse rep=1 loop_ms=1.890 passes=20 sum_val=249761609.904708
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 context_ms=138.5 read_ms=1.8 prepare_ms=7.4 nvrtc_ms=45.4 upload_ms=4.4 download_ms=0.068 total_ms=200.1
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 rep=3 proc_ms=319 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 density=sparse rep=1 loop_ms=1.896 passes=20 sum_val=249761609.904708
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 context_ms=131.0 read_ms=1.5 prepare_ms=6.8 nvrtc_ms=36.8 upload_ms=4.5 download_ms=0.060 total_ms=183.1
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 rep=4 proc_ms=301 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 density=sparse rep=1 loop_ms=1.868 passes=20 sum_val=249761609.904708
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 context_ms=140.2 read_ms=1.4 prepare_ms=6.7 nvrtc_ms=35.9 upload_ms=4.4 download_ms=0.058 total_ms=191.4
+phase=cibcom run=e2e side=rust mode=cibcom-x n=10000 rep=5 proc_ms=315 exit=0
+phase=cibcom run=loop side=java mode=cibcom-h n=100000 warmup=1 loop_ms=71.450
+phase=cibcom run=loop side=java mode=cibcom-h n=100000 warmup=2 loop_ms=46.914
+phase=cibcom run=loop side=java mode=cibcom-h n=100000 density=sparse rep=1 loop_ms=41.963 passes=20 eps=1.0E-6 sum_val=67697.373863
+phase=cibcom run=loop side=java mode=cibcom-h n=100000 density=sparse rep=2 loop_ms=45.127 passes=20 eps=1.0E-6 sum_val=67697.373863
+phase=cibcom run=loop side=java mode=cibcom-h n=100000 density=sparse rep=3 loop_ms=45.192 passes=20 eps=1.0E-6 sum_val=67697.373863
+phase=cibcom run=loop side=java mode=cibcom-h n=100000 rep=0 proc_ms=508 exit=0
+phase=cibcom run=loop side=rust mode=cibcom-h n=100000 density=sparse rep=1 loop_ms=5.049 passes=20 sum_val=67697.373863
+phase=cibcom run=loop side=rust mode=cibcom-h n=100000 density=sparse rep=2 loop_ms=5.053 passes=20 sum_val=67697.373863
+phase=cibcom run=loop side=rust mode=cibcom-h n=100000 density=sparse rep=3 loop_ms=5.178 passes=20 sum_val=67697.373863
+phase=cibcom run=loop side=rust mode=cibcom-h n=100000 density=sparse rep=4 loop_ms=5.202 passes=20 sum_val=67697.373863
+phase=cibcom run=loop side=rust mode=cibcom-h n=100000 density=sparse rep=5 loop_ms=5.211 passes=20 sum_val=67697.373863
+phase=cibcom run=loop side=rust mode=cibcom-h n=100000 context_ms=131.8 read_ms=7.6 prepare_ms=4.1 nvrtc_ms=63.1 upload_ms=6.4 download_ms=0.214 total_ms=241.0
+phase=cibcom run=loop side=rust mode=cibcom-h n=100000 rep=0 proc_ms=354 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 density=sparse rep=1 loop_ms=4.851 passes=20 sum_val=67697.373863
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 context_ms=136.3 read_ms=9.6 prepare_ms=4.2 nvrtc_ms=53.9 upload_ms=7.5 download_ms=0.244 total_ms=218.4
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 rep=1 proc_ms=342 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 density=sparse rep=1 loop_ms=4.918 passes=20 sum_val=67697.373863
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 context_ms=138.1 read_ms=7.5 prepare_ms=4.6 nvrtc_ms=37.4 upload_ms=7.9 download_ms=0.253 total_ms=202.6
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 rep=2 proc_ms=330 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 density=sparse rep=1 loop_ms=4.732 passes=20 sum_val=67697.373863
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 context_ms=130.5 read_ms=7.5 prepare_ms=4.2 nvrtc_ms=35.7 upload_ms=6.4 download_ms=0.209 total_ms=190.6
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 rep=3 proc_ms=315 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 density=sparse rep=1 loop_ms=4.928 passes=20 sum_val=67697.373863
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 context_ms=138.1 read_ms=9.8 prepare_ms=4.4 nvrtc_ms=55.0 upload_ms=7.1 download_ms=0.268 total_ms=221.3
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 rep=4 proc_ms=343 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 density=sparse rep=1 loop_ms=5.144 passes=20 sum_val=67697.373863
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 context_ms=141.6 read_ms=9.2 prepare_ms=4.4 nvrtc_ms=49.6 upload_ms=7.2 download_ms=0.264 total_ms=219.2
+phase=cibcom run=e2e side=rust mode=cibcom-h n=100000 rep=5 proc_ms=350 exit=0
+phase=cibcom run=loop side=java mode=cibcom-x n=100000 warmup=1 loop_ms=59.367
+phase=cibcom run=loop side=java mode=cibcom-x n=100000 warmup=2 loop_ms=31.370
+phase=cibcom run=loop side=java mode=cibcom-x n=100000 density=sparse rep=1 loop_ms=34.416 passes=13 eps=1.0E-6 sum_val=2496068519.510920
+phase=cibcom run=loop side=java mode=cibcom-x n=100000 density=sparse rep=2 loop_ms=30.266 passes=13 eps=1.0E-6 sum_val=2496068519.510920
+phase=cibcom run=loop side=java mode=cibcom-x n=100000 density=sparse rep=3 loop_ms=31.624 passes=13 eps=1.0E-6 sum_val=2496068519.510920
+phase=cibcom run=loop side=java mode=cibcom-x n=100000 rep=0 proc_ms=414 exit=0
+phase=cibcom run=loop side=rust mode=cibcom-x n=100000 density=sparse rep=1 loop_ms=4.853 passes=20 sum_val=2496067494.926976
+phase=cibcom run=loop side=rust mode=cibcom-x n=100000 density=sparse rep=2 loop_ms=4.898 passes=20 sum_val=2496067494.926976
+phase=cibcom run=loop side=rust mode=cibcom-x n=100000 density=sparse rep=3 loop_ms=5.040 passes=20 sum_val=2496067494.926976
+phase=cibcom run=loop side=rust mode=cibcom-x n=100000 density=sparse rep=4 loop_ms=5.003 passes=20 sum_val=2496067494.926976
+phase=cibcom run=loop side=rust mode=cibcom-x n=100000 density=sparse rep=5 loop_ms=5.063 passes=20 sum_val=2496067494.926976
+phase=cibcom run=loop side=rust mode=cibcom-x n=100000 context_ms=127.9 read_ms=7.7 prepare_ms=24.1 nvrtc_ms=35.9 upload_ms=7.1 download_ms=0.261 total_ms=231.7
+phase=cibcom run=loop side=rust mode=cibcom-x n=100000 rep=0 proc_ms=354 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 density=sparse rep=1 loop_ms=4.884 passes=20 sum_val=2496067494.926976
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 context_ms=124.9 read_ms=9.0 prepare_ms=22.9 nvrtc_ms=52.8 upload_ms=8.9 download_ms=0.258 total_ms=227.0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 rep=1 proc_ms=350 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 density=sparse rep=1 loop_ms=4.765 passes=20 sum_val=2496067494.926976
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 context_ms=128.9 read_ms=7.5 prepare_ms=22.8 nvrtc_ms=35.3 upload_ms=6.1 download_ms=0.216 total_ms=207.9
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 rep=2 proc_ms=328 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 density=sparse rep=1 loop_ms=4.840 passes=20 sum_val=2496067494.926976
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 context_ms=131.0 read_ms=9.1 prepare_ms=23.0 nvrtc_ms=52.9 upload_ms=6.6 download_ms=0.269 total_ms=231.0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 rep=3 proc_ms=352 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 density=sparse rep=1 loop_ms=4.891 passes=20 sum_val=2496067494.926976
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 context_ms=121.9 read_ms=9.4 prepare_ms=22.5 nvrtc_ms=53.4 upload_ms=6.7 download_ms=0.265 total_ms=222.2
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 rep=4 proc_ms=349 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 density=sparse rep=1 loop_ms=4.888 passes=20 sum_val=2496067494.926976
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 context_ms=136.4 read_ms=7.6 prepare_ms=23.7 nvrtc_ms=36.7 upload_ms=6.9 download_ms=0.225 total_ms=219.4
+phase=cibcom run=e2e side=rust mode=cibcom-x n=100000 rep=5 proc_ms=346 exit=0
+phase=cibcom run=loop side=java mode=cibcom-h n=1000000 warmup=1 loop_ms=859.231
+phase=cibcom run=loop side=java mode=cibcom-h n=1000000 warmup=2 loop_ms=925.011
+phase=cibcom run=loop side=java mode=cibcom-h n=1000000 density=sparse rep=1 loop_ms=899.238 passes=20 eps=1.0E-6 sum_val=677331.093081
+phase=cibcom run=loop side=java mode=cibcom-h n=1000000 density=sparse rep=2 loop_ms=885.089 passes=20 eps=1.0E-6 sum_val=677331.093081
+phase=cibcom run=loop side=java mode=cibcom-h n=1000000 density=sparse rep=3 loop_ms=829.534 passes=20 eps=1.0E-6 sum_val=677331.093081
+phase=cibcom run=loop side=java mode=cibcom-h n=1000000 rep=0 proc_ms=5502 exit=0
+phase=cibcom run=loop side=rust mode=cibcom-h n=1000000 density=sparse rep=1 loop_ms=41.491 passes=20 sum_val=677331.093081
+phase=cibcom run=loop side=rust mode=cibcom-h n=1000000 density=sparse rep=2 loop_ms=39.983 passes=20 sum_val=677331.093081
+phase=cibcom run=loop side=rust mode=cibcom-h n=1000000 density=sparse rep=3 loop_ms=40.020 passes=20 sum_val=677331.093081
+phase=cibcom run=loop side=rust mode=cibcom-h n=1000000 density=sparse rep=4 loop_ms=39.948 passes=20 sum_val=677331.093081
+phase=cibcom run=loop side=rust mode=cibcom-h n=1000000 density=sparse rep=5 loop_ms=39.919 passes=20 sum_val=677331.093081
+phase=cibcom run=loop side=rust mode=cibcom-h n=1000000 context_ms=135.7 read_ms=79.7 prepare_ms=32.4 nvrtc_ms=62.7 upload_ms=42.2 download_ms=1.273 total_ms=565.0
+phase=cibcom run=loop side=rust mode=cibcom-h n=1000000 rep=0 proc_ms=723 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 density=sparse rep=1 loop_ms=40.961 passes=20 sum_val=677331.093081
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 context_ms=134.0 read_ms=76.8 prepare_ms=28.1 nvrtc_ms=37.4 upload_ms=38.5 download_ms=1.371 total_ms=364.7
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 rep=1 proc_ms=532 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 density=sparse rep=1 loop_ms=47.234 passes=20 sum_val=677331.093081
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 context_ms=125.4 read_ms=90.1 prepare_ms=30.8 nvrtc_ms=55.0 upload_ms=39.4 download_ms=1.086 total_ms=395.9
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 rep=2 proc_ms=525 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 density=sparse rep=1 loop_ms=41.633 passes=20 sum_val=677331.093081
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 context_ms=126.7 read_ms=93.7 prepare_ms=32.5 nvrtc_ms=54.3 upload_ms=43.3 download_ms=1.321 total_ms=402.6
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 rep=3 proc_ms=555 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 density=sparse rep=1 loop_ms=41.232 passes=20 sum_val=677331.093081
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 context_ms=128.9 read_ms=89.5 prepare_ms=31.6 nvrtc_ms=45.1 upload_ms=41.0 download_ms=1.276 total_ms=387.5
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 rep=4 proc_ms=522 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 density=sparse rep=1 loop_ms=41.349 passes=20 sum_val=677331.093081
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 context_ms=136.3 read_ms=94.2 prepare_ms=31.7 nvrtc_ms=55.0 upload_ms=42.9 download_ms=1.312 total_ms=411.0
+phase=cibcom run=e2e side=rust mode=cibcom-h n=1000000 rep=5 proc_ms=537 exit=0
+phase=cibcom run=loop side=java mode=cibcom-x n=1000000 warmup=1 loop_ms=554.758
+phase=cibcom run=loop side=java mode=cibcom-x n=1000000 warmup=2 loop_ms=561.443
+phase=cibcom run=loop side=java mode=cibcom-x n=1000000 density=sparse rep=1 loop_ms=557.797 passes=13 eps=1.0E-6 sum_val=24974157978.749730
+phase=cibcom run=loop side=java mode=cibcom-x n=1000000 density=sparse rep=2 loop_ms=529.586 passes=13 eps=1.0E-6 sum_val=24974157978.749730
+phase=cibcom run=loop side=java mode=cibcom-x n=1000000 density=sparse rep=3 loop_ms=586.972 passes=13 eps=1.0E-6 sum_val=24974157978.749730
+phase=cibcom run=loop side=java mode=cibcom-x n=1000000 rep=0 proc_ms=3919 exit=0
+phase=cibcom run=loop side=rust mode=cibcom-x n=1000000 density=sparse rep=1 loop_ms=41.163 passes=20 sum_val=24974147645.397099
+phase=cibcom run=loop side=rust mode=cibcom-x n=1000000 density=sparse rep=2 loop_ms=40.394 passes=20 sum_val=24974147645.397099
+phase=cibcom run=loop side=rust mode=cibcom-x n=1000000 density=sparse rep=3 loop_ms=39.962 passes=20 sum_val=24974147645.397099
+phase=cibcom run=loop side=rust mode=cibcom-x n=1000000 density=sparse rep=4 loop_ms=40.211 passes=20 sum_val=24974147645.397099
+phase=cibcom run=loop side=rust mode=cibcom-x n=1000000 density=sparse rep=5 loop_ms=40.961 passes=20 sum_val=24974147645.397099
+phase=cibcom run=loop side=rust mode=cibcom-x n=1000000 context_ms=158.3 read_ms=89.7 prepare_ms=164.0 nvrtc_ms=45.5 upload_ms=46.0 download_ms=1.293 total_ms=731.3
+phase=cibcom run=loop side=rust mode=cibcom-x n=1000000 rep=0 proc_ms=877 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 density=sparse rep=1 loop_ms=41.022 passes=20 sum_val=24974147645.397099
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 context_ms=135.8 read_ms=84.8 prepare_ms=171.1 nvrtc_ms=54.5 upload_ms=43.7 download_ms=1.373 total_ms=567.5
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 rep=1 proc_ms=714 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 density=sparse rep=1 loop_ms=41.026 passes=20 sum_val=24974147645.397099
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 context_ms=147.7 read_ms=79.2 prepare_ms=147.3 nvrtc_ms=36.0 upload_ms=41.6 download_ms=1.301 total_ms=515.6
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 rep=2 proc_ms=675 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 density=sparse rep=1 loop_ms=41.328 passes=20 sum_val=24974147645.397099
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 context_ms=161.6 read_ms=74.3 prepare_ms=153.1 nvrtc_ms=35.9 upload_ms=41.0 download_ms=1.370 total_ms=530.0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 rep=3 proc_ms=665 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 density=sparse rep=1 loop_ms=41.733 passes=20 sum_val=24974147645.397099
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 context_ms=139.5 read_ms=102.1 prepare_ms=149.5 nvrtc_ms=51.7 upload_ms=41.0 download_ms=1.358 total_ms=550.5
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 rep=4 proc_ms=687 exit=0
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 density=sparse rep=1 loop_ms=41.620 passes=20 sum_val=24974147645.397099
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 context_ms=144.1 read_ms=85.8 prepare_ms=152.0 nvrtc_ms=45.6 upload_ms=44.7 download_ms=1.388 total_ms=545.3
+phase=cibcom run=e2e side=rust mode=cibcom-x n=1000000 rep=5 proc_ms=682 exit=0
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=128 warmup=1 loop_ms=20.205 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=128 warmup=2 loop_ms=6.518 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=128 density=dense rep=1 loop_ms=5.652 passes=11 sum_val=6717448.362090 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=128 density=dense rep=2 loop_ms=1.020 passes=11 sum_val=6717448.362090 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=128 density=dense rep=3 loop_ms=1.055 passes=11 sum_val=6717448.362090 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=128 density=dense rep=4 loop_ms=1.152 passes=11 sum_val=6717448.362090 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=128 density=dense rep=5 loop_ms=1.133 passes=11 sum_val=6717448.362090 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=128 rep=0 proc_ms=235 exit=0
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=129 warmup=1 loop_ms=18.514 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=129 warmup=2 loop_ms=6.739 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=129 density=dense rep=1 loop_ms=1.832 passes=11 sum_val=28452966.479086 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=129 density=dense rep=2 loop_ms=0.985 passes=11 sum_val=28452966.479086 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=129 density=dense rep=3 loop_ms=0.992 passes=11 sum_val=28452966.479086 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=129 density=dense rep=4 loop_ms=1.083 passes=11 sum_val=28452966.479086 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=129 density=dense rep=5 loop_ms=1.008 passes=11 sum_val=28452966.479086 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=129 rep=0 proc_ms=219 exit=0
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=256 warmup=1 loop_ms=34.883 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=256 warmup=2 loop_ms=10.113 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=256 density=dense rep=1 loop_ms=2.428 passes=11 sum_val=111697150.898789 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=256 density=dense rep=2 loop_ms=2.478 passes=11 sum_val=111697150.898789 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=256 density=dense rep=3 loop_ms=2.584 passes=11 sum_val=111697150.898789 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=256 density=dense rep=4 loop_ms=2.622 passes=11 sum_val=111697150.898789 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=256 density=dense rep=5 loop_ms=2.453 passes=11 sum_val=111697150.898789 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=256 rep=0 proc_ms=261 exit=0
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=512 warmup=1 loop_ms=93.375 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=512 warmup=2 loop_ms=3.350 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=512 density=dense rep=1 loop_ms=5.158 passes=11 sum_val=432277573.150068 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=512 density=dense rep=2 loop_ms=5.185 passes=11 sum_val=432277573.150068 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=512 density=dense rep=3 loop_ms=4.623 passes=11 sum_val=432277573.150068 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=512 density=dense rep=4 loop_ms=4.818 passes=11 sum_val=432277573.150068 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=512 density=dense rep=5 loop_ms=4.935 passes=11 sum_val=432277573.150068 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=512 rep=0 proc_ms=327 exit=0
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=1024 warmup=1 loop_ms=50.642 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=1024 warmup=2 loop_ms=11.118 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=1024 density=dense rep=1 loop_ms=10.092 passes=11 sum_val=1726867940.342737 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=1024 density=dense rep=2 loop_ms=14.811 passes=11 sum_val=1726867940.342737 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=1024 density=dense rep=3 loop_ms=9.467 passes=11 sum_val=1726867940.342737 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=1024 density=dense rep=4 loop_ms=10.209 passes=11 sum_val=1726867940.342737 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=1024 density=dense rep=5 loop_ms=9.845 passes=11 sum_val=1726867940.342737 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=1024 rep=0 proc_ms=384 exit=0
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=2048 warmup=1 loop_ms=76.308 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=2048 warmup=2 loop_ms=31.828 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=2048 density=dense rep=1 loop_ms=32.064 passes=11 sum_val=6861458878.931481 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=2048 density=dense rep=2 loop_ms=29.303 passes=11 sum_val=6861458878.931481 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=2048 density=dense rep=3 loop_ms=30.664 passes=11 sum_val=6861458878.931481 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=2048 density=dense rep=4 loop_ms=30.483 passes=11 sum_val=6861458878.931481 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=2048 density=dense rep=5 loop_ms=30.932 passes=11 sum_val=6861458878.931481 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=2048 rep=0 proc_ms=793 exit=0
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=4096 warmup=1 loop_ms=153.281 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=4096 warmup=2 loop_ms=107.264 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=4096 density=dense rep=1 loop_ms=118.907 passes=11 sum_val=27373954780.275370 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=4096 density=dense rep=2 loop_ms=108.331 passes=11 sum_val=27373954780.275370 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=4096 density=dense rep=3 loop_ms=101.202 passes=11 sum_val=27373954780.275370 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=4096 density=dense rep=4 loop_ms=90.545 passes=11 sum_val=27373954780.275370 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=4096 density=dense rep=5 loop_ms=87.725 passes=11 sum_val=27373954780.275370 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=4096 rep=0 proc_ms=2244 exit=0
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=8192 warmup=1 loop_ms=451.978 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=8192 warmup=2 loop_ms=345.532 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=8192 density=dense rep=1 loop_ms=361.038 passes=11 sum_val=109536286478.665910 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=8192 density=dense rep=2 loop_ms=313.832 passes=11 sum_val=109536286478.665910 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=8192 density=dense rep=3 loop_ms=312.682 passes=11 sum_val=109536286478.665910 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=8192 density=dense rep=4 loop_ms=328.944 passes=11 sum_val=109536286478.665910 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=8192 density=dense rep=5 loop_ms=344.943 passes=11 sum_val=109536286478.665910 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=8192 rep=0 proc_ms=7608 exit=0
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=16384 warmup=1 loop_ms=1357.291 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=16384 warmup=2 loop_ms=1239.931 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=16384 density=dense rep=1 loop_ms=1184.791 passes=11 sum_val=438458035745.031300 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=16384 density=dense rep=2 loop_ms=1159.304 passes=11 sum_val=438458035745.031300 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=16384 density=dense rep=3 loop_ms=1193.010 passes=11 sum_val=438458035745.031300 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=16384 density=dense rep=4 loop_ms=1186.104 passes=11 sum_val=438458035745.031300 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=16384 density=dense rep=5 loop_ms=1202.667 passes=11 sum_val=438458035745.031300 threads=24
+phase=cpu-par run=loop side=java mode=gs-blocks-par n=16384 rep=0 proc_ms=13407 exit=0
+phase=cpu-par run=loop side=java mode=jgs-par n=10000 warmup=1 loop_ms=89.346 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=10000 warmup=2 loop_ms=12.983 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=10000 density=sparse rep=1 loop_ms=9.914 passes=32 sum_val=449632136.123105 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=10000 density=sparse rep=2 loop_ms=10.015 passes=32 sum_val=449632136.123105 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=10000 density=sparse rep=3 loop_ms=9.948 passes=32 sum_val=449632136.123105 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=10000 density=sparse rep=4 loop_ms=9.791 passes=32 sum_val=449632136.123105 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=10000 density=sparse rep=5 loop_ms=9.335 passes=32 sum_val=449632136.123105 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=10000 rep=0 proc_ms=348 exit=0
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000 warmup=1 loop_ms=46.016 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000 warmup=2 loop_ms=3.734 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000 density=sparse rep=1 loop_ms=2.691 passes=20 eps=1.0E-6 sum_val=6776.279865 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000 density=sparse rep=2 loop_ms=2.957 passes=20 eps=1.0E-6 sum_val=6776.279865 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000 density=sparse rep=3 loop_ms=2.983 passes=20 eps=1.0E-6 sum_val=6776.279865 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000 density=sparse rep=4 loop_ms=2.636 passes=20 eps=1.0E-6 sum_val=6776.279865 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000 density=sparse rep=5 loop_ms=2.646 passes=20 eps=1.0E-6 sum_val=6776.279865 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=10000 rep=0 proc_ms=242 exit=0
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000 warmup=1 loop_ms=43.950 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000 warmup=2 loop_ms=3.607 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000 density=sparse rep=1 loop_ms=2.808 passes=20 eps=1.0E-6 sum_val=249761609.904708 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000 density=sparse rep=2 loop_ms=2.762 passes=20 eps=1.0E-6 sum_val=249761609.904708 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000 density=sparse rep=3 loop_ms=2.956 passes=20 eps=1.0E-6 sum_val=249761609.904708 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000 density=sparse rep=4 loop_ms=2.926 passes=20 eps=1.0E-6 sum_val=249761609.904708 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000 density=sparse rep=5 loop_ms=2.892 passes=20 eps=1.0E-6 sum_val=249761609.904708 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=10000 rep=0 proc_ms=257 exit=0
+phase=cpu-par run=loop side=java mode=jgs-par n=100000 warmup=1 loop_ms=234.438 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=100000 warmup=2 loop_ms=47.732 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=100000 density=sparse rep=1 loop_ms=58.725 passes=32 sum_val=5066330470.491255 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=100000 density=sparse rep=2 loop_ms=63.629 passes=32 sum_val=5066330470.491255 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=100000 density=sparse rep=3 loop_ms=62.650 passes=32 sum_val=5066330470.491255 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=100000 density=sparse rep=4 loop_ms=59.483 passes=32 sum_val=5066330470.491255 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=100000 density=sparse rep=5 loop_ms=57.156 passes=32 sum_val=5066330470.491255 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=100000 rep=0 proc_ms=854 exit=0
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=100000 warmup=1 loop_ms=105.610 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=100000 warmup=2 loop_ms=11.614 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=100000 density=sparse rep=1 loop_ms=10.844 passes=20 eps=1.0E-6 sum_val=67697.373863 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=100000 density=sparse rep=2 loop_ms=10.162 passes=20 eps=1.0E-6 sum_val=67697.373863 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=100000 density=sparse rep=3 loop_ms=9.720 passes=20 eps=1.0E-6 sum_val=67697.373863 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=100000 density=sparse rep=4 loop_ms=9.066 passes=20 eps=1.0E-6 sum_val=67697.373863 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=100000 density=sparse rep=5 loop_ms=9.206 passes=20 eps=1.0E-6 sum_val=67697.373863 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=100000 rep=0 proc_ms=446 exit=0
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=100000 warmup=1 loop_ms=82.223 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=100000 warmup=2 loop_ms=12.439 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=100000 density=sparse rep=1 loop_ms=10.793 passes=20 eps=1.0E-6 sum_val=2496067494.926976 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=100000 density=sparse rep=2 loop_ms=9.973 passes=20 eps=1.0E-6 sum_val=2496067494.926976 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=100000 density=sparse rep=3 loop_ms=10.816 passes=20 eps=1.0E-6 sum_val=2496067494.926976 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=100000 density=sparse rep=4 loop_ms=9.998 passes=20 eps=1.0E-6 sum_val=2496067494.926976 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=100000 density=sparse rep=5 loop_ms=9.475 passes=20 eps=1.0E-6 sum_val=2496067494.926976 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=100000 rep=0 proc_ms=418 exit=0
+phase=cpu-par run=loop side=java mode=jgs-par n=1000000 warmup=1 loop_ms=872.419 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=1000000 warmup=2 loop_ms=768.563 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=1000000 density=sparse rep=1 loop_ms=737.494 passes=30 sum_val=55934754002.944510 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=1000000 density=sparse rep=2 loop_ms=755.231 passes=30 sum_val=55934754002.944510 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=1000000 density=sparse rep=3 loop_ms=735.456 passes=30 sum_val=55934754002.944510 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=1000000 density=sparse rep=4 loop_ms=759.843 passes=30 sum_val=55934754002.944510 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=1000000 density=sparse rep=5 loop_ms=713.801 passes=30 sum_val=55934754002.944510 threads=24
+phase=cpu-par run=loop side=java mode=jgs-par n=1000000 rep=0 proc_ms=5904 exit=0
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=1000000 warmup=1 loop_ms=248.232 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=1000000 warmup=2 loop_ms=184.874 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=1000000 density=sparse rep=1 loop_ms=196.316 passes=20 eps=1.0E-6 sum_val=677331.093081 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=1000000 density=sparse rep=2 loop_ms=212.418 passes=20 eps=1.0E-6 sum_val=677331.093081 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=1000000 density=sparse rep=3 loop_ms=196.256 passes=20 eps=1.0E-6 sum_val=677331.093081 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=1000000 density=sparse rep=4 loop_ms=197.885 passes=20 eps=1.0E-6 sum_val=677331.093081 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=1000000 density=sparse rep=5 loop_ms=194.862 passes=20 eps=1.0E-6 sum_val=677331.093081 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-h-par n=1000000 rep=0 proc_ms=2711 exit=0
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=1000000 warmup=1 loop_ms=247.188 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=1000000 warmup=2 loop_ms=174.562 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=1000000 density=sparse rep=1 loop_ms=182.198 passes=20 eps=1.0E-6 sum_val=24974147645.397095 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=1000000 density=sparse rep=2 loop_ms=186.442 passes=20 eps=1.0E-6 sum_val=24974147645.397095 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=1000000 density=sparse rep=3 loop_ms=185.388 passes=20 eps=1.0E-6 sum_val=24974147645.397095 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=1000000 density=sparse rep=4 loop_ms=184.336 passes=20 eps=1.0E-6 sum_val=24974147645.397095 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=1000000 density=sparse rep=5 loop_ms=189.996 passes=20 eps=1.0E-6 sum_val=24974147645.397095 threads=24
+phase=cpu-par run=loop side=java mode=cibcom-x-par n=1000000 rep=0 proc_ms=2540 exit=0
+phase=gpu-sparse run=loop side=rust mode=sparse-jgs n=10000000 density=sparse rep=1 loop_ms=1829.408 passes=30 sum_val=611978647020.649658
+phase=gpu-sparse run=loop side=rust mode=sparse-jgs n=10000000 density=sparse rep=2 loop_ms=1781.424 passes=30 sum_val=611978647020.649658
+phase=gpu-sparse run=loop side=rust mode=sparse-jgs n=10000000 density=sparse rep=3 loop_ms=1782.579 passes=30 sum_val=611978647020.649658
+phase=gpu-sparse run=loop side=rust mode=sparse-jgs n=10000000 density=sparse rep=4 loop_ms=1781.517 passes=30 sum_val=611978647020.649658
+phase=gpu-sparse run=loop side=rust mode=sparse-jgs n=10000000 density=sparse rep=5 loop_ms=1780.827 passes=30 sum_val=611978647020.649658
+phase=gpu-sparse run=loop side=rust mode=sparse-jgs n=10000000 context_ms=160.4 read_ms=22149.1 prepare_ms=213.7 nvrtc_ms=56.6 upload_ms=1092.3 download_ms=40.795 total_ms=32710.1
+phase=gpu-sparse run=loop side=rust mode=sparse-jgs n=10000000 rep=0 proc_ms=33181 exit=0
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 density=sparse rep=1 loop_ms=1799.536 passes=30 sum_val=611978647020.649658
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 context_ms=143.9 read_ms=1638.8 prepare_ms=130.2 nvrtc_ms=56.9 upload_ms=902.3 download_ms=26.911 total_ms=4727.4
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 rep=1 proc_ms=5153 exit=0
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 density=sparse rep=1 loop_ms=1792.313 passes=30 sum_val=611978647020.649658
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 context_ms=133.1 read_ms=1619.1 prepare_ms=120.8 nvrtc_ms=49.5 upload_ms=899.5 download_ms=26.312 total_ms=4671.1
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 rep=2 proc_ms=5128 exit=0
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 density=sparse rep=1 loop_ms=1794.305 passes=30 sum_val=611978647020.649658
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 context_ms=118.2 read_ms=1598.2 prepare_ms=145.4 nvrtc_ms=57.4 upload_ms=831.5 download_ms=31.619 total_ms=4605.6
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 rep=3 proc_ms=5086 exit=0
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 density=sparse rep=1 loop_ms=1793.300 passes=30 sum_val=611978647020.649658
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 context_ms=121.0 read_ms=1626.1 prepare_ms=127.8 nvrtc_ms=55.7 upload_ms=820.6 download_ms=28.815 total_ms=4602.4
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 rep=4 proc_ms=5077 exit=0
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 density=sparse rep=1 loop_ms=1793.605 passes=30 sum_val=611978647020.649658
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 context_ms=117.4 read_ms=1584.9 prepare_ms=128.7 nvrtc_ms=55.4 upload_ms=808.7 download_ms=29.677 total_ms=4547.7
+phase=gpu-sparse run=e2e side=rust mode=sparse-jgs n=10000000 rep=5 proc_ms=5047 exit=0
+phase=gpu-sparse run=loop side=rust mode=cibcom-h n=10000000 density=sparse rep=1 loop_ms=988.877 passes=20 sum_val=6771945.022062
+phase=gpu-sparse run=loop side=rust mode=cibcom-h n=10000000 density=sparse rep=2 loop_ms=1089.681 passes=20 sum_val=6771945.022062
+phase=gpu-sparse run=loop side=rust mode=cibcom-h n=10000000 density=sparse rep=3 loop_ms=1012.332 passes=20 sum_val=6771945.022062
+phase=gpu-sparse run=loop side=rust mode=cibcom-h n=10000000 density=sparse rep=4 loop_ms=981.622 passes=20 sum_val=6771945.022062
+phase=gpu-sparse run=loop side=rust mode=cibcom-h n=10000000 density=sparse rep=5 loop_ms=981.556 passes=20 sum_val=6771945.022062
+phase=gpu-sparse run=loop side=rust mode=cibcom-h n=10000000 context_ms=169.5 read_ms=975.0 prepare_ms=372.1 nvrtc_ms=56.3 upload_ms=386.3 download_ms=13.707 total_ms=7118.0
+phase=gpu-sparse run=loop side=rust mode=cibcom-h n=10000000 rep=0 proc_ms=7426 exit=0
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 density=sparse rep=1 loop_ms=986.477 passes=20 sum_val=6771945.022062
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 context_ms=131.0 read_ms=924.2 prepare_ms=352.3 nvrtc_ms=49.2 upload_ms=400.9 download_ms=18.016 total_ms=2973.8
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 rep=1 proc_ms=3310 exit=0
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 density=sparse rep=1 loop_ms=986.229 passes=20 sum_val=6771945.022062
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 context_ms=131.6 read_ms=974.5 prepare_ms=366.4 nvrtc_ms=37.1 upload_ms=391.8 download_ms=10.936 total_ms=2966.9
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 rep=2 proc_ms=3312 exit=0
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 density=sparse rep=1 loop_ms=986.860 passes=20 sum_val=6771945.022062
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 context_ms=136.3 read_ms=922.2 prepare_ms=338.4 nvrtc_ms=45.2 upload_ms=399.2 download_ms=13.373 total_ms=2937.3
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 rep=3 proc_ms=3276 exit=0
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 density=sparse rep=1 loop_ms=986.734 passes=20 sum_val=6771945.022062
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 context_ms=115.6 read_ms=1021.2 prepare_ms=354.9 nvrtc_ms=55.4 upload_ms=397.4 download_ms=13.907 total_ms=3037.2
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 rep=4 proc_ms=3364 exit=0
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 density=sparse rep=1 loop_ms=986.987 passes=20 sum_val=6771945.022062
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 context_ms=128.4 read_ms=925.2 prepare_ms=361.9 nvrtc_ms=47.1 upload_ms=379.7 download_ms=13.582 total_ms=2927.5
+phase=gpu-sparse run=e2e side=rust mode=cibcom-h n=10000000 rep=5 proc_ms=3228 exit=0
+phase=gpu-sparse run=loop side=rust mode=cibcom-x n=10000000 density=sparse rep=1 loop_ms=986.452 passes=20 sum_val=249740746975.057404
+phase=gpu-sparse run=loop side=rust mode=cibcom-x n=10000000 density=sparse rep=2 loop_ms=981.395 passes=20 sum_val=249740746975.057404
+phase=gpu-sparse run=loop side=rust mode=cibcom-x n=10000000 density=sparse rep=3 loop_ms=982.091 passes=20 sum_val=249740746975.057404
+phase=gpu-sparse run=loop side=rust mode=cibcom-x n=10000000 density=sparse rep=4 loop_ms=982.077 passes=20 sum_val=249740746975.057404
+phase=gpu-sparse run=loop side=rust mode=cibcom-x n=10000000 density=sparse rep=5 loop_ms=981.836 passes=20 sum_val=249740746975.057404
+phase=gpu-sparse run=loop side=rust mode=cibcom-x n=10000000 context_ms=120.3 read_ms=907.3 prepare_ms=2553.0 nvrtc_ms=39.1 upload_ms=385.7 download_ms=11.445 total_ms=9336.2
+phase=gpu-sparse run=loop side=rust mode=cibcom-x n=10000000 rep=0 proc_ms=9631 exit=0
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 density=sparse rep=1 loop_ms=992.967 passes=20 sum_val=249740746975.057404
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 context_ms=118.8 read_ms=933.3 prepare_ms=1943.3 nvrtc_ms=39.2 upload_ms=442.1 download_ms=10.301 total_ms=4904.8
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 rep=1 proc_ms=5260 exit=0
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 density=sparse rep=1 loop_ms=986.816 passes=20 sum_val=249740746975.057404
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 context_ms=135.1 read_ms=923.6 prepare_ms=1970.9 nvrtc_ms=54.8 upload_ms=426.7 download_ms=12.752 total_ms=4897.2
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 rep=2 proc_ms=5188 exit=0
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 density=sparse rep=1 loop_ms=986.374 passes=20 sum_val=249740746975.057404
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 context_ms=146.8 read_ms=988.4 prepare_ms=1865.5 nvrtc_ms=47.5 upload_ms=407.8 download_ms=11.988 total_ms=4886.5
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 rep=3 proc_ms=5202 exit=0
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 density=sparse rep=1 loop_ms=986.116 passes=20 sum_val=249740746975.057404
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 context_ms=118.5 read_ms=911.9 prepare_ms=1875.3 nvrtc_ms=47.5 upload_ms=410.5 download_ms=12.285 total_ms=4788.4
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 rep=4 proc_ms=5067 exit=0
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 density=sparse rep=1 loop_ms=986.560 passes=20 sum_val=249740746975.057404
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 context_ms=125.6 read_ms=975.1 prepare_ms=1874.2 nvrtc_ms=61.5 upload_ms=398.6 download_ms=11.823 total_ms=4745.6
+phase=gpu-sparse run=e2e side=rust mode=cibcom-x n=10000000 rep=5 proc_ms=5111 exit=0

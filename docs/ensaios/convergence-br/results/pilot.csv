@@ -1,0 +1,11 @@
+method,gain,status,settled_at,observations,reference_p,last_p,last_gap
+proportional,1,unsettled,,61,96.52039488,96.52069029,-4.277067041e-05
+proportional,2,settled,39,61,96.52039488,96.52039488,-6.29048813e-10
+proportional,4,settled,16,61,96.52039488,96.52039488,-4.805045251e-13
+proportional,6,settled,7,61,96.52039488,96.52039488,-2.415845302e-13
+proportional,8,settled,21,61,96.52039488,96.52039488,-1.794120408e-13
+proportional,9,unsettled,,61,96.52039488,96.52040361,-1.264639496e-06
+proportional,10,unsettled,,61,96.52039488,100.5437045,-0.5776857404
+proportional,11,outside_domain,,7,96.52039488,106.5348721,-1.435837236
+proportional,12,outside_domain,,3,96.52039488,103.705401,-1.029265956
+fixed,4,cycle,,61,96.52039488,100,-0.5

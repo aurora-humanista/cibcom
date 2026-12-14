@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>E se a firma puder recusar? · Cibcom</title>
+<meta name="description" content="Mude a oferta e o custo de produção. Compare firmas que buscam lucro esperado com o Cibcom nos mesmos oito cenários simulados.">
+<link rel="icon" href="../../../docs/assets/sinal.svg">
+<style>@@CSS@@</style>
+</head>
+<body>
+<a href="#conteudo" class="skip">Ir ao conteúdo</a>
+<header><div class="mast wrap">
+  <a class="brand" href="../../../docs/index.html"><img src="../../../docs/assets/sinal.svg" alt="" width="34" height="34">Cibcom</a>
+  <span class="edition">Caderno de simulação <b>02b</b></span>
+  <nav aria-label="Neste caderno">
+    <a href="#regra">A regra</a><a href="#comparar">Comparações</a><a href="#pedido">Entregas</a><a href="#dados">Dados</a>
+  </nav>
+</div></header>
+<main class="wrap" id="conteudo">
+  <noscript>Para mover os controles, ative o JavaScript. Os <a href="README.md">resultados comentados</a> e as <a href="dados/medias.csv">médias</a> também podem ser lidos em arquivo.</noscript>
+  <section class="opener" aria-labelledby="titulo">
+    <div>
+      <p class="eyeline">Decisão de produção <span>69 bens</span><span>207 empresas</span></p>
+      <h1 id="titulo">E se a firma puder recusar o pedido?</h1>
+      <p class="intro">Há gente querendo comprar comida. Há capacidade para fabricá-la. Uma empresa que só busca lucro vai produzir?</p>
+      <p id="lead">Depende de quanto ela espera ganhar. Cada firma compara o resultado de fabricar um novo lote com o de vender apenas o que já tem. Se o lote não valer a pena, a produção fica em zero.</p>
+      <p class="routes"><a href="#comparar" data-route="cibcom30+income">Sem compra pública ↓</a><a href="#comparar" data-route="cibcom30+buyer">Com oferta voluntária ↓</a></p>
+    </div>
+    <figure id="opening">
+      <figcaption><b>Uma fábrica, dez unidades de capacidade</b>
+      <span>O comprador público quer até seis unidades. Mude a oferta e o custo para ver a decisão da firma.</span></figcaption>
+      <div class="knobs">
+        <div><label for="bid">Oferta por unidade</label><output id="bid-num" for="bid"></output>
+        <input type="range" min="8" max="17" value="10" step=".25" id="bid"></div>
+        <div><label for="cost">Custo por unidade</label><output id="cost-num" for="cost"></output>
+        <input type="range" min="8" max="17" value="11" step=".25" id="cost"></div>
+      </div>
+      <div id="units" aria-hidden="true"></div>
+      <div id="deal" role="status"></div>
+      <div class="presets"><button type="button" data-demo="14,11">Pedido rentável</button><button type="button" data-demo="10,17">Custo alto</button><button type="button" data-demo="10,11">Reiniciar</button></div>
+      <details><summary>Como a firma fez a conta?</summary>
+        <p class="note">Neste exemplo, a loja prevê vender 6 unidades se cobrar 12, 4 se cobrar 14 ou 2 se cobrar 16. A firma compara os três preços e a opção de parar. O estoque inicial é zero e a entrega é certa. A simulação completa usa 21 cotações, estoques e perdas previstas.</p>
+        <p id="formula"></p>
+      </details>
+    </figure>
+  </section>
+
+  <section class="sheet" id="regra" aria-labelledby="r-title">
+    <div class="heading"><div><p class="eyeline">01 / Hipóteses</p><h2 id="r-title">Quanto do mercado já vinha decidido?</h2></div>
+      <p>Uma firma pode buscar lucro tanto quando aceita o preço de mercado quanto quando consegue cobrar mais e perder parte dos clientes. O que muda é seu poder de escolher o preço. Aqui, por hipótese, cada empresa busca apenas o lucro esperado. Ela estima o que vai vender e pode errar. A falta de alimentos só entra no placar depois das decisões. Esse exercício não descreve as motivações de todas as empresas reais.</p></div>
+    <div class="two">
+      <div>
+        <h3>No leilão da etapa 2</h3>
+        <p>O <a href="../results/painel.html">comparador anterior</a> exigia 20% da produção de referência de cada bem. Com piso alimentar, os 11 alimentos tinham mínimo de 80%, limitado pela capacidade. As firmas disputavam a parcela adicional segundo o ganho previsto. Um leilão simultâneo calculava os preços dos fatores e compatibilizava os pedidos. Cumprir contratos pode ser lucrativo. O leilão tomava o compromisso inicial como dado, sem modelar a decisão de assiná-lo.</p>
+        <p id="rice" class="note"></p>
+      </div>
+      <div>
+        <h3>Com preços próprios</h3>
+        <p>Três firmas por produto escolhem preço, volume e técnica. Cada uma tem fila, estoque, vendas e caixa próprios. As cotações do trabalho e dos insumos passam por seis rodadas. Se os pedidos ainda excederem a oferta, há rateio. A firma pode recusar a compra pública ou aceitar só uma parte.</p>
+        <p class="note">Uma previsão de lucro pode dar prejuízo. A firma aprende com vendas passadas. Cada investimento precisa prometer um ganho que pague a obra.</p>
+      </div>
+    </div>
+    <p class="notice" id="audit"></p>
+    <details><summary>Um caso em que toda a produção do setor parou</summary><p id="steel"></p>
+      <p class="note"><a href="dados/exemplo.csv">Encomendas do leilão</a> · Choques combinados · sequência 2001 · dia 180 · produto 24912</p>
+    </details>
+  </section>
+
+  <section class="sheet" id="comparar" aria-labelledby="c-title">
+    <div class="heading"><div><p class="eyeline">02 / Mesmos recursos e choques</p><h2 id="c-title">Quanto chegou às famílias?</h2></div>
+      <p>O Cibcom decide as encomendas em conjunto. Aqui ele revê a produção a cada 30 dias, como as firmas. Cada comparação usa os mesmos 30 sorteios de demanda, 900 dias por sorteio e o mesmo estoque inicial.</p></div>
+    <div class="inputs">
+      <label>Cenário<select id="case" aria-describedby="scenario"></select></label>
+      <label>Comparação<select id="pair"></select></label>
+    </div>
+    <p id="scenario"></p>
+    <div id="treatments" class="sides"></div>
+    <div class="split">
+      <div>
+        <table class="duo"><caption id="legend">Médias das 30 sequências</caption>
+          <thead><tr><th scope="col">Medida</th><th scope="col" class="blue" id="left"></th><th scope="col" class="wine" id="right"></th></tr></thead>
+          <tbody id="compare"></tbody>
+        </table>
+        <p class="note">Falta é a parcela média dos 11 mínimos alimentares que o quinto de menor renda inicial deixou de receber, por dia e por produto. Cobertura é a parte da cesta de 69 bens atendida, nos cinco grupos e com pesos em trabalho. O custo considera o trabalho usado por cesta atendida, descontando a variação de estoques e encomendas em trânsito.</p>
+      </div>
+      <aside class="focus" aria-labelledby="effect">
+        <p class="eyeline">Diferença pareada</p>
+        <label for="metric" class="sr-only">Medida da diferença</label>
+        <select id="metric"><option value="d20_60">Falta de alimentos</option><option value="service">Cobertura da cesta</option><option value="labor_per_service">Trabalho por cesta</option></select>
+        <div role="status"><h3 id="effect"></h3><p class="big" id="magnitude"></p><p id="interval"></p><p class="note" id="wins"></p></div>
+      </aside>
+    </div>
+    <div class="two">
+      <div>
+        <h3>Antes de atribuir a diferença ao choque</h3>
+        <p id="baseline"></p>
+        <p class="note">Subtraímos o resultado que cada regra teve na mesma janela dos dias 180 a 239, com a mesma sequência de variações de demanda e sem o choque estrutural. Uma falta anterior alta pode deixar menos margem para piorar.</p>
+      </div>
+      <div>
+        <h3>Quem pode pagar?</h3>
+        <p id="income"></p>
+        <p class="note">Neste modelo, todos os grupos procuram os bens nas mesmas proporções. Redistribuir um orçamento total fixo muda quem consome e deixa inalteradas as vendas agregadas. Os resultados dependem dessa hipótese.</p>
+      </div>
+    </div>
+    <div class="hours">
+      <h3>O que sobra da diferença com o mesmo limite de horas?</h3>
+      <p id="work-story"></p>
+      <label>Proteção alimentar<select id="work-case"><option value="buyer">Piso e compra voluntária</option><option value="free">Sem piso ou compra pública</option></select></label>
+      <table class="four sensitivity"><caption id="work-caption"></caption>
+        <thead><tr><th scope="col">Regra</th><th scope="col">Horas usadas</th><th scope="col">Cesta atendida</th><th scope="col">Trabalho por cesta</th></tr></thead>
+        <tbody id="hours"></tbody>
+      </table>
+      <p class="note">O teto mensal repete as horas efetivamente usadas pelas empresas em cada mês da mesma sequência. É uma comparação retrospectiva. O teto fixo de 95% foi escolhido depois de observar o uso das empresas e dispensa acesso às suas decisões mensais. Os dois testes são exploratórios.</p>
+    </div>
+    <details><summary>Comparar os oito cenários com a mesma dupla de regras</summary>
+      <p id="all-label" class="note"></p><table class="duo"><caption id="all-caption"></caption><thead><tr><th scope="col">Cenário</th><th scope="col" class="blue" id="all-left"></th><th scope="col" class="wine" id="all-right"></th></tr></thead><tbody id="all-body"></tbody></table>
+    </details>
+  </section>
+
+  <section class="sheet" id="pedido" aria-labelledby="p-title">
+    <div class="heading"><div><p class="eyeline">03 / Compra voluntária</p><h2 id="p-title">Para onde foi a encomenda?</h2></div>
+      <p>Um comprador oferece o preço de referência por até 80% da quantidade usual de cada alimento. A proposta se divide entre as três firmas. Cada uma recebe só pelo que entrega. O varejo pode oferecer mais.</p></div>
+    <div class="inputs">
+      <label>Cenário<select id="order-case"></select></label>
+      <label>Regra de pagamento<select id="tender"><option value="buyer">Verba fixa · saldo reservado</option><option value="refund">Verba fixa · saldo devolvido</option><option value="buyer_income">Conforme a renda · saldo reservado</option><option value="buyer_equal">Verba igual · saldo reservado</option></select></label>
+    </div>
+    <div class="two">
+      <figure class="breakdown"><figcaption><b>De cada 100 unidades pedidas</b><span>Média de 11 alimentos nos 60 dias a partir do dia 180</span></figcaption>
+        <div id="ribbon" aria-hidden="true"></div><div id="reason"></div>
+        <p class="note">O desvio ao varejo exige uma cotação privada maior e quantidade disponível para o período. A falta de produto para ofertar fica em uma conta separada.</p>
+      </figure>
+      <div><h3>O que as famílias conseguiram repor</h3><p id="household" role="status"></p><p id="refund"></p>
+        <p class="note">Quando o saldo volta ao orçamento privado, as famílias podem procurar no varejo a parcela que não chegou. A demanda e as decisões posteriores das empresas também podem mudar.</p>
+      </div>
+    </div>
+    <details><summary>Abrir o registro de uma firma que recusou parte do pedido</summary><p id="ledger"></p><p class="note"><a href="dados/firmas.csv">Registro por firma</a> · Choques combinados · sequência 2001 · dia 180 · produto 10912 · firma 1</p></details>
+  </section>
+
+  <section class="sheet" id="limites" aria-labelledby="l-title">
+    <div class="heading"><div><p class="eyeline">04 / Sensibilidade</p><h2 id="l-title">O que muda sem trocar o objetivo da firma?</h2></div>
+      <p>As firmas continuam a buscar lucro em todas as linhas. Variamos uma condição por vez, com as mesmas parcelas de verba privada. A intensidade da concorrência representa a facilidade com que o cliente troca de marca quando vê um preço menor.</p></div>
+    <div class="inputs">
+      <label>Cenário<select id="stress-case"></select></label>
+      <label>Comprador público<select id="variant"><option value="buyer">Faz uma oferta voluntária</option><option value="free">Sem compra pública</option></select></label>
+    </div>
+    <table class="four sensitivity"><caption>Mesmas firmas e 30 sorteios por linha</caption>
+      <thead><tr><th scope="col">Condição</th><th scope="col">Falta<em>60 dias</em></th><th scope="col">Cesta<em>360 dias</em></th><th scope="col">Trabalho por cesta<em>900 dias</em></th></tr></thead>
+      <tbody id="stress"></tbody></table>
+    <p class="note" id="stress-note"></p>
+  </section>
+  <section class="sheet" id="dados" aria-labelledby="d-title">
+    <div class="heading"><div><p class="eyeline">05 / Reprodução</p><h2 id="d-title">Como conferir as contas</h2></div>
+      <p>A base brasileira dá escala aos fluxos. Rendas, preços, empresas e choques são simulados. As faixas de 95% medem a variação entre 30 sequências de demanda, com 4.000 reamostragens pareadas. As hipóteses institucionais ficam fora desses intervalos.</p></div>
+    <p class="notice">Em cada setor, três empresas disputam as vendas. O modelo mantém essas firmas durante os 900 dias. Elas observam cotações e estimam o que conseguirão vender. Não há entrada automática, previsão perfeita ou garantia de equilíbrio. Os resultados valem para estas regras.</p>
+    <div class="downloads">
+      <a href="README.md">Método e resultados</a><a href="dados/medias.csv">Médias</a><a href="dados/pares.csv">Diferenças pareadas</a>
+      <a href="dados/mercados.csv">Trajetórias das firmas</a><a href="dados/auditoria.csv">Controles</a><a href="dados/exemplo.csv">Leilão por bem</a>
+      <a href="dados/meses.csv">Meses</a><a href="dados/firmas.csv">Decisões por firma</a><a href="dados/trabalho.csv">Limites de trabalho</a><a href="dados/limites_mensais.csv">Horas por mês</a><a href="SHA256SUMS">Assinaturas</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a href="../results/painel.html">← Etapa 2 · Quando a entrega falha</a><a href="#conteudo">Voltar ao início ↑</a></div></footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@JS@@</script>
+</body></html>

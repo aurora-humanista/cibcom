@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cibcom · Quem recebe o que se produz?</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<a class="skip" href="#comparar">Ir à comparação</a>
+<main>
+<header>
+<a class="brand" href="#inicio" aria-label="Cibcom, início"><svg aria-hidden="true" viewBox="0 0 42 32"><path d="M2 26h9l8-20h21M2 16h8m13 0h17M2 6h9m8 20h21" fill="none" stroke="currentColor" stroke-width="3.2"/></svg>Cibcom</a>
+<nav aria-label="Índice do caderno">
+<a href="#comparar">Cestas</a><a href="#tempo">Prazos</a><a href="#rede">Informação</a>
+<a href="#propriedade">Propriedade</a><a href="#tecnicas">Técnicas</a><a href="#trabalho">Trabalho</a><a href="#ajuste">Ajuste</a><a href="#reposicao">Reposição</a>
+</nav>
+</header>
+<div class="intro" id="inicio">
+  <div>
+    <div class="tag">Caderno de simulação &nbsp; / &nbsp; Economia e instituições</div>
+    <h1>Quem recebe o que se produz?</h1>
+    <p class="lead">O Cibcom coordena encomendas a partir das retiradas, dos estoques e dos pedidos que as lojas registram. As famílias recebem um mínimo e usam vales para escolher o restante. O que muda quando as firmas decidem pelo lucro e parte da renda vai aos proprietários?</p>
+  </div>
+  <aside class="sheet">
+    <span class="tag">Um mesmo ponto de partida</span>
+    <div><b>69</b> bens de consumo</div><div><b>207</b> unidades de produção</div>
+    <div><b>900</b> dias no ensaio principal</div>
+    <p>As decisões usam apenas os sinais da própria economia. A comparação começa depois da última entrega.</p>
+  </aside>
+</div>
+<section id="comparar" class="first">
+  <div class="heading"><h2><span>01</span> Quanto da cesta chega às famílias?</h2><small>24 sequências pareadas</small></div>
+  <div class="controls mainControls">
+    <label>Ambiente<select id="area"></select></label>
+    <label>Teto de trabalho<select id="cap"><option>85%</option><option selected>90%</option><option>95%</option><option>100%</option></select></label>
+    <label>Comparar o Cibcom com<select id="against"></select></label>
+  </div>
+  <div class="compare">
+    <div>
+      <div class="key" id="key"></div>
+      <div id="mainBars" class="barlist"></div>
+      <p class="note" id="definition"></p>
+    </div>
+    <div class="finding" aria-live="polite">
+      <div class="tag">Diferença de cobertura</div>
+      <div class="big" id="difference"></div>
+      <p id="read"></p><p class="note" id="interval"></p>
+    </div>
+  </div>
+  <p class="call" id="guarantee"></p>
+  <details open><summary>Ver os demais arranjos com o mesmo teto</summary><div class="scroller" id="scoreboard"></div></details>
+  <p class="note">A cobertura soma os bens recebidos até o limite da cesta de referência de cada grupo. Comprar a mais de um bem não elimina a falta de outro. O primeiro quinto reúne 20% da população com a menor remuneração de trabalho entre os grupos ativos na partida. A coluna dos 58 bens mostra quantos pontos da cesta do primeiro quinto vieram dos produtos fora dos 11 mínimos. A falta mede a fração dos 11 mínimos que esse quinto deixou de receber nos dias 180 a 239. Quanto menor a falta, melhor.</p>
+  <details><summary>Quem decide o quê em cada arranjo?</summary>
+    <div class="reading columns">
+      <p><strong>Cibcom.</strong> A rede distribui trabalho e insumos entre as unidades. Cada retirada cancela vales. As técnicas circulam assim que o ensaio tem êxito.</p>
+      <p><strong>Mercado protegido.</strong> Um leilão distribui recursos conforme os lances das firmas. Há compromisso de entregar o piso e uma reserva. As decisões adicionais seguem o retorno previsto.</p>
+      <p><strong>Venda pública voluntária.</strong> As firmas disputam os recursos em oito rodadas de lances e podem recusar a oferta pública pelo alimento. O preço de balcão por bem é comum.</p>
+      <p><strong>Só preços.</strong> Nos dois mercados, substituímos os registros locais por cotações com 15 dias de atraso e as licenças por segredo. A firma continua conhecendo seus custos e seu caixa.</p>
+      <p><strong>Mercado em rede.</strong> O leilão protegido usa os mesmos registros consolidados do dia e as mesmas técnicas abertas do Cibcom.</p>
+      <p><strong>Verba comum.</strong> Cada grupo recebe o mesmo limite de gasto nos dois sistemas, anunciado antes das compras. O saldo do garantidor revela o financiamento necessário para manter esse controle.</p>
+    </div>
+  </details>
+</section>
+<section id="tempo">
+  <div class="heading"><h2><span>02</span> A notícia chega antes da mercadoria</h2><small>Interrupção logística · teto de 90%</small></div>
+  <p class="lead">No dia 180, parte das encomendas se perde. A rede do Cibcom recebe o aviso no fechamento do dia. A produção pode ser revista a cada dez dias. O lote mais rápido ainda leva trinta dias para chegar.</p>
+  <div class="scroller" id="clock"></div>
+  <div class="legend"><span>Espera pelo sinal</span><span>Espera pela decisão</span><span>Prazo de produção</span></div>
+  <p class="note">Dias medianos em 24 sequências. “Mudou o pedido” indica a primeira diferença nos bens afetados em relação à mesma economia sem interrupção. “Entrega prevista” é o primeiro dia em que o volume previsto para entrega muda. O lote ainda pode sofrer perda. O prazo não indica que a falta terminou.</p>
+  <div class="track" aria-label="Inspeção dos lotes" role="group">
+    <div>
+      <label>Uma trajetória da sequência 89201<select id="timer"></select></label>
+      <label for="day">Inspecionar o dia <output id="stamp" for="day">180</output></label>
+      <input type="range" id="day" min="165" max="270" step="1" value="180">
+      <div class="ends"><span>165</span><span>270</span></div>
+    </div>
+    <div class="scroller" id="pulse" aria-live="polite"></div>
+  </div>
+  <p class="note">As variações diárias somam os bens interrompidos com pesos fixos de trabalho. As encomendas e entregas estão em unidades de trabalho da base, com 1.000 por cesta. A linha de referência só é consultada após o fim das duas simulações.</p>
+  <details><summary>E se a interrupção acontecer entre duas revisões?</summary>
+    <p>O dia 180 coincide com uma revisão. Mude a data para calcular o primeiro dia em que cada canal poderia informar uma decisão. Este exercício altera apenas o calendário. Ele não refaz as encomendas nem estima a falta.</p>
+    <label class="compact">Dia hipotético da primeira perda<select id="phase"></select></label>
+    <div class="scroller" id="calendar" aria-live="polite"></div>
+    <p class="note">Se os dez dias forem igualmente prováveis, a espera média até uma revisão que já pode usar o sinal é de 4,5 dias na rede imediata, 9,5 com registros locais e 19,5 quando só há cotações após 15 dias.</p>
+  </details>
+  <h3>A espera afeta os dois sistemas do mesmo jeito?</h3>
+  <p>Agora mantemos o próprio sistema e trocamos só a demora ou o tipo de informação. A interrupção logística é a mesma. Este teste usa 16 outras sequências e o mesmo teto de 90%.</p>
+  <div class="scroller" id="delays"></div>
+  <p id="delayNote" class="note"></p>
+</section>
+<section id="rede">
+  <div class="heading"><h2><span>03</span> O que muda se o mercado também compartilhar?</h2><small>8 combinações · 16 sequências</small></div>
+  <p class="lead">Comece com o leilão protegido. Troque uma regra por vez ou combine as três. Cada escolha abre um resultado já simulado com 90% das horas.</p>
+  <label class="compact">Ambiente do teste<select id="mscene"></select></label>
+  <div class="twocol">
+    <fieldset id="switches"><legend>Regras do mercado protegido</legend>
+      <label><input id="net" type="checkbox"><span>Consolidar os registros da rede<small>Desmarcado, cada unidade vê apenas registros locais.</small></span></label>
+      <label><input id="now" type="checkbox"><span>Receber o sinal no mesmo dia<small>O atraso inicial é de cinco dias.</small></span></label>
+      <label><input id="open" type="checkbox"><span>Abrir as técnicas após o ensaio<small>A licença usual chega após 180 dias e cobra royalties.</small></span></label>
+    </fieldset>
+    <div><div class="scroller" id="combo" aria-live="polite"></div><p class="note">A coluna inicial mantém os três controles desligados. A diferença compara o arranjo escolhido com essa partida.</p></div>
+  </div>
+  <h3>Quanto cada mudança acrescenta, em média?</h3>
+  <div class="scroller" id="effects"></div>
+  <p class="note">Cada linha reúne quatro pares de configurações em que somente uma regra mudou. São diferenças em pontos percentuais. A faixa de 95% refere-se à cobertura geral. Os efeitos podem interagir. As linhas não devem ser somadas para prever uma combinação.</p>
+</section>
+<section id="propriedade">
+  <div class="heading"><h2><span>04</span> Da renda aos bens e ao patrimônio</h2><small>Sem choque e choques combinados · 16 sequências</small></div>
+  <p class="lead">Uma conta representa 1% da população que não fornece trabalho direto. Ela pode receber juros, aluguéis e dividendos, consumir, poupar ou comprar participações. A fração dos bens que recebe é medida no balcão.</p>
+  <div class="controls dual">
+    <label>Instituição<select id="market"><option value="l">Mercado protegido</option><option value="f">Venda pública voluntária</option></select></label>
+    <label>Hipótese sobre renda e propriedade<select id="own"></select></label>
+  </div>
+  <p class="call" id="hypothesis"></p>
+  <div class="twocol">
+    <div><h3>Qual é a parte do grupo de 1%?</h3><div id="shares" class="barlist"></div></div>
+    <div><h3>Quanto já detinha ao começar?</h3><div id="wealth" class="scroller"></div><p id="wealthNote" class="note"></p></div>
+  </div>
+  <p id="assets" class="reading"></p>
+  <p class="call" id="majority"></p>
+  <p class="note">O patrimônio parcial inclui depósitos e participações no caixa líquido das firmas, equipamentos, estoques e lotes em trânsito. As máquinas e os lotes são avaliados pelo custo de referência da simulação. Moradias, terras e a maior parte dos ativos financeiros ficam de fora. A comparação não estima a riqueza nacional.</p>
+  <details open>
+    <summary>Como a concentração evolui ao longo de 30 meses?</summary>
+    <p>Na trajetória de referência abaixo, a conta de 1% começa com 60% das participações. Acompanhe os saldos no fim de cada mês e os bens retirados desde a abertura. Esta série usa uma única sequência do ensaio principal, independente da hipótese selecionada acima.</p>
+    <div class="history">
+      <div>
+        <label for="assetMarket">Interrupção logística · sequência 89201</label>
+        <select id="assetMarket"></select>
+        <label for="month">Mês <output id="monthTag" for="month">30</output></label>
+        <input type="range" id="month" min="1" max="30" value="30">
+        <div class="ends"><span>1</span><span>30</span></div>
+        <div id="balances" aria-live="polite"></div>
+      </div>
+      <svg id="curve" role="img" aria-label="Parcela do grupo sem salário no patrimônio parcial, nos depósitos e nas retiradas acumuladas mês a mês. Use o controle de mês para consultar os valores." viewBox="0 0 640 270"></svg>
+    </div>
+  </details>
+</section>
+<section id="tecnicas">
+  <div class="heading"><h2><span>05</span> Uma descoberta pode ficar em uma só fábrica</h2><small>Mesmas oportunidades de pesquisa</small></div>
+  <p class="lead">Cada bem tem três unidades. O ensaio leva 90 dias. Se der certo, cada unidade precisa conhecer a técnica, decidir se compensa adotá-la e gastar trabalho na qualificação. A instalação mais rápida leva 30 dias.</p>
+  <div class="scroller" id="access"></div>
+  <p class="note">¹ A espera média conta só as adoções realizadas. As quatro primeiras linhas usam o mesmo leilão com sinal local de cinco dias. Nas três últimas, o Cibcom mantém a rede do dia e só muda o acesso às técnicas. Média de quatro ambientes, com 90% das horas. O denominador inclui cada unidade elegível que teve tempo suficiente desde a descoberta, mesmo que nunca tenha adotado. A economia bruta indica trabalho poupado na produção realizada, antes dos gastos de pesquisa e treinamento.</p>
+  <h3>E se a pesquisa depender do retorno previsto?</h3>
+  <label class="compact">Regra no ensaio de 3.600 dias<select id="lab"></select></label>
+  <div class="scroller" id="long"></div>
+  <p class="note">Dez sequências sob choques combinados ou repetidos. A rede estima o ganho das três linhas. Cada firma estima o ganho próprio e, quando couber, receitas de licenças. O custo por ensaio está em dias de produção inicial daquele bem. A decisão pode ser sensível ao prazo de retorno escolhido.</p>
+</section>
+<section id="trabalho">
+  <div class="heading"><h2><span>06</span> Quantas horas exigem as mesmas metas?</h2><small>Média dos oito ambientes</small></div>
+  <p class="lead">Escolha a cobertura desejada, a falta tolerável e a capacidade que precisa ficar para o futuro. Procuramos o menor esforço médio entre os quatro tetos testados.</p>
+  <div class="controls triple">
+    <label>Cobertura de pelo menos<select id="goal"></select></label>
+    <label>Falta de no máximo<select id="deficit"></select></label>
+    <label>Capacidade final mínima<select id="future"></select></label>
+  </div>
+  <div class="scroller" id="front" aria-live="polite"></div>
+  <p class="note">O esforço soma trabalho efetivo e uma estimativa do tempo gasto procurando bens em falta, em porcentagem da dotação de referência. A capacidade começa em 1,15 cesta por dia. “Fora da grade” indica que nenhuma das quatro opções satisfaz as três metas em média. Essas metas são ilustrativas.</p>
+  <details><summary>Confrontar faixas de esforço equivalente</summary>
+    <p class="note">Nos pontos inteiros da faixa de esforço comum aos dois arranjos, estimamos a cesta por interpolação linear entre tetos consecutivos. O esforço inclui busca. As diferenças são do Cibcom em relação ao mercado indicado e usam a média dos oito ambientes.</p>
+    <div class="scroller" id="equalHours"></div>
+  </details>
+  <details><summary>Variar custos, erros, calendário e perfil de consumo</summary>
+    <label class="compact">Condição de teste<select id="stress"></select></label>
+    <div class="scroller" id="robust"></div><p id="stressNote" class="note"></p>
+  </details>
+</section>
+<section id="ajuste">
+  <div class="heading"><h2><span>07</span> Cada sistema escolhe a própria regra</h2><small>Ensaio exploratório separado</small></div>
+  <p class="lead">Para saber quanto o resultado depende das regras iniciais, demos ao Cibcom, ao mercado protegido e às firmas com venda pública voluntária doze combinações de redistribuição, ajuste de quantidades e velocidade dos preços. Cada um escolheu usando apenas o próprio treino. A tabela mostra o teste em outras 16 sequências.</p>
+  <div class="scroller" id="tune"></div>
+  <p class="note">¹ A coluna inicial usa a regra de partida nas mesmas sequências do teste. O objetivo no treino foi obter a maior cobertura com até 3% de falta média, capacidade final de pelo menos 1,05 e saldo fiscal médio sem déficit. Quando nenhuma regra atendia às três condições, mostramos a de maior cobertura e indicamos a restrição. Os tipos de choque se repetem no teste.</p>
+  <h3>Como o Cibcom e o mercado protegido reagem aos choques?</h3>
+  <p id="split"></p>
+  <div class="scroller" id="tuneCases"></div>
+  <p class="note">Cibcom menos mercado protegido, após o ajuste. Diferenças em pontos percentuais, exceto capacidade em cestas por dia. Diferença negativa na coluna de falta favorece o Cibcom. Os intervalos desta seção são pontuais e refletem os sorteios de teste, sem incorporar a incerteza da escolha no treino.</p>
+  <p class="call">A cobertura é limitada à meta de cada pessoa. Com esse critério, uma retirada acima da meta de alguém não compensa a falta de outro. O modelo mantém fixa a oferta de trabalho e conserva a busca de lucro mesmo sob redistribuição integral. Os resultados do ajuste dependem dessas escolhas.</p>
+</section>
+<section id="reposicao">
+  <div class="heading"><h2><span>08</span> Quem paga pelo desgaste das máquinas?</h2><small>1.224 execuções adicionais</small></div>
+  <p class="lead">Todas as linhas começam com equipamentos para produzir, em conjunto, 1,15 cesta por dia. Repor o desgaste inicial custa 0,23% da dotação de trabalho diária e também requer insumos. Esse gasto reduz os recursos disponíveis para os demais usos.</p>
+  <div class="controls dual">
+    <label>Regra de investimento<select id="renew">
+        <option value="livre">Decisão original</option>
+        <option value="piso">Reposição mínima e expansão</option>
+        <option value="fixa" selected>Capacidade idêntica</option>
+    </select></label>
+    <label>Horizonte e parâmetros<select id="period">
+        <option value="curto">900 dias · com ajuste · oito ambientes</option>
+        <option value="longo_ref">3.600 dias · regra de partida · dois ambientes</option>
+        <option value="longo_aj">3.600 dias · com ajuste · dois ambientes</option>
+    </select></label>
+  </div>
+  <div id="capital" class="scroller" aria-live="polite"></div>
+  <p id="capitalResult" class="call"></p>
+  <details open>
+    <summary>O que chegou ao primeiro quinto?</summary>
+    <div id="basketParts" class="scroller"></div>
+    <p class="note">Os 11 alimentos e os outros 58 bens contribuem em pontos percentuais para a cesta do grupo. A soma dá a cobertura antes do arredondamento. A falta acima abrange os dias 180 a 239. Aqui mostramos a falta dos mínimos no período inteiro. A última coluna mede a cobertura da cesta completa nos 60 dias consecutivos de pior atendimento de cada trajetória.</p>
+  </details>
+  <p class="note">A mudança de cobertura compara cada arranjo com sua decisão original de investimento no mesmo ensaio. O investimento está em porcentagem da dotação de trabalho. Com o piso, cada linha deve preservar a capacidade inicial e pode ampliar sua produção. Na condição idêntica, a expansão está suspensa para todos. O teste de 900 dias usa 12 novas sequências. O de 3.600 dias usa dez, com choques combinados e interrupções repetidas. Não houve novo ajuste de parâmetros.</p>
+</section>
+<footer>
+  <div><h2>Como ler os resultados</h2>
+  <p>Os oito ambientes têm peso igual. As faixas de 95% vêm de 4.000 reamostragens das sequências de cada teste. Elas medem a variação entre os sorteios deste modelo. As premissas sobre tempo, custos e propriedade podem importar mais.</p>
+  <p>O cálculo usa 69 bens da base brasileira do projeto. Os perfis, os prazos privados, as taxas de inovação e as regras institucionais são hipóteses experimentais. Estas simulações permitem testar mecanismos. Demonstrar uma vantagem geral ainda exige outros setores e observações de campo.</p></div>
+  <div><div class="tag">Abrir as contas</div><div class="files">{{DOCS}}
+    <a href="{{FOLDER}}medias.csv">Médias por cenário</a><a href="{{FOLDER}}pares.csv">Diferenças pareadas</a>
+    <a href="{{FOLDER}}fatorial.csv">Efeitos e interações</a><a href="{{FOLDER}}maioria.csv">Teste de maioria</a>
+    <a href="{{FOLDER}}trajetorias.csv.gz">Trajetórias completas · CSV comprimido</a>
+    <a href="{{FOLDER}}reposicao.csv">Investimento e reposição</a><a href="#inicio">Voltar ao início ↑</a>
+  </div></div>
+</footer>
+</main>
+<script type="application/json" id="dados">{{DATA}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

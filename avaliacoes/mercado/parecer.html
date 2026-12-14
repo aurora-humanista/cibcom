@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abastecimento e acesso das famílias · Cibcom</title>
+<meta name="description" content="Evidências, limites e um teste para comparar o Cibcom com mercados sob as mesmas restrições.">
+<link rel="icon" href="../../docs/assets/sinal.svg">
+<style>
+@font-face{font-family:Livro;src:url(../../docs/assets/fontes/eb-garamond.woff2) format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:Texto;src:url(../../docs/assets/fontes/public-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--papel:#f7f6f0;--tinta:#19243a;--azul:#184aab;--nota:#4b596c;--corte:#902139;--faixa:#dce4f1;--linha:#b3b7bd;--livro:Livro,Georgia,serif;--texto:Texto,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.1rem}
+body{margin:0;color:var(--tinta);background:var(--papel);font:400 clamp(1rem,1.16vw,1.14rem)/1.53 var(--texto);font-variant-numeric:tabular-nums}
+header,main,footer{width:min(92%,76rem);margin:auto}
+p,h1,h2,h3,figure,ul,ol{margin:0}
+p,li{max-width:68ch}
+p+p,ul,ol,li+li{margin-top:.8rem}
+strong,b,th{font-weight:660}
+a{color:var(--azul);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:is(a,button,input,summary):focus-visible{outline:3px solid var(--azul);outline-offset:4px}
+header,nav,header a,footer,.readout,.chartkey,.actions{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+header,footer{justify-content:space-between;padding-block:1.1rem;border-bottom:1px solid var(--tinta)}
+header a{text-decoration:none;gap:.45em}
+header .brand{font-size:1.28em;font-weight:780;letter-spacing:-.04em;color:var(--tinta)}
+header img{width:1.8em;height:1.8em}
+header .brand small{border-left:1px solid var(--linha);margin-left:.45em;padding-left:1em;font-size:.64em;font-weight:500;color:var(--nota);letter-spacing:0}
+nav{font-size:.9em;column-gap:1.7rem}
+nav a:hover{text-decoration:underline}
+h1,h2,h3{font-family:var(--livro);font-weight:555;line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(3rem,5.05vw,5rem)}
+h2{font-size:clamp(2.25rem,3.55vw,3.5rem)}
+h3{font-size:clamp(1.58rem,2.25vw,2.1rem);margin-bottom:.5em}
+:is(h1,h2)+p{margin-top:1.15rem}
+section{border-bottom:1px solid var(--linha);padding:clamp(2.2rem,4vw,3.75rem) 0}
+.pair,.spread{display:grid;grid-template-columns:minmax(0, .84fr) minmax(0,1.26fr);gap:clamp(2rem,4.7vw,5.7rem)}
+.spread{grid-template-columns:1fr 1fr}
+.opening{align-items:center}
+.deck{font:480 clamp(1.48rem,2.05vw,1.82rem)/1.21 var(--livro);letter-spacing:-.01em}
+.note,figcaption,footer,.side,.chartkey,.meta{font-size:.87em;color:var(--nota);line-height:1.45}
+.meta{margin-top:1.6rem}
+.chartkey{margin:.7rem 0 1.25rem;gap:.55em 1.4em}
+.chartkey span{display:flex;align-items:center;gap:.45em}
+.key::before{content:"";width:1.65rem;border-top:4px solid var(--azul)}
+.key.sum::before{border-top:3px dashed var(--tinta)}
+.key.cost::before{border-color:var(--corte)}
+.graph{padding:1.2rem 1.5rem 1.1rem;background:#fffefa;border:1px solid var(--linha);box-shadow:0 4px 0 #dce1e8}
+.plot{margin:1.95rem .75em 0 3.05rem;position:relative;display:grid;gap:1.7rem;isolation:isolate;color:var(--nota);font-size:.79em;font-weight:535}
+.shock{position:absolute;inset:0 auto 0 7.75194%;width:46.51163%;background:var(--faixa);z-index:-1}
+.shock span{position:absolute;top:-1.5em;left:0;width:100%;text-align:center;color:var(--azul)}
+.pane{position:relative;height:clamp(5rem,7.8vw,7.5rem)}
+.pane.cost{height:clamp(3.6rem,5.1vw,4.9rem)}
+.pane svg{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ticks{position:absolute;left:0;right:0;border-top:1px solid #c2c9d6}
+.ticks span{position:absolute;right:calc(100% + .55em);transform:translateY(-54%)}
+.pointer{position:absolute;left:53.4884%;height:100%;width:1.5px;background:var(--tinta);pointer-events:none}
+.pointer::after,.pointer::before{content:"";position:absolute;width:.65rem;aspect-ratio:1;border-radius:50%;background:var(--azul);left:50%;top:var(--y1);transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 1px var(--azul)}
+.pointer::after{background:var(--corte);box-shadow:0 0 0 1px var(--corte);top:var(--y2)}
+input[type=range]{accent-color:var(--azul);width:100%;min-height:1.75rem;margin:.38rem 0;cursor:pointer}
+.daypick{margin:0 .3em 0 2.57rem}
+.daypick input{display:block;margin:.65rem 0 0}
+.labels,.readout{display:flex;justify-content:space-between;align-items:baseline;font-size:.82em;gap:.45rem}
+.labels{color:var(--nota);font-size:.77em}
+.readout{margin:.9rem 0 .65rem;padding-top:.7rem;border-top:1px solid var(--linha);font-weight:530}
+.readout b{font-size:1.1em}
+.blue{color:var(--azul)}
+.red{color:var(--corte)}
+table{font-size:.91em;width:100%;border-collapse:collapse;margin:.5rem 0 1rem}
+tr{border-bottom:1px solid var(--linha)}
+td,th{padding:.68em .35em;text-align:right;line-height:1.35}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+thead{color:var(--nota);font-size:.95em}
+caption{font-weight:645;color:var(--tinta);text-align:left;margin-bottom:.45rem}
+.call{border-left:.24rem solid var(--azul);padding-left:1rem;margin:1.4rem 0}
+.panel{background:var(--faixa);padding:clamp(1rem,2.3vw,2rem);margin-top:1.6rem}
+.panel label{display:block;font-size:.92em;font-weight:585}
+.panel label+label{margin-top:.45rem}
+label output{float:right;color:var(--azul);font-weight:735}
+button{font:inherit;color:var(--azul);cursor:pointer;background:none;border:1px solid;padding:.5em .7em;font-size:.86em;font-weight:570}
+button:hover{background:var(--azul);color:white}
+.actions{gap:.5em;margin-top:.6em}
+details{margin-top:1.3rem;border-top:1px solid var(--linha);padding-top:.75rem}
+summary{cursor:pointer;color:var(--azul);font-weight:600}
+details p,details ul{font-size:.92em;margin-top:.7rem}
+.bars{padding-top:.55rem}
+.bars td:nth-child(2){position:relative;width:48%}
+.bars td:nth-child(2)::before{content:"";width:1px;background:var(--nota);position:absolute;top:0;bottom:0;left:34%}
+.bars i{background:var(--azul);position:absolute;left:34%;height:40%;top:30%;width:var(--w)}
+.bars i.neg{background:var(--corte);right:66%;left:auto}
+ul,ol{padding-left:1.2em}
+li::marker{color:var(--azul);font-weight:680}
+footer{border:none;padding-bottom:3rem}
+[hidden]{display:none!important}
+@media(max-width:960px){
+ .pair,.spread{grid-template-columns:1fr;gap:1.65rem}
+ header,main,footer{max-width:45rem}
+ nav{column-gap:1.1em}
+ h1{max-width:18ch}
+ .pane{height:7rem}.pane.cost{height:4.5rem}
+}
+@media(max-width:520px){
+ header,main,footer{width:90%}
+ header{gap:.85rem}
+ nav{font-size:.83rem;gap:.45rem 1rem}
+ .graph{padding:.85rem .72rem;margin:0 -.26rem}
+ .chartkey{font-size:.79em;column-gap:.95em}
+ .key::before{width:1.35rem}
+ .plot{font-size:.72em;margin-left:2.75rem}
+ .daypick{margin-left:2.25rem}
+ .readout{gap:.15rem .5rem}
+ .labels{font-size:.67rem}
+ table{font-size:clamp(.78rem,3.6vw,.91rem)}
+ td,th{padding:.65em .18em}
+ .bars td:nth-child(2){width:32%}
+ .panel{padding:1rem .85rem}
+ .actions button{font-size:.8rem}
+}
+@media print{
+ @page{margin:15mm}
+ body{font-size:10.5pt;background:white;color:black}
+ main,header,footer{width:100%;max-width:none}
+ section{padding:1.2rem 0}
+ .pair,.spread{grid-template-columns:1fr;gap:1rem}
+ .actions,nav,.daypick,footer{display:none}
+ table,.panel,.graph{break-inside:avoid}
+ h2,h3{break-after:avoid}
+ h1{font-size:33pt}h2{font-size:25pt}
+ .graph,.bars,.panel{print-color-adjust:exact}
+ p,li{max-width:none}
+}
+</style>
+</head>
+<body>
+<header id="topo">
+<a class="brand" href="../../docs/index.html"><img src="../../docs/assets/sinal.svg" width="40" height="40" alt="">Cibcom <small>Parecer de pesquisa</small></a>
+<nav aria-label="Neste parecer"><a href="#acesso">Famílias</a><a href="#evidencia">Resultados</a><a href="#comparacao">Comparação</a></nav>
+</header>
+<main>
+<section class="pair opening" aria-labelledby="titulo">
+<div>
+<h1 id="titulo">O que chega às famílias?</h1>
+<p class="deck">Uma loja pode atender a todos os pedidos e ainda entregar menos alimentos. Como medir o que faltou em cada casa?</p>
+<p>Durante dois meses, o simulador reduziu em 30% as entregas de sete produtos, entre eles leite e carne. A loja atendeu todos os pedidos feitos ao custo do dia. Ao mesmo tempo, as retiradas desses produtos caíram para <strong>73,5% da referência</strong>, em média.</p>
+<p>O custo em vales subiu e a procura calculada caiu. O teste reúne o consumo individual em um só orçamento. Não sabemos quais famílias levariam menos leite para casa nem se receberiam a cesta garantida.</p>
+<p class="meta">Ensaios de abastecimento · 13 de dezembro de 2026.<br><a href="README.md">Conferir os cálculos e as fontes</a></p>
+</div>
+<figure class="graph" aria-labelledby="fig-title">
+<h2 id="fig-title" style="font-size:clamp(1.65rem,2.4vw,2.12rem)">Pedidos atendidos, menos leite</h2>
+<div class="chartkey"><span class="key">Retiradas dos sete bens</span><span class="key sum">Cesta inteira</span><span class="key cost">Custo dos sete</span></div>
+<div class="plot" aria-hidden="true">
+<div class="shock"><span>Corte de 60 dias</span></div>
+<div class="pane">
+<div class="ticks" style="top:0"><span>100%</span></div><div class="ticks" style="top:50%"><span>85%</span></div><div class="ticks" style="top:100%"><span>70%</span></div>
+<svg viewBox="0 0 129 100" preserveAspectRatio="none">
+<path d="M0 0L1 0L2 0L3 0L4 0L5 0L6 0L7 0L8 0L9 0L10 0L11 5.75L12 10.068L13 13.314L14 15.751L15 17.574L16 18.931L17 19.933L18 20.664L19 21.19L20 21.56L21 21.813L22 21.977L23 22.075L24 22.125L25 22.139L26 22.128L27 22.099L28 22.058L29 22.01L30 21.958L31 21.903L32 21.849L33 21.795L34 21.743L35 21.694L36 21.647L37 21.604L38 21.563L39 21.526L40 21.492L41 21.46L42 21.431L43 21.404L44 21.38L45 21.358L46 21.338L47 21.32L48 21.304L49 21.289L50 21.276L51 21.264L52 21.253L53 21.243L54 21.234L55 21.226L56 21.219L57 21.213L58 21.207L59 21.201L60 21.197L61 21.192L62 21.189L63 21.185L64 21.182L65 21.179L66 21.177L67 21.175L68 21.172L69 21.171L70 21.169L71 17.026L72 13.681L73 10.984L74 8.813L75 7.067L76 5.664L77 4.536L78 3.631L79 2.905L80 2.323L81 1.857L82 1.483L83 1.184L84 0.945L85 0.753L86 0.601L87 0.478L88 0.381L89 0.303L90 0.241L91 0.192L92 0.152L93 0.121L94 0.096L95 0.076L96 0.06L97 0.048L98 0.038L99 0.03L100 0.024L101 0.019L102 0.015L103 0.012L104 0.009L105 0.007L106 0.006L107 0.005L108 0.004L109 0.003L110 0.002L111 0.002L112 0.001L113 0.001L114 0.001L115 0.001L116 0.001L117 0L118 0L119 0L120 0L121 0L122 0L123 0L124 0L125 0L126 0L127 0L128 0L129 0" vector-effect="non-scaling-stroke" fill="none" stroke="#19243a" stroke-width="2.4" stroke-dasharray="6 4"/>
+<path d="M0 0L1 0L2 0L3 0L4 0L5 0L6 0L7 0L8 0L9 0L10 0L11 16.244L12 29.363L13 40.075L14 48.905L15 56.241L16 62.378L17 67.544L18 71.914L19 75.629L20 78.799L21 81.515L22 83.849L23 85.861L24 87.601L25 89.108L26 90.418L27 91.558L28 92.553L29 93.422L30 94.183L31 94.85L32 95.436L33 95.952L34 96.406L35 96.806L36 97.16L37 97.472L38 97.749L39 97.994L40 98.211L41 98.404L42 98.575L43 98.727L44 98.862L45 98.983L46 99.09L47 99.186L48 99.271L49 99.347L50 99.416L51 99.476L52 99.531L53 99.579L54 99.623L55 99.661L56 99.696L57 99.727L58 99.755L59 99.78L60 99.803L61 99.823L62 99.841L63 99.857L64 99.872L65 99.885L66 99.896L67 99.907L68 99.916L69 99.925L70 99.932L71 90.617L72 81.932L73 73.891L74 66.493L75 59.724L76 53.559L77 47.967L78 42.913L79 38.358L80 34.264L81 30.591L82 27.301L83 24.36L84 21.732L85 19.387L86 17.295L87 15.43L88 13.768L89 12.287L90 10.968L91 9.793L92 8.745L93 7.812L94 6.981L95 6.24L96 5.579L97 4.989L98 4.463L99 3.994L100 3.575L101 3.201L102 2.866L103 2.568L104 2.301L105 2.062L106 1.848L107 1.657L108 1.486L109 1.333L110 1.196L111 1.073L112 0.963L113 0.864L114 0.776L115 0.697L116 0.626L117 0.562L118 0.505L119 0.453L120 0.407L121 0.366L122 0.329L123 0.296L124 0.266L125 0.239L126 0.215L127 0.193L128 0.174L129 0.156" vector-effect="non-scaling-stroke" fill="none" stroke="#184aab" stroke-width="3.3" stroke-linejoin="round"/>
+</svg>
+</div>
+<div class="pane cost">
+<div class="ticks" style="top:0"><span>2×</span></div><div class="ticks" style="top:50%"><span>1,5×</span></div><div class="ticks" style="top:100%"><span>1×</span></div>
+<svg viewBox="0 0 129 100" preserveAspectRatio="none">
+<path d="M0 100L1 100L2 100L3 100L4 100L5 100L6 100L7 100L8 100L9 100L10 100L11 91.429L12 83.634L13 76.589L14 70.25L15 64.567L16 59.487L17 54.956L18 50.921L19 47.332L20 44.143L21 41.311L22 38.797L23 36.565L24 34.584L25 32.826L26 31.265L27 29.88L28 28.649L29 27.555L30 26.583L31 25.718L32 24.949L33 24.264L34 23.654L35 23.111L36 22.627L37 22.195L38 21.81L39 21.466L40 21.159L41 20.884L42 20.639L43 20.42L44 20.224L45 20.049L46 19.892L47 19.752L48 19.626L49 19.513L50 19.412L51 19.322L52 19.241L53 19.168L54 19.103L55 19.044L56 18.992L57 18.945L58 18.902L59 18.864L60 18.83L61 18.8L62 18.772L63 18.748L64 18.725L65 18.705L66 18.687L67 18.671L68 18.657L69 18.644L70 18.632L71 29.507L72 38.777L73 46.702L74 53.499L75 59.343L76 64.384L77 68.742L78 72.519L79 75.802L80 78.66L81 81.155L82 83.336L83 85.247L84 86.924L85 88.399L86 89.697L87 90.842L88 91.852L89 92.746L90 93.536L91 94.237L92 94.858L93 95.41L94 95.9L95 96.336L96 96.724L97 97.07L98 97.378L99 97.653L100 97.898L101 98.117L102 98.313L103 98.488L104 98.644L105 98.784L106 98.909L107 99.021L108 99.122L109 99.212L110 99.292L111 99.365L112 99.429L113 99.487L114 99.54L115 99.586L116 99.628L117 99.666L118 99.7L119 99.73L120 99.758L121 99.782L122 99.804L123 99.824L124 99.842L125 99.858L126 99.872L127 99.885L128 99.896L129 99.907" vector-effect="non-scaling-stroke" fill="none" stroke="#902139" stroke-width="3" stroke-linejoin="round"/>
+</svg>
+</div>
+<div class="pointer" hidden></div>
+</div>
+<div class="daypick" hidden>
+<input type="range" min="170" max="299" value="239" id="dia" aria-label="Dia simulado">
+<div class="labels"><span>Dia 170</span><span>Entregas voltam no dia 240</span><span>299</span></div>
+</div>
+<div class="readout" aria-live="polite"><b id="day">Dia 239</b><span class="blue">Sete bens <b id="amount">70,0%</b></span><span>Cesta <b id="basket">93,6%</b></span><span class="red">Custo <b id="price">1,81×</b></span></div>
+<figcaption>O custo é relativo ao inicial. As retiradas usam a cesta de 2015 como referência e o trabalho como peso. No corte, a média dos 69 bens foi de 93,9%. Nos 3.600 dias, foi de 99,9%. Após a volta das entregas, as retiradas dos sete bens levaram 17 dias para atingir 95% da referência por uma semana seguida. <a href="resultados/serie.csv">Série diária</a></figcaption>
+</figure>
+</section>
+<section class="pair" id="acesso" aria-labelledby="h-acesso">
+<div>
+<h2 id="h-acesso">Quem fica abaixo do mínimo?</h2>
+<p>Considere dez famílias e oito porções divisíveis. Cinco famílias têm juntas um quarto do orçamento. As outras cinco têm o restante. Cada uma precisa, de início, de uma porção. Todas gastam o orçamento disponível nesse bem, inclusive em porções extras.</p>
+<p>Num mercado de preço único, o primeiro grupo leva 0,4 porção por família e o segundo, 1,2. Uma divisão igual entrega 0,8 a cada família. A quantidade que falta cai de três para duas porções. O número de famílias abaixo do mínimo sobe de cinco para dez.</p>
+<p class="call"><strong>Teste decisivo.</strong> Se uma transferência equilibrar os orçamentos, o mercado também entrega 0,8 por família. Se as necessidades forem diferentes, repartir por cabeça pode deixar as famílias maiores em desvantagem.</p>
+</div>
+<div>
+<h3>O que a redistribuição explica?</h3>
+<p class="note">Exemplo aritmético independente dos 69 bens. As regras de divisão abaixo são hipóteses. O teste de produção com 69 bens agrega o consumo em um só orçamento.</p>
+<div class="panel" id="inputs" hidden>
+<label for="volume">Porções disponíveis <output id="outVolume" for="volume">8</output></label>
+<input id="volume" min="5" max="12" step=".5" type="range" value="8">
+<label for="transfer">Orçamento do primeiro grupo após a transferência <output id="outTransfer" for="transfer">50%</output></label>
+<input id="transfer" min="25" max="70" step="1" type="range" value="50">
+<label for="need">Parcela do mínimo de que o primeiro grupo precisa <output id="outNeed" for="need">50%</output></label>
+<input id="need" min="50" max="70" step="1" type="range" value="50">
+<div class="actions"><button id="match" type="button">Transferir conforme a necessidade</button><button id="reset" type="button">Repor o exemplo</button></div>
+</div>
+<table aria-describedby="explain" aria-live="polite">
+<caption>Dez porções necessárias no total</caption>
+<thead><tr><th scope="col">Distribuição</th><th scope="col">Falta<br>total</th><th scope="col">Famílias<br>abaixo</th><th scope="col">Cobertura<br>do pior grupo</th></tr></thead>
+<tbody id="split">
+<tr><th scope="row">Mercado inicial</th><td>30%</td><td>5</td><td>40%</td></tr>
+<tr><th scope="row">Com transferência</th><td>20%</td><td>10</td><td>80%</td></tr>
+<tr><th scope="row">Porções iguais</th><td>20%</td><td>10</td><td>80%</td></tr>
+<tr><th scope="row">Por necessidade</th><td>20%</td><td>10</td><td>80%</td></tr>
+</tbody>
+</table>
+<p class="note" id="explain">Uma porção extra pode ter valor para quem a recebe. Ela não cobre a falta de outra família. O exercício mantém a quantidade total e o orçamento total fixos. Ele deixa de fora os custos de operar as quatro regras e as escolhas entre produtos.</p>
+<details><summary>Como conferir a conta</summary>
+<p>A um preço que vende todas as porções, a fatia do orçamento de cada grupo determina sua fatia da quantidade. A transferência redistribui o mesmo poder de compra. A entrega proporcional à necessidade reparte as porções segundo a participação de cada grupo no mínimo total.</p>
+<p>Dentro de cada grupo as famílias são idênticas. Para medir a falta, some o que faltou a cada grupo e divida pelas dez porções necessárias. A cobertura do pior grupo é a menor razão entre quantidade recebida e necessária, limitada a 100%. Uma família exatamente no mínimo conta como atendida. Os cálculos usam valores sem arredondar.</p></details>
+</div>
+</section>
+<section class="pair" id="evidencia" aria-labelledby="h-evidencia">
+<div><h2 id="h-evidencia">O que já funciona?</h2>
+<p class="deck">A revisão conjunta da produção resiste melhor a muitos dos erros simulados. Há condições em que a diferença desaparece ou se inverte.</p>
+<p>O teste mantém a mesma regra de loja e varia a revisão da produção. Com tolerância de 1%, em 54 pares só a revisão conjunta passou, em dois só a alternativa passou, em 33 ambas passaram e em 46 ambas falharam.</p>
+<p>Nas 20 sequências de validação com os parâmetros de referência, <strong>ambas passaram em 20 de 20</strong>. A diferença mediana nas retiradas foi de 0,32 ponto percentual a favor da revisão conjunta.</p>
+</div>
+<div>
+<h3>Duas maneiras de rever o plano</h3>
+<table>
+<caption>Casos estáveis em 135, mantendo a regra da loja</caption>
+<thead><tr><th scope="col">Distância tolerada</th><th scope="col">Revisão<br>conjunta</th><th scope="col">Faixa de<br>estoque</th></tr></thead>
+<tbody>
+<tr><th scope="row">0,5%</th><td>0</td><td>0</td></tr>
+<tr class="blue"><th scope="row">1% · referência</th><td><strong>87</strong></td><td><strong>35</strong></td></tr>
+<tr><th scope="row">2%</th><td>110</td><td>84</td></tr>
+<tr><th scope="row">5% · exploratório</th><td>110</td><td>113</td></tr>
+</tbody>
+</table>
+<p class="note">A distância mede o ganho ainda disponível com os sinais atuais. A grade combina 27 configurações e cinco sequências aleatórias. As duas regras são de planejamento. Nenhuma representa empresas competindo no mercado. <a href="resultados/pares.csv">Ver pares</a></p>
+<details><summary>Como interpretar as 540 trajetórias</summary>
+<p>Para cada configuração e sequência, rodamos duas formas de rever a produção com duas regras de loja. A tabela usa a loja que estima a procura pelo tempo com estoque. Com a outra loja, a contagem a 1% ficou em 85 e 34. Os 540 testes incluem a reprodução de 270 trajetórias da grade original.</p>
+<p>A janela de observação tem 90 dias, o plano é revisto a cada 180 e a avaliação usa os 30 dias finais de cada período. O critério exige quatro revisões consecutivas no fim da simulação. Com o passo de ajuste no máximo e o dobro dos prazos e da sensibilidade estimada, houve pedidos não atendidos nas cinco sequências da revisão conjunta e em nenhuma da alternativa. A nova tolerância de 5% apenas mede sensibilidade. <a href="resultados/estabilidade.csv">Ver todas as combinações</a></p>
+</details>
+</div>
+</section>
+<section class="pair" aria-labelledby="h-renda">
+<div><h2 id="h-renda">Quanto cabe na conta?</h2>
+<p>O projeto sugere deduzir de 35% a 50% da remuneração e distribuir a todos uma renda básica de 30% a 50% da mediana de quem trabalha. Tomando a mediana líquida e a estrutura de 2015, uma renda de 30% exige <strong>64,4% de dedução</strong>.</p>
+<p>Se o limite escolhido para a dedução for de 50%, a renda básica compatível chega a <strong>8,4% da mediana líquida</strong> no cenário de referência. A escolha pública precisa mostrar os serviços que cada família recebe e quanto ainda pode escolher individualmente.</p></div>
+<div>
+<h3>Que hipóteses fazem diferença?</h3>
+<table>
+<caption>Renda básica em relação à mediana líquida</caption>
+<thead><tr><th scope="col">Configuração</th><th scope="col">Dedução para<br>pagar 30%</th><th scope="col">Renda máxima<br>deduzindo 50%</th></tr></thead>
+<tbody>
+<tr><th scope="row">Referência de 2015</th><td>64,4%</td><td>8,4%</td></tr>
+<tr><th scope="row">Hipóteses favoráveis</th><td>51,8%</td><td>26,8%</td></tr>
+<tr><th scope="row">Favoráveis e mais emprego¹</th><td>47,1%</td><td>35,4%</td></tr>
+</tbody>
+</table>
+<p class="note">¹ A última linha supõe 1,8 residente por pessoa ocupada, com mais gente trabalhando e os usos comuns fixos. Nenhum dos 24 cenários paga 50% da mediana dentro do limite. <a href="resultados/renda.csv">Conferir a fronteira</a></p>
+<details><summary>O que está fora dessa comparação?</summary>
+<p>A dedução financia serviços, investimento, reserva e a própria renda distribuída. No caso de 30%, quem ganha a mediana contribui com 53,8% da remuneração bruta depois de receber a renda básica, antes de considerar os serviços. Comparar diretamente 64,4% com uma alíquota de imposto distorceria a conta.</p>
+<p>O modelo usa ocupações como aproximação do trabalho e ainda não custeia todo o piso prometido. Também há incerteza sobre a parte do investimento que apenas repõe bens desgastados. As hipóteses favoráveis mudam essa reposição, a reserva, a relação entre mediana e média e a medida de emprego. <a href="README.md#renda">Detalhes</a></p></details>
+</div>
+</section>
+<section class="pair" aria-labelledby="h-vies">
+<div>
+<h2 id="h-vies">Quando ouvir o proponente?</h2>
+<p>Quem quer construir uma ferrovia pode exagerar a demanda. Na série original, usar só as estimativas dos outros dois avaliadores poupou 18,86 horas por decisão frente a ouvir só o proponente. Frente a ponderar as três previsões pelo histórico de acertos, a vantagem caiu para <strong>0,82 hora</strong>.</p>
+<p>O novo teste variou o exagero. Sem viés imposto, excluir a estimativa do proponente piorou a decisão, em média. Com um viés grande, a exclusão ajudou. O que importa é o tamanho do erro, o quanto ele se repete entre avaliadores e o custo de verificar as previsões.</p>
+</div>
+<div>
+<h3>Quanto se poupa ao excluir uma previsão?</h3>
+<table class="bars">
+<caption>Diferença média frente ao histórico dos três</caption>
+<thead><tr><th scope="col">Viés imposto</th><th scope="col">Custa mais &nbsp; / &nbsp; Poupa</th><th scope="col">Horas por decisão</th></tr></thead>
+<tbody>
+<tr><th scope="row">Sem acréscimo</th><td><i aria-hidden="true" class="neg" style="--w:29.46%"></i></td><td>−0,475 h</td></tr>
+<tr><th scope="row">+5 p.p.</th><td><i aria-hidden="true" class="neg" style="--w:23.18%"></i></td><td>−0,374 h</td></tr>
+<tr><th scope="row">+10 p.p.</th><td><i aria-hidden="true" class="neg" style="--w:0.28%"></i></td><td>−0,005 h</td></tr>
+<tr><th scope="row">+15 p.p.</th><td><i aria-hidden="true" class="pos" style="--w:23.30%"></i></td><td>+0,376 h</td></tr>
+<tr><th scope="row">+20 p.p.</th><td><i aria-hidden="true" class="pos" style="--w:46.16%"></i></td><td>+0,744 h</td></tr>
+<tr><th scope="row">+25 p.p.</th><td><i aria-hidden="true" class="pos" style="--w:61.97%"></i></td><td>+1,000 h</td></tr>
+<tr><th scope="row">Todos +25 p.p.</th><td><i aria-hidden="true" class="neg" style="--w:11.83%"></i></td><td>−0,191 h</td></tr>
+</tbody></table>
+<p class="note">Cada linha usa as mesmas 12 novas séries de 320 decisões. Na última, o viés atinge também os dois avaliadores externos. O viés em pontos percentuais se soma à chance estimada de carga alta, com teto de 95%. As horas são custos esperados. O teste ainda não mede o tempo administrativo adicional. <a href="resultados/sensibilidade.csv">Ver a variação entre séries</a></p>
+</div>
+</section>
+<section class="pair" id="comparacao" aria-labelledby="h-comparacao">
+<div>
+<h2 id="h-comparacao">Como comparar as formas de abastecimento?</h2>
+<p class="deck">É possível reduzir a privação sem transferir o custo para filas, trabalho invisível ou perda de escolha?</p>
+<p>É uma hipótese verificável. No Brasil de 2024, a insegurança alimentar moderada ou grave atingiu 22,9% dos domicílios com renda de até um quarto de salário mínimo por pessoa e 1,2% dos que tinham mais de dois. A diferença indica onde investigar. Ela não identifica o efeito de trocar o sistema econômico. <a href="https://agenciadenoticias.ibge.gov.br/media/com_mediaibge/arquivos/724f23c52823528787ba0ef28b7940e3.pdf#page=23">IBGE, PNAD Contínua, p. 23</a></p>
+<p class="meta"><a href="protocolo.md">Ler o protocolo completo</a></p>
+</div>
+<div><h3>Mesma seca, mesmos caminhões, famílias diferentes</h3>
+<ol>
+<li><strong>Proteção.</strong> Com a mesma oferta, a comparação entre orçamentos desiguais, transferências financiadas e um piso de bens isola o efeito da distribuição. Erros de cadastro podem alterar esse efeito.</li>
+<li><strong>Coordenação.</strong> Com o mesmo piso, o mercado e o Cibcom decidem sobre pedidos, produção, estoque e rotas sob os mesmos recursos, prazos e choques. Uma rede híbrida permite testar o efeito do compartilhamento de estoques.</li>
+<li><strong>Custos.</strong> Além das faltas por grupo e de sua duração, importam a espera, as substituições, a variedade, o desperdício e as horas de quem produz, administra, participa e cuida.</li>
+<li><strong>Validação em campo.</strong> Previsões feitas antes da entrega em uma cooperativa permitiriam medir o erro de previsão. Os efeitos sobre o abastecimento real exigiriam um piloto voluntário com um grupo de comparação adequado.</li>
+</ol></div>
+</section>
+</main>
+<footer><span>O parecer distingue testes reproduzidos, novas simulações e hipóteses de pesquisa.</span><a href="#topo">Voltar ao início</a></footer>
+<script>
+"use strict";
+const series=[[1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1],[1,1,1],[0.9827514208,0.9512678666,1.085714286],[0.9697965236,0.9119117834,1.163658604],[0.9600586485,0.8797747636,1.234113738],[0.9527482283,0.8532859072,1.297503025],[0.9472781825,0.8312773097,1.354328433],[0.9432074157,0.8128648279,1.405126317],[0.9402019345,0.7973684319,1.450437557],[0.9380074067,0.7842577517,1.49078808],[0.936429387,0.7731140484,1.52667678],[0.9353188232,0.7636031397,1.558568643],[0.9345612865,0.7554557793,1.58689146],[0.9340688817,0.7484532077,1.612034975],[0.9337741178,0.7424163542,1.634351623],[0.9336252327,0.7371976581,1.654158262],[0.9335826082,0.7326747984,1.671738494],[0.9336160106,0.7287458329,1.687345271],[0.9337024598,0.7253253923,1.701203598],[0.9338245797,0.7223416713,1.713513212],[0.9339693204,0.7197340327,1.72445114],[0.9341269657,0.7174510821,1.734174104],[0.9342903634,0.7154491125,1.742820737],[0.9344543273,0.7136908384,1.750513604],[0.9346151729,0.7121443605,1.757361032],[0.9347703573,0.7107823139,1.763458754],[0.9349182006,0.7095811641,1.768891373],[0.9350576699,0.708520623,1.773733669],[0.9351882129,0.707583162,1.77805176],[0.9353096294,0.7067536047,1.781904118],[0.9354219734,0.706018785,1.785342483],[0.9355254779,0.7053672589,1.788412652],[0.9356204974,0.7047890617,1.791155187],[0.9357074656,0.7042755017,1.793606031],[0.9357868626,0.703818985,1.79579705],[0.935859191,0.7034128669,1.797756513],[0.9359249591,0.7030513242,1.799509514],[0.9359846679,0.7027292467,1.801078339],[0.9360388025,0.7024421434,1.802482792],[0.9360878266,0.7021860631,1.803740484],[0.9361321785,0.7019575242,1.804867082],[0.936172269,0.7017534564,1.80587653],[0.936208481,0.7015711481,1.806781252],[0.9362411689,0.7014082024,1.807592315],[0.9362706595,0.7012624986,1.808319588],[0.9362972532,0.701132158,1.808971874],[0.9363212249,0.7010155152,1.809557029],[0.9363428256,0.7009110925,1.810082067],[0.9363622841,0.7008175775,1.810553253],[0.9363798085,0.7007338038,1.810976187],[0.9363955875,0.7006587339,1.811355873],[0.9364097926,0.7005914446,1.811696788],[0.9364225787,0.7005311134,1.812002936],[0.9364340861,0.7004770073,1.812277901],[0.9364444416,0.7004284727,1.812524893],[0.9364537597,0.7003849264,1.812746783],[0.9364621437,0.7003458477,1.812946147],[0.9364696868,0.7003107716,1.813125291],[0.9364764731,0.7002792825,1.813286282],[0.9364825782,0.7002510089,1.813430973],[0.9364880704,0.7002256184,1.813561027],[0.9364930112,0.7002028137,1.813677933],[0.9489207167,0.7281490594,1.704930825],[0.95895716,0.7542046924,1.612233415],[0.9670474719,0.7783269095,1.532977534],[0.9735606446,0.8005204683,1.46501356],[0.9787991905,0.8208285221,1.406565516],[0.9830094294,0.839323492,1.356162232],[0.9863910787,0.8560986882,1.312581549],[0.989105645,0.8712610528,1.274805108],[0.9912835178,0.8849251554,1.241981695],[0.993029851,0.8972084236,1.213397524],[0.9944293822,0.9082275041,1.188452116],[0.9955503574,0.9180956015,1.166638672],[0.996447712,0.926920635,1.147528105],[0.9971656462,0.9348040506,1.130755979],[0.9977397047,0.9418401482,1.116011838],[0.9981984574,0.9481157957,1.103030421],[0.9985648555,0.95371043,1.09158445],[0.9988573259,0.9586962581,1.081478655],[0.9990906547,0.9631385939,1.072544832],[0.9992766986,0.9670962798,1.06463773],[0.9994249601,0.9706221542,1.057631621],[0.9995430497,0.9737635385,1.051417434],[0.9996370588,0.9765627213,1.045900339],[0.99971186,0.9790574295,1.040997727],[0.9997713485,0.9812812742,1.036637494],[0.9998186362,0.9832641683,1.032756587],[0.9998562075,0.9850327127,1.029299779],[0.9998860452,0.9866105491,1.026218614],[0.9999097305,0.9880186812,1.023470513],[0.9999285235,0.9892757645,1.021018008],[0.9999434282,0.9903983675,1.01882808],[0.9999552441,0.9914012049,1.016871598],[0.9999646073,0.9922973463,1.015122824],[0.9999720237,0.9930984024,1.013558996],[0.9999778957,0.9938146902,1.012159961],[0.9999825429,0.9944553793,1.010907856],[0.9999862192,0.9950286229,1.009786836],[0.9999891263,0.9955416722,1.00878283],[0.9999914242,0.9960009793,1.007883333],[0.9999932397,0.9964122872,1.007077223],[0.9999946734,0.9967807098,1.006354603],[0.9999958052,0.9971108028,1.005706653],[0.9999966983,0.9974066263,1.005125516],[0.9999974026,0.9976718,1.004604183],[0.9999979578,0.9979095528,1.004136399],[0.9999983952,0.9981227656,1.00371658],[0.9999987398,0.9983140102,1.003339738],[0.9999990109,0.9984855833,1.003001414],[0.9999992243,0.9986395364,1.002697621],[0.999999392,0.9987777033,1.002424795],[0.9999995238,0.9989017231,1.002179743],[0.9999996274,0.9990130617,1.001959608],[0.9999997086,0.9991130307,1.001761834],[0.9999997723,0.9992028036,1.001584128],[0.9999998223,0.9992834311,1.001424436],[0.9999998614,0.9993558539,1.001280918],[0.999999892,0.9994209146,1.001151924],[0.999999916,0.999479368,1.001035973],[0.9999999347,0.9995318908,1.000931739]];
+const el=id=>document.getElementById(id);
+function num(n,d=1){return n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function inspect(){
+  const day=Number(el("dia").value),i=day-170,[all,part,cost]=series[i];
+  const [topPane,bottomPane]=document.querySelectorAll(".pane");
+  const cursor=document.querySelector(".pointer");
+  cursor.hidden=false;
+  cursor.style.left=(100*i/(series.length-1))+"%";
+  cursor.style.setProperty("--y1",((1-part)/.3*topPane.offsetHeight)+"px");
+  cursor.style.setProperty("--y2",(bottomPane.offsetTop+(2-cost)*bottomPane.offsetHeight)+"px");
+  el("day").textContent="Dia "+day;
+  el("amount").textContent=num(100*part)+"%";
+  el("basket").textContent=num(100*all)+"%";
+  el("price").textContent=num(cost,2)+"×";
+}
+document.querySelector(".daypick").hidden=false;
+el("dia").addEventListener("input",inspect);
+window.addEventListener("resize",inspect);
+document.fonts.ready.then(inspect);
+inspect();
+function pct(n){return n.toLocaleString("pt-BR",{style:"percent",maximumFractionDigits:2})}
+function calculate(){
+  const q=Number(el("volume").value),t=Number(el("transfer").value)/100,m=Number(el("need").value)/100;
+  el("outVolume").textContent=num(q,Number(!Number.isInteger(q)));
+  el("outTransfer").textContent=pct(t);
+  el("outNeed").textContent=pct(m);
+  const rows=el("split").rows;
+  [.25,t,.5,m].forEach((share,i)=>{
+    const a=q*share,b=q-a,x=10*m,y=10-x;
+    const gap=(Math.max(0,x-a)+Math.max(0,y-b))/10;
+    const count=(a<x-1e-9?5:0)+(b<y-1e-9?5:0);
+    const coverage=Math.min(a/x,b/y,1);
+    rows[i].cells[1].textContent=pct(gap);
+    rows[i].cells[2].textContent=count;
+    rows[i].cells[3].textContent=pct(coverage);
+  });
+}
+el("inputs").hidden=false;
+el("inputs").addEventListener("input",calculate);
+el("reset").addEventListener("click",()=>{el("volume").value=8;el("need").value=el("transfer").value=50;calculate()});
+el("match").addEventListener("click",()=>{el("transfer").value=el("need").value;calculate()});
+calculate();
+</script>
+</body>
+</html>

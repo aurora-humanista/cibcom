@@ -1,0 +1,8 @@
+# Preservar hashes após checkout no Windows.
+dados/*.csv text eol=lf
+painel.html text eol=lf
+SHA256SUMS text eol=lf
+
+PROTOCOLO.md text eol=lf
+ADENDO.md text eol=lf
+CONTRAPROVA.md text eol=lf

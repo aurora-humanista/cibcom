@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>CPU against GPU at scale</title>
+<desc>Time of the passes against number of sectors, log scales, three panels: the CPU on one core and on all cores, the GPU, and the GPU plus copying the data to it. At 10 thousand sectors the copy alone takes longer than the whole CPU computation on one core. At 10 million sectors the CPU on all cores takes 13×, 9.8× and 11× the GPU's time for Cockshott's computation, H and x (8.0×, 7.0× and 7.9× counting the copy); at 1 million, 7.0×, 4.9× and 4.6×.</desc>
+<rect width="900" height="400" rx="8" fill="#191919"/>
+<line x1="14" y1="18" x2="32" y2="18" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<circle cx="23.0" cy="18.0" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<text x="38.0" y="22.0" font-size="12" font-weight="400" fill="#efefef" text-anchor="start" >CPU, 1 core (to 1M)</text>
+<line x1="187.68" y1="18" x2="205.68" y2="18" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<rect x="192.2" y="13.5" width="9" height="9" rx="1.5" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<text x="211.7" y="22.0" font-size="12" font-weight="400" fill="#efefef" text-anchor="start" >CPU, all cores</text>
+<line x1="327.76" y1="18" x2="345.76" y2="18" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<circle cx="336.8" cy="18.0" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="351.8" y="22.0" font-size="12" font-weight="400" fill="#efefef" text-anchor="start" >GPU, passes</text>
+<line x1="447.68" y1="18" x2="465.68" y2="18" stroke="#d28e05" stroke-width="2" stroke-linecap="round"/>
+<circle cx="456.7" cy="18.0" r="4" fill="#d28e05" stroke="#191919" stroke-width="2"/>
+<text x="471.7" y="22.0" font-size="12" font-weight="400" fill="#efefef" text-anchor="start" >GPU, passes + copy to the GPU</text>
+<text x="4.0" y="54.0" font-size="13" font-weight="600" fill="#efefef" text-anchor="start" >Cockshott's computation*</text>
+<line x1="56" y1="326.0" x2="254" y2="326.0" stroke="#303030" stroke-width="1"/>
+<text x="48.0" y="330.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">1 ms</text>
+<line x1="56" y1="274.8" x2="254" y2="274.8" stroke="#303030" stroke-width="1"/>
+<text x="48.0" y="278.8" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">10 ms</text>
+<line x1="56" y1="223.6" x2="254" y2="223.6" stroke="#303030" stroke-width="1"/>
+<text x="48.0" y="227.6" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">100 ms</text>
+<line x1="56" y1="172.4" x2="254" y2="172.4" stroke="#303030" stroke-width="1"/>
+<text x="48.0" y="176.4" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">1 s</text>
+<line x1="56" y1="121.2" x2="254" y2="121.2" stroke="#303030" stroke-width="1"/>
+<text x="48.0" y="125.2" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">10 s</text>
+<line x1="56" y1="70.0" x2="254" y2="70.0" stroke="#303030" stroke-width="1"/>
+<text x="48.0" y="74.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">100 s</text>
+<line x1="56" y1="326" x2="254" y2="326" stroke="#474747" stroke-width="1"/>
+<text x="56.0" y="342.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" font-variant-numeric="tabular-nums">10K</text>
+<text x="122.0" y="342.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" font-variant-numeric="tabular-nums">100K</text>
+<text x="188.0" y="342.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" font-variant-numeric="tabular-nums">1M</text>
+<text x="254.0" y="342.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" font-variant-numeric="tabular-nums">10M</text>
+<text x="155.0" y="360.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" >sectors (sparse)</text>
+<polyline points="56.0,287.7 122.0,232.4 188.0,170.9" fill="none" stroke="#00a888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56.0" cy="287.7" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="122.0" cy="232.4" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="188.0" cy="170.9" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<polyline points="56.0,275.0 122.0,235.2 188.0,179.2 254.0,102.8" fill="none" stroke="#00a888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="51.5" y="270.5" width="9" height="9" rx="1.5" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<rect x="117.5" y="230.7" width="9" height="9" rx="1.5" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<rect x="183.5" y="174.7" width="9" height="9" rx="1.5" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<rect x="249.5" y="98.3" width="9" height="9" rx="1.5" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<text x="263.0" y="106.8" font-size="11" font-weight="400" fill="#efefef" text-anchor="start" >22.9 s</text>
+<polyline points="56.0,292.2 122.0,267.0 188.0,222.4 254.0,159.6" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56.0" cy="292.2" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="122.0" cy="267.0" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="188.0" cy="222.4" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="254.0" cy="159.6" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="263.0" y="171.6" font-size="11" font-weight="400" fill="#efefef" text-anchor="start" >1.8 s</text>
+<polyline points="56.0,272.9 122.0,254.5 188.0,210.3 254.0,148.9" fill="none" stroke="#d28e05" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="56.0" cy="272.9" r="4" fill="#d28e05" stroke="#191919" stroke-width="2"/>
+<circle cx="122.0" cy="254.5" r="4" fill="#d28e05" stroke="#191919" stroke-width="2"/>
+<circle cx="188.0" cy="210.3" r="4" fill="#d28e05" stroke="#191919" stroke-width="2"/>
+<circle cx="254.0" cy="148.9" r="4" fill="#d28e05" stroke="#191919" stroke-width="2"/>
+<text x="263.0" y="148.9" font-size="11" font-weight="400" fill="#efefef" text-anchor="start" >2.9 s</text>
+<text x="254.0" y="80.8" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" >all cores 13×</text>
+<text x="254.0" y="93.8" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" >with copy 8.0×</text>
+<text x="304.0" y="54.0" font-size="13" font-weight="600" fill="#efefef" text-anchor="start" >Cibcom: embodied hours H</text>
+<line x1="356" y1="326.0" x2="554" y2="326.0" stroke="#303030" stroke-width="1"/>
+<text x="348.0" y="330.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">1 ms</text>
+<line x1="356" y1="274.8" x2="554" y2="274.8" stroke="#303030" stroke-width="1"/>
+<text x="348.0" y="278.8" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">10 ms</text>
+<line x1="356" y1="223.6" x2="554" y2="223.6" stroke="#303030" stroke-width="1"/>
+<text x="348.0" y="227.6" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">100 ms</text>
+<line x1="356" y1="172.4" x2="554" y2="172.4" stroke="#303030" stroke-width="1"/>
+<text x="348.0" y="176.4" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">1 s</text>
+<line x1="356" y1="121.2" x2="554" y2="121.2" stroke="#303030" stroke-width="1"/>
+<text x="348.0" y="125.2" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">10 s</text>
+<line x1="356" y1="70.0" x2="554" y2="70.0" stroke="#303030" stroke-width="1"/>
+<text x="348.0" y="74.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">100 s</text>
+<line x1="356" y1="326" x2="554" y2="326" stroke="#474747" stroke-width="1"/>
+<text x="356.0" y="342.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" font-variant-numeric="tabular-nums">10K</text>
+<text x="422.0" y="342.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" font-variant-numeric="tabular-nums">100K</text>
+<text x="488.0" y="342.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" font-variant-numeric="tabular-nums">1M</text>
+<text x="554.0" y="342.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" font-variant-numeric="tabular-nums">10M</text>
+<text x="455.0" y="360.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" >sectors (sparse)</text>
+<polyline points="356.0,296.4 422.0,241.3 488.0,175.1" fill="none" stroke="#00a888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="356.0" cy="296.4" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="422.0" cy="241.3" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="488.0" cy="175.1" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<polyline points="356.0,304.0 422.0,275.4 488.0,208.6 554.0,121.9" fill="none" stroke="#00a888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="351.5" y="299.5" width="9" height="9" rx="1.5" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<rect x="417.5" y="270.9" width="9" height="9" rx="1.5" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<rect x="483.5" y="204.1" width="9" height="9" rx="1.5" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<rect x="549.5" y="117.4" width="9" height="9" rx="1.5" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<text x="563.0" y="125.9" font-size="11" font-weight="400" fill="#efefef" text-anchor="start" >9.7 s</text>
+<polyline points="356.0,313.0 422.0,289.4 488.0,244.0 554.0,172.6" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="356.0" cy="313.0" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="422.0" cy="289.4" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="488.0" cy="244.0" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="554.0" cy="172.6" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="563.0" y="184.6" font-size="11" font-weight="400" fill="#efefef" text-anchor="start" >1.0 s</text>
+<polyline points="356.0,285.5 422.0,271.5 488.0,228.0 554.0,165.3" fill="none" stroke="#d28e05" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="356.0" cy="285.5" r="4" fill="#d28e05" stroke="#191919" stroke-width="2"/>
+<circle cx="422.0" cy="271.5" r="4" fill="#d28e05" stroke="#191919" stroke-width="2"/>
+<circle cx="488.0" cy="228.0" r="4" fill="#d28e05" stroke="#191919" stroke-width="2"/>
+<circle cx="554.0" cy="165.3" r="4" fill="#d28e05" stroke="#191919" stroke-width="2"/>
+<text x="563.0" y="165.3" font-size="11" font-weight="400" fill="#efefef" text-anchor="start" >1.4 s</text>
+<text x="554.0" y="99.9" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" >all cores 9.8×</text>
+<text x="554.0" y="112.9" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" >with copy 7.0×</text>
+<text x="604.0" y="54.0" font-size="13" font-weight="600" fill="#efefef" text-anchor="start" >Cibcom: material balance x</text>
+<line x1="656" y1="326.0" x2="854" y2="326.0" stroke="#303030" stroke-width="1"/>
+<text x="648.0" y="330.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">1 ms</text>
+<line x1="656" y1="274.8" x2="854" y2="274.8" stroke="#303030" stroke-width="1"/>
+<text x="648.0" y="278.8" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">10 ms</text>
+<line x1="656" y1="223.6" x2="854" y2="223.6" stroke="#303030" stroke-width="1"/>
+<text x="648.0" y="227.6" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">100 ms</text>
+<line x1="656" y1="172.4" x2="854" y2="172.4" stroke="#303030" stroke-width="1"/>
+<text x="648.0" y="176.4" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">1 s</text>
+<line x1="656" y1="121.2" x2="854" y2="121.2" stroke="#303030" stroke-width="1"/>
+<text x="648.0" y="125.2" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">10 s</text>
+<line x1="656" y1="70.0" x2="854" y2="70.0" stroke="#303030" stroke-width="1"/>
+<text x="648.0" y="74.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" font-variant-numeric="tabular-nums">100 s</text>
+<line x1="656" y1="326" x2="854" y2="326" stroke="#474747" stroke-width="1"/>
+<text x="656.0" y="342.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" font-variant-numeric="tabular-nums">10K</text>
+<text x="722.0" y="342.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" font-variant-numeric="tabular-nums">100K</text>
+<text x="788.0" y="342.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" font-variant-numeric="tabular-nums">1M</text>
+<text x="854.0" y="342.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" font-variant-numeric="tabular-nums">10M</text>
+<text x="755.0" y="360.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle" >sectors (sparse)</text>
+<polyline points="656.0,309.3 722.0,249.2 788.0,185.4" fill="none" stroke="#00a888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="656.0" cy="309.3" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="722.0" cy="249.2" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<circle cx="788.0" cy="185.4" r="4" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<polyline points="656.0,302.4 722.0,274.8 788.0,209.9 854.0,119.6" fill="none" stroke="#00a888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="651.5" y="297.9" width="9" height="9" rx="1.5" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<rect x="717.5" y="270.3" width="9" height="9" rx="1.5" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<rect x="783.5" y="205.4" width="9" height="9" rx="1.5" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<rect x="849.5" y="115.1" width="9" height="9" rx="1.5" fill="#00a888" stroke="#191919" stroke-width="2"/>
+<text x="863.0" y="123.6" font-size="11" font-weight="400" fill="#efefef" text-anchor="start" >10.7 s</text>
+<polyline points="656.0,310.8 722.0,290.2 788.0,243.8 854.0,172.8" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="656.0" cy="310.8" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="722.0" cy="290.2" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="788.0" cy="243.8" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<circle cx="854.0" cy="172.8" r="4" fill="#338ced" stroke="#191919" stroke-width="2"/>
+<text x="863.0" y="184.8" font-size="11" font-weight="400" fill="#efefef" text-anchor="start" >1.0 s</text>
+<polyline points="656.0,284.1 722.0,270.6 788.0,226.9 854.0,165.4" fill="none" stroke="#d28e05" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="656.0" cy="284.1" r="4" fill="#d28e05" stroke="#191919" stroke-width="2"/>
+<circle cx="722.0" cy="270.6" r="4" fill="#d28e05" stroke="#191919" stroke-width="2"/>
+<circle cx="788.0" cy="226.9" r="4" fill="#d28e05" stroke="#191919" stroke-width="2"/>
+<circle cx="854.0" cy="165.4" r="4" fill="#d28e05" stroke="#191919" stroke-width="2"/>
+<text x="863.0" y="165.4" font-size="11" font-weight="400" fill="#efefef" text-anchor="start" >1.4 s</text>
+<text x="854.0" y="97.6" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" >all cores 11×</text>
+<text x="854.0" y="110.6" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end" >with copy 7.9×</text>
+<text x="14.0" y="390.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="start" >*CPU 1 core: his loop over the non-zeros, 11 passes; CPU all cores and GPU: the same end point, 30 passes. Cibcom: ε = 10⁻⁶. × = times the GPU's time.</text>
+</svg>

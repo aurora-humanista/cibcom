@@ -1,0 +1,123 @@
+/* Guia e glossário */
+.livro,.dicionario{
+  display:grid;
+  grid-template-columns:minmax(14.7rem,19rem) minmax(0,45rem);
+  gap:clamp(3rem,8vw,9rem);
+  justify-content:center;
+  align-items:start;
+  padding-block:clamp(2.7rem,5.2vw,5.7rem) 5rem;
+}
+.indice-guia,.dicionario>header{position:sticky;top:2.4rem;max-height:calc(100vh - 4.8rem);overflow:auto;scrollbar-width:thin}
+.indice-guia summary{display:flex;align-items:center;justify-content:space-between;list-style:none;font:595 1.82rem/1.2 var(--livro);letter-spacing:-.035em;padding:0 .13em .5em 0;border-bottom:1.5px solid}
+.indice-guia summary::-webkit-details-marker{display:none}
+.indice-guia summary::after{content:"+";font:400 1.16rem/1 var(--tecnica);color:var(--cor)}
+.indice-guia details[open] summary::after{content:"−"}
+.indice-guia ol{list-style:none}
+.indice-guia a,.avanco a{display:flex;align-items:baseline;gap:1.1em;text-decoration:none;padding:1em .32em 1em .12em;font-size:1rem;line-height:1.32}
+.indice-guia a{border-bottom:1px solid var(--friso)}
+.indice-guia a[aria-current]{font-weight:685;color:var(--cor)}
+.indice-guia span,.ordem,.circuito figcaption,.prazos small,.apurar caption,.busca [role=status]{font:500 .83rem/1.37 var(--tecnica);color:var(--apoio)}
+.indice-guia a[aria-current] span{color:inherit}
+.indice-guia a:hover,.avanco a:hover{color:var(--cor);text-decoration:underline}
+.indice-guia :focus-visible,.dicionario header :focus-visible{outline-offset:-2px}
+.ordem,.circuito figcaption,.apurar caption{text-transform:uppercase;letter-spacing:.074em;color:var(--cor)}
+.capitulo{font-size:clamp(1.08rem,1.31vw,1.21rem);line-height:1.66;letter-spacing:-.009em}
+.capitulo h1,.capitulo h2,.dicionario h1,.dicionario h2,.verbete dt{font-family:var(--livro);line-height:1;font-weight:570;letter-spacing:-.04em;text-wrap:balance}
+.capitulo h1{font-size:clamp(3rem,5.05vw,4.33rem);margin:.29em 0 .31em -.02em}
+.capitulo h2{font-size:clamp(2rem,2.9vw,2.78rem);margin:1.43em 0 .42em}
+.capitulo a,.dicionario a{color:var(--cor)}
+.capitulo a:hover,.dicionario a:hover{color:var(--tom);text-decoration-thickness:2px}
+.capitulo p+p{margin-top:1.15em}
+.capitulo .resumo{font:460 clamp(1.48rem,1.98vw,1.86rem)/1.25 var(--livro);letter-spacing:-.015em}
+.capitulo strong{font-weight:690}
+.exemplo{border-left:.14em solid var(--cor);font:480 clamp(1.4rem,1.9vw,1.74rem)/1.31 var(--livro);color:var(--tom);padding:.18em 0 .18em .93em;margin:1.18em 0}
+.avanco{display:flex;justify-content:space-between;gap:2em;margin-top:3rem;border-top:1px solid var(--tinta)}
+.avanco a{font-weight:600}
+.avanco a:last-child{text-align:right}
+.circuito{margin:2.23em 0 2.71em;padding:1.25em 0 1.17em;border-block:1.5px solid var(--tinta)}
+.circuito figcaption{text-align:center}
+.circuito ol,.prazos{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1.46em}
+.circuito ol{margin:1em 0 .81em}
+.circuito li{position:relative;text-align:center}
+.circuito svg{fill:none;stroke:var(--cor);stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
+.circuito .papel{fill:var(--papel)}
+.circuito li svg{width:5em;margin:0 auto .66em}
+.circuito li+li::before{content:"⟶";position:absolute;top:.43em;left:-.58em;transform:translateX(-50%);font:500 1.35em/1.5 Georgia,serif;color:var(--cor)}
+.circuito li a,.circuito span,.circuito p,.prazos li span{display:block;font-size:.89em;line-height:1.4}
+.circuito li a{font-weight:690;margin:0 0 .39em}
+.circuito .retorno{width:100%;height:1.55em}
+.retorno path{vector-effect:non-scaling-stroke}
+.circuito p{margin:.6em auto 0;text-align:center;max-width:31em}
+.apurar{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;border-bottom:1.5px solid var(--tinta);margin:1.9em 0 1.45em}
+.apurar caption{text-align:left;margin-bottom:.77em}
+.apurar th,.apurar td{text-align:center;padding:.53em .34em;line-height:1.3}
+.apurar th:first-child{text-align:left}
+.apurar thead{border-block:1.5px solid;font-size:.89em}
+.apurar tbody tr+tr{border-top:1px solid var(--friso)}
+.apurar tbody th{color:var(--cor)}
+.apuracao{margin:1.63em 0 1.32em;font:500 .86em/1.28 var(--tecnica)}
+.apuracao figcaption{margin-bottom:.89em;color:var(--cor);font-size:.86rem;text-transform:uppercase;letter-spacing:.04em}
+.apuracao div{display:flex;margin:.44em 0}
+.apuracao span{padding:.38em 0;text-align:center;white-space:nowrap;background:var(--mancha)}
+.apuracao span:first-child{background:var(--cor);color:var(--papel)}
+.prazos{margin:1.86em 0 1.5em;gap:1em}
+.prazos li{border-top:2px solid var(--cor);display:flex;flex-direction:column;gap:.55em;align-items:flex-start;padding-top:.36em}
+.prazos li b{font:565 1.71em/1.2 var(--livro);letter-spacing:-.04em;color:var(--cor)}
+.prazos li strong{line-height:1.25}
+.prazos small{margin-top:auto;padding-top:.7em;letter-spacing:-.01em}
+.dicionario h1{font-size:clamp(3rem,4.4vw,4.55rem);margin-bottom:.3em}
+.dicionario header>p{font-size:1.05rem;line-height:1.5}
+.busca{margin:1.9em 0 .82em}
+.busca label{display:block;font-size:.96rem;font-weight:650}
+.busca input{width:100%;padding:.77em .68em;line-height:1.25;border:1px solid var(--apoio);border-radius:0;background:var(--papel);margin:.4em 0 .63em}
+.busca input::placeholder{color:var(--apoio);opacity:1}
+.busca>div{display:flex;align-items:baseline;justify-content:space-between;gap:.41em;min-height:1.8em;flex-wrap:wrap}
+.busca button{font-size:.89rem;color:var(--cor);text-decoration:underline;text-underline-offset:.22em;padding:.16em}
+.letras{display:flex;gap:.2rem;flex-wrap:wrap;margin-top:1em}
+.letras a{font:500 1.06rem/1 var(--tecnica);padding:.56em .62em;text-decoration:none}
+.letras a:hover,.letras a:focus-visible{background:var(--mancha)}
+.grupo{display:grid;grid-template-columns:3.8rem 1fr;border-top:1.5px solid var(--tinta);padding-top:1.36rem;gap:1.32rem}
+.grupo h2{font-size:3.2rem;color:var(--cor)}
+.verbete{padding:0 0 1.6rem;scroll-margin-top:1rem}
+.verbete+.verbete{border-top:1px solid var(--friso);padding-top:1.51rem}
+.verbete:target dt{color:var(--cor);text-decoration:underline;text-underline-offset:.14em}
+.verbete dt{font-size:clamp(1.69rem,2.31vw,2.1rem);letter-spacing:-.031em}
+.verbete dd{font-size:clamp(1.05rem,1.28vw,1.17rem);line-height:1.56;margin-top:.48em}
+@media(max-width:1100px){.livro,.dicionario{gap:5vw;grid-template-columns:minmax(14.3rem,26%) minmax(0,1fr)}}
+@media(max-width:835px){
+  .livro,.dicionario{display:block;max-width:42rem;padding:1.54rem 0 2.5rem}
+  .indice-guia,.dicionario>header{position:static;max-height:none;overflow:visible;margin-bottom:2rem}
+  .indice-guia summary{font-size:1.5rem}
+  .dicionario header>p{max-width:40ch}
+  .busca{margin:1.25em 0 .38em}
+  .letras{margin-top:.18em}
+}
+@media(max-width:640px){
+  .capitulo{font-size:1.06rem;line-height:1.61}
+  .capitulo h1{font-size:clamp(2.34rem,10.2vw,3.4rem)}
+  .capitulo h2{font-size:clamp(1.93rem,7.3vw,2.3rem)}
+  .capitulo .resumo{font-size:1.41rem}
+  .apurar{font-size:.91em;table-layout:fixed}
+  .apurar th,.apurar td{padding:.67em .19em;overflow-wrap:anywhere}
+  .apurar th:first-child{width:27%}
+  .circuito ol,.prazos{display:flex;flex-direction:column;gap:1.6em}
+  .prazos li{gap:.36em}
+  .circuito li{display:grid;text-align:left;grid-template-columns:4.4em 1fr;column-gap:1em;align-items:center}
+  .circuito li svg{grid-row:1/3;margin:0;width:4.4em}
+  .circuito li a{margin:0 0 .16em}
+  .circuito li+li::before{content:"↓";font-family:var(--tecnica);top:-1.32em;left:1.6em;line-height:1.18}
+  .circuito .retorno{display:none}
+  .circuito p{text-align:left;border-top:1px dashed var(--cor);margin:1.36em 0 0;padding-top:1em}
+  .avanco{gap:1.25em}
+  .avanco a{font-size:.93rem;max-width:49%}
+  .grupo{display:block}
+  .grupo h2{font-size:2.55rem;margin-bottom:.4em}
+}
+@media print{
+  .livro,.dicionario{display:block;padding-top:2rem}
+  .dicionario header{position:static;margin-bottom:2rem}
+  .capitulo{font-size:12pt}
+  .capitulo h1{font-size:34pt}
+  .capitulo h2{font-size:21pt}
+  .circuito,.prazos,.apurar{break-inside:avoid}
+}

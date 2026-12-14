@@ -38,7 +38,7 @@ Termos do modelo, na ordem em que costumam aparecer. Notação matemática em [R
 
 **Horas embutidas (H)** — horas diretas mais indiretas por unidade de bem: H = l(I − A)⁻¹.
 
-**Custo social** — termo do modelo para o que no mercado seria "preço": **custo de plano** P* = FAA·H; **custo de equilíbrio** P, ajustado para que o estoque gire no ritmo planejado. A razão P/P* é sinal de replanejamento. Não há custo de troca entre unidades produtivas.
+**Custo social** inclui o **custo de plano** P* = FAA·H e o **custo de equilíbrio** P, pedido em VT na retirada. A loja ajusta P à procura estimada e às entregas. A razão P/P* é informativa. O [Replanejamento do Consumo](Replanejamento%20do%20Consumo.md) compara cestas viáveis. Não há custo de troca entre unidades produtivas.
 
 **FAA (Fator de Ajuste Ambiental)** — multiplicador do custo de plano por classe de impacto, votado e normalizado (média ponderada 1).
 
@@ -82,7 +82,7 @@ Termos do modelo, na ordem em que costumam aparecer. Notação matemática em [R
 
 **Efeito catraca** — incentivo, nas economias de comando, a produzir abaixo da capacidade porque o cumprimento vira a meta seguinte; neutralizado por metas por comparação.
 
-**Canal de contestação** — pedido de auditoria física de um fornecedor por nó a jusante, com custo imputado a quem estiver errado.
+**Canal de contestação** — pedido de auditoria física de um fornecedor por nó a jusante, admitido quando os registros mostram o prejuízo; as horas da auditoria saem da dedução, sem custo para as partes.
 
 **Orçamento de experimentação (E)** — fração das horas e insumos de cada setor reservada a propostas fora do plano.
 

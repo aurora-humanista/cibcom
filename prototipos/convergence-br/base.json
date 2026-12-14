@@ -1,0 +1,421 @@
+{
+  "occupations_2015": 101945076.0,
+  "other_individual_labour": 29654535.963956796,
+  "population_per_employed": 2.234939702008111,
+  "goods": [
+    {
+      "code": "01911",
+      "occupation_years": 49.15785719104899,
+      "ore_million_brl": 0.0004276897847891674,
+      "water_services_million_brl": 0.006623415700205767
+    },
+    {
+      "code": "01912",
+      "occupation_years": 424.83307413972193,
+      "ore_million_brl": 0.0036878630688673107,
+      "water_services_million_brl": 0.05466850556125977
+    },
+    {
+      "code": "01913",
+      "occupation_years": 0.6346841602722805,
+      "ore_million_brl": 5.581639509120488e-06,
+      "water_services_million_brl": 8.439227024638808e-05
+    },
+    {
+      "code": "01914",
+      "occupation_years": 139.61576548209257,
+      "ore_million_brl": 0.0012265563354709526,
+      "water_services_million_brl": 0.01849908001336671
+    },
+    {
+      "code": "01915",
+      "occupation_years": 9.258672340803614,
+      "ore_million_brl": 8.091835975392613e-05,
+      "water_services_million_brl": 0.0012069330461401844
+    },
+    {
+      "code": "01916",
+      "occupation_years": 3884.222208440866,
+      "ore_million_brl": 0.033391469206967485,
+      "water_services_million_brl": 0.5015949086411629
+    },
+    {
+      "code": "01917",
+      "occupation_years": 155.31018703384365,
+      "ore_million_brl": 0.0013516333754525344,
+      "water_services_million_brl": 0.02039891877003025
+    },
+    {
+      "code": "01918",
+      "occupation_years": 40.550239251672004,
+      "ore_million_brl": 0.0003544313522094093,
+      "water_services_million_brl": 0.005390718683175016
+    },
+    {
+      "code": "01919",
+      "occupation_years": 1845.1801946133796,
+      "ore_million_brl": 0.01575106564246068,
+      "water_services_million_brl": 0.23778131625179677
+    },
+    {
+      "code": "01921",
+      "occupation_years": 129.522040097713,
+      "ore_million_brl": 0.0009774910866973494,
+      "water_services_million_brl": 0.009563087952168037
+    },
+    {
+      "code": "01922",
+      "occupation_years": 1793.453919452772,
+      "ore_million_brl": 0.013587187979505321,
+      "water_services_million_brl": 0.13409797831724546
+    },
+    {
+      "code": "01923",
+      "occupation_years": 37.986076735496304,
+      "ore_million_brl": 0.0002866881014857798,
+      "water_services_million_brl": 0.0027816520787737574
+    },
+    {
+      "code": "01924",
+      "occupation_years": 1241.330449251072,
+      "ore_million_brl": 0.009322229511423804,
+      "water_services_million_brl": 0.08919868191468669
+    },
+    {
+      "code": "02801",
+      "occupation_years": 841.1916627339245,
+      "ore_million_brl": 0.005228269339545594,
+      "water_services_million_brl": 0.06787630631501973
+    },
+    {
+      "code": "02802",
+      "occupation_years": 1378.4928306295683,
+      "ore_million_brl": 0.008387138628929069,
+      "water_services_million_brl": 0.11161282370970972
+    },
+    {
+      "code": "10911",
+      "occupation_years": 8802.404661450571,
+      "ore_million_brl": 0.12327751004087939,
+      "water_services_million_brl": 1.264534830817663
+    },
+    {
+      "code": "10912",
+      "occupation_years": 668.3067904913003,
+      "ore_million_brl": 0.009427639661257852,
+      "water_services_million_brl": 0.09654198438463266
+    },
+    {
+      "code": "10913",
+      "occupation_years": 2564.5295557780987,
+      "ore_million_brl": 0.03604981632580848,
+      "water_services_million_brl": 0.38077651445217325
+    },
+    {
+      "code": "10914",
+      "occupation_years": 608.0250439379736,
+      "ore_million_brl": 0.006774116648102927,
+      "water_services_million_brl": 0.07767188737721861
+    },
+    {
+      "code": "10915",
+      "occupation_years": 1274.2671602494531,
+      "ore_million_brl": 0.017685988530713525,
+      "water_services_million_brl": 0.19713682791905696
+    },
+    {
+      "code": "10916",
+      "occupation_years": 4565.644710225372,
+      "ore_million_brl": 0.06260892547985257,
+      "water_services_million_brl": 0.6415206401533337
+    },
+    {
+      "code": "10921",
+      "occupation_years": 386.587312240122,
+      "ore_million_brl": 0.004265779726234768,
+      "water_services_million_brl": 0.07195838652011699
+    },
+    {
+      "code": "10931",
+      "occupation_years": 1268.020422823608,
+      "ore_million_brl": 0.018376772251201868,
+      "water_services_million_brl": 0.25183931560673434
+    },
+    {
+      "code": "10932",
+      "occupation_years": 1284.7315324185467,
+      "ore_million_brl": 0.018296309471804596,
+      "water_services_million_brl": 0.25871299862071817
+    },
+    {
+      "code": "10933",
+      "occupation_years": 639.3189952863823,
+      "ore_million_brl": 0.009420537548693705,
+      "water_services_million_brl": 0.12942446216007863
+    },
+    {
+      "code": "10934",
+      "occupation_years": 1099.499975989654,
+      "ore_million_brl": 0.015797816696576275,
+      "water_services_million_brl": 0.22121567195017924
+    },
+    {
+      "code": "10935",
+      "occupation_years": 1559.3574389185928,
+      "ore_million_brl": 0.022068529943923658,
+      "water_services_million_brl": 0.3047558508925089
+    },
+    {
+      "code": "10936",
+      "occupation_years": 737.7013027958048,
+      "ore_million_brl": 0.011084582329056588,
+      "water_services_million_brl": 0.14952190739265414
+    },
+    {
+      "code": "10937",
+      "occupation_years": 7738.601601901688,
+      "ore_million_brl": 0.11010129629790384,
+      "water_services_million_brl": 1.628922385014539
+    },
+    {
+      "code": "11001",
+      "occupation_years": 3166.210434527148,
+      "ore_million_brl": 0.13166705144139532,
+      "water_services_million_brl": 1.519173109614305
+    },
+    {
+      "code": "12001",
+      "occupation_years": 1001.9614035390983,
+      "ore_million_brl": 0.008095936064902106,
+      "water_services_million_brl": 0.13948898806098625
+    },
+    {
+      "code": "13001",
+      "occupation_years": 5.297667613406751,
+      "ore_million_brl": 4.417890757850263e-05,
+      "water_services_million_brl": 0.0008111008498499716
+    },
+    {
+      "code": "13002",
+      "occupation_years": 103.68255638648247,
+      "ore_million_brl": 0.0009247158079116706,
+      "water_services_million_brl": 0.017348314181465194
+    },
+    {
+      "code": "13003",
+      "occupation_years": 1691.3771328355233,
+      "ore_million_brl": 0.01868905244851717,
+      "water_services_million_brl": 0.2815649890133065
+    },
+    {
+      "code": "14001",
+      "occupation_years": 8549.177445935264,
+      "ore_million_brl": 0.05078419366973106,
+      "water_services_million_brl": 0.869097688538115
+    },
+    {
+      "code": "15001",
+      "occupation_years": 2724.6993005137147,
+      "ore_million_brl": 0.024715335473642342,
+      "water_services_million_brl": 0.4041435517344609
+    },
+    {
+      "code": "16001",
+      "occupation_years": 175.1738651643447,
+      "ore_million_brl": 0.0022741786301574882,
+      "water_services_million_brl": 0.05838455904373064
+    },
+    {
+      "code": "17002",
+      "occupation_years": 753.0303441438423,
+      "ore_million_brl": 0.014972830624945343,
+      "water_services_million_brl": 0.24963652353415933
+    },
+    {
+      "code": "18001",
+      "occupation_years": 24.939136773618507,
+      "ore_million_brl": 0.0003733961747141343,
+      "water_services_million_brl": 0.00473179933314044
+    },
+    {
+      "code": "19911",
+      "occupation_years": 21.0326309373752,
+      "ore_million_brl": 0.00029528168109074977,
+      "water_services_million_brl": 0.003664249499498288
+    },
+    {
+      "code": "19912",
+      "occupation_years": 4189.1592003949545,
+      "ore_million_brl": 0.10988436940603023,
+      "water_services_million_brl": 1.1792997721772867
+    },
+    {
+      "code": "19915",
+      "occupation_years": 269.33985031251166,
+      "ore_million_brl": 0.0070649593848604725,
+      "water_services_million_brl": 0.07582247628160395
+    },
+    {
+      "code": "19916",
+      "occupation_years": 682.2096195041648,
+      "ore_million_brl": 0.014498891320097296,
+      "water_services_million_brl": 0.16380615126275702
+    },
+    {
+      "code": "19921",
+      "occupation_years": 2494.8311840041024,
+      "ore_million_brl": 0.029759189987173886,
+      "water_services_million_brl": 0.47085868621405275
+    },
+    {
+      "code": "20911",
+      "occupation_years": 0.8330623531183285,
+      "ore_million_brl": 1.7493608525385325e-05,
+      "water_services_million_brl": 0.0003618896133543847
+    },
+    {
+      "code": "20921",
+      "occupation_years": 32.24064850747725,
+      "ore_million_brl": 0.00035671987604244526,
+      "water_services_million_brl": 0.0076959543604605656
+    },
+    {
+      "code": "20922",
+      "occupation_years": 30.3706953653125,
+      "ore_million_brl": 0.0004577733784112197,
+      "water_services_million_brl": 0.007686030584121155
+    },
+    {
+      "code": "20923",
+      "occupation_years": 18.117409374494173,
+      "ore_million_brl": 0.00036856747487104254,
+      "water_services_million_brl": 0.008205176533217519
+    },
+    {
+      "code": "20931",
+      "occupation_years": 2850.0624948513105,
+      "ore_million_brl": 0.054309379031308634,
+      "water_services_million_brl": 0.738024114606578
+    },
+    {
+      "code": "21001",
+      "occupation_years": 3824.832135199398,
+      "ore_million_brl": 0.04374078586214311,
+      "water_services_million_brl": 0.8406028373677462
+    },
+    {
+      "code": "22001",
+      "occupation_years": 376.4836318394852,
+      "ore_million_brl": 0.010278847443717739,
+      "water_services_million_brl": 0.10908245155376696
+    },
+    {
+      "code": "22002",
+      "occupation_years": 469.7066822831765,
+      "ore_million_brl": 0.014719646649288754,
+      "water_services_million_brl": 0.15030084397567153
+    },
+    {
+      "code": "23003",
+      "occupation_years": 139.1305331450306,
+      "ore_million_brl": 0.007506189987762507,
+      "water_services_million_brl": 0.04614689079354299
+    },
+    {
+      "code": "24912",
+      "occupation_years": 7.478895640502367,
+      "ore_million_brl": 0.02162061397363484,
+      "water_services_million_brl": 0.011167104445968454
+    },
+    {
+      "code": "24921",
+      "occupation_years": 20.27110352861257,
+      "ore_million_brl": 0.0015129855754837554,
+      "water_services_million_brl": 0.02706543835104207
+    },
+    {
+      "code": "25001",
+      "occupation_years": 904.8980488309415,
+      "ore_million_brl": 0.3650641611999032,
+      "water_services_million_brl": 0.3734750430907411
+    },
+    {
+      "code": "26002",
+      "occupation_years": 686.4834445655605,
+      "ore_million_brl": 0.011524926053981201,
+      "water_services_million_brl": 0.1187568014779283
+    },
+    {
+      "code": "26003",
+      "occupation_years": 2127.954545666204,
+      "ore_million_brl": 0.036880109976695954,
+      "water_services_million_brl": 0.36494979183409865
+    },
+    {
+      "code": "26004",
+      "occupation_years": 208.6800178498035,
+      "ore_million_brl": 0.0037581869589481368,
+      "water_services_million_brl": 0.030722009760418615
+    },
+    {
+      "code": "27001",
+      "occupation_years": 181.62267026501888,
+      "ore_million_brl": 0.013480997821985074,
+      "water_services_million_brl": 0.04251304436244797
+    },
+    {
+      "code": "27002",
+      "occupation_years": 1305.9895319076525,
+      "ore_million_brl": 0.14184231175813516,
+      "water_services_million_brl": 0.4132497669333633
+    },
+    {
+      "code": "28001",
+      "occupation_years": 13.884554467871112,
+      "ore_million_brl": 0.0012152352612808165,
+      "water_services_million_brl": 0.0027027692114904907
+    },
+    {
+      "code": "28003",
+      "occupation_years": 322.4660303355431,
+      "ore_million_brl": 0.05462415521706277,
+      "water_services_million_brl": 0.09582678616504382
+    },
+    {
+      "code": "29911",
+      "occupation_years": 6156.40047691191,
+      "ore_million_brl": 0.7542154460149583,
+      "water_services_million_brl": 1.6891357335571482
+    },
+    {
+      "code": "29912",
+      "occupation_years": 67.82809021715525,
+      "ore_million_brl": 0.010501920416324617,
+      "water_services_million_brl": 0.021995878978926416
+    },
+    {
+      "code": "30001",
+      "occupation_years": 659.2276913816263,
+      "ore_million_brl": 0.07395929387022462,
+      "water_services_million_brl": 0.20995667176887145
+    },
+    {
+      "code": "31801",
+      "occupation_years": 2805.6276173932374,
+      "ore_million_brl": 0.1388792241910802,
+      "water_services_million_brl": 0.661167966316089
+    },
+    {
+      "code": "31802",
+      "occupation_years": 1580.9913823019042,
+      "ore_million_brl": 0.05696788224849669,
+      "water_services_million_brl": 0.3176231022042575
+    },
+    {
+      "code": "33001",
+      "occupation_years": 39.97476534884677,
+      "ore_million_brl": 0.0035613607568504,
+      "water_services_million_brl": 0.009306770040936347
+    }
+  ]
+}

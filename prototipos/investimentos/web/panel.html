@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A ferrovia e o plano | Cibcom</title>
+  <style>{{style}}</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#ferrovia"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M2 27V3l9 20 9-16 9 13 7-5h6M2 3l9 6 9 4 9 1 13 1"/></svg>Cibcom</a>
+    <nav aria-label="Experimentos">
+      <a href="#ferrovia">Ferrovia</a>
+      <a href="#obras">Obras</a>
+      <a href="#iniciativa">Iniciativa</a>
+      <a href="#contas">Responsabilidade</a>
+      <a class="out" href="../../convergence-br/results/painel.html">Consumo ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="ferrovia">
+    <div class="wrap">
+      <h1>Vale a pena terminar a ferrovia?</h1>
+      <p class="intro">A ferrovia e um secador de grãos disputam as mesmas equipes e o mesmo aço. Toda a carga precisa chegar e todo o grão precisa ser seco. Veja como uma notícia no segundo ano muda a escolha.</p>
+      <div class="inputs">
+        <label for="prior">Chance inicial de carga alta <output id="priorValue" for="prior"></output>
+          <input id="prior" type="range" min="5" max="95" step="5" value="65">
+        </label>
+        <label>Cargas possíveis por ano
+          <select id="low"><option value="8">8 ou 100 lotes</option><option value="20">20 ou 100 lotes</option></select>
+        </label>
+        <label>Sondagem no ano 2
+          <select id="survey"><option value="0">Desfavorável</option><option value="1">Favorável</option></select>
+        </label>
+        <label>Carga real a partir do ano 3
+          <select id="actual"><option value="hidden">Ainda desconhecida</option><option value="1" selected>Alta</option><option value="0">Baixa</option></select>
+        </label>
+      </div>
+      <div class="lab">
+        <div class="plot">
+          <div class="bar chart-head"><h2>Horas de trabalho por ano</h2><label class="inline"><input id="spur" type="checkbox" checked>Permitir ramal</label></div>
+          <div id="chart" role="img" aria-label="Horas aplicadas ao serviço e às obras em cada ano"></div>
+          <div class="key"><span>Serviço</span><span>Obras</span><span>Sem investir</span></div>
+          <p id="timeline" class="note"></p>
+        </div>
+        <aside aria-live="polite">
+          <p class="eyebrow">Revisão do ano 2</p>
+          <h2 id="recommend"></h2>
+          <p id="posterior"></p>
+          <label>Decisão a executar<select id="action"></select></label>
+          <dl>
+            <div><dt>Custo adicional na época</dt><dd id="gap"></dd></div>
+            <div><dt>Economia final do plano</dt><dd id="saving"></dd></div>
+          </dl>
+          <p id="lesson" class="note"></p>
+          <button type="button" id="reset">Restaurar o exemplo</button>
+        </aside>
+      </div>
+      <p class="note" id="rule">A sondagem acerta em 80% dos casos, tanto com carga alta quanto com baixa. Para decidir antes de ver o resultado, selecione “Ainda desconhecida” e só revele a carga após escolher a ação. As horas do gráfico são as de cada ano. Os totais comparados usam desconto de 2% ao ano.</p>
+      <details>
+        <summary>Como o plano escolheu e o que mudou depois</summary>
+        <p>Na primeira escolha, o plano considera os dois sinais possíveis da sondagem. Na segunda, já conhece o sinal. A partir do terceiro ano conhece a carga. Em cada linha entram os melhores passos seguintes que cabem nos recursos. A decisão manual vale só para o ano 2.</p>
+        <div class="pair">
+          <div class="scroll"><table id="first"><caption>Antes da sondagem</caption><thead><tr><th>Ano 1</th><th>Custo esperado</th></tr></thead><tbody></tbody></table></div>
+          <div class="scroll"><table id="second"><caption>Depois da sondagem</caption><thead><tr><th>Ano 2</th><th>Custo restante</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <p id="references"></p>
+        <p id="balance" class="equation"></p>
+        <p>Cada economia compara o conjunto de obras com a mesma carga por estrada e o mesmo volume de grãos no secador existente. Um saldo negativo indica trabalho a mais. As seis horas do ensaio da oficina são tratadas separadamente em <a href="#iniciativa">Iniciativa</a>.</p>
+      </details>
+      <details>
+        <summary>Conferir entregas, horas e aço ano a ano</summary>
+        <p>O plano dispõe de seis equipes, 500 horas por ano e seis lotes iniciais de aço. A obra entra em serviço no ano seguinte. Desmontar libera aço para o ano seguinte e já interrompe o uso da linha.</p>
+        <div class="scroll"><table id="years"><thead><tr><th>Ano</th><th>Decisão</th><th>Estrada</th><th>Trem</th><th>Serviço (h)</th><th>Obra (h)</th><th>Equipes</th><th>Aço livre no fim</th></tr></thead><tbody></tbody></table></div>
+        <p class="note">Estrada e trem em lotes de carga. Serviço inclui transporte, manutenção e secagem. Aço livre em lotes de aço. Conservar mantém a base pronta para uso. Desmontar perde um lote de aço.</p>
+      </details>
+      <p id="scope" class="note"></p>
+    </div>
+  </section>
+  <section id="obras">
+    <div class="wrap">
+      <h2>Por que comparar as obras em conjunto?</h2>
+      <p class="intro">Neste exemplo separado, as obras são indivisíveis e têm uma única janela de construção. A economiza 90 horas com seis equipes. B e C economizam 70 horas cada uma com cinco equipes. As economias já descontam os custos.</p>
+      <div class="pair">
+        <div>
+          <label for="crews">Equipes disponíveis <output id="teams" for="crews"></output><input type="range" min="0" max="16" value="10" id="crews"></label>
+          <div id="portfolio" aria-live="polite"></div>
+          <p id="missed"></p>
+        </div>
+        <div class="scroll"><table id="packs"><caption>Todas as combinações viáveis</caption><thead><tr><th>Obras</th><th>Equipes</th><th>Economia</th></tr></thead><tbody></tbody></table></div>
+      </div>
+    </div>
+  </section>
+  <section id="iniciativa">
+    <div class="wrap">
+      <h2>Quanto vale testar a ideia da oficina?</h2>
+      <p class="intro">Uma oficina propõe aproveitar a base da linha para um ramal curto. Se funcionar, o plano ganha uma opção. Se falhar, as seis horas do teste já foram gastas. A comparação refaz todas as escolhas com e sem essa alternativa.</p>
+      <div class="pair">
+        <div>
+          <label for="chance">Chance de o ensaio funcionar <output id="chanceValue" for="chance"></output><input id="chance" type="range" min="0" max="100" step="5" value="50"></label>
+          <p class="note">Ensaio antes da primeira obra, com o orçamento de experimentação. Aqui a chance inicial de carga alta fica em 65%. O sucesso técnico é independente da carga futura.</p>
+        </div>
+        <div class="scroll"><table id="pilot" aria-live="polite"><caption>Horas poupadas pelo novo conhecimento</caption><thead><tr><th>Carga possível</th><th>Se funcionar</th><th>Em média, após o custo</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <p id="pilotText"></p>
+    </div>
+  </section>
+  <section id="contas">
+    <div class="wrap">
+      <h2>Quem responde por uma escolha ruim?</h2>
+      <p class="intro">Compare a decisão com as opções disponíveis na época. Confira depois a execução e os registros de carga. A perda de horas é da sociedade. A revisão de um mandato exige evidência e direito de resposta.</p>
+      <div class="pair audit">
+        <div><label>Caso a examinar<select id="review"></select></label><p id="facts"></p></div>
+        <div aria-live="polite"><h3 id="verdict"></h3><p id="why"></p><p id="details" class="note"></p></div>
+      </div>
+      <h3 class="sub">E se o único operador adiar a desmontagem?</h3>
+      <p>Após uma sondagem favorável, a linha ficou pronta e vieram só oito lotes por ano. O plano recomenda desmontar no ano 3. Até a devolução, o aço continua preso à linha e a manutenção prossegue. Todas as cargas chegam ao destino.</p>
+      <div class="pair">
+        <div>
+          <label for="delay">Anos que o operador mantém a linha em uso <output id="delayValue" for="delay"></output><input type="range" min="0" max="4" value="1" id="delay"></label>
+          <p id="delayText" aria-live="polite"></p>
+        </div>
+        <div class="scroll"><table id="holds"><caption>O que muda com o atraso</caption><thead><tr><th>Atraso (anos)</th><th>Aço recuperado disponível</th><th>Início do secador</th><th>Horas a mais</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <h3 class="sub">Vale a pena exagerar a previsão?</h3>
+      <p>Três grupos estimam em 40% a chance de carga alta. Dois publicam esse número. Quem propôs a ferrovia gostaria de iniciar a obra. Quanto prestígio teria de ganhar com a aprovação para aceitar uma nota pior?</p>
+      <div class="pair">
+        <div>
+          <label for="stake">Vantagem de começar a obra, em pontos <output id="stakeValue" for="stake"></output><input type="range" min="0" max="5" step="0.01" value="4" id="stake"></label>
+          <p id="stakeNote" aria-live="polite"></p>
+        </div>
+        <div class="scroll"><table id="motive"><caption>Previsão que mais convém ao proponente</caption><thead><tr><th>Quem informa o plano</th><th>Declaração</th><th>Previsão usada</th><th>Perda de nota</th><th>Horas a mais</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <details><summary>Como comparar o prestígio com a perda de nota</summary>
+        <p>O exemplo usa uma escala hipotética de preferência pessoal. Ninguém recebe pontos do plano. A vantagem só existe para o autor se a obra começar logo. Sua nota esperada cai em 100 vezes o quadrado da diferença entre o que declara e o que acredita, em frações. Declarar 46% em vez de 40% custa 0,36 ponto.</p>
+        <p>O cálculo compara as 101 declarações inteiras entre 0% e 100%. No empate, prevalece a mais próxima da estimativa original. As horas a mais medem o trabalho esperado, a 40%, acima do plano que usa essa estimativa. A última regra mantém o registro do autor e usa as previsões dos dois outros grupos para decidir.</p>
+      </details>
+      <h3 class="sub">E se os demais grupos também errarem?</h3>
+      <p id="forecastNote"></p>
+      <div class="scroll"><table id="arms"><thead><tr><th>Quem faz a previsão</th><th>Terraplenagens no ano 1</th><th>Erro quadrático médio</th><th>Horas a mais por caso</th></tr></thead><tbody></tbody></table></div>
+      <p class="note">A última coluna mede o custo esperado acima do plano que conhece a probabilidade usada para gerar cada caso. Esse plano de referência também precisa esperar a sondagem e a carga. Quanto menor o número, melhor.</p>
+      <details><summary>O que o teste de previsões permite concluir</summary>
+      <p>Três grupos observam amostras distintas de doze registros. Nas quatro primeiras linhas, o proponente eleva sua previsão em até 25 pontos percentuais, com teto de 95%. Na quinta, os outros dois fazem o mesmo. Na última, os três informam suas estimativas originais.</p>
+      <p>A previsão é feita antes de cada caso. O histórico usa apenas eventos encerrados. O erro é o quadrado da diferença entre a probabilidade de carga alta e o evento, que vale um se a carga é alta e zero se é baixa. O volume é observado também se todo o transporte for rodoviário. Uma divergência nos registros suspende a pontuação.</p>
+      <p>Os comportamentos foram propostos para o teste. O experimento não estima a frequência de omissões ou conluio em instituições reais.</p></details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>Cibcom · Experimento com dados sintéticos</span>
+  <a href="resumo.md">Resumo</a><a href="trajetorias.csv" download>Trajetórias</a><a href="cenarios.csv" download>Cenários</a><a href="previsoes.csv" download>Previsões</a><a href="iniciativa.csv" download>Iniciativa</a><a href="incentivos.csv" download>Incentivos</a><a href="retencao.csv" download>Retenção</a><a href="revisao.csv" download>Revisão</a>
+</div></footer>
+<script type="application/json" id="model">{{data}}</script>
+<script>{{program}}</script>
+</body>
+</html>

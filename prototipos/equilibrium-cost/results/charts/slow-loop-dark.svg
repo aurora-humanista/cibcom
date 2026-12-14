@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>Sensitivity of a single-good forecast</title>
+<desc>A good starts 20% below reference demand. With ample stock, no lag and a half step, the ideal forecast error in logs shrinks by a factor of 0.75, 0.5 or −0.5 each year when estimated elasticity is half, equal to, or three times actual elasticity.</desc>
+<rect width="900" height="410" rx="8" fill="#191919"/>
+<line x1="60" y1="30" x2="78" y2="30" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<text x="84.0" y="34.0" font-size="12" font-weight="400" fill="#efefef" text-anchor="start">elasticity estimate ×0.5</text>
+<line x1="267.28000000000003" y1="30" x2="285.28000000000003" y2="30" stroke="#338ced" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round"/>
+<text x="291.3" y="34.0" font-size="12" font-weight="400" fill="#efefef" text-anchor="start">elasticity estimate ×1</text>
+<line x1="461.12" y1="30" x2="479.12" y2="30" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<text x="485.1" y="34.0" font-size="12" font-weight="400" fill="#efefef" text-anchor="start">elasticity estimate ×3</text>
+<text x="4.0" y="64.0" font-size="13" font-weight="600" fill="#efefef" text-anchor="start">Orders relative to demand at plan cost, annual forecast, no lag, ample stock</text>
+<line x1="56" y1="335.3" x2="750" y2="335.3" stroke="#303030" stroke-width="1"/>
+<text x="48.0" y="339.3" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end">0.8×</text>
+<line x1="56" y1="261.8" x2="750" y2="261.8" stroke="#303030" stroke-width="1"/>
+<text x="48.0" y="265.8" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end">0.9×</text>
+<line x1="56" y1="188.3" x2="750" y2="188.3" stroke="#303030" stroke-width="1"/>
+<text x="48.0" y="192.3" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end">1×</text>
+<line x1="56" y1="114.8" x2="750" y2="114.8" stroke="#303030" stroke-width="1"/>
+<text x="48.0" y="118.8" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="end">1.1×</text>
+<line x1="56" y1="350" x2="750" y2="350" stroke="#474747" stroke-width="1"/>
+<text x="56.0" y="366.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle">0 y</text>
+<text x="194.8" y="366.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle">2 y</text>
+<text x="333.6" y="366.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle">4 y</text>
+<text x="472.4" y="366.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle">6 y</text>
+<text x="611.2" y="366.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle">8 y</text>
+<text x="750.0" y="366.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle">10 y</text>
+<text x="403.0" y="382.0" font-size="11" font-weight="400" fill="#9c9c9c" text-anchor="middle">years</text>
+<polyline points="56.0,335.3 125.4,335.3 125.4,301.6 194.8,301.6 194.8,275.0 264.2,275.0 264.2,254.3 333.6,254.3 333.6,238.4 403.0,238.4 403.0,226.2 472.4,226.2 472.4,216.9 541.8,216.9 541.8,209.8 611.2,209.8 611.2,204.5 680.6,204.5 680.6,200.5 750.0,200.5 750.0,200.5" fill="none" stroke="#e76624" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="56.0,335.3 125.4,335.3 125.4,265.9 194.8,265.9 194.8,228.2 264.2,228.2 264.2,208.5 333.6,208.5 333.6,198.5 403.0,198.5 403.0,193.4 472.4,193.4 472.4,190.8 541.8,190.8 541.8,189.6 611.2,189.6 611.2,188.9 680.6,188.9 680.6,188.6 750.0,188.6 750.0,188.6" fill="none" stroke="#338ced" stroke-width="2" stroke-dasharray="7 5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="56.0,335.3 125.4,335.3 125.4,101.5 194.8,101.5 194.8,228.2 264.2,228.2 264.2,167.5 333.6,167.5 333.6,198.5 403.0,198.5 403.0,183.1 472.4,183.1 472.4,190.8 541.8,190.8 541.8,187.0 611.2,187.0 611.2,188.9 680.6,188.9 680.6,187.9 750.0,187.9 750.0,187.9" fill="none" stroke="#00a888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="758.0" y="191.9" font-size="11" font-weight="400" fill="#efefef" text-anchor="start">m 3, factor -0.50</text>
+<text x="758.0" y="205.9" font-size="11" font-weight="400" fill="#efefef" text-anchor="start">m 1, factor +0.50</text>
+<text x="758.0" y="219.9" font-size="11" font-weight="400" fill="#efefef" text-anchor="start">m 0.5, factor +0.75</text>
+</svg>

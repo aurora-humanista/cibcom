@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-180 0 568 200">
+  <title>Uma cesta de alimentos</title>
+  <path fill="#ffedc3" d="M-180 0h568v200h-568z"/>
+  <path fill="#ecb359" d="M-180 71l48-8 41 20 45-24L2 81v119h-182zM207 81l52-18 45 6 36-27 48 19v139H207z"/>
+  <path fill="#deb36c" d="M-180 93l81-8 99 32v83h-180zM207 88l181-33v145H207z"/>
+  <path fill="#fffbec" d="M207 51h38l30 14h-68zM-45 49l24-4 7-5 14 9z"/>
+  <circle fill="#ffce65" cx="71" cy="83" r="55"/>
+  <path fill="#fffbec" d="M107 65h104V51l-20 4q-10-14-22-4-17-9-31 8l-11 1zM0 49l20-4q11-10 18-3 10-11 25 3l18 4H0z"/>
+  <path fill="#ecb359" d="m0 80 18-7 86 25 81-25 23 8v119H0z"/>
+  <path fill="#deb36c" d="m0 117 104-2 104-27v112H0z"/>
+  <path fill="#83b3a2" d="M-180 110l100-28 80 22 85 22 123-17 68-18 112 16v93h-568z"/>
+  <path fill="#548c83" d="M-180 178 0 161l208-18 180-14v71h-568z"/>
+  <path fill="#25695f" d="M-64 130q-2-19 8-28 7-31 17 4 12 10 8 20zm292-16q5-36 17-48 11 12 12 43zm29-5q4-21 12-33 9 14 8 28z"/>
+  <ellipse fill="#286271" cx="107" cy="161" rx="77" ry="9"/>
+  <g fill="none" stroke="#143c4c" stroke-width="5">
+    <path d="M62 127q0-76 42-76t43 76"/>
+  </g>
+  <path fill="#256f60" d="M123 113q-2-34 15-47l1-16 15-9 4 13 10 3-3 14q18-3 13 9-3 10-55 33z"/>
+  <path fill="#4b9880" d="M129 108q10-59 22-55l-3 21q11-7 14-7l-5 14q24-9 23 4l-3 10z"/>
+  <path fill="none" d="m123 115 45-32m-23 10 4-22" stroke="#174957" stroke-width="3"/>
+  <g transform="rotate(-27 67 83)">
+    <rect x="51" y="35" rx="17" width="33" height="103" fill="#a9632c"/>
+    <rect x="51" y="35" rx="14" width="27" height="97" fill="#df8d39"/>
+    <path fill="#ffe5a0" d="m52 59 21-10q-3 11-21 10m0 16 21-10q-3 11-21 10m0 16 21-10q-3 11-21 10"/>
+  </g>
+  <path fill="#478c67" d="M122 92q-15-18-2-42 11 12 9 23 8-6 11-6l-5 24z"/>
+  <circle fill="#d9472a" cx="112" cy="95" r="25"/>
+  <path fill="#f66a3f" d="M89 88q5-20 25-14l-4 30-20 8q-6-10-1-24z"/>
+  <path fill="#286650" d="m112 73-2-12 6 7 13-5-9 10 5 7-11-4-11 5 5-8-14-7z"/>
+  <circle fill="#ffb243" cx="148" cy="103" r="15"/>
+  <path fill="#123949" d="M29 100h149l-15 60H44z"/>
+  <path fill="#0e716d" d="M29 100h108l-12 60H44z"/>
+  <path fill="#164656" d="M25 99h157v13H25z"/>
+  <path fill="#209489" d="M25 99h115v13H25z"/>
+  <path stroke="#b8dac5" stroke-width="5" d="m50 119 5 31m12-31 3 31m13-31v31m16-31-2 31m19-31-5 31"/>
+  <path stroke="#427782" stroke-width="5" d="m146 119-6 31m20-31-7 31"/>
+  <path stroke="#ffdb87" stroke-width="4" d="M25 101h115"/>
+</svg>

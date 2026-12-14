@@ -1,6 +1,6 @@
 # Democracia Direta Digital
 
-Este documento especifica a estrutura política do CiberCom: quem decide, sobre o quê, em que esfera, com que carga de atenção e com que garantias.
+Este documento especifica a estrutura política do Cibcom: quem decide, sobre o quê, em que esfera, com que carga de atenção e com que garantias.
 
 ## 1. Princípios
 
@@ -31,7 +31,7 @@ A esfera padrão é a **menor esfera que contém todas as células identificadas
 
 - Composto por especialistas escolhidos por meio dos conselhos profissionais e setoriais (saúde, educação, engenharia, transporte, energia etc.), à maneira de um conjunto de ministérios **sem poder legislativo**.
 - Função: elaborar as **opções** submetidas a voto — planos de produção, leis, parâmetros — com sua simulação pelo SACCI.
-- Método de escolha: eleição pelos conselhos setoriais ou sorteio entre os habilitados; a esfera decide o método. Mandato curto, com rotação obrigatória.
+- Método de escolha: eleição pelos conselhos setoriais ou sorteio entre os habilitados; a esfera decide o método. Mandato curto, com rotação obrigatória. Depois de uma dissolução automática, a escolha se faz no prazo T_e, e, vencido o prazo, um sorteio entre os habilitados completa o corpo ([Quórum Mínimo](Quorum%20Minimo.md) §2).
 - **Recall**: qualquer membro pode ser destituído a qualquer momento por voto da esfera que o escolheu, mediante iniciativa com número mínimo de assinaturas.
 - **Dissolução automática**: ver [Quórum Mínimo](Quorum%20Minimo.md).
 
@@ -58,7 +58,7 @@ Decisões microeconômicas (execução, sequenciamento, turnos, mix dentro das j
 
 Quem escreve as opções influencia o resultado. Três regras limitam esse poder:
 
-1. **Opção de origem popular.** Qualquer proposta que reúna, na esfera, um número mínimo de assinaturas (parâmetro, fração do eleitorado) entra na cédula ao lado das opções do CDT, com o mesmo direito à simulação pelo SACCI.
+1. **Opção de origem popular.** Qualquer proposta que reúna, na esfera, um número mínimo de assinaturas (parâmetro, fração do eleitorado) entra na cédula ao lado das opções do CDT, com o mesmo direito à simulação pelo SACCI. Se a votação vai a nova rodada, a opção popular que já esteve na cédula continua sem novas assinaturas e pode ser revista pelo grupo proponente ([Quórum Mínimo](Quorum%20Minimo.md) §2).
 2. **Simulação obrigatória.** Cada opção é acompanhada de sua simulação: consequências projetadas em horas de trabalho, insumos, limites físicos, taxa de dedução d, renda básica B e nível de atendimento por setor. A simulação é executada por **todas as implementações independentes** do SACCI e publicada lado a lado; divergência entre implementações é alerta público. O grupo proponente de uma opção popular pode submeter a própria execução do modelo, com os dados públicos, que aparece na cédula ao lado das oficiais.
 3. **Preferência ordenada.** O voto é por ordenação das opções, não por escolha única, o que impede que o quórum seja manipulado pela fragmentação das alternativas. A regra de decisão está em [Quórum Mínimo](Quorum%20Minimo.md).
 
@@ -86,7 +86,7 @@ Um cidadão pode delegar seu voto, em **matérias definidas** (saúde, energia, 
 
 ### 7.4 Minipúblicos
 
-Para cada votação de plano e de lei de parâmetros, um **painel sorteado** de cidadãos da esfera (tamanho n_p, parâmetro), remunerado em vales pelas horas, delibera com acesso aos técnicos e às simulações e publica uma **recomendação fundamentada** ao lado de cada opção. O painel não decide; qualifica o voto de todos.
+Para cada votação de plano e de lei de parâmetros, um **painel sorteado** de cidadãos da esfera (tamanho n_p, parâmetro), remunerado em vales pelas horas, delibera com acesso aos técnicos e às simulações e publica uma **recomendação fundamentada** ao lado de cada opção. O painel não decide; qualifica o voto de todos. Um painel sorteado do mesmo modo examina as contestações de ordens e de revisões do direito de uso e publica uma proposta de decisão, que vigora por padrão nos termos de 7.2 ([Governança e Privacidade](Governanca%20e%20Privacidade.md) §1.3).
 
 ### 7.5 Teto de atenção
 
@@ -108,4 +108,4 @@ A especificação do software está em [VoteSystem](VoteSystem.md); a apuração
 
 ## 10. Processo digital
 
-O processo é digital de ponta a ponta: a publicação de opções, simulações e recomendações, o voto, a contestação, a delegação e o recall são operações no mesmo sistema, com notificação ao cidadão. Uma rodada de votação de plano transcorre em dias; um ciclo completo com dissolução e nova eleição do CDT, em semanas.
+O processo é digital de ponta a ponta: a publicação de opções, simulações e recomendações, o voto, a contestação, a delegação e o recall são operações no mesmo sistema, com notificação ao cidadão. A janela de votação de uma rodada de plano transcorre em dias, e a rodada inteira, com a publicação das opções, a janela das opções populares e o minipúblico, em 20 a 25 dias; um ciclo completo de R rodadas com dissolução leva de 60 a 75 dias, mais o prazo T_e da escolha do novo CDT ([Quórum Mínimo](Quorum%20Minimo.md) §2 e §4).

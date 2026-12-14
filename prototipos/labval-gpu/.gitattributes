@@ -1,0 +1,2 @@
+# Keep LF on every checkout: bash scripts and the CSV files break with CRLF.
+* text=auto eol=lf

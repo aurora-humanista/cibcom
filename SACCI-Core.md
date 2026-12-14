@@ -10,7 +10,7 @@ O `SACCI-Core` é o núcleo do [SACCI](SACCI.md): recebe a contabilidade dos nó
 | **Livro (ledger)** | Armazena a contabilidade dos nós: lançamentos imutáveis, encadeados por nó; casa as duas pontas de cada `Transfer` e cada `ServiceRecord` |
 | **Matriz** | Mantém A, l, o grafo produtivo, a lista de nós críticos; atualiza coeficientes observados; verifica ρ(A) |
 | **Planejador** | Balanço material, horas embutidas, LP com função objetivo votada; produz versões do plano e valores duais |
-| **Custos** | Custo de plano, normalização do FAA, custo de equilíbrio, razão P/P*, fechamento e d |
+| **Custos** | Custo de plano e FAA, ajuste diário da loja, pedidos médios em VT, revisão conjunta da cesta, fechamento e d |
 | **Verificação** | Detecção de anomalias; indicadores de vigilância; canal de contestação e auditorias |
 | **Distribuição** | Decompõe o plano em `ProductionOrder`/`SupplyOrder`; gera `ChangeRequest`; publica explicações |
 | **Simulação** | Executa a simulação de opções de voto e cenários de choque sobre cópias do estado |
@@ -28,12 +28,14 @@ Todas as entidades são públicas, exceto onde indicado. Nenhuma entidade conté
 - **LedgerEntry**: `NodeId`, `Seq`, `PreviousHash`, `Type` (Production | TransferOut | TransferIn | Service | Capacity | Stock | Hours), `Payload`, `Signature`, `ReceivedAt`.
 - **Transfer**: as duas pontas casadas; `Status` (Pending | Confirmed | Discrepant); `Discrepancy`.
 - **Plan**: `Id`, `Horizon`, `VotedAt`, `Parameters` (lei de parâmetros), `ObjectiveFunction`, `FinalDemand y`, `Constraints`, `Minimums`.
-- **PlanVersion**: `PlanId`, `Version`, `ComputedAt`, `Cause` (voto | replanejamento | choque), `GrossOutput x`, `EmbeddedHours H`, `Duals`, `d`, `Closure` (termos da equação), `Orders[]`, `ImplementationHashes[]`.
+- **PlanVersion** registra `PlanId`, `Version`, `ComputedAt`, `Cause` (voto, revisão da cesta, redespacho ou choque), `GrossOutput x`, `EmbeddedHours H`, `Duals`, `d`, `Closure`, `Orders[]` e `ImplementationHashes[]`. Na revisão, publica ainda `ObservationWindow`, `Coverage`, `UnitBids`, `Elasticities`, `Segments`, `FeasibleBasket`, `CandidateBasket`, `StepFraction` e `ProposedBasket`.
+- **InvestmentDecision** vincula a versão do plano e a etapa ao estoque de abertura, obras parciais, serviços obrigatórios, horizonte, hipóteses finais, previsões fechadas na data, interesses declarados, pesos, alternativas viáveis, custo de continuação, autorização, justificativa e próximo marco de revisão. Uma mudança gera outro registro vinculado ao anterior.
+- **InvestmentReview** associa a decisão a entregas e devoluções conciliadas, datas efetivas, horas adicionais, observações pendentes, previsão pontuada, motivo de revisão, contestação e desfecho. Guarda em campos distintos os resultados medidos e os custos estimados de opções recusadas. A especificação segue [Investimento e Responsabilidade](Investimento%20e%20Responsabilidade.md). O [protótipo](prototipos/investimentos/GUIA.md) reproduz a parte numérica em arquivos locais.
 - **Order**: `ProductionOrder` / `SupplyOrder` conforme [NodeClient](NodeClient.md) §2, com `Explanation` (cadeia de demanda, restrições ativas, prioridades, duais).
 - **ChangeRequest**: conforme NodeClient; `Decision` e `VoteRecord` (contagem apenas).
-- **Cost**: `Item`, `Period`, `PlanCost P*`, `EquilibriumCost P`, `Ratio`.
+- **Cost** registra `Item`, `Period`, `PlanCost P*`, `EquilibriumCost P`, `Ratio`, `Delivered`, `Withdrawn`, `CancelledVT`, `AvailabilityShare`, `SubstitutedUnits`, `EstimatedDemand` e `ObservationStatus`. Uma estimativa ausente fica nula. A razão P/P* é informativa.
 - **Anomaly**: `Type`, `NodeIds[]`, `Evidence`, `OpenedAt`, `Status`, `Resolution`.
-- **Contestation** / **Audit**: quem abriu, alvo, prazo, resultado, custo imputado.
+- **Contestation** / **Audit**: quem abriu (ou sorteio), registro que admite o pedido, alvo, prazo, resultado, horas gastas.
 - **Parameters**: a lei de parâmetros vigente, versionada ([Parâmetros](Parametros.md)).
 - **ImplementationResult**: `ImplementationId`, `PlanVersion`, `ResultHash`, `Summary` — para o comparador.
 
@@ -44,7 +46,7 @@ Todas as entidades são públicas, exceto onde indicado. Nenhuma entidade conté
 - `POST /api/v1/node/{nodeId}/transfer/confirm` — confirmação de entrada.
 - `POST /api/v1/node/{nodeId}/change-request/{id}/decision` — decisão do conselho.
 - `POST /api/v1/node/{nodeId}/contestation` — abertura de contestação.
-- `POST /api/v1/distribution/{pointId}/sync` — agregados de consumo por bem/período/região e compromissos ([Distribuição](Distribuicao.md)).
+- `POST /api/v1/distribution/{pointId}/sync` recebe os agregados de consumo, entrega, disponibilidade e procura estimada por bem, período e região, além dos compromissos ([Distribuição](Distribuicao.md)).
 
 ### 3.2 Pública (leitura, sem autenticação)
 - `GET /api/v1/node/{id}` — contabilidade do nó; `GET /api/v1/node/{id}/ledger?from=&to=`.
@@ -68,10 +70,10 @@ Todos os payloads têm schema público e versionado; mudanças de schema seguem 
 |---|---|---|
 | **Ingestão** | contínua | validação, ledger, casamento de transferências |
 | **Replanejamento operacional** | horário/diário | atualiza x e ordens dentro das janelas e limites; ativa substitutos; gera `ChangeRequest`s quando a alteração excede as janelas |
-| **Custos** | por período de apuração (diário) | custo de equilíbrio; razão P/P* |
+| **Custos** | por período de apuração (diário) | compara procura estimada com entregas, atualiza P, registra a razão P/P* e sinaliza períodos sem observação |
 | **Coeficientes** | semanal | recomputa A e l observados; anomalias de coeficiente e capacidade; ρ(A) |
 | **Fechamento** | mensal | d, ΔS, validações do fechamento |
-| **Plano** | por votação | nova `PlanVersion` a partir do plano votado e da lei de parâmetros |
+| **Plano e cesta** | por votação, com revisão da cesta no intervalo votado | calcula a nova `PlanVersion` seguindo o [Replanejamento do Consumo](Replanejamento%20do%20Consumo.md) e verifica fechamento, janelas e aprovações antes de despachar |
 | **Choque** | por evento | recomputação imediata (ver [SACCI](SACCI.md) §5) |
 | **Comparação** | a cada `PlanVersion` | hashes das implementações independentes; divergência > tolerância bloqueia a distribuição de ordens |
 

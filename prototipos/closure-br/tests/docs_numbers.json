@@ -1,0 +1,687 @@
+{
+ "numbers": {
+  "0.1": [
+   "results/closure.md:12",
+   "results/structure.md:20",
+   "results/structure.md:22",
+   "results/structure.md:25",
+   "results/structure.md:32",
+   "results/structure.md:33",
+   "results/structure.md:45"
+  ],
+  "0.2": [
+   "results/closure.md:13",
+   "results/closure.md:47",
+   "results/closure.md:48",
+   "results/closure.md:78",
+   "results/closure.md:79",
+   "results/structure.md:21",
+   "results/structure.md:24",
+   "results/structure.md:34",
+   "results/structure.md:37",
+   "results/structure.md:44",
+   "results/structure.md:46",
+   "results/structure.md:49"
+  ],
+  "0.3": [
+   "results/closure.md:14",
+   "results/closure.md:19",
+   "results/closure.md:29",
+   "results/closure.md:30",
+   "results/closure.md:31",
+   "results/closure.md:32",
+   "results/closure.md:33",
+   "results/closure.md:34",
+   "results/closure.md:43",
+   "results/closure.md:45",
+   "results/closure.md:46",
+   "results/closure.md:47",
+   "results/closure.md:48",
+   "results/closure.md:60",
+   "results/closure.md:61",
+   "results/closure.md:62",
+   "results/closure.md:63",
+   "results/closure.md:64",
+   "results/closure.md:65",
+   "results/closure.md:74",
+   "results/closure.md:76",
+   "results/closure.md:77",
+   "results/closure.md:78",
+   "results/closure.md:79",
+   "results/structure.md:37",
+   "results/structure.md:49"
+  ],
+  "0.4": [
+   "results/closure.md:11",
+   "results/closure.md:12",
+   "results/closure.md:13",
+   "results/closure.md:14",
+   "results/closure.md:15",
+   "results/closure.md:16",
+   "results/closure.md:17",
+   "results/closure.md:25",
+   "results/closure.md:26",
+   "results/closure.md:27",
+   "results/closure.md:28",
+   "results/closure.md:29",
+   "results/closure.md:34",
+   "results/closure.md:36",
+   "results/closure.md:37",
+   "results/closure.md:38",
+   "results/closure.md:39",
+   "results/closure.md:40",
+   "results/closure.md:41",
+   "results/closure.md:42",
+   "results/closure.md:43",
+   "results/closure.md:44",
+   "results/closure.md:45",
+   "results/closure.md:46",
+   "results/closure.md:47",
+   "results/closure.md:48",
+   "results/closure.md:56",
+   "results/closure.md:57",
+   "results/closure.md:58",
+   "results/closure.md:59",
+   "results/closure.md:60",
+   "results/closure.md:67",
+   "results/closure.md:68",
+   "results/closure.md:69",
+   "results/closure.md:70",
+   "results/closure.md:71",
+   "results/closure.md:72",
+   "results/closure.md:73",
+   "results/closure.md:74",
+   "results/closure.md:75",
+   "results/closure.md:77",
+   "results/closure.md:79",
+   "results/structure.md:25",
+   "results/structure.md:37",
+   "results/structure.md:49"
+  ],
+  "0.5": [
+   "results/closure.md:12",
+   "results/closure.md:13",
+   "results/closure.md:14",
+   "results/closure.md:16",
+   "results/closure.md:25",
+   "results/closure.md:26",
+   "results/closure.md:28",
+   "results/closure.md:29",
+   "results/closure.md:30",
+   "results/closure.md:31",
+   "results/closure.md:32",
+   "results/closure.md:33",
+   "results/closure.md:35",
+   "results/closure.md:36",
+   "results/closure.md:37",
+   "results/closure.md:39",
+   "results/closure.md:40",
+   "results/closure.md:43",
+   "results/closure.md:44",
+   "results/closure.md:46",
+   "results/closure.md:47",
+   "results/closure.md:50",
+   "results/closure.md:61",
+   "results/closure.md:62",
+   "results/closure.md:63",
+   "results/closure.md:64",
+   "results/closure.md:65",
+   "results/closure.md:66",
+   "results/closure.md:70",
+   "results/closure.md:71",
+   "results/closure.md:75",
+   "results/closure.md:76",
+   "results/closure.md:78",
+   "results/closure.md:79"
+  ],
+  "0.6": [
+   "results/closure.md:12",
+   "results/closure.md:13",
+   "results/closure.md:14",
+   "results/closure.md:15",
+   "results/closure.md:16",
+   "results/closure.md:17",
+   "results/closure.md:25",
+   "results/closure.md:26",
+   "results/closure.md:27",
+   "results/closure.md:28",
+   "results/closure.md:29",
+   "results/closure.md:30",
+   "results/closure.md:31",
+   "results/closure.md:32",
+   "results/closure.md:33",
+   "results/closure.md:34",
+   "results/closure.md:35",
+   "results/closure.md:36",
+   "results/closure.md:38",
+   "results/closure.md:39",
+   "results/closure.md:40",
+   "results/closure.md:41",
+   "results/closure.md:42",
+   "results/closure.md:44",
+   "results/closure.md:45",
+   "results/closure.md:48",
+   "results/closure.md:56",
+   "results/closure.md:57",
+   "results/closure.md:58",
+   "results/closure.md:59",
+   "results/closure.md:60",
+   "results/closure.md:66",
+   "results/closure.md:67",
+   "results/closure.md:68",
+   "results/closure.md:69",
+   "results/closure.md:70",
+   "results/closure.md:71",
+   "results/closure.md:72",
+   "results/closure.md:73",
+   "results/closure.md:74",
+   "results/closure.md:77",
+   "results/closure.md:78",
+   "results/structure.md:23",
+   "results/structure.md:31",
+   "results/structure.md:37",
+   "results/structure.md:43",
+   "results/structure.md:49"
+  ],
+  "0.7": [
+   "results/closure.md:13",
+   "results/closure.md:15",
+   "results/closure.md:16",
+   "results/closure.md:17",
+   "results/closure.md:26",
+   "results/closure.md:27",
+   "results/closure.md:28",
+   "results/closure.md:29",
+   "results/closure.md:30",
+   "results/closure.md:31",
+   "results/closure.md:32",
+   "results/closure.md:33",
+   "results/closure.md:34",
+   "results/closure.md:35",
+   "results/closure.md:37",
+   "results/closure.md:38",
+   "results/closure.md:39",
+   "results/closure.md:40",
+   "results/closure.md:41",
+   "results/closure.md:42",
+   "results/closure.md:44",
+   "results/closure.md:47",
+   "results/closure.md:56",
+   "results/closure.md:57",
+   "results/closure.md:58",
+   "results/closure.md:59",
+   "results/closure.md:60",
+   "results/closure.md:61",
+   "results/closure.md:62",
+   "results/closure.md:63",
+   "results/closure.md:64",
+   "results/closure.md:65",
+   "results/closure.md:66",
+   "results/closure.md:67",
+   "results/closure.md:68",
+   "results/closure.md:69",
+   "results/closure.md:70",
+   "results/closure.md:72",
+   "results/closure.md:73",
+   "results/closure.md:74",
+   "results/closure.md:75",
+   "results/closure.md:76"
+  ],
+  "0.9": [
+   "results/closure.md:13",
+   "results/closure.md:15",
+   "results/closure.md:26",
+   "results/closure.md:34",
+   "results/closure.md:40",
+   "results/closure.md:42",
+   "results/closure.md:45",
+   "results/closure.md:57",
+   "results/closure.md:59",
+   "results/closure.md:62",
+   "results/closure.md:64",
+   "results/closure.md:65",
+   "results/closure.md:75",
+   "results/closure.md:79",
+   "results/structure.md:21"
+  ],
+  "1.1": [
+   "results/closure.md:14",
+   "results/closure.md:17",
+   "results/closure.md:25",
+   "results/closure.md:27",
+   "results/closure.md:35",
+   "results/closure.md:36",
+   "results/closure.md:37",
+   "results/closure.md:38",
+   "results/closure.md:39",
+   "results/closure.md:41",
+   "results/closure.md:58",
+   "results/closure.md:66",
+   "results/closure.md:69",
+   "results/closure.md:70",
+   "results/closure.md:71",
+   "results/closure.md:72",
+   "results/closure.md:77"
+  ],
+  "1.6": [
+   "results/closure.md:46",
+   "results/closure.md:48",
+   "results/closure.md:58",
+   "results/closure.md:66",
+   "results/closure.md:69",
+   "results/closure.md:70",
+   "results/closure.md:71",
+   "results/closure.md:72",
+   "results/closure.md:77",
+   "results/closure.md:79"
+  ],
+  "1.8": [
+   "results/closure.md:45",
+   "results/closure.md:47",
+   "results/closure.md:76",
+   "results/closure.md:78"
+  ],
+  "2.0": [
+   "results/closure.md:44",
+   "results/closure.md:75",
+   "results/structure.md:11"
+  ],
+  "0.05": [
+   "results/closure.csv:170",
+   "results/closure.csv:171",
+   "results/closure.csv:172",
+   "results/closure.csv:173",
+   "results/closure.csv:174",
+   "results/closure.csv:175",
+   "results/closure.csv:176",
+   "results/closure.csv:177",
+   "results/closure.csv:178",
+   "results/closure.csv:179",
+   "results/closure.csv:180",
+   "results/closure.csv:181",
+   "results/closure.csv:182",
+   "results/closure.csv:183",
+   "results/closure.csv:184",
+   "results/closure.csv:185",
+   "results/closure.csv:186",
+   "results/closure.csv:187",
+   "results/closure.csv:188",
+   "results/closure.csv:189",
+   "results/closure.csv:190",
+   "results/closure.csv:191",
+   "results/closure.csv:192",
+   "results/closure.csv:193",
+   "results/closure.csv:194",
+   "results/closure.csv:195",
+   "results/closure.csv:196",
+   "results/closure.csv:197"
+  ],
+  "0.10": [
+   "results/closure.csv:4",
+   "results/closure.csv:5",
+   "results/closure.csv:18",
+   "results/closure.csv:19",
+   "results/closure.csv:32",
+   "results/closure.csv:33",
+   "results/closure.csv:46",
+   "results/closure.csv:47",
+   "results/closure.csv:60",
+   "results/closure.csv:61",
+   "results/closure.csv:74",
+   "results/closure.csv:75",
+   "results/closure.csv:88",
+   "results/closure.csv:89",
+   "results/closure.csv:102",
+   "results/closure.csv:103",
+   "results/closure.csv:116",
+   "results/closure.csv:117",
+   "results/closure.csv:130",
+   "results/closure.csv:131",
+   "results/closure.csv:144",
+   "results/closure.csv:145",
+   "results/closure.csv:158",
+   "results/closure.csv:159",
+   "results/closure.csv:172",
+   "results/closure.csv:173",
+   "results/closure.csv:186",
+   "results/closure.csv:187",
+   "results/closure.csv:198",
+   "results/closure.csv:199",
+   "results/closure.csv:200",
+   "results/closure.csv:201",
+   "results/closure.csv:202",
+   "results/closure.csv:203",
+   "results/closure.csv:204",
+   "results/closure.csv:205",
+   "results/closure.csv:206",
+   "results/closure.csv:207",
+   "results/closure.csv:208",
+   "results/closure.csv:209",
+   "results/closure.csv:210",
+   "results/closure.csv:211",
+   "results/closure.csv:214",
+   "results/closure.csv:215",
+   "results/closure.csv:226",
+   "results/closure.csv:227",
+   "results/closure.csv:228",
+   "results/closure.csv:229",
+   "results/closure.csv:230",
+   "results/closure.csv:231",
+   "results/closure.csv:232",
+   "results/closure.csv:233",
+   "results/closure.csv:234",
+   "results/closure.csv:235",
+   "results/closure.csv:236",
+   "results/closure.csv:237",
+   "results/closure.csv:238",
+   "results/closure.csv:239",
+   "results/closure.csv:242",
+   "results/closure.csv:243",
+   "results/closure.csv:256",
+   "results/closure.csv:257",
+   "results/closure.csv:270",
+   "results/closure.csv:271",
+   "results/closure.csv:284",
+   "results/closure.csv:285",
+   "results/closure.csv:298",
+   "results/closure.csv:299",
+   "results/closure.csv:312",
+   "results/closure.csv:313",
+   "results/closure.csv:326",
+   "results/closure.csv:327"
+  ],
+  "0.15": [
+   "results/structure.md:21",
+   "results/structure.md:25"
+  ],
+  "0.20": [
+   "results/structure.md:37",
+   "results/structure.md:49"
+  ],
+  "0.27": [
+   "results/closure.md:34",
+   "results/closure.md:48",
+   "results/closure.md:65"
+  ],
+  "0.40": [
+   "results/closure.md:36",
+   "results/closure.md:47",
+   "results/closure.md:67"
+  ],
+  "0.50": [
+   "results/closure.md:43"
+  ],
+  "0.52": [
+   "results/closure.md:26",
+   "results/closure.md:28",
+   "results/closure.md:43",
+   "results/closure.md:78"
+  ],
+  "0.58": [
+   "results/closure.md:16",
+   "results/closure.md:31",
+   "results/closure.md:35",
+   "results/closure.md:39",
+   "results/closure.md:45",
+   "results/closure.md:56",
+   "results/structure.md:43",
+   "results/structure.md:49"
+  ],
+  "0.64": [
+   "results/closure.md:14",
+   "results/closure.md:25",
+   "results/closure.md:34",
+   "results/closure.md:36"
+  ],
+  "0.67": [
+   "results/closure.md:42",
+   "results/closure.md:44",
+   "results/closure.md:62",
+   "results/closure.md:64"
+  ],
+  "0.72": [
+   "results/closure.md:16",
+   "results/closure.md:32",
+   "results/closure.md:56",
+   "results/closure.md:67",
+   "results/closure.md:68"
+  ],
+  "1.43": [
+   "results/closure.md:64",
+   "results/structure.md:69"
+  ],
+  "0.012": [
+   "results/structure.md:35",
+   "results/structure.md:47"
+  ],
+  "0.025": [
+   "results/structure.md:22"
+  ],
+  "0.076": [
+   "results/structure.md:33",
+   "results/structure.md:45"
+  ],
+  "0.111": [
+   "results/structure.md:32"
+  ],
+  "0.114": [
+   "results/structure.md:20"
+  ],
+  "0.151": [
+   "results/structure.md:21"
+  ],
+  "0.159": [
+   "results/structure.md:24"
+  ],
+  "0.168": [
+   "results/structure.md:44"
+  ],
+  "0.192": [
+   "results/structure.md:34",
+   "results/structure.md:37",
+   "results/structure.md:46",
+   "results/structure.md:49"
+  ],
+  "0.258": [
+   "results/closure.md:43",
+   "results/closure.md:74"
+  ],
+  "0.366": [
+   "results/closure.md:29",
+   "results/closure.md:60",
+   "results/structure.md:37"
+  ],
+  "0.374": [
+   "results/closure.md:43"
+  ],
+  "0.406": [
+   "results/closure.md:11",
+   "results/closure.md:12",
+   "results/closure.md:13",
+   "results/closure.md:14",
+   "results/closure.md:15",
+   "results/closure.md:16",
+   "results/closure.md:17",
+   "results/closure.md:25",
+   "results/closure.md:26",
+   "results/closure.md:27",
+   "results/closure.md:28",
+   "results/closure.md:38",
+   "results/closure.md:39",
+   "results/closure.md:40",
+   "results/closure.md:41",
+   "results/closure.md:42",
+   "results/closure.md:56",
+   "results/closure.md:57",
+   "results/closure.md:58",
+   "results/closure.md:59",
+   "results/closure.md:69",
+   "results/closure.md:70",
+   "results/closure.md:71",
+   "results/closure.md:72",
+   "results/closure.md:73"
+  ],
+  "0.415": [
+   "results/closure.md:74"
+  ],
+  "0.436": [
+   "results/closure.md:48"
+  ],
+  "0.471": [
+   "results/closure.md:47"
+  ],
+  "0.518": [
+   "results/closure.md:26",
+   "results/closure.md:28",
+   "results/closure.md:43"
+  ],
+  "0.528": [
+   "results/closure.md:46"
+  ],
+  "0.531": [
+   "results/closure.md:79"
+  ],
+  "0.538": [
+   "results/closure.md:14",
+   "results/closure.md:25"
+  ],
+  "0.556": [
+   "results/closure.md:27",
+   "results/closure.md:41",
+   "results/closure.md:57",
+   "results/structure.md:23"
+  ],
+  "0.562": [
+   "results/closure.md:34"
+  ],
+  "0.565": [
+   "results/closure.md:78"
+  ],
+  "0.577": [
+   "results/structure.md:43",
+   "results/structure.md:49"
+  ],
+  "0.579": [
+   "results/closure.md:16",
+   "results/closure.md:56"
+  ],
+  "0.582": [
+   "results/closure.md:35"
+  ],
+  "0.583": [
+   "results/closure.md:31"
+  ],
+  "0.594": [
+   "results/closure.md:17"
+  ],
+  "0.610": [
+   "results/closure.md:74"
+  ],
+  "0.612": [
+   "results/closure.md:77"
+  ],
+  "0.625": [
+   "results/closure.md:48"
+  ],
+  "0.629": [
+   "results/closure.md:12",
+   "results/closure.md:28"
+  ],
+  "0.630": [
+   "results/closure.md:26"
+  ],
+  "0.634": [
+   "results/closure.md:71",
+   "results/structure.md:31",
+   "results/structure.md:37"
+  ],
+  "0.638": [
+   "results/closure.md:34",
+   "results/closure.md:36"
+  ],
+  "0.644": [
+   "results/closure.md:14",
+   "results/closure.md:25"
+  ],
+  "0.650": [
+   "results/closure.md:37",
+   "results/closure.md:76"
+  ],
+  "0.654": [
+   "results/closure.md:65"
+  ],
+  "0.670": [
+   "results/closure.csv:53"
+  ],
+  "0.671": [
+   "results/closure.md:42",
+   "results/closure.md:62"
+  ],
+  "0.691": [
+   "results/closure.md:40",
+   "results/closure.md:63"
+  ],
+  "0.719": [
+   "results/closure.md:16",
+   "results/closure.md:56"
+  ],
+  "0.782": [
+   "results/closure.md:46"
+  ],
+  "0.799": [
+   "results/closure.md:43"
+  ],
+  "0.913": [
+   "results/closure.md:79"
+  ],
+  "0.938": [
+   "results/closure.md:34"
+  ],
+  "0.967": [
+   "results/closure.md:44"
+  ],
+  "0.978": [
+   "results/closure.md:33"
+  ],
+  "1.076": [
+   "results/closure.md:14",
+   "results/closure.md:25"
+  ],
+  "1.160": [
+   "results/closure.md:74"
+  ],
+  "2.005": [
+   "results/structure.md:11"
+  ],
+  "2.235": [
+   "results/closure.md:5",
+   "results/closure.md:21",
+   "results/closure.md:52",
+   "results/structure.md:10"
+  ],
+  "52.66": [
+   "results/structure.md:56"
+  ],
+  "54864": [
+   "results/structure.md:12"
+  ],
+  "0.2876": [
+   "results/structure.md:49"
+  ],
+  "0.3162": [
+   "results/structure.md:37"
+  ],
+  "102.93": [
+   "results/structure.md:55"
+  ],
+  "91479000": [
+   "results/structure.md:8"
+  ],
+  "101945076": [
+   "results/structure.md:7"
+  ],
+  "204450049": [
+   "results/structure.md:9"
+  ]
+ }
+}

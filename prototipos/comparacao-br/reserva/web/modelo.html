@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="dados-sha256" content="{{ID}}">
+<title>Cibcom · Quanto tempo a reserva dá às famílias?</title>
+<style>{{CSS}}</style>
+</head>
+<body id="inicio">
+<a class="skip" href="#conteudo">Ir para o estudo</a>
+<div class="wrap">
+<header>
+ <span class="headmark">Cibcom</span>
+ <span class="meta">Caderno de produção &nbsp; / &nbsp; 03</span>
+ <nav aria-label="Seções"><a href="#medidas">Resultados</a><a href="#prazo">Prazos</a><a href="#custo">Custos</a><a href="#metodo">Método</a></nav>
+</header>
+<main id="conteudo">
+<noscript>Ative o JavaScript para navegar pelos dados. O método e os resultados principais também estão no arquivo README.md deste caderno.</noscript>
+<section class="leader">
+ <div>
+  <p class="label">Ensaio de abastecimento · 69 bens</p>
+  <h1>Quanto tempo a reserva dá às famílias?</h1>
+  <p class="intro">Na simulação, perderam-se 30% das remessas de sete alimentos. Com a nova regra, a primeira falta demorou, em média, <strong id="delay">mais</strong> do que no Cibcom mensal.</p>
+  <p class="note">A proposta do Cibcom serve o básico de hoje, separa o que ainda poderá ser consumido a tempo e oferece o restante. Na revisão mensal, considera o que já está a caminho.</p>
+  <p class="note">Corte de 60 dias a partir do dia 180. Teto de 95% das horas e 30 sequências simuladas. O gráfico acompanha uma delas.</p>
+ </div>
+ <figure class="plot" aria-labelledby="graphname">
+  <figcaption id="graphname">Estoque ao fim de cada dia</figcaption>
+  <div class="inline">
+   <label for="food">Alimento</label>
+   <select id="food"><option value="10911">Carne bovina</option><option value="01922">Leite na origem</option></select>
+   <span id="lag" class="mono"></span>
+  </div>
+  <div class="key"><span class="lineA">Proposta</span><span class="lineB">Cibcom mensal</span><span class="cut">Corte nas entregas</span></div>
+  <div id="plot"></div>
+  <label for="day" class="axis"><span>Dia da simulação</span><output id="daynum" for="day"></output></label>
+  <input type="range" min="150" max="360" step="1" value="195" id="day">
+  <div id="ledger" class="compact"></div>
+  <p class="note" id="stocknote"></p>
+ </figure>
+</section>
+<section class="sec" id="medidas">
+ <div class="dual heading">
+  <div><p class="label">01 &nbsp; / &nbsp; A comparação</p><h2>Quem recebe mais com as mesmas horas disponíveis?</h2></div>
+  <div><p>Avaliamos os 20% de menor renda inicial, aqui chamados de <strong>primeiro quinto</strong>. O mínimo abrange 11 alimentos e a cesta inteira, 69 bens. A janela de 60 dias vai do dia 180 ao 239. Cada bem pesa pelo trabalho de referência. Receber mais que o desejado de um item não compensa a falta de outro.</p></div>
+ </div>
+ <div class="controls">
+  <label>Cenário<select id="case"></select></label>
+  <label>Horas disponíveis<select id="cap"><option value="90">90% da base</option><option value="95" selected>95% da base</option><option value="100">100% da base</option></select></label>
+  <label>Comparar a proposta com<select id="rival"></select></label>
+ </div>
+ <div id="definition" class="note"></div>
+ <div class="verdict" aria-live="polite" id="verdict"></div>
+ <div class="scroll" tabindex="0" role="region" aria-label="Indicadores e intervalos"><div id="table"></div></div>
+ <p class="note">Ganhos positivos favorecem a proposta. As diferenças estão em pontos percentuais, exceto o trabalho por cesta, expresso em unidades do índice. Para falta, horas e trabalho por cesta, uma queda conta como ganho. Os intervalos de 95% usam as diferenças entre pares. A última coluna conta as sequências em que a proposta foi pior. As quatro primeiras linhas definem o teste.</p>
+ <p class="aside" id="short"></p>
+ <details><summary>Ver os oito cenários, os cinco grupos e as perdas físicas</summary>
+  <div class="scroll" tabindex="0" role="region" aria-label="Cenários completos"><div id="allcases"></div></div>
+  <div class="dual">
+   <div id="groups" class="compact"></div>
+   <div id="losses" class="compact"></div>
+  </div>
+  <p class="note">O desperdício por vencimento e as perdas de transporte usam o trabalho da técnica de referência como peso. A incidência de falta considera os dias em que faltou pelo menos um dos 11 alimentos.</p>
+ </details>
+ <details><summary>Entender a diferença dos primeiros 60 dias contra o Cibcom mensal</summary>
+  <div class="dual">
+   <div><h3>O que chegou à loja?</h3><p id="account"></p><p id="recovery"></p></div>
+   <div id="terms" class="compact"></div>
+  </div>
+  <p class="note">Este diagnóstico veio depois dos resultados. Repete a proposta e o Cibcom mensal, qualquer que seja a outra comparação selecionada. Mostra contribuições contábeis em pontos da cesta. Produzir hoje e receber hoje podem ser coisas diferentes. A compensação acumulada só soma coberturas. Uma refeição perdida continua perdida.</p>
+ </details>
+</section>
+<section class="sec" id="prazo">
+ <div class="dual heading">
+  <div><p class="label">02 &nbsp; / &nbsp; As duas decisões</p><h2>Guardar hoje ou encomendar mais?</h2></div>
+  <p>A loja decide a cada dia. O plano e as empresas reveem as encomendas a cada 30 dias. Se a perda começa no próprio dia da revisão, o pedido já foi feito. Com um dia de antecedência, a revisão consegue reagir.</p>
+ </div>
+ <div class="dual">
+  <div class="plot">
+   <label class="axis" for="date"><span>Primeiro dia do corte</span><output for="date" id="datenum"></output></label>
+   <input type="range" id="date" min="151" max="180" value="179">
+   <div class="buttons"><button type="button" data-start="151">Dia 151</button><button type="button" data-start="179">Véspera</button><button type="button" data-start="180">Dia da revisão</button></div>
+   <div id="bars"></div><p class="note" id="when"></p>
+  </div>
+  <div><h3>O que cada medida acrescenta</h3><p>O cálculo por saldo desconta as entregas pendentes. A realocação deixa os pedidos adicionais disputarem as horas restantes. Mantivemos esses dois passos e ligamos a reserva e a reposição em separado.</p>
+   <div id="pieces" class="compact"></div>
+   <p class="note">Corte no dia 180, teto de 95%. Isolar a reposição mostra se o pedido chega dentro do prazo e qual é o custo de produzir a mais quando a entrega já se normalizou.</p>
+  </div>
+ </div>
+ <p class="aside" id="datesummary"></p>
+ <details><summary>Inspecionar os 11 alimentos no corte do dia 180</summary>
+  <div class="scroll" tabindex="0" role="region" aria-label="Falta e reservas por produto"><div id="products"></div></div>
+  <p class="note">A validade de sete dias é uma hipótese comum aos 11 alimentos deste protótipo. O alvo é 15% do mínimo diário por dia de reposição, limitado a seis mínimos após hoje. O saldo protegido na véspera também respeita a idade dos lotes. Um valor de 1 equivale a uma unidade diária de referência do próprio produto.</p>
+ </details>
+ <details><summary>Comparar uma interrupção de um dia e perdas de 10% ou 70%</summary>
+  <div class="scroll" tabindex="0" role="region" aria-label="Duração e intensidade da interrupção"><div id="stress"></div></div>
+  <p class="note">Os três cortes começam no dia 179. O breve perde 30% de uma entrega. Os demais duram 60 dias. As regras veem a última entrega e desconhecem quando o transporte vai se normalizar.</p>
+ </details>
+</section>
+<section class="sec" id="custo">
+ <div class="dual heading">
+  <div><p class="label">03 &nbsp; / &nbsp; A alternativa de mercado</p><h2>E se as empresas puderem usar a mesma reserva?</h2></div>
+  <div><p>O leilão protegido recebe a mesma previsão, os mesmos direitos e a mesma regra de reposição. Três empresas por produto apresentam lances pelos recursos. A comparação com compra voluntária também muda crédito, preços e contratação. Nela as empresas podem recusar a encomenda pública.</p></div>
+ </div>
+ <div id="versus" class="scroll" tabindex="0" role="region" aria-label="Resultados contra cada alternativa"></div>
+ <p class="aside" id="takeaway"></p>
+ <div class="dual">
+  <div><h3>Quanto custa coordenar?</h3>
+   <p>A diferença entre a proposta e o leilão pode ser menor do que o efeito de uma hora de administração em cada mil. Retiramos o custo antes de produzir e o contamos uma vez nas horas usadas. Os valores são hipóteses.</p>
+   <p id="feesnote" class="note"></p>
+  </div>
+  <div id="fees" class="compact"></div>
+ </div>
+ <div class="dual measured">
+  <div>
+   <h3>E se o plano tiver o mesmo limite de horas que a outra regra usou?</h3>
+   <p>Repetimos cada mês com um limite mais apertado para a proposta. Se uma alternativa gastou 910 das 950 horas disponíveis, a proposta teve no máximo 910 naquele mês.</p>
+   <p class="note">Diagnóstico posterior com teto inicial de 95%. O limite é reconstruído depois da execução da outra regra. A previsão da proposta continua sem acesso aos meses futuros.</p>
+  </div>
+  <div class="plot">
+   <label class="axis" for="source">De onde vem o limite?</label>
+   <select id="source"></select>
+   <p id="hourSummary" class="intro" aria-live="polite"></p>
+  </div>
+ </div>
+ <details><summary>Ver o resultado com as horas efetivamente usadas mês a mês</summary>
+  <div class="scroll" tabindex="0" role="region" aria-label="Ganhos sob o limite mensal observado"><div id="hourTable"></div></div>
+  <p class="note">As duas primeiras colunas numéricas mostram o uso médio em relação à base de mil horas. As demais mostram ganhos, com o mesmo sinal da primeira tabela. Cada mês respeita seu próprio limite.</p>
+ </details>
+ <details><summary>Ver as 13 regras no corte logístico e variar o valor da hora</summary>
+  <div class="scroll" tabindex="0" role="region" aria-label="Controles da experiência"><div id="rules"></div></div>
+  <p class="note">As versões a 0,75 dão mais peso a poupar trabalho do que as versões a 0,40. O parâmetro de 0,40 foi escolhido durante o desenvolvimento. A regra mensal com proteção conserva a previsão anterior e recebe reserva e reposição.</p>
+ </details>
+</section>
+<section class="sec" id="metodo">
+ <div class="dual heading">
+  <div><p class="label">04 &nbsp; / &nbsp; O que podemos concluir</p><h2>O limite da comparação</h2></div>
+  <p>O experimento testa uma regra de abastecimento em uma loja simulada. Mudanças nos gostos, prazos de fabricação, margens, cortes de entrega e acesso à informação seguem hipóteses do modelo. A base brasileira fornece pesos de referência. Os indicadores não medem a fome de famílias brasileiras.</p>
+ </div>
+ <div class="dual">
+  <div>
+   <h3>O critério para avançar</h3>
+   <p>Contra a regra mensal, a falta inicial de alimentos não pode crescer e a cesta do primeiro quinto não pode encolher em 900 dias. Exigimos ainda maior cobertura geral e menos trabalho líquido por cesta, no mesmo período. O índice desconta a variação do estoque e da produção em trânsito.</p>
+   <p>A proposta continua experimental. Uma perda no curto prazo para quem vive com menos pesa na decisão, mesmo quando os quatro indicadores passam.</p>
+  </div>
+  <div>
+   <h3>Como verificar</h3>
+   <p>São 30 sequências por cenário. Os mesmos sorteios são usados nos dois lados. O calendário usa outras 30 sequências e agrega as datas dentro de cada uma. Os intervalos reamostram sequências inteiras 4.000 vezes, sem correção para múltiplas comparações.</p>
+   <p>O painel funciona sem internet. Na pasta do estudo, <code>PROTOCOLO.md</code> registra as decisões anteriores à rodada. <code>conferir.py</code> verifica o painel e as 15 tabelas.</p>
+   <p class="buttons"><a href="README.md">Ler o caderno</a><a href="PROTOCOLO.md">Protocolo</a><a href="dados/medias.csv" download>Médias</a><a href="dados/pares.csv" download>Pares</a><a href="dados/janela.csv" download>Primeiros 60 dias</a><a href="dados/horas_pares.csv" download>Controle de horas</a></p>
+  </div>
+ </div>
+</section>
+</main>
+<footer><span>Cibcom &nbsp; / &nbsp; Ensaio de reserva alimentar</span><a href="#inicio">Voltar ao início ↑</a></footer>
+</div>
+<script id="dados" type="application/json">{{DATA}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

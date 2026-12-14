@@ -1,0 +1,734 @@
+{
+ "numbers": {
+  "0.1": [
+   "results/tables.md:5",
+   "results/tables.md:6",
+   "results/charts/dense-light.svg#9",
+   "results/charts/dense-light.svg#28"
+  ],
+  "0.2": [
+   "results/tables.md:8"
+  ],
+  "0.3": [
+   "results/tables.md:5",
+   "results/tables.md:6",
+   "results/tables.md:7",
+   "results/tables.md:29"
+  ],
+  "0.4": [
+   "results/tables.md:5",
+   "results/tables.md:8",
+   "results/tables.md:9",
+   "results/tables.md:28",
+   "results/tables.md:29"
+  ],
+  "0.5": [
+   "results/tables.md:5",
+   "results/tables.md:6",
+   "results/tables.md:8",
+   "results/tables.md:19"
+  ],
+  "0.6": [
+   "results/tables.md:5",
+   "results/tables.md:6",
+   "results/tables.md:7",
+   "results/tables.md:9",
+   "results/tables.md:28"
+  ],
+  "0.7": [
+   "results/tables.md:5",
+   "results/tables.md:6",
+   "results/tables.md:7",
+   "results/tables.md:8",
+   "results/tables.md:10"
+  ],
+  "0.8": [
+   "results/tables.md:9",
+   "results/tables.md:30",
+   "results/tables.md:31"
+  ],
+  "0.9": [
+   "results/tables.md:5",
+   "results/tables.md:7",
+   "results/tables.md:10",
+   "results/tables.md:19"
+  ],
+  "1.0": [
+   "results/tables.md:6",
+   "results/tables.md:10",
+   "results/tables.md:11",
+   "results/charts/sparse-light.svg#37",
+   "results/charts/sparse-light.svg#54"
+  ],
+  "1.1": [
+   "results/tables.md:5",
+   "results/tables.md:6",
+   "results/tables.md:9",
+   "results/tables.md:11",
+   "results/tables.md:29",
+   "results/checks.txt:17",
+   "results/checks.txt:62"
+  ],
+  "1.2": [
+   "results/tables.md:5",
+   "results/tables.md:12",
+   "results/tables.md:19",
+   "results/checks.txt:18"
+  ],
+  "1.3": [
+   "results/tables.md:7",
+   "results/tables.md:10",
+   "results/tables.md:12",
+   "results/checks.txt:48",
+   "results/checks.txt:49",
+   "results/checks.txt:70"
+  ],
+  "1.4": [
+   "results/tables.md:10",
+   "results/charts/sparse-light.svg#38",
+   "results/charts/sparse-light.svg#55"
+  ],
+  "1.5": [
+   "results/tables.md:8",
+   "results/tables.md:11",
+   "results/tables.md:13",
+   "results/tables.md:28",
+   "results/tables.md:29",
+   "results/charts/dense-light.svg#2",
+   "results/charts/dense-light.svg#49"
+  ],
+  "1.6": [
+   "results/tables.md:7",
+   "results/tables.md:8",
+   "results/tables.md:11",
+   "results/checks.txt:20",
+   "results/checks.txt:55"
+  ],
+  "1.7": [
+   "results/tables.md:10",
+   "results/tables.md:11",
+   "results/checks.txt:21",
+   "results/checks.txt:22",
+   "results/checks.txt:30",
+   "results/checks.txt:61",
+   "results/checks.txt:67"
+  ],
+  "1.8": [
+   "results/tables.md:9",
+   "results/tables.md:28",
+   "results/checks.txt:71",
+   "results/charts/sparse-light.svg#20"
+  ],
+  "1.9": [
+   "results/tables.md:12",
+   "results/tables.md:13",
+   "results/tables.md:30",
+   "results/checks.txt:19",
+   "results/charts/host-light.svg#2",
+   "results/charts/host-light.svg#24"
+  ],
+  "2.0": [
+   "results/tables.md:6",
+   "results/tables.md:9",
+   "results/tables.md:29",
+   "results/tables.md:31",
+   "results/checks.txt:78"
+  ],
+  "2.1": [
+   "results/tables.md:13",
+   "results/tables.md:28",
+   "results/tables.md:29",
+   "results/tables.md:33"
+  ],
+  "2.2": [
+   "results/tables.md:19"
+  ],
+  "2.3": [
+   "results/tables.md:7",
+   "results/charts/host-light.svg#15"
+  ],
+  "2.4": [
+   "results/tables.md:11",
+   "results/tables.md:12",
+   "results/tables.md:20",
+   "results/tables.md:32"
+  ],
+  "2.5": [
+   "results/tables.md:5",
+   "results/tables.md:6",
+   "results/tables.md:7"
+  ],
+  "2.6": [
+   "results/tables.md:8",
+   "results/tables.md:31"
+  ],
+  "2.7": [
+   "results/tables.md:20",
+   "results/tables.md:28",
+   "results/checks.txt:81"
+  ],
+  "2.8": [
+   "results/tables.md:7",
+   "results/checks.txt:80"
+  ],
+  "2.9": [
+   "results/tables.md:29",
+   "results/charts/sparse-light.svg#21"
+  ],
+  "3.0": [
+   "results/checks.txt:41",
+   "results/charts/host-light.svg#2",
+   "results/charts/host-light.svg#18"
+  ],
+  "3.1": [
+   "results/tables.md:13",
+   "results/checks.txt:10",
+   "results/charts/dense-light.svg#2",
+   "results/charts/dense-light.svg#47"
+  ],
+  "3.2": [
+   "results/checks.txt:28",
+   "results/checks.txt:34",
+   "results/checks.txt:82",
+   "results/checks.txt:83"
+  ],
+  "3.3": [
+   "results/tables.md:7"
+  ],
+  "3.4": [
+   "results/checks.txt:40"
+  ],
+  "3.5": [
+   "results/tables.md:13",
+   "results/checks.txt:84",
+   "results/checks.txt:87",
+   "results/checks.txt:91",
+   "results/charts/dense-light.svg#2",
+   "results/charts/dense-light.svg#48"
+  ],
+  "3.8": [
+   "results/tables.md:8",
+   "results/tables.md:28",
+   "results/checks.txt:14",
+   "results/checks.txt:92",
+   "results/checks.txt:95"
+  ],
+  "3.9": [
+   "results/tables.md:30",
+   "results/checks.txt:38",
+   "results/checks.txt:98",
+   "results/checks.txt:113"
+  ],
+  "4.0": [
+   "results/checks.txt:11"
+  ],
+  "4.1": [
+   "results/tables.md:21",
+   "results/checks.txt:85"
+  ],
+  "4.2": [
+   "results/tables.md:20"
+  ],
+  "4.3": [
+   "results/tables.md:10",
+   "results/checks.txt:89"
+  ],
+  "4.5": [
+   "results/tables.md:19",
+   "results/checks.txt:31",
+   "results/checks.txt:93"
+  ],
+  "4.6": [
+   "results/tables.md:12",
+   "results/tables.md:19",
+   "results/tables.md:33",
+   "results/checks.txt:90",
+   "results/charts/sparse-light.svg#2"
+  ],
+  "4.7": [
+   "results/tables.md:20",
+   "results/checks.txt:79"
+  ],
+  "4.8": [
+   "results/tables.md:22",
+   "results/checks.txt:15",
+   "results/checks.txt:72",
+   "results/checks.txt:94",
+   "results/checks.txt:103"
+  ],
+  "4.9": [
+   "results/tables.md:8",
+   "results/tables.md:32",
+   "results/charts/sparse-light.svg#2",
+   "results/charts/host-light.svg#2",
+   "results/charts/host-light.svg#25"
+  ],
+  "5.2": [
+   "results/tables.md:21",
+   "results/tables.md:30",
+   "results/checks.txt:33"
+  ],
+  "5.6": [
+   "results/tables.md:19",
+   "results/checks.txt:35",
+   "results/checks.txt:36",
+   "results/charts/host-light.svg#2",
+   "results/charts/host-light.svg#16"
+  ],
+  "5.8": [
+   "results/charts/host-light.svg#20"
+  ],
+  "5.9": [
+   "results/tables.md:21"
+  ],
+  "6.1": [
+   "results/tables.md:20",
+   "results/checks.txt:32"
+  ],
+  "6.2": [
+   "results/tables.md:28",
+   "results/checks.txt:106"
+  ],
+  "6.3": [
+   "results/tables.md:31"
+  ],
+  "6.5": [
+   "results/tables.md:33",
+   "results/checks.txt:43",
+   "results/checks.txt:44"
+  ],
+  "6.6": [
+   "results/tables.md:10",
+   "results/tables.md:29",
+   "results/checks.txt:16"
+  ],
+  "7.0": [
+   "results/tables.md:8",
+   "results/tables.md:21",
+   "results/tables.md:34",
+   "results/checks.txt:46",
+   "results/checks.txt:57",
+   "results/checks.txt:58",
+   "results/checks.txt:102",
+   "results/charts/sparse-light.svg#2",
+   "results/charts/sparse-light.svg#40"
+  ],
+  "7.4": [
+   "results/tables.md:13",
+   "results/checks.txt:59",
+   "results/charts/dense-light.svg#2",
+   "results/charts/dense-light.svg#46"
+  ],
+  "7.5": [
+   "results/checks.txt:53",
+   "results/checks.txt:63",
+   "results/checks.txt:64",
+   "results/checks.txt:109"
+  ],
+  "7.6": [
+   "results/tables.md:6"
+  ],
+  "7.9": [
+   "results/tables.md:35",
+   "results/charts/sparse-light.svg#2",
+   "results/charts/sparse-light.svg#57"
+  ],
+  "8.0": [
+   "results/tables.md:22",
+   "results/checks.txt:47",
+   "results/checks.txt:65",
+   "results/checks.txt:112",
+   "results/charts/sparse-light.svg#2",
+   "results/charts/sparse-light.svg#23"
+  ],
+  "8.2": [
+   "results/tables.md:7",
+   "results/checks.txt:76",
+   "results/checks.txt:115"
+  ],
+  "8.4": [
+   "results/checks.txt:50"
+  ],
+  "8.5": [
+   "results/tables.md:7",
+   "results/checks.txt:56"
+  ],
+  "8.6": [
+   "results/tables.md:8",
+   "results/tables.md:11",
+   "results/checks.txt:42"
+  ],
+  "8.7": [
+   "results/tables.md:30"
+  ],
+  "9.4": [
+   "results/checks.txt:37"
+  ],
+  "9.7": [
+   "results/tables.md:9",
+   "results/tables.md:30",
+   "results/checks.txt:77",
+   "results/charts/sparse-light.svg#36"
+  ],
+  "9.8": [
+   "results/tables.md:34",
+   "results/charts/sparse-light.svg#2",
+   "results/charts/sparse-light.svg#39"
+  ],
+  "9.9": [
+   "results/tables.md:19"
+  ],
+  "0.05": [
+   "results/measurements.txt:61",
+   "results/measurements.txt:64",
+   "results/measurements.txt:67",
+   "results/measurements.txt:70",
+   "results/measurements.txt:77",
+   "results/measurements.txt:127",
+   "results/measurements.txt:130",
+   "results/measurements.txt:136",
+   "results/measurements.txt:139",
+   "results/measurements.txt:149",
+   "results/measurements.txt:196",
+   "results/measurements.txt:274",
+   "results/measurements.txt:434",
+   "results/measurements.txt:500",
+   "results/measurements.txt:668"
+  ],
+  "1.79": [
+   "results/tables.md:28"
+  ],
+  "1.95": [
+   "results/tables.md:6"
+  ],
+  "1.98": [
+   "results/tables.md:29"
+  ],
+  "10.0": [
+   "results/tables.md:31"
+  ],
+  "10.1": [
+   "results/tables.md:8",
+   "results/tables.md:9"
+  ],
+  "10.3": [
+   "results/tables.md:5"
+  ],
+  "10.4": [
+   "results/tables.md:8"
+  ],
+  "10.7": [
+   "results/charts/sparse-light.svg#53"
+  ],
+  "10.9": [
+   "results/tables.md:19"
+  ],
+  "1024": [
+   "results/tables.md:9",
+   "results/charts/dense-light.svg#2",
+   "results/charts/dense-light.svg#19",
+   "results/charts/dense-light.svg#38"
+  ],
+  "1070": [
+   "results/tables.md:21"
+  ],
+  "11.6": [
+   "results/tables.md:30"
+  ],
+  "1186": [
+   "results/tables.md:13"
+  ],
+  "12.1": [
+   "results/tables.md:31"
+  ],
+  "12.8": [
+   "results/tables.md:8"
+  ],
+  "1205": [
+   "results/tables.md:10"
+  ],
+  "1368": [
+   "results/tables.md:35"
+  ],
+  "1375": [
+   "results/tables.md:34"
+  ],
+  "14.5": [
+   "results/charts/host-light.svg#2",
+   "results/charts/host-light.svg#21"
+  ],
+  "1782": [
+   "results/tables.md:22"
+  ],
+  "18.1": [
+   "results/tables.md:9"
+  ],
+  "1843": [
+   "results/tables.md:10"
+  ],
+  "1959": [
+   "results/tables.md:10"
+  ],
+  "2.54": [
+   "results/tables.md:5"
+  ],
+  "2048": [
+   "results/tables.md:10",
+   "results/checks.txt:12",
+   "results/checks.txt:16",
+   "results/checks.txt:21",
+   "results/charts/dense-light.svg#20",
+   "results/charts/dense-light.svg#39",
+   "results/charts/dense-light.svg#50"
+  ],
+  "2106": [
+   "results/tables.md:12"
+  ],
+  "22.4": [
+   "results/charts/host-light.svg#2",
+   "results/charts/host-light.svg#22"
+  ],
+  "22.9": [
+   "results/charts/sparse-light.svg#19"
+  ],
+  "23.4": [
+   "results/tables.md:9"
+  ],
+  "24.9": [
+   "results/tables.md:20"
+  ],
+  "2524": [
+   "results/tables.md:13"
+  ],
+  "2639": [
+   "results/tables.md:11"
+  ],
+  "2874": [
+   "results/tables.md:22"
+  ],
+  "3.69": [
+   "results/tables.md:7"
+  ],
+  "30.7": [
+   "results/tables.md:10"
+  ],
+  "31.6": [
+   "results/tables.md:31"
+  ],
+  "3310": [
+   "results/tables.md:34"
+  ],
+  "3877": [
+   "results/tables.md:11"
+  ],
+  "4.58": [
+   "results/tables.md:19"
+  ],
+  "4096": [
+   "results/tables.md:11",
+   "results/checks.txt:7",
+   "results/checks.txt:8",
+   "results/checks.txt:9",
+   "results/checks.txt:17",
+   "results/checks.txt:22",
+   "results/checks.txt:29",
+   "results/checks.txt:30",
+   "results/checks.txt:42",
+   "results/checks.txt:43",
+   "results/checks.txt:44",
+   "results/checks.txt:45",
+   "results/checks.txt:46",
+   "results/checks.txt:47",
+   "results/checks.txt:48",
+   "results/checks.txt:49",
+   "results/checks.txt:99",
+   "results/checks.txt:100",
+   "results/checks.txt:101",
+   "results/checks.txt:102",
+   "results/charts/dense-light.svg#2",
+   "results/charts/dense-light.svg#21",
+   "results/charts/dense-light.svg#40"
+  ],
+  "43.2": [
+   "results/tables.md:10"
+  ],
+  "45.1": [
+   "results/tables.md:30"
+  ],
+  "45.4": [
+   "results/tables.md:10"
+  ],
+  "5.00": [
+   "results/tables.md:31"
+  ],
+  "5.18": [
+   "results/tables.md:30"
+  ],
+  "5086": [
+   "results/tables.md:22"
+  ],
+  "5188": [
+   "results/tables.md:35"
+  ],
+  "59.5": [
+   "results/tables.md:20"
+  ],
+  "6.96": [
+   "results/tables.md:8"
+  ],
+  "60.7": [
+   "results/tables.md:9"
+  ],
+  "6395": [
+   "results/tables.md:11"
+  ],
+  "67.3": [
+   "results/tables.md:20"
+  ],
+  "6891": [
+   "results/tables.md:11"
+  ],
+  "7084": [
+   "results/tables.md:13"
+  ],
+  "8192": [
+   "results/tables.md:12",
+   "results/checks.txt:18",
+   "results/charts/dense-light.svg#2",
+   "results/charts/dense-light.svg#22",
+   "results/charts/dense-light.svg#41"
+  ],
+  "82.2": [
+   "results/tables.md:32"
+  ],
+  "86.4": [
+   "results/tables.md:33"
+  ],
+  "9678": [
+   "results/tables.md:34"
+  ],
+  "101.2": [
+   "results/tables.md:11"
+  ],
+  "103.4": [
+   "results/tables.md:11"
+  ],
+  "10737": [
+   "results/tables.md:35"
+  ],
+  "14.21": [
+   "results/tables.md:20"
+  ],
+  "14765": [
+   "results/tables.md:12"
+  ],
+  "15.34": [
+   "results/tables.md:11"
+  ],
+  "15625": [
+   "results/tables.md:12"
+  ],
+  "16.57": [
+   "results/tables.md:9"
+  ],
+  "161.3": [
+   "results/tables.md:11"
+  ],
+  "16384": [
+   "results/tables.md:13",
+   "results/checks.txt:19",
+   "results/checks.txt:103",
+   "results/checks.txt:104",
+   "results/checks.txt:105",
+   "results/checks.txt:106",
+   "results/charts/dense-light.svg#2",
+   "results/charts/dense-light.svg#23",
+   "results/charts/dense-light.svg#26",
+   "results/charts/dense-light.svg#42"
+  ],
+  "181.9": [
+   "results/tables.md:21"
+  ],
+  "185.4": [
+   "results/tables.md:33"
+  ],
+  "196.3": [
+   "results/tables.md:32"
+  ],
+  "22874": [
+   "results/tables.md:22"
+  ],
+  "261.2": [
+   "results/tables.md:12"
+  ],
+  "27826": [
+   "results/tables.md:12"
+  ],
+  "29445": [
+   "results/tables.md:12"
+  ],
+  "301.0": [
+   "results/tables.md:5"
+  ],
+  "328.9": [
+   "results/tables.md:12"
+  ],
+  "33.65": [
+   "results/tables.md:10"
+  ],
+  "356.0": [
+   "results/tables.md:5"
+  ],
+  "39.98": [
+   "results/tables.md:32"
+  ],
+  "40.39": [
+   "results/tables.md:33"
+  ],
+  "47.71": [
+   "results/tables.md:12"
+  ],
+  "513.2": [
+   "results/tables.md:10"
+  ],
+  "557.8": [
+   "results/tables.md:33"
+  ],
+  "634.2": [
+   "results/tables.md:12"
+  ],
+  "63448": [
+   "results/tables.md:13"
+  ],
+  "66.70": [
+   "results/tables.md:11"
+  ],
+  "737.5": [
+   "results/tables.md:21"
+  ],
+  "808.8": [
+   "results/tables.md:13"
+  ],
+  "885.1": [
+   "results/tables.md:32"
+  ],
+  "105.69": [
+   "results/tables.md:21"
+  ],
+  "138.95": [
+   "results/tables.md:12"
+  ],
+  "183.33": [
+   "results/tables.md:13"
+  ],
+  "339.15": [
+   "results/tables.md:13"
+  ],
+  "982.08": [
+   "results/tables.md:35"
+  ],
+  "988.88": [
+   "results/tables.md:34"
+  ]
+ }
+}

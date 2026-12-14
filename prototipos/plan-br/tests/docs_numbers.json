@@ -1,0 +1,207 @@
+{
+ "numbers": {
+  "0.3": [
+   "results/summary.md:3",
+   "results/summary.md:11",
+   "results/summary.md:45",
+   "results/charts/d-path-light.svg#2",
+   "results/charts/d-path-light.svg#5"
+  ],
+  "0.5": [
+   "results/summary.md:14",
+   "results/summary.md:45",
+   "results/summary.md:135",
+   "results/summary.md:140",
+   "results/summary.md:143"
+  ],
+  "0.0000": [
+   "results/summary.md:62",
+   "results/summary.md:63",
+   "results/summary.md:64",
+   "results/summary.md:65",
+   "results/summary.md:66",
+   "results/summary.md:67",
+   "results/summary.md:68",
+   "results/summary.md:69",
+   "results/summary.md:70",
+   "results/summary.md:71",
+   "results/summary.md:72",
+   "results/summary.md:73",
+   "results/summary.md:74",
+   "results/summary.md:75",
+   "results/summary.md:76",
+   "results/summary.md:77",
+   "results/summary.md:78",
+   "results/summary.md:79",
+   "results/summary.md:80",
+   "results/summary.md:81",
+   "results/summary.md:82",
+   "results/summary.md:83",
+   "results/summary.md:84",
+   "results/summary.md:85",
+   "results/summary.md:93",
+   "results/summary.md:94",
+   "results/summary.md:95",
+   "results/summary.md:96",
+   "results/summary.md:97",
+   "results/summary.md:98",
+   "results/summary.md:99",
+   "results/summary.md:100",
+   "results/summary.md:101",
+   "results/summary.md:102",
+   "results/summary.md:103",
+   "results/summary.md:104",
+   "results/summary.md:105",
+   "results/summary.md:106",
+   "results/summary.md:107",
+   "results/summary.md:108",
+   "results/summary.md:116",
+   "results/summary.md:117",
+   "results/summary.md:120",
+   "results/summary.md:121",
+   "results/summary.md:124",
+   "results/summary.md:125",
+   "results/summary.md:128",
+   "results/summary.md:129",
+   "results/summary.md:139",
+   "results/summary.md:140",
+   "results/summary.md:141",
+   "results/summary.md:142",
+   "results/summary.md:143",
+   "results/summary.md:144",
+   "results/summary.md:152",
+   "results/summary.md:153",
+   "results/summary.md:154",
+   "results/summary.md:155",
+   "results/summary.md:156",
+   "results/summary.md:157",
+   "results/summary.md:158",
+   "results/summary.md:159"
+  ],
+  "0.0042": [
+   "results/economies.csv:28",
+   "results/economies.csv:29",
+   "results/economies.csv:34",
+   "results/economies.csv:35",
+   "results/economies.csv:76",
+   "results/economies.csv:77",
+   "results/economies.csv:82",
+   "results/economies.csv:83",
+   "results/goods_detail.csv:239",
+   "results/goods_detail.csv:254"
+  ],
+  "0.0222": [
+   "results/economies.csv:10",
+   "results/economies.csv:12",
+   "results/economies.csv:22",
+   "results/economies.csv:24",
+   "results/economies.csv:34",
+   "results/economies.csv:36",
+   "results/economies.csv:58",
+   "results/economies.csv:60",
+   "results/economies.csv:72",
+   "results/economies.csv:82",
+   "results/economies.csv:84",
+   "results/economies.csv:156",
+   "results/economies.csv:168",
+   "results/economies.csv:180",
+   "results/economies.csv:184",
+   "results/economies.csv:192",
+   "results/economies.csv:204",
+   "results/economies.csv:216",
+   "results/economies.csv:228",
+   "results/economies.csv:240"
+  ],
+  "0.0268": [
+   "results/economies.csv:138"
+  ],
+  "0.0563": [
+   "results/economies.csv:136"
+  ],
+  "0.0651": [
+   "results/summary.md:26",
+   "results/summary.md:34",
+   "results/summary.md:139",
+   "results/summary.md:142"
+  ],
+  "0.0721": [
+   "results/economies.csv:24",
+   "results/economies.csv:168"
+  ],
+  "0.0804": [
+   "results/economies.csv:280"
+  ],
+  "0.6391": [
+   "results/economies.csv:24",
+   "results/economies.csv:168"
+  ],
+  "0.6396": [
+   "results/summary.md:48",
+   "results/summary.md:52"
+  ],
+  "0.6444": [
+   "results/summary.md:3",
+   "results/summary.md:47",
+   "results/summary.md:48",
+   "results/summary.md:49",
+   "results/summary.md:51",
+   "results/summary.md:52",
+   "results/summary.md:53"
+  ],
+  "0.6482": [
+   "results/economies.csv:190"
+  ],
+  "0.7157": [
+   "results/summary.md:48",
+   "results/summary.md:52"
+  ],
+  "1.0000": [
+   "results/summary.md:47",
+   "results/summary.md:48",
+   "results/summary.md:49",
+   "results/summary.md:51",
+   "results/summary.md:52",
+   "results/summary.md:53",
+   "results/summary.md:63",
+   "results/summary.md:116",
+   "results/summary.md:117",
+   "results/summary.md:118",
+   "results/summary.md:119",
+   "results/summary.md:120",
+   "results/summary.md:121",
+   "results/summary.md:122",
+   "results/summary.md:123",
+   "results/summary.md:124",
+   "results/summary.md:125",
+   "results/summary.md:126",
+   "results/summary.md:127",
+   "results/summary.md:128",
+   "results/summary.md:129",
+   "results/summary.md:130",
+   "results/summary.md:131",
+   "results/summary.md:139",
+   "results/summary.md:140",
+   "results/summary.md:141",
+   "results/summary.md:142",
+   "results/summary.md:143",
+   "results/summary.md:144",
+   "results/summary.md:152",
+   "results/summary.md:153",
+   "results/summary.md:154",
+   "results/summary.md:155",
+   "results/summary.md:156",
+   "results/summary.md:157",
+   "results/summary.md:158",
+   "results/summary.md:159"
+  ],
+  "1.0224": [
+   "results/summary.md:48"
+  ],
+  "1.0494": [
+   "results/summary.md:26",
+   "results/summary.md:34",
+   "results/summary.md:65",
+   "results/summary.md:77"
+  ]
+ }
+}

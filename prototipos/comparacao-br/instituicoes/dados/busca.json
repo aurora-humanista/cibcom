@@ -1,0 +1,63 @@
+{
+ "cases": [
+  "steady",
+  "supply_cut",
+  "harvest",
+  "demand_shift",
+  "innovation",
+  "combined",
+  "forecast",
+  "repeated"
+ ],
+ "constraints": {
+  "capacity_min": 1.05,
+  "d20_60_max": 3.0,
+  "treasury_days_min": -1e-07
+ },
+ "days": 900,
+ "learning": [
+  0.5,
+  0.25
+ ],
+ "limit": 90,
+ "model": "f5facd7660f016673cb8a64b5e2daaff73470832d7662499e6a68373874c5dc6",
+ "public": [
+  0.35,
+  0.65,
+  1.0
+ ],
+ "search": "ebd8eb6155a70fc15b98431e7825d8147de5557da10530b6974d7bd6307cfbed",
+ "speed": [
+  0.001,
+  0.003
+ ],
+ "systems": [
+  "cibcom",
+  "leilao",
+  "firmas"
+ ],
+ "test": [
+  90201,
+  90202,
+  90203,
+  90204,
+  90205,
+  90206,
+  90207,
+  90208,
+  90209,
+  90210,
+  90211,
+  90212,
+  90213,
+  90214,
+  90215,
+  90216
+ ],
+ "train": [
+  90101,
+  90102,
+  90103,
+  90104
+ ]
+}

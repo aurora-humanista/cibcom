@@ -1,0 +1,36 @@
+<figure class="circuito">
+  <figcaption>O caminho do pão</figcaption>
+  <ol>
+    <li>
+      <svg viewBox="0 0 96 64" aria-hidden="true">
+        <path class="papel" d="M19 36h58v22H19zM19 36l8-11h42l8 11Z"/>
+        <path d="M30 31h36M29 44h38M29 50h19"/>
+        <path class="papel" d="m42 31-9-19 22-10 10 21-17 8z"/>
+        <path d="m42 17 6 3 5-12"/>
+      </svg>
+      <a href="democracia.html">A população</a>
+      <span>Vota a meta de abastecimento de cada bairro.</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 96 64" aria-hidden="true">
+        <path d="M8 58h80M14 58V19l22 10V19l22 10V19l14 6M72 58V10h9v48M71 10h11M21 58V36h13v22M43 37h8v8h-8zM58 37h8v8h-8z"/>
+        <path d="m16 23 16 7M38 23l16 7M60 23l10 4M23 41h9M23 46h9M23 51h9"/>
+      </svg>
+      <a href="trabalho.html">O moinho e a padaria</a>
+      <span>Combinam entregas de farinha e horários de fornada.</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 96 64" aria-hidden="true">
+        <path d="M11 57h74M15 57V30M81 57V30M10 21l9-14h58l9 14Z"/>
+        <path d="M10 21a9.5 9.5 0 0 0 19 0 9.5 9.5 0 0 0 19 0 9.5 9.5 0 0 0 19 0 9.5 9.5 0 0 0 19 0M29 21l5-14M48 21V7M67 21 62 7M15 48h66"/>
+        <path d="M26 48c-2-19 45-19 43 0M34 37l4 6m5-8 4 6m5-6 4 6"/>
+      </svg>
+      <a href="distribuicao.html">O ponto de retirada</a>
+      <span>Registra quantos pães saíram e quando o estoque acabou.</span>
+    </li>
+  </ol>
+  <svg class="retorno" viewBox="0 0 600 28" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M505 1v7q0 12-12 12H107Q95 20 95 8V2m-7 8 7-8 7 8"/>
+  </svg>
+  <p><a href="sacci.html">Os registros voltam ao plano.</a> Se o pão acaba cedo, as equipes podem rever a quantidade ou o horário da entrega.</p>
+</figure>

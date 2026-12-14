@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>O cálculo sem preços | Cibcom</title>
+  <style>{{style}}</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M2 27V3l9 20 9-16 9 13 7-5h6M2 3l9 6 9 4 9 1 13 1"/></svg>Cibcom</a>
+    <nav aria-label="Experimentos">
+      <a href="#inicio">P e Q</a><a href="#cesta">69 bens</a><a href="#troca">Loja e plano</a><a href="#ruido">Ruído</a><a href="../../investimentos/results/painel.html">Ferrovia ↗</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="inicio" class="wrap">
+    <h1>Quando a produção se estabiliza?</h1>
+    <p class="intro">Dois bens disputam o mesmo minério. Transferir uma pequena quantidade para o uso mais vantajoso pode equilibrar a produção. Um passo grande demais faz o plano ir e voltar.</p>
+    <div class="lab">
+      <div class="drawing">
+        <div class="graph-head"><h2>Produção de P</h2><button type="button" id="expand" aria-pressed="false">Ver 60 revisões</button><label class="check"><input id="compare" type="checkbox" checked> Comparar com passo fixo</label></div>
+        <div id="pilotChart" class="graph" role="img" aria-label="Produção de P nas revisões do plano"></div>
+        <div id="pilotKey" class="key"></div>
+        <div class="scrubber">
+          <label for="step">Revisão <strong id="at">0</strong></label>
+          <input id="step" type="range" min="0" max="60" value="1">
+          <span id="last">60</span>
+        </div>
+      </div>
+      <aside aria-label="Ajuste da produção">
+        <label class="label" for="gain">Regra de ajuste</label>
+        <select id="gain"></select>
+        <p id="verdict" aria-live="polite"></p>
+        <div class="allocation">
+          <span>Uso das 400 unidades de minério</span>
+          <div class="meter" aria-hidden="true"><div id="oreA"></div></div>
+          <div class="split"><b id="left"></b><b id="right"></b></div>
+        </div>
+        <dl>
+          <div><dt>Produção de P</dt><dd id="qP"></dd></div>
+          <div><dt>Produção de Q</dt><dd id="qQ"></dd></div>
+          <div><dt>Horas para os demais bens</dt><dd id="qR"></dd></div>
+        </dl>
+        <p class="hint" id="next"></p>
+      </aside>
+    </div>
+    <details><summary>Como o minério e as horas entram na conta</summary>
+      <p>Cada P usa duas unidades de minério. Cada Q usa uma. Ambos exigem dez horas. Reduzir P em uma unidade permite produzir dois Q, desde que dez horas saiam dos demais bens. O total permanece em 5.400 horas.</p>
+      <p>O passo proporcional multiplica o ganho pela diferença entre os excedentes por unidade de minério. O passo fixo transfere quatro unidades de P de cada vez. As parcelas gastas em cada bem são constantes neste exemplo. A loja escoa toda a produção antes de cada revisão.</p>
+      <p id="threshold"></p>
+    </details>
+  </section>
+
+  <section id="cesta" class="wrap">
+    <h2 class="section-title">O ajuste com 69 bens</h2>
+    <p class="intro">As regras enfrentam os mesmos limites iniciais de trabalho, insumos e capacidade. Escolha um cenário e veja a trajetória. Os dados de consumo vêm da matriz brasileira de 2015. Os choques e os limites são hipóteses de teste.</p>
+    <div class="options">
+      <label>Cenário<select id="case"></select></label>
+      <label>Medida<select id="metric">
+        <option value="2">Distância até o melhor plano</option>
+        <option value="3">Retiradas da loja</option>
+        <option value="4">Trabalho utilizado</option>
+        <option value="5">Reserva de minério</option>
+      </select></label>
+    </div>
+    <div class="plot-area">
+      <div id="basketChart" class="graph" role="img" aria-label="Trajetórias da cesta ao longo dos dias"></div>
+      <div id="basketKey" class="key"></div>
+    </div>
+    <p id="meaning" class="note"></p>
+    <div class="scroll">
+      <table id="basketTable">
+        <caption>Escolha as linhas do gráfico. O Cibcom usa trocas simultâneas com 90 dias de observação. As outras linhas usam 30 dias.</caption>
+        <thead><tr><th>Regra</th><th>Resultado</th><th>Distância final</th><th>Consumo médio</th><th>Dia de estabilidade</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="market" id="mercados">
+      <h3>Mercados sempre chegam ao equilíbrio?</h3>
+      <p>A existência de um preço que iguala oferta e procura não garante que as negociações levem a ele. Nos experimentos de Anderson e colegas (2004), os preços se aproximaram do equilíbrio em algumas condições e oscilaram em outras. Esses testes não dizem qual comportamento predomina nos mercados reais.</p>
+      <p>Uma quebra de safra pode mudar o preço de equilíbrio enquanto o mercado ainda se ajusta. E mesmo com o preço parado pode faltar pão toda tarde.</p>
+      <p>O gráfico simula apenas o plano. Compare a distância até a melhor cesta com as retiradas da loja. Durante uma ruptura, quanto produto chegou às pessoas? Quanto tempo levou para o consumo se recuperar?</p>
+    </div>
+    <details><summary>O que conta como estabilidade</summary>
+      <p>O teste considera revisões completas depois da última mudança externa e do maior prazo de entrega. Nas quatro revisões finais, a maior mudança logarítmica por bem deve ficar em até 0,05. O mesmo limite vale para a raiz da média dos quadrados das variações logarítmicas dos pedidos em VT, ponderada pelo trabalho de cada bem. Todos os bens precisam ter retiradas observadas.</p>
+      <p>Os estoques podem variar, em valor de trabalho, até 1% de uma cesta de referência por dia. Com os pedidos da loja mantidos fixos, a distância para o melhor plano viável deve ser no máximo 1% do valor desse melhor plano. O dia de estabilidade marca o começo da sequência aprovada até o fim da simulação.</p>
+    </details>
+  </section>
+
+  <section id="troca" class="wrap">
+    <h2 class="section-title">Como a loja e o plano interagem</h2>
+    <p class="intro">A loja estima a procura pelo tempo com estoque e compara a estimativa com as entregas. O plano avalia várias trocas em conjunto. Compare os resultados ao variar uma decisão de cada vez.</p>
+    <div class="options"><label>Comparação<select id="comparison">
+      <option value="holdout">20 novas sequências de procura</option>
+      <option value="cross">45 casos com ganhos e atrasos variados</option>
+      <option value="shortage">Corte de 70% das entregas afetadas</option>
+    </select></label></div>
+    <p id="crossText" class="note"></p>
+    <div class="scroll"><table id="crossTable"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="ruido" class="wrap">
+    <h2 class="section-title">Quando a procura varia</h2>
+    <p class="intro">Cada célula conta quantas das cinco trajetórias com ruído passaram. Compare os prazos de entrega e o erro de estimativa da elasticidade. Use os controles para mudar o ganho, o histórico e a tolerância.</p>
+    <div class="options stress">
+      <label>Regra<select id="rule"><option value="curves">Trocas simultâneas</option><option value="band">Faixa de estoque</option></select></label>
+      <label>Histórico<select id="window"><option value="30">30 dias</option><option value="90" selected>90 dias</option><option value="180">180 dias</option></select></label>
+      <label>Ganho de produção<select id="factor"><option value="0.25">0,25</option><option value="0.5" selected>0,5</option><option value="1">1</option></select></label>
+      <label>Distância admitida<select id="cut"><option value="0.005">0,5%</option><option value="0.01" selected>1%</option><option value="0.02">2%</option></select></label>
+    </div>
+    <div class="noise">
+      <table id="heat">
+        <caption>Elasticidade estimada em relação à usada na simulação</caption>
+        <thead><tr><th>Entrega</th><th>Metade</th><th>Correta</th><th>Dobro</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="answer" aria-live="polite"><strong id="score"></strong><p id="stressText"></p><p>O avaliador sempre observa os últimos 30 dias. A janela escolhida acima altera os dados disponíveis para a decisão.</p></div>
+    </div>
+    <div class="service">
+      <h3>Quanto se retirou da loja?</h3>
+      <p id="serviceNote"></p>
+      <div class="scroll">
+        <table id="serviceTable" aria-describedby="serviceNote" aria-live="polite">
+          <thead><tr><th>Resultado</th><th>Casos</th><th>Consumo mediano</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">A estabilidade é avaliada nas revisões finais. O consumo é a mediana das médias de cada trajetória ao longo de 3.600 dias, em relação à cesta de 2015, com pesos de trabalho. Uma média alta ainda pode esconder faltas de produtos específicos.</p>
+    </div>
+    <p class="note">São testes de um modelo com parâmetros declarados. As contagens não estimam a probabilidade de sucesso de um plano real.</p>
+  </section>
+</main>
+<footer><div class="wrap"><span id="total"></span><a href="economies.csv" download>Simulações (CSV)</a><a href="periods.csv" download>Revisões (CSV)</a><a href="goods.csv" download>Bens (CSV)</a><a href="pilot_paths.csv" download>P e Q (CSV)</a></div></footer>
+<script type="application/json" id="model">{{data}}</script>
+<script>{{program}}</script>
+</body>
+</html>

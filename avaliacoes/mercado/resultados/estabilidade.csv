@@ -1,0 +1,5 @@
+shop,rule,n,gap005,gap010,gap020,gap050,moving,quiet_gap,any_stockout
+timed,curves,135,0,87,110,110,25,23,5
+band,curves,135,0,85,110,110,25,25,5
+timed,band,135,0,35,84,113,22,78,0
+band,band,135,0,34,82,114,21,80,0

@@ -1,6 +1,6 @@
 # Comércio Exterior
 
-Um CiberCom nacional troca com um mundo capitalista. A fronteira é o único lugar onde preços e moeda existem para o modelo. Este documento fixa como o comércio exterior é contabilizado, operado e limitado, seguindo Cockshott e Cottrell (*Towards a New Socialism*, caps. 10 e 11).
+Um Cibcom nacional troca com um mundo capitalista. A fronteira é o único lugar onde preços e moeda existem para o modelo. Este documento fixa como o comércio exterior é contabilizado, operado e limitado, seguindo Cockshott e Cottrell (*Towards a New Socialism*, caps. 10 e 11).
 
 ## 1. Monopólio social
 

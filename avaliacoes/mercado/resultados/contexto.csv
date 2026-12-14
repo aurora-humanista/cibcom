@@ -1,0 +1,7 @@
+experiment,metric,value
+equilibrium-cost,stockout_days,0
+equilibrium-cost,served_at_pstar,0.9582
+plan-br,ratio_max,1.0224
+plan-br,ratio_over_1pct,9
+plan-br,drift_final,0.0651
+plan-br,consumed_vs_2015,1.0494

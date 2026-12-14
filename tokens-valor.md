@@ -49,7 +49,7 @@ A não acumulação distingue **acumulação** (entesouramento sem prazo, que fo
 
 ## 5. Custo social dos bens de consumo
 
-Cada bem ou serviço de consumo individual tem um **custo de plano** P*ⱼ = FAAⱼ · Hⱼ e um **custo de equilíbrio** Pⱼ, ajustado pelo SACCI para que o estoque gire no ritmo planejado. A razão Pⱼ/P*ⱼ é sinal de replanejamento, nunca de remuneração ([Planos de Produção](Planos%20de%20Producao.md), seção 5). Ao retirar o bem j, o titular tem Pⱼ VT destruídos.
+Cada bem ou serviço de consumo individual tem um **custo de plano** P*ⱼ = FAAⱼ · Hⱼ e um **custo de equilíbrio** Pⱼ. Na retirada de uma unidade, o PD destrói Pⱼ VT da conta do titular. Só os VT efetivamente cancelados entram na apuração do pedido médio por unidade. O SACCI usa essas médias para comparar cestas viáveis ([Planos de Produção](Planos%20de%20Producao.md) §5). A razão Pⱼ/P*ⱼ é informativa e não remunera produtores.
 
 ## 6. Cuidado por titularidade
 

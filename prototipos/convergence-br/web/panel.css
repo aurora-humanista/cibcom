@@ -1,0 +1,155 @@
+:root{
+  --ink:#13284c;--blue:#174cc3;--rose:#a63258;--green:#007466;
+  --muted:#475d78;--grid:#cfdbec;--pale:#edf4ff;--bg:#f8fbff;
+  font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);background:#fff;line-height:1.48;font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}
+body,h1,h2,p,dl,dd{margin:0}
+body{font-size:16px}
+.wrap{width:min(1136px,90%);margin:auto}
+header{background:var(--ink);color:white}
+header .wrap,footer .wrap,nav,.brand,.graph-head,.options,.scrubber,.split,.key,.key span,dl div,.check{display:flex;align-items:center}
+header .wrap,.split,.graph-head,dl div{justify-content:space-between}
+header .wrap{min-height:67px;gap:26px}
+a{color:var(--blue);text-underline-offset:4px}
+header a,footer a{color:inherit;text-decoration:none}
+header a:hover,footer a:hover{text-decoration:underline}
+.brand{gap:12px;font-size:21px;font-weight:700;letter-spacing:-.03em}
+.brand svg{width:41px;fill:none;stroke:#8fdfda;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+nav{gap:clamp(16px,3vw,44px);font-size:15px;font-weight:550}
+main section{padding:54px 0 60px;scroll-margin-top:10px}
+main section+section{border-top:2px solid var(--grid)}
+#inicio{padding-top:clamp(32px,4vw,62px)}
+h1,.section-title{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:710;letter-spacing:-.047em;line-height:1.12}
+h1{font-size:clamp(35px,4vw,56px)}
+.section-title{font-size:clamp(30px,3vw,40px)}
+.intro{font-size:clamp(17px,1.45vw,20px);line-height:1.5;color:var(--muted);max-width:78ch;margin:16px 0 32px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,32%);border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--grid)}
+.drawing{padding:26px 30px 24px;align-self:center;min-width:0}
+aside{background:var(--pale);padding:25px 27px}
+.graph-head{flex-wrap:wrap;gap:10px}
+.graph-head h2{font-size:22px;letter-spacing:-.03em}
+#expand{background:#eaf2ff;color:#164394;font-weight:600;font-size:13px;padding:7px 10px;border:0;border-radius:5px;cursor:pointer}
+#expand:hover{background:#d2e3ff}
+#expand:disabled{display:none}
+.check{gap:7px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer}
+input,select,button{font:inherit;color:inherit;accent-color:var(--blue)}
+input[type=checkbox]{width:17px;height:17px;cursor:pointer;margin:0;flex:none}
+select{display:block;background:#fff;width:100%;border:1px solid #99afca;border-radius:7px;min-height:44px;padding:6px 28px 7px 11px;margin-top:5px;font-weight:500;font-size:16px;cursor:pointer}
+select:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid #f28606;outline-offset:4px}
+.label,.options label{font-weight:650;font-size:14px}
+.graph{min-width:0;margin-top:12px}
+.graph svg{display:block;width:100%;height:auto;overflow:visible}
+.graph text{font-family:inherit;fill:var(--muted);font-size:12px}
+.graph .axis{font-size:12px;font-weight:600}
+.graph .grid{stroke:var(--grid);stroke-width:1}
+.key{flex-wrap:wrap;gap:7px 19px;min-height:24px;color:var(--muted);font-size:14px;margin-top:2px}
+.key span{gap:6px}
+.sample{display:inline-block;width:24px;border-top:3px solid var(--line)}
+.dash{border-top-style:dashed}
+.scrubber{gap:16px;margin-top:20px;padding:12px 0 0;border-top:1px solid var(--grid);font-size:14px;font-weight:550}
+.scrubber label{min-width:77px}
+input[type=range]{flex:1;min-width:60px;height:24px;cursor:pointer}
+#verdict{font-weight:600;font-size:17px;margin:15px 0;min-height:48px;line-height:1.43}
+.allocation{font-size:14px;color:var(--muted);padding:8px 0 10px}
+.meter{height:18px;background:var(--green);margin:8px 0 5px;border-radius:4px;overflow:hidden}
+#oreA{height:100%;background:var(--blue);border-right:2px solid white}
+#left{color:var(--blue)}
+#right{color:var(--green)}
+dl div{gap:12px;padding:7px 0;border-bottom:1px solid #cbd9ef;font-size:15px}
+dd{font-weight:700}
+.hint{font-size:14px;color:#344f71;margin-top:13px}
+details{margin-top:24px;max-width:82ch}
+.market{max-width:81ch;margin:32px 0 0;padding-left:clamp(15px,2vw,24px);border-left:3px solid var(--blue)}
+.service{margin:36px 0 20px}
+.service p{margin:10px 0 18px}
+.market h3,.service h3{margin:0;font-size:clamp(20px,2.2vw,24px);letter-spacing:-.025em}
+.market p{margin-top:10px;line-height:1.56}
+summary{color:var(--blue);font-weight:600;cursor:pointer}
+details p{margin-top:12px}
+.options{gap:16px;flex-wrap:wrap;margin:12px 0 26px}
+.options label{min-width:0;max-width:100%}
+.options label select{min-width:228px}
+.stress label{flex:1 1 185px}
+.stress label select{min-width:0}
+.plot-area{padding:12px 21px 16px;background:var(--bg);border-radius:14px}
+.note,caption{font-size:15px;color:var(--muted);text-align:left}
+.note{max-width:93ch;margin:18px 0}
+.scroll{overflow-x:auto;max-width:100%}
+table{width:100%;border-spacing:0;font-size:15px;text-align:right}
+caption{padding:0 0 13px}
+th,td{padding:12px;border-bottom:1px solid var(--grid)}
+th{font-weight:620}
+thead th{background:#e7effb;font-size:14px}
+tr>:first-child{text-align:left}
+#basketTable{min-width:720px}
+#crossTable{min-width:660px}
+#crossTable tr.approved,#basketTable tr.active{background:#eaf8f4}
+#basketTable label{display:flex;gap:9px;align-items:center;cursor:pointer}
+#basketTable input{accent-color:var(--line)}
+#basketTable input:disabled{cursor:default}
+td.good{color:#006c59;font-weight:650}
+tbody tr:hover{background:var(--bg)}
+.noise{display:grid;grid-template-columns:1.5fr 1fr;gap:34px;align-items:center}
+#heat{table-layout:fixed;border-collapse:separate;border-spacing:4px}
+#heat td,#heat th{border:none;border-radius:5px}
+#heat tr>*:first-child{width:27%;background:none}
+#heat td{text-align:center;font-size:19px;font-weight:650;padding:19px 2px}
+#heat thead th{text-align:center;background:none;color:var(--muted);font-size:14px;padding:6px 0}
+#heat thead th:first-child{text-align:left;padding-left:12px}
+.answer{max-width:46ch}
+.answer strong{font-size:clamp(38px,4vw,58px);font-weight:650;letter-spacing:-.05em;line-height:1.25;color:var(--blue)}
+.answer p{margin-top:12px}
+.answer p+p{font-size:15px;color:var(--muted)}
+footer{background:var(--ink);color:#fff;padding:28px 0}
+footer .wrap{gap:16px 28px;flex-wrap:wrap;font-size:14px}
+footer span{margin-right:auto;font-weight:600}
+footer a{color:#c8dffa}
+@media(max-width:900px){
+  .drawing,aside{padding:22px}
+  .lab{grid-template-columns:minmax(0,1fr) 285px}
+  .noise{grid-template-columns:1fr}
+  .answer{max-width:75ch}
+}
+@media(max-width:740px){
+  .wrap{width:92%}
+  .lab{display:block}
+  .drawing,aside{padding:18px}
+  .graph-head{gap:8px}
+  .graph-head h2{font-size:19px}
+  header .wrap{align-items:start;flex-direction:column;gap:12px;padding:13px 0 15px}
+  nav{width:100%;gap:8px;justify-content:space-between;font-size:14px}
+  main section{padding:36px 0}
+  .intro{margin-bottom:22px}
+  .plot-area{padding:8px 12px 15px}
+  .options label{flex:1 1 220px}
+  .stress label{flex:1 1 155px}
+  .stress select{font-size:14px;padding-left:7px;padding-right:0}
+  #heat th{font-size:13px;padding-left:0}
+  #heat thead th{font-size:12px}
+  #heat thead th:first-child{padding-left:0}
+  #heat td{font-size:16px}
+  #verdict{min-height:0}
+  #basketTable,#crossTable{display:block;min-width:0}
+  .scroll table caption{display:block}
+  .scroll table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .scroll table tbody{display:block}
+  .scroll table tr{display:block;border-top:1px solid var(--grid);padding:10px 12px}
+  .scroll table tr th{display:block;border:0;padding:3px 0 6px;font-size:16px;color:#113f91}
+  .scroll table tr td{display:flex;gap:10px;font-size:14px;border:0;padding:4px 0;justify-content:space-between}
+  .scroll table tr td::before{content:attr(data-label);color:var(--muted);font-weight:400;text-align:left;flex:none}
+  #basketTable input{width:21px;height:21px}
+  .scrubber{gap:10px}
+  footer .wrap{display:grid}
+}
+@media print{
+  header,footer,.scrubber,.check{display:none}
+  section{break-inside:avoid}
+  .wrap{width:100%}
+  .lab{display:block}
+  .scroll{overflow:visible}
+  table{min-width:0!important;font-size:11px}
+  body{print-color-adjust:exact}
+}

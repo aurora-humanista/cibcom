@@ -1,0 +1,26 @@
+[package]
+name = "labval-gpu"
+version = "0.2.0"
+edition = "2024"
+description = "The labour-value loop of LabVal.java (Cockshott) and the cibcom computations on the GPU, via CUDA"
+
+[lib]
+name = "labval_gpu"
+path = "src/lib.rs"
+
+[[bin]]
+name = "labval-gpu"
+path = "src/main.rs"
+
+[[bin]]
+name = "generate"
+path = "src/bin/generate.rs"
+
+[dependencies]
+# 0.18.x uses libloading 0.8, which does not need MinGW's dlltool/as on the GNU toolchain
+cudarc = { version = "=0.18.2", default-features = false, features = ["std", "driver", "nvrtc", "dynamic-loading", "cuda-12090"] }
+# 0.8.8+ replaced windows-targets with windows-link (raw-dylib -> needs dlltool + as)
+libloading = "=0.8.6"
+
+[profile.release]
+opt-level = 3

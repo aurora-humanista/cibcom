@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR" class="sem-js" data-tinta="azul">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="@@descricao@@">
+  <meta property="og:title" content="@@titulo@@">
+  <meta property="og:description" content="@@descricao@@">
+  <meta property="og:site_name" content="Cibcom">
+  <meta property="og:locale" content="pt_BR">
+  <title>@@titulo@@</title>
+  <link rel="icon" type="image/svg+xml" href="assets/sinal.svg">
+  <link rel="stylesheet" href="assets/comum.css">
+  @@estilos@@
+  <script defer src="assets/site.js"></script>
+  @@scripts@@
+</head>
+<body id="inicio" class="pagina-@@ativo@@">
+  <a class="pular" href="#conteudo">Ir ao conteúdo</a>
+  <header class="expediente largura">
+    <a class="nome" href="index.html" aria-label="Cibcom, página inicial">@@assinatura@@</a>
+    <nav aria-label="Navegação principal">
+      @@menu@@
+    </nav>
+    <div class="amostras" role="group" aria-label="Cores da página">
+      <span aria-hidden="true">Cores</span>
+      <button type="button" data-cor="azul" title="Azul" aria-label="Azul" aria-pressed="true"></button>
+      <button type="button" data-cor="carmim" title="Carmim" aria-label="Carmim" aria-pressed="false"></button>
+      <button type="button" data-cor="noite" title="Noturna" aria-label="Noturna" aria-pressed="false"></button>
+    </div>
+  </header>
+  <main id="conteudo">
+    @@conteudo@@
+  </main>
+  <footer class="rodape largura">
+    <a class="marca" href="index.html">Cibcom</a>
+    <a href="@@repositorio@@">Repositório no GitHub <span aria-hidden="true">↗</span></a>
+    <a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+  </footer>
+  @@evidencia@@
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare a distribuição de um alimento em dois bairros sob o mesmo choque. Simulação didática independente, com 200 famílias sintéticas.">
+<title>Dois bairros, uma entrega • Cibcom</title>
+<link rel="icon" href="../../../docs/assets/sinal.svg">
+<link rel="stylesheet" href="laboratorio.css">
+<script defer src="modelo.js"></script>
+<script defer src="laboratorio.js"></script>
+</head>
+<body>
+<header id="inicio">
+  <a class="marca" href="../../../docs/index.html"><img alt="" src="../../../docs/assets/sinal.svg" width="36" height="36">Cibcom <span>Laboratório de abastecimento</span></a>
+  <nav aria-label="Navegação do piloto"><a href="#resultados">Comparar regras</a><a href="#series">60 dias</a><a href="#metodo">Método</a><a href="../parecer.html">Parecer</a></nav>
+</header>
+<main>
+<noscript>Ative o JavaScript para mudar as entregas. O <a href="README.md">guia do experimento</a> traz as contas de referência.</noscript>
+<section class="abertura" aria-labelledby="titulo">
+  <div class="controle">
+    <h1 id="titulo">Falta comida em um bairro. Quanto enviar do outro?</h1>
+    <p class="intro">Neste exemplo com 200 famílias fictícias, cada bairro precisa de 100 unidades de um alimento por dia. Mude as entregas e veja quem fica abaixo do mínimo.</p>
+    <div class="linha">
+      <label for="a">Chega ao bairro A</label><output for="a" id="aVal">40</output>
+    </div>
+    <input id="a" type="range" min="0" max="150" step="5" value="40">
+    <div class="linha">
+      <label for="b">Chega ao bairro B</label><output for="b" id="bVal">100</output>
+    </div>
+    <input id="b" type="range" min="0" max="150" step="5" value="100">
+    <div class="botoes"><button id="inverter" type="button">Inverter entregas</button><button id="reset" class="simples" type="button">Repor o exemplo</button></div>
+    <details id="ajustes">
+      <summary>Transporte, renda e cadastro</summary>
+      <div class="linha"><label for="loss">Perda em trânsito</label><output id="lossVal" for="loss">0%</output></div>
+      <input id="loss" type="range" min="0" max="50" step="1" value="0">
+      <div class="linha"><label for="cap">Capacidade da rota</label><output id="capVal" for="cap">40</output></div>
+      <input id="cap" type="range" min="0" max="100" step="5" value="40">
+      <div class="linha"><label for="poorA">Parcela do quinto mais pobre em A</label><output id="poorAVal" for="poorA">75%</output></div>
+      <input id="poorA" type="range" min="0" max="100" step="5" value="75">
+      <div class="linha"><label for="spread">Orçamento do quinto mais pobre abaixo da média por morador</label><output id="spreadVal" for="spread">40%</output></div>
+      <input id="spread" type="range" min="0" max="80" step="5" value="40">
+      <p class="nota">O quinto mais rico recebe o acréscimo correspondente. O total disponível para esse alimento é fixo.</p>
+      <div class="linha"><label for="rebate">Redistribuição do orçamento do bem</label><output id="rebateVal" for="rebate">100%</output></div>
+      <input id="rebate" type="range" min="0" max="100" step="5" value="100">
+      <p class="nota">Só no mercado com transferência. Em 100%, a verba total desse alimento é dividida na proporção do direito registrado.</p>
+      <div class="linha"><label for="stale">Erro no tamanho da família</label><output id="staleVal" for="stale">0%</output></div>
+      <input id="stale" type="range" min="0" max="100" step="5" value="0">
+      <p class="nota">Em 100%, o cadastro atribui a mesma cota a todas as famílias, qualquer que seja o número de moradores.</p>
+    </details>
+  </div>
+  <figure class="mesa" aria-labelledby="mesaTitulo">
+    <div class="topoFigura"><h2 id="mesaTitulo">A entrega de hoje</h2><span id="total">140 de 200 unidades</span></div>
+    <label class="selecionar" for="mode">Regra de distribuição <select id="mode"></select></label>
+    <div class="mapa">
+      <div class="bairro"><h3>Bairro A</h3><div class="malha" id="gridA" aria-hidden="true"></div><p id="endA">70 unidades</p><small id="poorAInfo"></small></div>
+      <div class="rota"><strong id="envio"></strong>
+        <svg viewBox="0 0 150 36" aria-hidden="true" id="flecha">
+          <path d="M5 18H141M124 3L141 18L124 33" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+        <span id="perdas"></span>
+      </div>
+      <div class="bairro"><h3>Bairro B</h3><div class="malha" id="gridB" aria-hidden="true"></div><p id="endB">70 unidades</p><small id="poorBInfo"></small></div>
+    </div>
+    <figcaption>Cada quadrado azul representa uma unidade disponível no bairro, até 100. A distribuição entre as famílias aparece na tabela.</figcaption>
+    <p id="explicacao"></p>
+    <p id="dia" aria-live="polite"></p>
+  </figure>
+</section>
+<section id="resultados" aria-labelledby="resTitulo">
+  <div class="sub">
+    <h2 id="resTitulo">Quanto falta às famílias?</h2>
+    <p>A primeira coluna numérica mede a parcela do mínimo que faltou, em média, às 40 famílias de menor renda inicial por pessoa. Uma falta de 30% significa que receberam, em média, 70% do mínimo. Uma família acima do piso não cobre a falta de outra.</p>
+  </div>
+  <div class="cenarios"><span>Testar</span><div id="exemplos"></div></div>
+  <p id="config" class="nota"></p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Tabela das seis regras. Em telas pequenas, deslize para ver as demais colunas.">
+    <table id="placar">
+      <caption>Mesmo dia e mesmas entregas. Selecione uma regra para vê-la no desenho.</caption>
+      <thead><tr>
+        <th scope="col">Regra</th><th scope="col">Falta no quinto<br>de menor renda</th><th scope="col">Falta<br>média</th>
+        <th scope="col">Pior<br>bairro</th><th scope="col">Famílias<br>abaixo do piso</th><th scope="col">Unidades<br>perdidas</th>
+      </tr></thead>
+      <tbody id="linhas"></tbody>
+    </table>
+  </div>
+  <p class="avisoMobile nota">Deslize a tabela para ver todos os indicadores.</p>
+  <div class="dupla">
+    <div><h3>O que muda com a renda?</h3><p id="renda"></p></div>
+    <div><h3>O que muda com a rota?</h3><p id="coordena"></p></div>
+  </div>
+  <details id="porTamanho">
+    <summary>Ver a falta por tamanho da família e por morador</summary>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Falta por composição da família">
+      <table><thead><tr><th scope="col">Regra</th><th scope="col">Uma pessoa</th><th scope="col">Três pessoas</th><th scope="col">Por morador</th><th scope="col">Famílias abaixo<br>de meio piso</th></tr></thead><tbody id="tamanhos"></tbody></table>
+    </div>
+    <p class="nota">Cada morador precisa de meia unidade no exemplo. O indicador por morador conta três vezes o peso de uma família com três pessoas. No indicador médio por família, cada domicílio conta uma vez.</p>
+  </details>
+</section>
+<section id="series" aria-labelledby="seriesTitulo">
+  <div class="sub">
+    <h2 id="seriesTitulo">E se a carga mudar todo dia?</h2>
+    <p>Repetimos 60 dias de entregas em 30 sequências sintéticas. A carga total se mantém. A divisão diária entre bairros varia em até dez unidades para cada lado. Cada regra enfrenta exatamente as mesmas entregas.</p>
+  </div>
+  <div class="pares">
+    <div>
+      <label for="comp">Comparar o piso por cobertura com</label><select id="comp"></select>
+      <label for="metric">Medir</label><select id="metric">
+        <option value="d20">Falta no quinto de menor renda</option>
+        <option value="all">Falta média por família</option>
+        <option value="volume">Falta por morador</option>
+        <option value="worst">Falta no pior bairro de cada dia</option>
+        <option value="incidence">Famílias abaixo do piso</option>
+      </select>
+      <button type="button" class="simples" id="baixar">Baixar as 30 sequências resumidas em CSV</button>
+    </div>
+    <div class="resultadoSerie">
+      <h3 id="dif" aria-live="polite"></h3>
+      <div id="faixa" aria-hidden="true"></div>
+      <p id="sinal"></p><p class="nota" id="intervalo"></p>
+    </div>
+  </div>
+  <p class="nota">Os quadrados mostram a comparação em cada sequência, na ordem das sementes. Ambos os bairros recebem cargas constantes se um começar com zero. As simulações exploram hipóteses e não estimam probabilidades para o Brasil.</p>
+</section>
+<section id="metodo" aria-labelledby="metodoTitulo">
+  <div class="sub">
+    <h2 id="metodoTitulo">O que estamos testando?</h2>
+    <p>Uma regra possível de distribuição para o Cibcom e alternativas com a mesma rota disponível. O piso por cobertura é uma hipótese deste piloto. O projeto ainda precisa definir como repartir uma escassez.</p>
+  </div>
+  <div class="dupla">
+    <div><h3>A origem da falta</h3><p>O teste dos 69 bens aplicou um corte de 30% durante 60 dias. Aqui o corte de referência leva a oferta de 200 para 140 unidades. Os bairros, as famílias, os orçamentos e a divisão entre bairros são inventados. O exercício não estima necessidades nutricionais.</p></div>
+    <div><h3>Até onde vai a comparação</h3><p>A produção já chegou. Este teste não mede investimento, resposta das empresas, reposição de estoque, custos administrativos, participação ou qualidade de vida. Para comparar sistemas econômicos, precisamos liberar a produção, contar as horas e confrontar as previsões com entregas reais.</p></div>
+  </div>
+  <details><summary>Como cada regra decide</summary><p>O mercado é um caso simplificado. Cada família gasta a verba que destinou ao alimento, inclusive em porções adicionais. Não há outras compras ou estoque doméstico. Nas regras de piso, o bairro divide a carga na proporção dos direitos registrados até atendê-los. Só o excedente segue os pesos do orçamento original.</p><dl id="definicoes"></dl></details>
+  <p class="links"><a href="../../../prototipos/comparacao-br/results/painel.html">Etapa 2 · Produção de 69 bens</a><a href="README.md">Hipóteses e contas</a><a href="resultados/dia.csv">Cenários de um dia</a><a href="resultados/pares.csv">Comparações pareadas</a><a href="../protocolo.md">Próximos experimentos</a></p>
+</section>
+</main>
+<footer><span>Estudo interno do Cibcom. Modelo didático de um alimento divisível.</span><a href="#inicio">Voltar ao início</a></footer>
+</body>
+</html>

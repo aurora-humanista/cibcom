@@ -1,0 +1,97 @@
+<div class="resultados largura comparacao">
+  <header class="caderno">
+    <h1>Quem recebe a cesta?</h1>
+    <div>
+      <p>Uma fábrica pode produzir mais e deixar mais gente sem o básico. Em economias simuladas, acompanhamos 69 bens da encomenda à retirada, inclusive nos dias em que faltaram alimentos.</p>
+      <nav aria-label="Leitura e dados">
+        <a href="experimentos.html#sintese">Voltar aos experimentos</a>
+        <a href="#ajuste">Como muda o resultado</a>
+        <a href="dados-comparacao.csv" download>Baixar a tabela (CSV)</a>
+      </nav>
+    </div>
+  </header>
+  <section class="dupla">
+    <div>
+      <p class="fio">01 · A medida</p>
+      <h2>O que conta como atendimento?</h2>
+    </div>
+    <div>
+      <p>Duas famílias precisam de 5 kg de arroz cada uma. Com 6 kg para uma e 4 kg para a outra, chegam 10 kg às casas, mas só 9 atendem à meta. Com 5 kg para cada uma, os mesmos 10 kg atendem a todos.</p>
+      <p>Chamamos essa medida de <strong>cobertura da cesta</strong>. Para cada grupo e cada bem, contamos a quantidade recebida até a meta do dia. Por isso, uma mudança na distribuição pode melhorar a cobertura mesmo sem elevar a produção.</p>
+      <p>Nos <a href="experimentos.html#investimento">experimentos com a ferrovia</a>, fixamos o serviço e comparamos o trabalho necessário. Aqui fixamos um teto de trabalho e perguntamos o que cada grupo recebeu.</p>
+    </div>
+  </section>
+  <section class="dupla" id="partida">
+    <div>
+      <p class="fio">02 · A comparação</p>
+      <h2>Quanto chegou às famílias?</h2>
+      <p class="margem">900 dias, oito ambientes com o mesmo peso e 24 sequências de sorteios em cada um. O teto é de 90% das horas disponíveis.</p>
+    </div>
+    <div>
+      <p>Todos enfrentam as mesmas mudanças de procura e de oferta. Cada um decide com os dados que recebe da própria economia. O Cibcom combina as encomendas das unidades. Nos mercados, as firmas disputam recursos conforme o lucro esperado dos lotes adicionais.</p>
+      <table class="quadro">
+        <caption>Cobertura da cesta e falta de alimentos</caption>
+        <thead>
+          <tr><th scope="col">Arranjo</th><th scope="col">Cesta geral</th><th scope="col">Cesta do 1º quinto</th><th scope="col">Falta no 1º quinto</th></tr>
+        </thead>
+        <tbody>
+            <tr><th scope="row">Cibcom</th><td>@@cibcom_service@@%</td><td>@@cibcom_service20@@%</td><td>@@cibcom_d20_60@@%</td></tr>
+            <tr><th scope="row">Mercado protegido</th><td>@@leilao_service@@%</td><td>@@leilao_service20@@%</td><td>@@leilao_d20_60@@%</td></tr>
+            <tr><th scope="row">Venda pública voluntária</th><td>@@firmas_service@@%</td><td>@@firmas_service20@@%</td><td>@@firmas_d20_60@@%</td></tr>
+            <tr><th scope="row">Só preços · venda voluntária</th><td>@@precos_service@@%</td><td>@@precos_service20@@%</td><td>@@precos_d20_60@@%</td></tr>
+            <tr><th scope="row">Só preços · protegido</th><td>@@precos_piso_service@@%</td><td>@@precos_piso_service20@@%</td><td>@@precos_piso_d20_60@@%</td></tr>
+            <tr><th scope="row">Mercado em rede aberta</th><td>@@hibrido_service@@%</td><td>@@hibrido_service20@@%</td><td>@@hibrido_d20_60@@%</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">O primeiro quinto reúne os 20% da população com menor remuneração inicial. A cesta cobre os 900 dias. A última coluna mede a parcela dos 11 mínimos alimentares que faltou a esse grupo entre os dias 180 e 239. Quanto menor, melhor.</p>
+      <p>Na partida, a diferença de cobertura entre Cibcom e mercado protegido foi de <strong>@@leilao_dif@@ pontos percentuais</strong> a favor do Cibcom. O mercado terminou com maior capacidade produtiva, @@leilao_capacity@@ cesta por dia diante de @@cibcom_capacity@@ no Cibcom. Quanto da diferença veio de gastar hoje recursos que fariam falta amanhã?</p>
+      <details>
+        <summary>Qual é a diferença entre os mercados?</summary>
+        <p>No protegido, um contrato obriga as firmas a fornecer o mínimo alimentar. Na venda voluntária, elas podem recusar a compra pública. Ambos usam registros locais com cinco dias de atraso.</p>
+        <p>Nas duas versões que usam só preços para estimar a procura, as cotações chegam com 15 dias de atraso e as técnicas ficam em segredo. Na rede aberta, o mercado protegido recebe os mesmos registros do dia e as mesmas técnicas que o Cibcom. Fabricar o lote mais rápido ainda leva 30 dias.</p>
+      </details>
+      <details>
+        <summary>E se cada grupo dispuser da mesma verba nos dois sistemas?</summary>
+        <p>Fixamos a verba de cada grupo antes das compras para separar a influência da renda. A cobertura foi de @@base_c_service@@% no Cibcom e de @@base_h_service@@% no mercado em rede aberta. Para honrar a verba prometida, o garantidor do mercado terminou em déficit. Aplicar essa regra exigiria explicar quem financiaria o saldo.</p>
+      </details>
+    </div>
+  </section>
+  <section class="dupla" id="ajuste">
+    <div>
+      <p class="fio">03 · Os controles</p>
+      <h2>A diferença resiste a outras regras?</h2>
+    </div>
+    <div>
+      <p><strong>Primeiro, a escolha das regras.</strong> Demos a três arranjos doze opções para distribuir a verba adicional e ajustar quantidades e preços de balcão. Cada um escolheu com base no próprio treino. Os três escolheram dividir toda a verba adicional por pessoa. Testamos as escolhas em 16 sequências novas por ambiente.</p>
+      <p><strong>Depois, a reposição das máquinas.</strong> Em outras 12 sequências por ambiente, todos pagaram pelo desgaste e mantiveram capacidade para 1,15 cesta por dia. Nenhum pôde expandir a produção instalando mais equipamentos.</p>
+      <table class="quadro">
+        <caption>Cobertura geral em duas rodadas independentes</caption>
+        <thead><tr><th scope="col">Arranjo</th><th scope="col">Após ajuste</th><th scope="col">Ajuste e capacidade fixa</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cibcom</th><td>@@cibcom_ajuste_service@@%</td><td>@@cibcom_fixa_service@@%</td></tr>
+          <tr><th scope="row">Mercado protegido</th><td>@@leilao_ajuste_service@@%</td><td>@@leilao_fixa_service@@%</td></tr>
+          <tr><th scope="row">Venda pública voluntária</th><td>@@firmas_ajuste_service@@%</td><td>@@firmas_fixa_service@@%</td></tr>
+        </tbody>
+      </table>
+      <p>Com capacidade fixa, a diferença entre Cibcom e mercado protegido foi de <strong>@@leilao_fixa_dif@@ ponto percentual</strong>. O intervalo de 95% vai de @@leilao_fixa_inf@@ a @@leilao_fixa_sup@@ ponto. Cada coluna usa sorteios próprios. Para comparar os arranjos, leia uma coluna de cada vez.</p>
+      <p>Para o primeiro quinto, a falta de alimentos foi menor no Cibcom, @@cibcom_fixa_d20_60@@% diante de @@leilao_fixa_d20_60@@%. Nos outros 58 bens, o mercado protegido entregou mais. Esses bens responderam por @@leilao_fixa_nonfood20@@ pontos da cesta do grupo, ante @@cibcom_fixa_nonfood20@@ no Cibcom.</p>
+    </div>
+  </section>
+  <section class="dupla" id="limites">
+    <div>
+      <p class="fio">04 · Alcance</p>
+      <h2>O que a comparação permite concluir?</h2>
+    </div>
+    <div>
+      <p>Nas três rodadas acima, o primeiro quinto sofreu menos falta de alimentos no Cibcom do que no mercado protegido. A diferença na cobertura da cesta inteira diminuiu com o ajuste das regras e a reposição das máquinas.</p>
+      <p><strong>O resultado alimentar pode se inverter.</strong> Em um teste separado com dois tipos de crise e dez sequências por ambiente, o Cibcom registrou apenas 20% dos pedidos frustrados e subestimou as quantidades em 15%. A falta de alimentos passou de @@c_base_d20_60@@% para @@c_subregistro_d20_60@@%. No mercado protegido de referência, foi de @@l_base_d20_60@@%. Uma rede rápida também pode transmitir dados incompletos.</p>
+      <p>Escolhemos as comparações apresentadas aqui depois de examinar os resultados. A oferta de trabalho ficou fixa. Mesmo quando a verba foi dividida por igual, as firmas continuaram buscando lucro. Para saber se as pessoas trabalhariam, investiriam ou comunicariam faltas da mesma forma, precisamos observar decisões reais. Estes resultados não estabelecem superioridade econômica geral.</p>
+      <details>
+        <summary>Como conferir as médias e os intervalos?</summary>
+        <p>Cada sequência reúne os ambientes da respectiva rodada com o mesmo peso. Comparamos cada par sob os mesmos sorteios. Reamostramos as sequências inteiras 4.000 vezes. Os intervalos pontuais de 95% descrevem a variação entre sorteios, sem incluir a incerteza sobre o modelo ou sobre a escolha das regras.</p>
+        <p>O <a href="dados-comparacao.csv" download>CSV da comparação</a> traz as médias, as diferenças de cobertura em pontos percentuais e as tabelas de origem. Cada diferença subtrai o resultado do mercado do resultado do Cibcom na mesma rodada. No teste de registro, mostramos as médias para a interrupção logística e os choques combinados, sem calcular uma diferença de cobertura. Os arquivos completos e o protocolo estão em <code>prototipos/comparacao-br/instituicoes</code> no <a href="https://github.com/aurora-humanista/cibcom">repositório do Cibcom</a>.</p>
+      </details>
+      <a class="retorno" href="experimentos.html#sintese">Voltar ao cálculo e ao conhecimento local <span aria-hidden="true">↑</span></a>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,277 @@
+economy_scenario,code,name,product_class,scenario,unmet_share,stockout_days,spoiled_share,cost_min,cost_max,settles_at,late_error
+noise,01911,"Arroz, trigo e outros cereais",perishable_slow,noise,0.0000,0,0.0000,0.9200,1.0918,1,0.0137
+noise,01912,Milho em grão,perishable_slow,noise,0.0000,0,0.0000,0.9136,1.0736,1,0.0166
+noise,01913,"Algodão herbáceo, outras fibras da lavoura temporária",perishable_slow,noise,0.0000,0,0.0000,0.9198,1.1004,1,0.0077
+noise,01914,Cana-de-açúcar,perishable_slow,noise,0.0000,0,0.0000,0.9164,1.0986,1,0.0074
+noise,01915,Soja em grão,perishable_slow,noise,0.0000,0,0.0000,0.9078,1.0993,1,0.0077
+noise,01916,Outros produtos e serviços da lavoura temporária,perishable_slow,noise,0.0000,0,0.0000,0.9102,1.1182,1,0.0088
+noise,01917,Laranja,perishable_slow,noise,0.0000,0,0.0000,0.9144,1.0970,1,0.0105
+noise,01918,Café em grão,perishable_slow,noise,0.0000,0,0.0000,0.9137,1.0766,1,0.0133
+noise,01919,Outros produtos da lavoura permanente,perishable_slow,noise,0.0000,0,0.0000,0.9140,1.0960,1,0.0095
+noise,01921,"Bovinos e outros animais vivos, produtos animal, caça e serviços",perishable_slow,noise,0.0000,0,0.0000,0.9146,1.0897,1,0.0091
+noise,01922,Leite de vaca e de outros animais,perishable_slow,noise,0.0000,0,0.0000,0.9113,1.0848,1,0.0120
+noise,01923,Suínos,perishable_slow,noise,0.0000,0,0.0000,0.9102,1.0725,1,0.0093
+noise,01924,Aves e ovos,perishable_slow,noise,0.0000,0,0.0000,0.9253,1.0907,1,0.0027
+noise,02801,Produtos da exploração florestal e da silvicultura,perishable_slow,noise,0.0000,0,0.0000,0.9237,1.1145,1,0.0075
+noise,02802,"Pesca e aquicultura (peixe, crustáceos e moluscos)",perishable_slow,noise,0.0000,0,0.0000,0.9287,1.0840,1,0.0048
+noise,10911,Carne de bovinos e outros produtos de carne,perishable,noise,0.0000,0,0.0000,0.9401,1.0772,1,0.0062
+noise,10912,Carne de suíno,perishable,noise,0.0000,0,0.0000,0.9325,1.1117,1,0.0070
+noise,10913,Carne de aves,perishable,noise,0.0000,0,0.0000,0.9290,1.0788,1,0.0062
+noise,10914,Pescado industrializado,perishable,noise,0.0000,0,0.0000,0.9260,1.0851,1,0.0048
+noise,10915,"Leite resfriado, esterilizado e pasteurizado",perishable,noise,0.0000,0,0.0000,0.9106,1.1122,1,0.0125
+noise,10916,Outros produtos do laticínio,perishable,noise,0.0000,0,0.0000,0.9201,1.0970,1,0.0075
+noise,10921,Açúcar,perishable,noise,0.0000,0,0.0000,0.9184,1.1065,1,0.0077
+noise,10931,"Conservas de frutas, legumes, outros vegetais e sucos de frutas",perishable,noise,0.0000,0,0.0000,0.9140,1.1041,1,0.0078
+noise,10932,Óleos e gorduras vegetais e animais,perishable,noise,0.0000,0,0.0000,0.9152,1.0629,1,0.0075
+noise,10933,Café beneficiado,perishable,noise,0.0000,0,0.0000,0.9152,1.0881,1,0.0071
+noise,10934,Arroz beneficiado e produtos derivados do arroz,perishable,noise,0.0000,0,0.0000,0.9386,1.1084,1,0.0059
+noise,10935,"Produtos derivados do trigo, mandioca ou milho",perishable,noise,0.0000,0,0.0000,0.9171,1.0949,1,0.0057
+noise,10936,Rações balanceadas para animais,perishable,noise,0.0000,0,0.0000,0.9036,1.0740,1,0.0135
+noise,10937,Outros produtos alimentares,perishable,noise,0.0000,0,0.0000,0.9355,1.0968,1,0.0091
+noise,11001,Bebidas,perishable,noise,0.0000,0,0.0000,0.9315,1.0902,1,0.0080
+noise,12001,Produtos do fumo,semidurable,noise,0.0000,0,0.0000,0.9445,1.0588,1,0.0084
+noise,13001,Fios e fibras têxteis beneficiadas,semidurable,noise,0.0000,0,0.0000,0.9480,1.0794,1,0.0045
+noise,13002,Tecidos,semidurable,noise,0.0000,0,0.0000,0.9403,1.0694,1,0.0074
+noise,13003,Artigos têxteis de uso doméstico e outros têxteis,semidurable,noise,0.0000,0,0.0000,0.9417,1.0626,1,0.0062
+noise,14001,Artigos do vestuário e acessórios,semidurable,noise,0.0000,0,0.0000,0.9409,1.0564,1,0.0104
+noise,15001,Calçados e artefatos de couro,semidurable,noise,0.0000,0,0.0000,0.9512,1.0495,1,0.0078
+noise,16001,"Produtos de madeira, exclusive móveis",semidurable,noise,0.0000,0,0.0000,0.9455,1.0551,1,0.0052
+noise,17002,"Papel, papelão, embalagens e artefatos de papel",semidurable,noise,0.0000,0,0.0000,0.9379,1.0554,1,0.0066
+noise,18001,Serviços de impressão e reprodução,semidurable,noise,0.0000,0,0.0000,0.9432,1.0728,1,0.0073
+noise,19911,Combustíveis para aviação,semidurable,noise,0.0000,0,0.0000,0.9473,1.0560,1,0.0081
+noise,19912,Gasoálcool,semidurable,noise,0.0000,0,0.0000,0.9441,1.0630,1,0.0123
+noise,19915,Diesel - biodiesel,semidurable,noise,0.0000,0,0.0000,0.9476,1.0529,1,0.0035
+noise,19916,Outros produtos do refino do petróleo,semidurable,noise,0.0000,0,0.0000,0.9377,1.0629,1,0.0128
+noise,19921,Etanol e outros biocombustíveis,semidurable,noise,0.0000,0,0.0000,0.9450,1.0602,1,0.0056
+noise,20911,Produtos químicos inorgânicos,semidurable,noise,0.0000,0,0.0000,0.9474,1.0767,1,0.0068
+noise,20921,Defensivos agrícolas e desinfestantes domissanitários,semidurable,noise,0.0000,0,0.0000,0.9479,1.0625,1,0.0039
+noise,20922,Produtos químicos diversos,semidurable,noise,0.0000,0,0.0000,0.9482,1.0700,1,0.0058
+noise,20923,"Tintas, vernizes, esmaltes e lacas",semidurable,noise,0.0000,0,0.0000,0.9556,1.0744,1,0.0034
+noise,20931,"Perfumaria, sabões e artigos de limpeza",semidurable,noise,0.0000,0,0.0000,0.9518,1.0486,1,0.0118
+noise,21001,Produtos farmacêuticos,semidurable,noise,0.0000,0,0.0000,0.9513,1.0579,1,0.0045
+noise,22001,Artigos de borracha,durable,noise,0.0000,0,0.0000,0.9556,1.0510,1,0.0111
+noise,22002,Artigos de plástico,durable,noise,0.0000,0,0.0000,0.9574,1.0527,1,0.0087
+noise,23003,"Vidros, cerâmicos e outros produtos de minerais não metálicos",durable,noise,0.0000,0,0.0000,0.9538,1.0540,1,0.0100
+noise,24912,"Semi acabados, laminados planos, longos e tubos de aço",durable,noise,0.0000,0,0.0000,0.9546,1.0505,1,0.0032
+noise,24921,Produtos da metalurgia de metais não ferrosos,durable,noise,0.0000,0,0.0000,0.9556,1.0666,1,0.0035
+noise,25001,"Produtos de metal, exclusive máquinas e equipamentos",durable,noise,0.0000,0,0.0000,0.9518,1.0457,1,0.0073
+noise,26002,Máquinas para escritório e equipamentos de informática,durable,noise,0.0000,0,0.0000,0.9555,1.0520,1,0.0065
+noise,26003,Material eletrônico e equipamentos de comunicações,durable,noise,0.0000,0,0.0000,0.9500,1.0489,1,0.0125
+noise,26004,"Equipamentos de medida, teste e controle, ópticos e eletromédicos",durable,noise,0.0000,0,0.0000,0.9540,1.0520,1,0.0063
+noise,27001,"Máquinas, aparelhos e materiais elétricos",durable,noise,0.0000,0,0.0000,0.9449,1.0584,1,0.0071
+noise,27002,Eletrodomésticos,durable,noise,0.0000,0,0.0000,0.9487,1.0456,1,0.0130
+noise,28001,Tratores e outras máquinas agrícolas,durable,noise,0.0000,0,0.0000,0.9524,1.0471,1,0.0080
+noise,28003,Outras máquinas e equipamentos mecânicos,durable,noise,0.0000,0,0.0000,0.9447,1.0658,1,0.0060
+noise,29911,"Automóveis, camionetas e utilitários",durable,noise,0.0000,0,0.0000,0.9464,1.0541,1,0.0084
+noise,29912,"Caminhões e ônibus, inclusive cabines, carrocerias e reboques",durable,noise,0.0000,0,0.0000,0.9545,1.0531,1,0.0081
+noise,30001,"Aeronaves, embarcações e outros equipamentos de transporte",durable,noise,0.0000,0,0.0000,0.9514,1.0516,1,0.0019
+noise,31801,Móveis,durable,noise,0.0000,0,0.0000,0.9540,1.0526,1,0.0055
+noise,31802,Produtos de industrias diversas,durable,noise,0.0000,0,0.0000,0.9517,1.0523,1,0.0063
+noise,33001,"Manutenção, reparação e instalação de máquinas e equipamentos",durable,noise,0.0000,0,0.0000,0.9487,1.0542,1,0.0146
+demand_shift,01911,"Arroz, trigo e outros cereais",perishable_slow,demand_down,0.0000,0,0.0000,0.7863,1.0927,2,0.0137
+demand_shift,01912,Milho em grão,perishable_slow,demand_down,0.0000,0,0.0000,0.8011,1.0709,2,0.0190
+demand_shift,01913,"Algodão herbáceo, outras fibras da lavoura temporária",perishable_slow,demand_down,0.0000,0,0.0000,0.7891,1.0954,2,0.0065
+demand_shift,01914,Cana-de-açúcar,perishable_slow,demand_down,0.0000,0,0.0000,0.7836,1.0938,2,0.0104
+demand_shift,01915,Soja em grão,perishable_slow,demand_down,0.0000,0,0.0000,0.7839,1.0986,2,0.0096
+demand_shift,01916,Outros produtos e serviços da lavoura temporária,perishable_slow,demand_down,0.0000,0,0.0000,0.7547,1.1187,2,0.0127
+demand_shift,01917,Laranja,perishable_slow,demand_down,0.0000,0,0.0000,0.7927,1.0944,2,0.0118
+demand_shift,01918,Café em grão,perishable_slow,demand_down,0.0000,0,0.0000,0.7873,1.0760,2,0.0146
+demand_shift,01919,Outros produtos da lavoura permanente,perishable_slow,demand_down,0.0000,0,0.0000,0.7830,1.0945,2,0.0092
+demand_shift,01921,"Bovinos e outros animais vivos, produtos animal, caça e serviços",perishable_slow,demand_down,0.0000,0,0.0000,0.7872,1.0900,2,0.0130
+demand_shift,01922,Leite de vaca e de outros animais,perishable_slow,demand_down,0.0000,0,0.0000,0.7645,1.0842,2,0.0144
+demand_shift,01923,Suínos,perishable_slow,demand_down,0.0000,0,0.0000,0.7680,1.0692,2,0.0144
+demand_shift,01924,Aves e ovos,perishable_slow,demand_down,0.0000,0,0.0000,0.7802,1.0853,2,0.0051
+demand_shift,02801,Produtos da exploração florestal e da silvicultura,perishable_slow,demand_down,0.0000,0,0.0000,0.7937,1.1129,3,0.0037
+demand_shift,02802,"Pesca e aquicultura (peixe, crustáceos e moluscos)",perishable_slow,demand_down,0.0000,0,0.0000,0.7885,1.0757,2,0.0051
+demand_shift,10911,Carne de bovinos e outros produtos de carne,perishable,demand_down,0.0000,0,0.0000,0.7933,1.0667,2,0.0012
+demand_shift,10912,Carne de suíno,perishable,demand_down,0.0000,0,0.0000,0.7952,1.1119,2,0.0071
+demand_shift,10913,Carne de aves,perishable,demand_down,0.0000,0,0.0000,0.7804,1.0703,2,0.0058
+demand_shift,10914,Pescado industrializado,perishable,demand_down,0.0000,0,0.0000,0.7903,1.0815,2,0.0063
+demand_shift,10915,"Leite resfriado, esterilizado e pasteurizado",perishable,demand_down,0.0000,0,0.0000,0.7829,1.1099,2,0.0100
+demand_shift,10916,Outros produtos do laticínio,perishable,demand_down,0.0000,0,0.0000,0.7952,1.0829,2,0.0051
+demand_shift,10921,Açúcar,perishable,demand_down,0.0000,0,0.0000,0.7909,1.1059,2,0.0077
+demand_shift,10931,"Conservas de frutas, legumes, outros vegetais e sucos de frutas",perishable,demand_down,0.0000,0,0.0000,0.7841,1.0918,2,0.0091
+demand_shift,10932,Óleos e gorduras vegetais e animais,perishable,demand_down,0.0000,0,0.0000,0.7857,1.0633,2,0.0125
+demand_shift,10933,Café beneficiado,perishable,demand_down,0.0000,0,0.0000,0.7913,1.0825,2,0.0121
+demand_shift,10934,Arroz beneficiado e produtos derivados do arroz,perishable,demand_down,0.0000,0,0.0000,0.7812,1.0984,2,0.0041
+demand_shift,10935,"Produtos derivados do trigo, mandioca ou milho",perishable,demand_down,0.0000,0,0.0000,0.7994,1.0812,2,0.0070
+demand_shift,10936,Rações balanceadas para animais,perishable,demand_down,0.0000,0,0.0000,0.7887,1.0608,2,0.0185
+demand_shift,10937,Outros produtos alimentares,perishable,demand_down,0.0000,0,0.0000,0.8015,1.0916,2,0.0091
+demand_shift,11001,Bebidas,perishable,demand_down,0.0000,0,0.0000,0.7946,1.0764,2,0.0092
+demand_shift,12001,Produtos do fumo,semidurable,noise,0.0000,0,0.0000,0.9445,1.2117,1,0.0064
+demand_shift,13001,Fios e fibras têxteis beneficiadas,semidurable,noise,0.0000,0,0.0000,0.9514,1.2082,1,0.0050
+demand_shift,13002,Tecidos,semidurable,noise,0.0000,0,0.0000,0.9388,1.2234,1,0.0055
+demand_shift,13003,Artigos têxteis de uso doméstico e outros têxteis,semidurable,noise,0.0000,0,0.0000,0.9455,1.2006,1,0.0073
+demand_shift,14001,Artigos do vestuário e acessórios,semidurable,noise,0.0000,0,0.0000,0.9466,1.1897,1,0.0124
+demand_shift,15001,Calçados e artefatos de couro,semidurable,noise,0.0000,0,0.0000,0.9513,1.1945,1,0.0059
+demand_shift,16001,"Produtos de madeira, exclusive móveis",semidurable,noise,0.0000,0,0.0000,0.9461,1.2029,1,0.0048
+demand_shift,17002,"Papel, papelão, embalagens e artefatos de papel",semidurable,noise,0.0000,0,0.0000,0.9477,1.2037,1,0.0062
+demand_shift,18001,Serviços de impressão e reprodução,semidurable,noise,0.0000,0,0.0000,0.9432,1.1925,1,0.0062
+demand_shift,19911,Combustíveis para aviação,semidurable,noise,0.0000,0,0.0000,0.9504,1.1929,1,0.0075
+demand_shift,19912,Gasoálcool,semidurable,noise,0.0000,0,0.0000,0.9443,1.1894,1,0.0112
+demand_shift,19915,Diesel - biodiesel,semidurable,noise,0.0000,0,0.0000,0.9514,1.2210,1,0.0040
+demand_shift,19916,Outros produtos do refino do petróleo,semidurable,noise,0.0000,0,0.0000,0.9403,1.2025,1,0.0109
+demand_shift,19921,Etanol e outros biocombustíveis,semidurable,noise,0.0000,0,0.0000,0.9502,1.2070,1,0.0037
+demand_shift,20911,Produtos químicos inorgânicos,semidurable,noise,0.0000,0,0.0000,0.9509,1.2078,1,0.0073
+demand_shift,20921,Defensivos agrícolas e desinfestantes domissanitários,semidurable,noise,0.0000,0,0.0000,0.9479,1.2012,1,0.0045
+demand_shift,20922,Produtos químicos diversos,semidurable,noise,0.0000,0,0.0000,0.9465,1.2055,1,0.0053
+demand_shift,20923,"Tintas, vernizes, esmaltes e lacas",semidurable,noise,0.0000,0,0.0000,0.9553,1.2023,1,0.0040
+demand_shift,20931,"Perfumaria, sabões e artigos de limpeza",semidurable,noise,0.0000,0,0.0000,0.9491,1.1926,1,0.0099
+demand_shift,21001,Produtos farmacêuticos,semidurable,noise,0.0000,0,0.0000,0.9521,1.2011,1,0.0034
+demand_shift,22001,Artigos de borracha,durable,demand_up,0.0000,0,0.0000,0.9566,1.2939,3,0.0103
+demand_shift,22002,Artigos de plástico,durable,demand_up,0.0000,0,0.0000,0.9579,1.3168,3,0.0041
+demand_shift,23003,"Vidros, cerâmicos e outros produtos de minerais não metálicos",durable,demand_up,0.0000,0,0.0000,0.9549,1.2940,3,0.0105
+demand_shift,24912,"Semi acabados, laminados planos, longos e tubos de aço",durable,demand_up,0.0000,0,0.0000,0.9550,1.2926,3,0.0060
+demand_shift,24921,Produtos da metalurgia de metais não ferrosos,durable,demand_up,0.0000,0,0.0000,0.9558,1.3147,3,0.0071
+demand_shift,25001,"Produtos de metal, exclusive máquinas e equipamentos",durable,demand_up,0.0000,0,0.0000,0.9519,1.2741,3,0.0064
+demand_shift,26002,Máquinas para escritório e equipamentos de informática,durable,demand_up,0.0000,0,0.0000,0.9555,1.3030,3,0.0129
+demand_shift,26003,Material eletrônico e equipamentos de comunicações,durable,demand_up,0.0000,0,0.0000,0.9569,1.3118,3,0.0086
+demand_shift,26004,"Equipamentos de medida, teste e controle, ópticos e eletromédicos",durable,demand_up,0.0000,0,0.0000,0.9549,1.3000,3,0.0045
+demand_shift,27001,"Máquinas, aparelhos e materiais elétricos",durable,demand_up,0.0000,0,0.0000,0.9465,1.2877,3,0.0137
+demand_shift,27002,Eletrodomésticos,durable,demand_up,0.0000,0,0.0000,0.9490,1.2899,3,0.0121
+demand_shift,28001,Tratores e outras máquinas agrícolas,durable,demand_up,0.0000,0,0.0000,0.9540,1.2822,3,0.0088
+demand_shift,28003,Outras máquinas e equipamentos mecânicos,durable,demand_up,0.0000,0,0.0000,0.9544,1.3018,3,0.0054
+demand_shift,29911,"Automóveis, camionetas e utilitários",durable,demand_up,0.0000,0,0.0000,0.9464,1.2861,3,0.0071
+demand_shift,29912,"Caminhões e ônibus, inclusive cabines, carrocerias e reboques",durable,demand_up,0.0000,0,0.0000,0.9576,1.3121,3,0.0059
+demand_shift,30001,"Aeronaves, embarcações e outros equipamentos de transporte",durable,demand_up,0.0000,0,0.0000,0.9579,1.2820,3,0.0073
+demand_shift,31801,Móveis,durable,demand_up,0.0000,0,0.0000,0.9540,1.2813,3,0.0064
+demand_shift,31802,Produtos de industrias diversas,durable,demand_up,0.0000,0,0.0000,0.9535,1.2920,3,0.0092
+demand_shift,33001,"Manutenção, reparação e instalação de máquinas e equipamentos",durable,demand_up,0.0000,0,0.0000,0.9544,1.2976,3,0.0155
+supply_cut,01911,"Arroz, trigo e outros cereais",perishable_slow,noise,0.0000,0,0.0000,0.8822,1.0901,1,0.0136
+supply_cut,01912,Milho em grão,perishable_slow,noise,0.0000,0,0.0000,0.8583,1.0724,1,0.0166
+supply_cut,01913,"Algodão herbáceo, outras fibras da lavoura temporária",perishable_slow,noise,0.0000,0,0.0000,0.8662,1.1006,1,0.0077
+supply_cut,01914,Cana-de-açúcar,perishable_slow,noise,0.0000,0,0.0000,0.8319,1.0987,1,0.0074
+supply_cut,01915,Soja em grão,perishable_slow,noise,0.0000,0,0.0000,0.8561,1.0993,1,0.0077
+supply_cut,01916,Outros produtos e serviços da lavoura temporária,perishable_slow,noise,0.0000,0,0.0000,0.8564,1.1184,1,0.0088
+supply_cut,01917,Laranja,perishable_slow,noise,0.0000,0,0.0000,0.8449,1.0971,1,0.0105
+supply_cut,01918,Café em grão,perishable_slow,noise,0.0000,0,0.0000,0.8849,1.0766,1,0.0133
+supply_cut,01919,Outros produtos da lavoura permanente,perishable_slow,noise,0.0000,0,0.0000,0.8309,1.0960,1,0.0095
+supply_cut,01921,"Bovinos e outros animais vivos, produtos animal, caça e serviços",perishable_slow,noise,0.0000,0,0.0000,0.8771,1.0897,1,0.0090
+supply_cut,01922,Leite de vaca e de outros animais,perishable_slow,supply_shock,0.0000,0,0.0000,0.9113,1.9087,1,0.0120
+supply_cut,01923,Suínos,perishable_slow,noise,0.0000,0,0.0000,0.8694,1.0725,1,0.0094
+supply_cut,01924,Aves e ovos,perishable_slow,noise,0.0000,0,0.0000,0.8390,1.0913,1,0.0027
+supply_cut,02801,Produtos da exploração florestal e da silvicultura,perishable_slow,noise,0.0000,0,0.0000,0.8526,1.1145,1,0.0075
+supply_cut,02802,"Pesca e aquicultura (peixe, crustáceos e moluscos)",perishable_slow,noise,0.0000,0,0.0000,0.8450,1.0840,1,0.0048
+supply_cut,10911,Carne de bovinos e outros produtos de carne,perishable,supply_shock,0.0000,0,0.0000,0.9401,2.0210,1,0.0062
+supply_cut,10912,Carne de suíno,perishable,supply_shock,0.0000,0,0.0000,0.9326,1.9912,1,0.0070
+supply_cut,10913,Carne de aves,perishable,supply_shock,0.0000,0,0.0000,0.9290,1.9023,1,0.0062
+supply_cut,10914,Pescado industrializado,perishable,supply_shock,0.0000,0,0.0000,0.9261,1.9485,1,0.0048
+supply_cut,10915,"Leite resfriado, esterilizado e pasteurizado",perishable,supply_shock,0.0000,0,0.0000,0.9106,1.9640,1,0.0125
+supply_cut,10916,Outros produtos do laticínio,perishable,supply_shock,0.0000,0,0.0000,0.9201,1.9242,1,0.0075
+supply_cut,10921,Açúcar,perishable,noise,0.0000,0,0.0000,0.8417,1.1066,1,0.0076
+supply_cut,10931,"Conservas de frutas, legumes, outros vegetais e sucos de frutas",perishable,noise,0.0000,0,0.0000,0.8791,1.1043,1,0.0078
+supply_cut,10932,Óleos e gorduras vegetais e animais,perishable,noise,0.0000,0,0.0000,0.8696,1.0629,1,0.0075
+supply_cut,10933,Café beneficiado,perishable,noise,0.0000,0,0.0000,0.8395,1.0881,1,0.0071
+supply_cut,10934,Arroz beneficiado e produtos derivados do arroz,perishable,noise,0.0000,0,0.0000,0.8326,1.1085,1,0.0059
+supply_cut,10935,"Produtos derivados do trigo, mandioca ou milho",perishable,noise,0.0000,0,0.0000,0.8642,1.0950,1,0.0057
+supply_cut,10936,Rações balanceadas para animais,perishable,noise,0.0000,0,0.0000,0.8641,1.0747,1,0.0135
+supply_cut,10937,Outros produtos alimentares,perishable,noise,0.0000,0,0.0000,0.8626,1.0968,1,0.0091
+supply_cut,11001,Bebidas,perishable,noise,0.0000,0,0.0000,0.8436,1.0902,1,0.0080
+supply_cut,12001,Produtos do fumo,semidurable,noise,0.0000,0,0.0000,0.9319,1.0567,1,0.0084
+supply_cut,13001,Fios e fibras têxteis beneficiadas,semidurable,noise,0.0000,0,0.0000,0.9066,1.0783,1,0.0045
+supply_cut,13002,Tecidos,semidurable,noise,0.0000,0,0.0000,0.9222,1.0677,1,0.0073
+supply_cut,13003,Artigos têxteis de uso doméstico e outros têxteis,semidurable,noise,0.0000,0,0.0000,0.9173,1.0620,1,0.0062
+supply_cut,14001,Artigos do vestuário e acessórios,semidurable,noise,0.0000,0,0.0000,0.9192,1.0552,1,0.0104
+supply_cut,15001,Calçados e artefatos de couro,semidurable,noise,0.0000,0,0.0000,0.9096,1.0445,1,0.0078
+supply_cut,16001,"Produtos de madeira, exclusive móveis",semidurable,noise,0.0000,0,0.0000,0.9291,1.0535,1,0.0051
+supply_cut,17002,"Papel, papelão, embalagens e artefatos de papel",semidurable,noise,0.0000,0,0.0000,0.9112,1.0554,1,0.0065
+supply_cut,18001,Serviços de impressão e reprodução,semidurable,noise,0.0000,0,0.0000,0.9077,1.0721,1,0.0073
+supply_cut,19911,Combustíveis para aviação,semidurable,noise,0.0000,0,0.0000,0.9290,1.0551,1,0.0081
+supply_cut,19912,Gasoálcool,semidurable,noise,0.0000,0,0.0000,0.9090,1.0583,1,0.0123
+supply_cut,19915,Diesel - biodiesel,semidurable,noise,0.0000,0,0.0000,0.9155,1.0479,1,0.0035
+supply_cut,19916,Outros produtos do refino do petróleo,semidurable,noise,0.0000,0,0.0000,0.9145,1.0610,1,0.0128
+supply_cut,19921,Etanol e outros biocombustíveis,semidurable,noise,0.0000,0,0.0000,0.9292,1.0594,1,0.0056
+supply_cut,20911,Produtos químicos inorgânicos,semidurable,noise,0.0000,0,0.0000,0.9192,1.0759,1,0.0068
+supply_cut,20921,Defensivos agrícolas e desinfestantes domissanitários,semidurable,noise,0.0000,0,0.0000,0.9052,1.0615,1,0.0039
+supply_cut,20922,Produtos químicos diversos,semidurable,noise,0.0000,0,0.0000,0.9112,1.0673,1,0.0058
+supply_cut,20923,"Tintas, vernizes, esmaltes e lacas",semidurable,noise,0.0000,0,0.0000,0.9092,1.0730,1,0.0034
+supply_cut,20931,"Perfumaria, sabões e artigos de limpeza",semidurable,noise,0.0000,0,0.0000,0.9272,1.0464,1,0.0118
+supply_cut,21001,Produtos farmacêuticos,semidurable,noise,0.0000,0,0.0000,0.9142,1.0539,1,0.0044
+supply_cut,22001,Artigos de borracha,durable,noise,0.0000,0,0.0000,0.9239,1.0509,1,0.0111
+supply_cut,22002,Artigos de plástico,durable,noise,0.0000,0,0.0000,0.9409,1.0523,1,0.0087
+supply_cut,23003,"Vidros, cerâmicos e outros produtos de minerais não metálicos",durable,noise,0.0000,0,0.0000,0.9234,1.0540,1,0.0100
+supply_cut,24912,"Semi acabados, laminados planos, longos e tubos de aço",durable,noise,0.0000,0,0.0000,0.9336,1.0504,1,0.0032
+supply_cut,24921,Produtos da metalurgia de metais não ferrosos,durable,noise,0.0000,0,0.0000,0.9221,1.0666,1,0.0035
+supply_cut,25001,"Produtos de metal, exclusive máquinas e equipamentos",durable,noise,0.0000,0,0.0000,0.9273,1.0454,1,0.0073
+supply_cut,26002,Máquinas para escritório e equipamentos de informática,durable,noise,0.0000,0,0.0000,0.9271,1.0518,1,0.0065
+supply_cut,26003,Material eletrônico e equipamentos de comunicações,durable,noise,0.0000,0,0.0000,0.9358,1.0484,1,0.0125
+supply_cut,26004,"Equipamentos de medida, teste e controle, ópticos e eletromédicos",durable,noise,0.0000,0,0.0000,0.9252,1.0518,1,0.0063
+supply_cut,27001,"Máquinas, aparelhos e materiais elétricos",durable,noise,0.0000,0,0.0000,0.9368,1.0582,1,0.0071
+supply_cut,27002,Eletrodomésticos,durable,noise,0.0000,0,0.0000,0.9255,1.0445,1,0.0130
+supply_cut,28001,Tratores e outras máquinas agrícolas,durable,noise,0.0000,0,0.0000,0.9293,1.0464,1,0.0079
+supply_cut,28003,Outras máquinas e equipamentos mecânicos,durable,noise,0.0000,0,0.0000,0.9402,1.0649,1,0.0060
+supply_cut,29911,"Automóveis, camionetas e utilitários",durable,noise,0.0000,0,0.0000,0.9398,1.0537,1,0.0084
+supply_cut,29912,"Caminhões e ônibus, inclusive cabines, carrocerias e reboques",durable,noise,0.0000,0,0.0000,0.9195,1.0527,1,0.0081
+supply_cut,30001,"Aeronaves, embarcações e outros equipamentos de transporte",durable,noise,0.0000,0,0.0000,0.9305,1.0514,1,0.0019
+supply_cut,31801,Móveis,durable,noise,0.0000,0,0.0000,0.9349,1.0525,1,0.0055
+supply_cut,31802,Produtos de industrias diversas,durable,noise,0.0000,0,0.0000,0.9428,1.0522,1,0.0063
+supply_cut,33001,"Manutenção, reparação e instalação de máquinas e equipamentos",durable,noise,0.0000,0,0.0000,0.9136,1.0531,1,0.0146
+plan_mix,01911,"Arroz, trigo e outros cereais",perishable_slow,plan_short,0.0000,0,0.0000,0.9420,1.7318,3,0.0140
+plan_mix,01912,Milho em grão,perishable_slow,plan_long,0.0000,0,0.0000,0.6416,1.0574,3,0.0197
+plan_mix,01913,"Algodão herbáceo, outras fibras da lavoura temporária",perishable_slow,plan_short,0.0000,0,0.0000,0.9311,1.6366,3,0.0093
+plan_mix,01914,Cana-de-açúcar,perishable_slow,plan_long,0.0000,0,0.0000,0.6376,1.0912,3,0.0116
+plan_mix,01915,Soja em grão,perishable_slow,plan_short,0.0000,0,0.0000,0.9146,1.6670,3,0.0080
+plan_mix,01916,Outros produtos e serviços da lavoura temporária,perishable_slow,plan_long,0.0000,0,0.0000,0.6215,1.1169,3,0.0139
+plan_mix,01917,Laranja,perishable_slow,plan_short,0.0000,0,0.0000,0.9210,1.6369,2,0.0090
+plan_mix,01918,Café em grão,perishable_slow,plan_long,0.0000,0,0.0000,0.6397,1.0752,3,0.0149
+plan_mix,01919,Outros produtos da lavoura permanente,perishable_slow,plan_short,0.0000,0,0.0000,0.9503,1.6494,3,0.0132
+plan_mix,01921,"Bovinos e outros animais vivos, produtos animal, caça e serviços",perishable_slow,plan_long,0.0000,0,0.0000,0.6326,1.0888,2,0.0142
+plan_mix,01922,Leite de vaca e de outros animais,perishable_slow,plan_short,0.0000,0,0.0000,0.9321,1.6962,3,0.0088
+plan_mix,01923,Suínos,perishable_slow,plan_long,0.0000,0,0.0000,0.6271,1.0680,3,0.0156
+plan_mix,01924,Aves e ovos,perishable_slow,plan_short,0.0000,0,0.0000,0.9280,1.6404,3,0.0064
+plan_mix,02801,Produtos da exploração florestal e da silvicultura,perishable_slow,plan_long,0.0000,0,0.0000,0.6429,1.1086,3,0.0032
+plan_mix,02802,"Pesca e aquicultura (peixe, crustáceos e moluscos)",perishable_slow,plan_short,0.0000,0,0.0000,0.9410,1.6611,2,0.0109
+plan_mix,10911,Carne de bovinos e outros produtos de carne,perishable,plan_long,0.0000,0,0.0000,0.6421,1.0573,3,0.0012
+plan_mix,10912,Carne de suíno,perishable,plan_short,0.0000,0,0.0000,0.9330,1.6289,3,0.0074
+plan_mix,10913,Carne de aves,perishable,plan_long,0.0000,0,0.0000,0.6244,1.0682,2,0.0053
+plan_mix,10914,Pescado industrializado,perishable,plan_short,0.0000,0,0.0000,0.9363,1.6548,2,0.0067
+plan_mix,10915,"Leite resfriado, esterilizado e pasteurizado",perishable,plan_long,0.0000,0,0.0000,0.6447,1.1031,3,0.0093
+plan_mix,10916,Outros produtos do laticínio,perishable,plan_short,0.0000,0,0.0000,0.9399,1.6935,3,0.0107
+plan_mix,10921,Açúcar,perishable,plan_long,0.0000,0,0.0000,0.6444,1.1063,3,0.0072
+plan_mix,10931,"Conservas de frutas, legumes, outros vegetais e sucos de frutas",perishable,plan_short,0.0000,0,0.0000,0.9159,1.6516,3,0.0082
+plan_mix,10932,Óleos e gorduras vegetais e animais,perishable,plan_long,0.0000,0,0.0000,0.6387,1.0616,3,0.0138
+plan_mix,10933,Café beneficiado,perishable,plan_short,0.0000,0,0.0000,0.9237,1.6853,2,0.0051
+plan_mix,10934,Arroz beneficiado e produtos derivados do arroz,perishable,plan_long,0.0000,0,0.0000,0.6401,1.0908,2,0.0046
+plan_mix,10935,"Produtos derivados do trigo, mandioca ou milho",perishable,plan_short,0.0000,0,0.0000,0.9302,1.6857,3,0.0114
+plan_mix,10936,Rações balanceadas para animais,perishable,plan_long,0.0000,0,0.0000,0.6346,1.0576,3,0.0198
+plan_mix,10937,Outros produtos alimentares,perishable,plan_short,0.0000,0,0.0000,0.9407,1.6534,3,0.0118
+plan_mix,11001,Bebidas,perishable,plan_long,0.0000,0,0.0000,0.6389,1.0753,2,0.0105
+plan_mix,12001,Produtos do fumo,semidurable,plan_short,0.0000,0,0.0000,0.9568,1.3161,3,0.0042
+plan_mix,13001,Fios e fibras têxteis beneficiadas,semidurable,plan_long,0.0000,0,0.0000,0.8359,1.0000,2,0.0062
+plan_mix,13002,Tecidos,semidurable,plan_short,0.0000,0,0.0000,0.9390,1.2924,3,0.0050
+plan_mix,13003,Artigos têxteis de uso doméstico e outros têxteis,semidurable,plan_long,0.0000,0,0.0000,0.8353,1.0000,2,0.0062
+plan_mix,14001,Artigos do vestuário e acessórios,semidurable,plan_short,0.0000,0,0.0000,0.9470,1.2936,3,0.0168
+plan_mix,15001,Calçados e artefatos de couro,semidurable,plan_long,0.0000,0,0.0000,0.8380,1.0000,3,0.0139
+plan_mix,16001,"Produtos de madeira, exclusive móveis",semidurable,plan_short,0.0000,0,0.0000,0.9473,1.3058,2,0.0051
+plan_mix,17002,"Papel, papelão, embalagens e artefatos de papel",semidurable,plan_long,0.0000,0,0.0000,0.8413,1.0000,3,0.0078
+plan_mix,18001,Serviços de impressão e reprodução,semidurable,plan_short,0.0000,0,0.0000,0.9530,1.2959,2,0.0068
+plan_mix,19911,Combustíveis para aviação,semidurable,plan_long,0.0000,0,0.0000,0.8409,1.0000,2,0.0103
+plan_mix,19912,Gasoálcool,semidurable,plan_short,0.0000,0,0.0000,0.9450,1.3091,2,0.0091
+plan_mix,19915,Diesel - biodiesel,semidurable,plan_long,0.0000,0,0.0000,0.8306,1.0000,3,0.0070
+plan_mix,19916,Outros produtos do refino do petróleo,semidurable,plan_short,0.0000,0,0.0000,0.9429,1.3004,3,0.0075
+plan_mix,19921,Etanol e outros biocombustíveis,semidurable,plan_long,0.0000,0,0.0000,0.8347,1.0000,2,0.0115
+plan_mix,20911,Produtos químicos inorgânicos,semidurable,plan_short,0.0000,0,0.0000,0.9529,1.3086,3,0.0071
+plan_mix,20921,Defensivos agrícolas e desinfestantes domissanitários,semidurable,plan_long,0.0000,0,0.0000,0.8401,1.0000,2,0.0042
+plan_mix,20922,Produtos químicos diversos,semidurable,plan_short,0.0000,0,0.0000,0.9468,1.3000,2,0.0098
+plan_mix,20923,"Tintas, vernizes, esmaltes e lacas",semidurable,plan_long,0.0000,0,0.0000,0.8263,1.0000,2,0.0060
+plan_mix,20931,"Perfumaria, sabões e artigos de limpeza",semidurable,plan_short,0.0000,0,0.0000,0.9488,1.2939,2,0.0072
+plan_mix,21001,Produtos farmacêuticos,semidurable,plan_long,0.0000,0,0.0000,0.8401,1.0000,3,0.0106
+plan_mix,22001,Artigos de borracha,durable,plan_short,0.0000,0,0.0000,0.9562,1.1969,3,0.0108
+plan_mix,22002,Artigos de plástico,durable,plan_long,0.0000,0,0.0000,0.8571,1.0000,2,0.0146
+plan_mix,23003,"Vidros, cerâmicos e outros produtos de minerais não metálicos",durable,plan_short,0.0000,0,0.0000,0.9543,1.2192,3,0.0093
+plan_mix,24912,"Semi acabados, laminados planos, longos e tubos de aço",durable,plan_long,0.0000,0,0.0000,0.8622,1.0000,2,0.0076
+plan_mix,24921,Produtos da metalurgia de metais não ferrosos,durable,plan_short,0.0000,0,0.0000,0.9559,1.2321,3,0.0058
+plan_mix,25001,"Produtos de metal, exclusive máquinas e equipamentos",durable,plan_long,0.0000,0,0.0000,0.8682,1.0000,2,0.0102
+plan_mix,26002,Máquinas para escritório e equipamentos de informática,durable,plan_short,0.0000,0,0.0000,0.9591,1.2001,3,0.0117
+plan_mix,26003,Material eletrônico e equipamentos de comunicações,durable,plan_long,0.0000,0,0.0000,0.8655,1.0000,2,0.0151
+plan_mix,26004,"Equipamentos de medida, teste e controle, ópticos e eletromédicos",durable,plan_short,0.0000,0,0.0000,0.9544,1.2122,3,0.0033
+plan_mix,27001,"Máquinas, aparelhos e materiais elétricos",durable,plan_long,0.0000,0,0.0000,0.8727,1.0000,2,0.0045
+plan_mix,27002,Eletrodomésticos,durable,plan_short,0.0000,0,0.0000,0.9485,1.1951,2,0.0127
+plan_mix,28001,Tratores e outras máquinas agrícolas,durable,plan_long,0.0000,0,0.0000,0.8580,1.0000,2,0.0106
+plan_mix,28003,Outras máquinas e equipamentos mecânicos,durable,plan_short,0.0000,0,0.0000,0.9525,1.2046,3,0.0048
+plan_mix,29911,"Automóveis, camionetas e utilitários",durable,plan_long,0.0000,0,0.0000,0.8693,1.0000,2,0.0089
+plan_mix,29912,"Caminhões e ônibus, inclusive cabines, carrocerias e reboques",durable,plan_short,0.0000,0,0.0000,0.9573,1.2056,2,0.0063
+plan_mix,30001,"Aeronaves, embarcações e outros equipamentos de transporte",durable,plan_long,0.0000,0,0.0000,0.8685,1.0000,2,0.0063
+plan_mix,31801,Móveis,durable,plan_short,0.0000,0,0.0000,0.9621,1.1880,2,0.0058
+plan_mix,31802,Produtos de industrias diversas,durable,plan_long,0.0000,0,0.0000,0.8678,1.0000,2,0.0089
+plan_mix,33001,"Manutenção, reparação e instalação de máquinas e equipamentos",durable,plan_short,0.0000,0,0.0000,0.9539,1.2019,3,0.0149

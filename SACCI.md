@@ -44,7 +44,7 @@ Métodos:
 
 - **Balanço material e horas embutidas**: sistemas lineares esparsos resolvidos por Gauss–Seidel ou Jacobi, com listas encadeadas; a esparsidade reduz a complexidade a algo próximo de O(n^1,4). Para dez milhões de produtos, o cálculo dos valores-trabalho é de minutos em hardware corrente e de frações de segundo em supercomputadores.
 - **Otimização sob restrições**: programação linear (simplex esparso ou pontos interiores) para escolha entre técnicas alternativas, ativação de substitutos e realocação de carga, com a função objetivo votada e os limites físicos como restrições; os valores duais são publicados.
-- **Projeção de demanda**: séries temporais do consumo agregado por bem e região, com sazonalidade; alimentam o custo de equilíbrio e o replanejamento.
+- **Projeção de demanda**. O SACCI reúne as retiradas efetivas e, em série separada, as estimativas de procura corrigidas pelo tempo com estoque. Publica a cobertura e considera a sazonalidade por bem e região.
 - **Detecção de anomalias**: discrepâncias entre lançamentos pareados, desvios de coeficientes em relação a nós comparáveis, estoques fora do giro, capacidade declarada incoerente com produção histórica.
 
 Há **implementações independentes** do núcleo de cálculo, mantidas por corpos técnicos distintos, executadas em paralelo a cada ciclo e comparadas; divergência é alerta público.
@@ -55,7 +55,7 @@ O resultado da computação é devolvido à rede: cada nó recebe suas ordens e 
 
 ## 3. Coleta do consumo final
 
-O consumo final é registrado no ato, pela destruição de VT nos pontos de distribuição, e não estimado. Ele entra no SACCI agregado por bem, período e região. É a fonte da regra de custo de equilíbrio e da projeção de demanda. Os dados individuais de consumo permanecem no dispositivo do titular.
+O PD registra o consumo efetivo no ato, pela destruição de VT. O SACCI recebe totais por bem, período e região de entregas, retiradas, VT destruídos e tempo com estoque. Usa a estimativa de procura para o ajuste diário da loja e acompanha as falhas de entrega em separado. Quando falta observação, preserva o custo e aciona o diagnóstico de abastecimento. Os registros individuais continuam no dispositivo do titular.
 
 ## 4. Cooperativas e unidades coletivas
 
@@ -67,7 +67,7 @@ Alterações drásticas de demanda ou de oferta — situações emergenciais, ep
 
 1. **Detecção**: o evento é registrado pelos dados do próprio nó (parada, estoque, produção) ou pela anomalia nos fluxos.
 2. **Cálculo de impacto**: o SACCI recalcula o balanço material e projeta o efeito em cascata (déficits por nó e por data) e a capacidade ociosa dos nós substitutos.
-3. **Ação automática dentro do plano**: ativa substitutos técnicos previamente autorizados; redespacha insumos e capacidade onde isso está dentro das janelas e limites vigentes; aciona o fundo de reserva material.
+3. **Ação automática dentro do plano**: ativa substitutos técnicos previamente autorizados; redespacha insumos e capacidade onde isso está dentro das janelas e limites vigentes; aciona o fundo de reserva material. A reserva é mantida em espécie, insumo por insumo, nas quantidades que o plano fixa a partir do fundo. O SACCI a saca ao longo da duração prevista da falta quando isso custa menos horas do que a substituição, mas preserva um piso (fração p_r da reserva do insumo, parâmetro votado), que só é sacado quando a previsão de duração é corrigida, para cobrir o tempo de troca de técnica dos nós. Cessada a causa, ou concluída a troca de técnica quando a causa é permanente, a recomposição entra no replanejamento, com prazo T_rep (parâmetro votado).
 4. **Proposta aos conselhos**: envia aos nós capazes de cobrir o déficit uma proposta de realocação de carga, com o prêmio tabelado; os conselhos aceitam ou recusam em prazo fixo.
 5. **Atualização**: aceites atualizam o plano central; recusas devolvem a demanda para redistribuição; nós críticos seguem o regime especial.
 6. **Publicação**: causa, impacto, ações e decisões são publicados.
