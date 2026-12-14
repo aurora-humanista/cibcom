@@ -28,6 +28,14 @@ O ganho de meia hora mede o valor de aliviar aquele limite naquele ponto. Quando
 
 Uma comunidade pode precisar de uma entrega já no próximo mês e de um novo moinho daqui a três anos. O projeto organiza essas necessidades em três horizontes. Os planos mais curtos devem ser compatíveis com as escolhas de prazo maior.
 
+## Qual obra vem primeiro?
+
+Na [Central de acompanhamento](central.md), uma só equipe pode ampliar o moinho ou reforçar a rede elétrica. Cada obra ocupa dois anos. Escolha a meta de 1.800 pães por dia no ano 6. Use **Ver evolução** para acompanhar a projeção. Ao fechar um ano, a Central registra as decisões e conserva as entregas daquele período.
+
+Se o moinho vier primeiro, a farinha adicional começa a chegar no terceiro ano. Nessa altura, os pedidos já somam 1.740 pães por dia. A energia permite produzir 1.700 sem deixar roupa na fila. Se a rede vier primeiro, ainda faltará farinha e o município produzirá 1.600. As duas sequências chegam à mesma capacidade no quinto ano, mas os moradores receberam quantidades diferentes até lá.
+
+> No cenário inicial, antecipar o moinho permite entregar 100 pães a mais por dia durante dois anos de 300 dias. São 60 mil pães na simulação. Para conferir, experimente as duas ordens no gráfico e compare os anos 3 e 4.
+
 ## Limites que a conta precisa respeitar
 
 O plano deve proteger os mínimos de atendimento, o tempo de trabalho disponível, os estoques, a capacidade instalada e os limites ambientais. Se a soma das metas exigir mais do que existe, a equipe precisa mostrar o conflito e oferecer alternativas à votação.

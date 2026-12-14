@@ -183,6 +183,6 @@ const Percurso = ((urna) => {
   }
 
   return { inicial, calcular, preparar, proxima, insumos, etapas, moradores, cota, energiaComum, forno,
-    lavar, abrigo, pecasPorLote, sulAvulsos, pedidos, centesimosVT, quorum, lei };
+    conta, lavar, abrigo, pecasPorLote, sulAvulsos, pedidos, centesimosVT, quorum, lei, autorizacao };
 })(typeof module === "undefined" ? Votacao : require("./votacao.js"));
 if (typeof module !== "undefined") module.exports = Percurso;

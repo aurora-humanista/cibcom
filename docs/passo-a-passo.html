@@ -21,6 +21,7 @@
   <script defer src="assets/mandatos.js"></script>
   <script defer src="assets/formacao.js"></script>
   <script defer src="assets/conciliacao.js"></script>
+  <script defer src="assets/horizonte.js"></script>
   <script defer src="assets/vila.js"></script>
 </head>
 <body id="inicio" class="pagina-percurso">
@@ -33,6 +34,7 @@
 </svg></a>
     <nav aria-label="Navegação principal">
       <a href="passo-a-passo.html" aria-current="page">Passo a passo</a>
+      <a href="central.html">Central</a>
       <a href="como-funciona.html"><span class="nome-guia">Como funciona</span><span class="guia-curto">Guia</span></a>
       <a href="index.html#mesa">Mesa</a>
       <a href="assembleia.html">Assembleia</a>
@@ -956,6 +958,7 @@
             <p>A população define os compromissos gerais, como garantir a alimentação e respeitar os limites ambientais. Os conselhos técnicos de cada setor são sorteados entre pessoas habilitadas em prova de aptidão. Seus mandatos são revogáveis.</p>
             <p>Reunidos no Corpo Deliberativo Técnico (CDT), eles combinam as propostas de todos os setores. Uma obra aprovada a médio prazo só amplia a oferta quando fica pronta. Aqui comparamos dois passados possíveis, ambos com a obra escolhida já concluída.</p>
           </details>
+          <p class="saida-central"><a href="central.html" target="_blank" rel="noopener">Planejar as obras de seis anos na Central ↗</a></p>
           <a class="aprofundar" href="planejamento.html#decisoes-em-diferentes-prazos">Quais são os prazos do plano? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="cestas" data-segue="Somar os avulsos">
@@ -1323,6 +1326,10 @@
             </div>
           </fieldset>
           <p class="resposta" data-dado="balanco">A loja registrou 200 avulsos. Um dia isolado não muda o pedido anual de 1.000 pães por dia.</p>
+          <div class="saida-central interativo">
+            <a id="abrir-central" href="central.html" target="_blank" rel="noopener">Acompanhar este plano na Central ↗</a>
+            <p>Abra uma nova aba com as metas, os limites e as horas deste ciclo. Na Central, escolha as obras, acompanhe a fila e feche os anos.</p>
+          </div>
           <p id="proxima-rotacao" class="informe-setor interativo" hidden>Ao iniciar outro ciclo anual, terminam seis mandatos. Saem do CDT <span data-selecao="saem"></span>. Os outros seis titulares permanecem. <a href="#sorteio">Ver mandatos</a>.</p>
           <p id="erro-renovacao" role="status"></p>
           <details class="balanco">
@@ -1357,7 +1364,7 @@
     </div>
   </div>
   <aside class="notas" aria-label="Hipóteses e limites do exemplo">
-    <p>Dados fictícios. As decisões ficam nesta página.</p>
+    <p>Dados fictícios. A Central recebe apenas totais do cenário ao abrir o link da revisão.</p>
     <details>
       <summary>O que o exemplo calcula e o que fica de fora?</summary>
       <div>
@@ -1380,7 +1387,7 @@
         <p>O desvio testa uma mudança posterior. Uma equipe de apoio tem folga e parte de uma garagem mais distante. As horas de trabalho contam o esforço das equipes, mesmo quando trabalham em paralelo. O ajuste na padaria usa a capacidade já aprovada. A taxa de 0,04 VT por pão avulso ilustra o cancelamento dos vales. A cozinha comunitária recebe as sobras.</p>
         <h2>Revisar uma previsão</h2>
         <p>A estimativa por horário supõe chegadas a ritmo constante. A loja acompanha a disponibilidade diariamente. A proposta de referência admite revisar a cesta a cada 180 dias com uma janela de 90 dias. O <a href="experimentos.html#estabilidade">experimento de ajuste</a> examina o cálculo conjunto de vários bens.</p>
-        <p>Aqui, uma consulta à comunidade pode confirmar a estimativa observada ao longo da janela. Esse pedido segue para outra minuta anual e passa de novo pelas restrições e pelo voto. A simulação conserva as escolhas estruturais, as preferências de cesta e os pedidos diários das famílias à lavanderia. A negociação sobre a triagem recomeça a cada minuta. A fila de um dia não é projetada como uma dívida de um ano inteiro. Emenda, cédula e execução voltam a ser ilustrativas.</p>
+        <p>Aqui, uma consulta à comunidade pode confirmar a estimativa observada ao longo da janela. Esse pedido segue para outra minuta anual e passa de novo pelas restrições e pelo voto. A simulação conserva as escolhas estruturais, as preferências de cesta e os pedidos diários das famílias à lavanderia. A negociação sobre a triagem recomeça a cada minuta. Para simular os dias seguintes e a transferência das pendências, use a <a href="central.html">Central de acompanhamento</a>. Emenda, cédula e execução voltam a ser ilustrativas.</p>
       </div>
     </details>
   </aside>

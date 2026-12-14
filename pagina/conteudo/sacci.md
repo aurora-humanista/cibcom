@@ -16,6 +16,12 @@ A informação sobre o pão volta às unidades como uma previsão de necessidade
 
 Se faltar um insumo, o sistema pode propor o uso das reservas, de substitutos autorizados ou de outra unidade. Mudanças que afetem a jornada seguem as [regras do conselho](trabalho.md). As que ultrapassem o mandato do plano voltam à decisão política.
 
+## Menos horas para qual entrega?
+
+Na [falha da lavanderia](central.md#triagem), as equipes previram 1.700 pães e 160 peças lavadas em 68 h 06 min. Ao separar as roupas, só encontraram dois pares de pedidos compatíveis. O balanço indica 67 h 18 min de trabalho. Vinte peças ficaram por lavar. Comparar apenas as horas esconderia a perda de atendimento.
+
+As duas famílias voltam à fila antes dos oito pedidos do dia seguinte. O CDT calcula três distribuições de energia. Em **Execução e ajustes**, selecione uma alternativa e veja o que o SACCI pode reordenar de imediato. Prolongar uma mudança acima da margem votada abre um prazo de contestação. Se a nova escala exigir mais trabalho, a equipe precisa aceitá-la.
+
 ## Onde os dados ficam
 
 A proposta de software divide o trabalho entre as unidades e a rede. Na padaria, o programa da unidade, chamado **NodeClient**, mantém o registro local e envia os totais necessários ao plano. O **SACCI-Core** reúne essas informações, verifica o que é possível produzir e devolve as instruções de entrega.
