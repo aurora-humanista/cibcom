@@ -1,9 +1,9 @@
-/* Central independente. Um cenário corresponde a uma série de seis anos. */
+/* Painel do percurso. Cada conjunto de metas e limites tem sua própria série de seis anos. */
 "use strict";
-(() => {
+function montarCentral(raiz) {
   const h = Horizonte;
-  const um = seletor => document.querySelector(seletor);
-  const todos = seletor => [...document.querySelectorAll(seletor)];
+  const um = seletor => raiz.querySelector(seletor);
+  const todos = seletor => [...raiz.querySelectorAll(seletor)];
   const escrever = (id, texto) => { um("#" + id).textContent = texto; };
   const numero = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
   const n = x => numero.format(x);
@@ -24,7 +24,16 @@
   const titulos = ["questao-ano", "titulo-dia", "titulo-historia"];
   const fontes = { municipio: h.exemplo(), triagem: h.exemplo(true) };
   const cenarios = new Map();
-  let fonte = "municipio";
+  const enderecos = { percurso: "#central", municipio: "#central-exemplo", triagem: "#triagem" };
+  const pendencias = {
+    recurso: "A banca precisa concluir a revisão da prova.",
+    sorteio: "O sorteio precisa preencher as vagas dos conselhos.",
+    minuta: "A lavanderia precisa responder à consulta sobre a triagem.",
+    votacao: "A votação não atingiu o quórum. Reabra a minuta para uma nova rodada.",
+    assembleia: "A equipe precisa decidir se aceita a mudança de jornada.",
+    moinho: "A entrega de farinha ainda não confere com a ordem.",
+  };
+  let fonte, ativo, codigo, bloqueio, antesDoVoto, prioridades;
   let aba = "plano";
   let serie = "pao";
   let ano = 1;
@@ -33,8 +42,8 @@
   const aberto = () => Math.min(h.anos, plano.fechados + 1);
   const editavel = () => !previa && ano === plano.fechados + 1;
   const seletor = um("#cenario");
-  const nomeFonte = () => fonte === "percurso" ? seletor.selectedOptions[0].dataset.codigo : fonte;
-  const chave = () => "cibcom-central-v1-" + nomeFonte();
+  const prefixo = "cibcom-central-v1-";
+  const chave = () => prefixo + ativo;
   const pendente = () => plano.fechados < h.anos && anos[plano.fechados].balanco.regra.pendente;
   const situacao = i => i <= plano.fechados ? "Encerrado" : i === aberto() ? "Em curso" : "Projeção";
 
@@ -99,52 +108,141 @@
   window.addEventListener("pagehide", deter);
   window.addEventListener("pageshow", () => { if (previa) controles(); });
 
-  function salvar() {
-    cenarios.set(chave(), plano);
+  function lerDecisoes(nome) {
+    if (cenarios.has(nome)) return cenarios.get(nome);
     try {
-      sessionStorage.setItem(chave(), JSON.stringify(plano));
+      const dado = JSON.parse(sessionStorage.getItem(prefixo + nome));
+      if (h.valido(dado)) {
+        cenarios.set(nome, dado);
+        return dado;
+      }
     } catch { memoria = false; }
-    escrever("sessao", memoria ? "Os cenários ficam nesta aba até ela ser fechada." :
-      "Armazenamento indisponível. Os cenários ficam nesta página até você sair.");
   }
 
-  function carregar() {
-    parar();
-    const entrada = location.hash.slice(1);
-    const recebido = entrada.startsWith("plano=") ? h.ler(entrada.slice(6)) : null;
+  function salvar() {
+    cenarios.set(ativo, plano);
+    try { sessionStorage.setItem(chave(), JSON.stringify(plano)); }
+    catch { memoria = false; }
+  }
+
+  // Só os planos com anos fechados entram na lista. Arrastar um controle
+  // de demanda não cria uma lista de cada valor intermediário.
+  function anteriores() {
+    seletor.querySelector("optgroup")?.remove();
+    const grupo = document.createElement("optgroup");
+    grupo.label = "Outros planos desta aba";
+    const nomes = new Set();
+    for (const [nome, dado] of cenarios) {
+      if (nome === codigo || !nome.startsWith("plano=") || (!dado.fechados && fonte !== nome)) continue;
+      const b = h.ler(nome.slice(6));
+      if (!b) continue;
+      const titulo = `Ciclo ${b.ciclo} · ${b.plano} · ${n(b.norte + b.sul)} pães`;
+      let rotulo = titulo;
+      for (let i = 2; nomes.has(rotulo); i++) rotulo = titulo + " (" + i + ")";
+      nomes.add(rotulo);
+      grupo.append(new Option(rotulo, nome));
+    }
+    if (grupo.children.length) seletor.append(grupo);
+    seletor.value = fonte;
+  }
+
+  function descrever() {
+    const espera = fonte === "percurso" && Boolean(bloqueio);
+    um("#simulador-central").hidden = espera;
+    um("#aguardando-plano").hidden = !espera;
+    if (espera) {
+      escrever("origem-plano", "A projeção aguarda uma decisão do percurso.");
+      escrever("motivo-espera", pendencias[bloqueio]);
+      const link = um("#resolver-plano");
+      link.href = "#" + bloqueio;
+      link.textContent = `Resolver na etapa ${Percurso.etapas.indexOf(bloqueio) + 1} ↑`;
+      return;
+    }
+    const b = fonte === "percurso" ? fontes.percurso : base;
+    const origem = fonte === "percurso" ?
+      `Ciclo ${b.ciclo} · ${antesDoVoto ? "Projeção com o plano" : "Plano"} ${b.plano}` :
+      fonte === "municipio" ? "Exemplo independente · Triagem autorizada" :
+      fonte === "triagem" ? "Exemplo independente · Falha na triagem" :
+      `Plano guardado · Ciclo ${b.ciclo} · ${b.plano}`;
+    const triagem = b.pares ? `até ${b.pares} pares de pedidos por dia` : "cargas separadas";
+    escrever("origem-plano", `${origem} · ${n(b.norte + b.sul)} pães no primeiro dia · ${triagem}.`);
+  }
+
+  function carregar(valor) {
+    const mudou = fonte !== valor;
+    fonte = valor;
+    const nome = fonte === "percurso" ? codigo : fonte;
+    if (nome !== ativo || mudou) {
+      parar();
+      ativo = nome;
+      base = fonte.startsWith("plano=") ? h.ler(nome.slice(6)) : fontes[fonte];
+      if (base) {
+        const salvo = lerDecisoes(ativo);
+        plano = salvo || h.iniciar(base, fonte === "triagem");
+        // Na primeira projeção preserve a meta adicional e a escolha de obra.
+        // Incidentes, autorizações e votações pertencem ao plano de origem.
+        if (!salvo && fonte === "percurso" && prioridades?.ciclo === base.ciclo) {
+          plano.aumento = prioridades.aumento;
+          plano.escolhas[0].obra = prioridades.obra;
+        }
+        if (fonte.startsWith("plano=")) cenarios.set(ativo, plano);
+        ano = aberto();
+        aba = plano.fechados === h.anos ? "historico" : fonte === "triagem" ? "execucao" : "plano";
+        serie = "pao";
+      } else {
+        plano = anos = referencia = null;
+      }
+      anteriores();
+      descrever();
+      if (base) renderizar(false);
+    } else {
+      descrever();
+    }
+  }
+
+  function lerAtalho() {
+    const hash = location.hash;
     const aviso = um("#aviso-origem");
     aviso.hidden = true;
-    if (recebido) {
-      if (!fontes.percurso) seletor.add(new Option("Plano do percurso", "percurso"));
-      fontes.percurso = recebido;
-      fonte = "percurso";
-      const op = seletor.querySelector('[value="percurso"]');
-      op.textContent = `Ciclo ${recebido.ciclo} · Plano ${recebido.plano}`;
-      op.dataset.codigo = entrada;
-    } else {
-      fonte = entrada === "triagem" ? "triagem" : "municipio";
-      if (entrada.startsWith("plano=")) {
+    if (hash.startsWith("#plano=")) {
+      const nome = hash.slice(1);
+      if (!h.ler(nome.slice(6))) {
         aviso.hidden = false;
-        aviso.textContent = "Os valores recebidos não formam um plano válido. Abrimos o exemplo municipal.";
-      }
+        aviso.textContent = "Os valores recebidos não formam um plano válido. Abrimos o exemplo com triagem.";
+        carregar("municipio");
+      } else carregar(nome === codigo ? "percurso" : nome);
+      // O fragmento com totais não tem uma âncora HTML. Na primeira
+      // abertura, espere o percurso ocultar as etapas inativas antes de rolar.
+      const alinhar = () => {
+        if (location.hash === hash) raiz.scrollIntoView({ block: "start" });
+      };
+      if (document.readyState === "complete") alinhar();
+      else window.addEventListener("load", () => requestAnimationFrame(alinhar), { once: true });
+      return;
     }
-    seletor.value = fonte;
-    base = fontes[fonte];
-    let salvo = cenarios.get(chave());
-    if (!salvo) {
-      try { salvo = JSON.parse(sessionStorage.getItem(chave())); } catch { salvo = null; }
-    }
-    plano = h.valido(salvo) ? salvo : h.iniciar(base, fonte === "triagem");
-    ano = aberto();
-    aba = plano.fechados === h.anos ? "historico" : fonte === "triagem" ? "execucao" : "plano";
-    serie = "pao";
-    renderizar();
+    const destino = Object.keys(enderecos).find(nome => enderecos[nome] === hash);
+    if (destino || !fonte) carregar(destino || "percurso");
   }
 
   function trocar(valor) {
-    const hash = valor === "percurso" ? seletor.selectedOptions[0].dataset.codigo : valor;
-    history.replaceState(null, "", "#" + hash);
-    carregar();
+    const hash = enderecos[valor] || "#" + valor;
+    const passo = Percurso.etapas.includes(location.hash.slice(1));
+    history[passo ? "pushState" : "replaceState"](null, "", hash);
+    lerAtalho();
+  }
+
+  function acompanhar(estado, calculo, trava, antecipado) {
+    const anterior = codigo;
+    bloqueio = trava;
+    antesDoVoto = antecipado;
+    codigo = trava ? null : "plano=" + h.codigo(estado, calculo);
+    if (codigo !== anterior) fontes.percurso = codigo ? h.ler(codigo.slice(6)) : null;
+    if (!fonte) lerAtalho();
+    else if (fonte === "percurso") carregar("percurso");
+    else if (anterior !== codigo) {
+      if (fonte === codigo) carregar("percurso");
+      else anteriores();
+    }
   }
 
   function ficha(id, pares) {
@@ -462,6 +560,7 @@
       alternativa.escolhas[0].obra = obra;
       const serie = h.projetar(base, alternativa);
       return {
+        terceiro: serie[2],
         total: serie.reduce((s, a) => s + a.balanco.soma, 0),
         final: serie.at(-1).balanco.media,
         pecas: serie.reduce((s, a) => s + a.balanco.pecas, 0),
@@ -470,6 +569,17 @@
     const m = estimar("moinho");
     const r = estimar("rede");
     const saldo = m.total - r.total;
+    const a = m.terceiro;
+    const dia = a.balanco.previsto;
+    const energia = a.rede - dia.roupa.ciclos;
+    const explicar = fonte === "percurso" && base.plano === "B" && dia.wh === energia * 1000 &&
+      energia < base.limite && dia.total < a.pedido && a.total < a.maximo;
+    um("#energia-comparada").hidden = !explicar;
+    if (explicar) {
+      const pares = dia.roupa.pares;
+      const lavagem = pares === 0 ? "com cargas separadas" : `com ${pares} ${pares === 1 ? "par" : "pares"} de pedidos`;
+      escrever("energia-terceiro-ano", `Com o moinho primeiro, a rede ainda fornece ${a.rede} kWh por dia no ano 3. A lavanderia usa ${dia.roupa.ciclos} kWh ${lavagem}. Sobram ${energia} kWh para assar ${n(dia.total)} pães.`);
+    }
     const roupa = m.pecas === r.pecas ? `A lavanderia entrega ${n(m.pecas)} peças nos dois casos.` :
       `A lavanderia entrega ${n(m.pecas)} peças com o moinho primeiro e ${n(r.pecas)} com a rede primeiro.`;
     escrever("totais-ordem", `Em seis anos, começar pelo moinho rende ${n(m.total)} pães. Começar pela rede rende ${n(r.total)}. ${roupa}`);
@@ -483,7 +593,8 @@
   function historico() {
     const concluido = plano.fechados === h.anos;
     escrever("status-historia", concluido ? "Plano encerrado" :
-      `${plano.fechados} de 6 anos encerrados · anos seguintes em projeção`);
+      plano.fechados === 0 ? "Projeção dos seis anos" :
+      `${plano.fechados === 1 ? "Ano 1 encerrado" : n(plano.fechados) + " anos encerrados"} · projeção a partir do ano ${aberto()}`);
     const fechados = anos.slice(0, plano.fechados);
     const soma = (dados, chave) => dados.reduce((v, ano) => v + ano.balanco[chave], 0);
     const agregados = fechados.length ? fechados : anos;
@@ -556,7 +667,7 @@
     const destino = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = destino;
-    link.download = `cibcom-${fonte}-seis-anos.csv`;
+    link.download = `cibcom-${fonte.startsWith("plano=") ? "plano" : fonte}-seis-anos.csv`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(destino), 1000);
   }
@@ -583,10 +694,15 @@
     if (aba === "historico") historico();
   }
 
-  function renderizar() {
+  function renderizar(gravar = true) {
     anos = h.projetar(base, plano);
     referencia = h.projetar(base, plano, true);
-    salvar();
+    if (fonte === "percurso") {
+      prioridades = plano.fechados ? null : { ciclo: base.ciclo, aumento: plano.aumento, obra: plano.escolhas[0].obra };
+    }
+    if (gravar) salvar();
+    escrever("sessao", memoria ? "Os cenários ficam nesta aba até ela ser fechada." :
+      "Armazenamento indisponível. Os cenários ficam nesta página até você sair.");
     mostrar();
   }
 
@@ -649,7 +765,7 @@
       (aba === "historico" ? "Balanço dos seis anos disponível." : obraTexto(anos[ano - 1])));
   }
 
-  um(".central").addEventListener("click", ev => {
+  raiz.addEventListener("click", ev => {
     const b = ev.target.closest("button");
     if (!b || b.disabled) return;
     const d = b.dataset;
@@ -672,7 +788,7 @@
   um("#retomar").addEventListener("click", () => ir("plano", aberto()));
   um("#baixar").addEventListener("click", baixar);
   window.addEventListener("beforeprint", () => {
-    if (aba !== "historico") historico();
+    if (base && aba !== "historico") historico();
   });
   um("#desfazer").addEventListener("click", () => {
     if (!plano.fechados) return;
@@ -703,13 +819,16 @@
     renderizar();
     orientar();
   });
-  window.addEventListener("hashchange", () => {
-    if (["#inicio", "#conteudo"].includes(location.hash)) return;
-    carregar();
-  });
-  carregar();
+  // O percurso controla as âncoras das etapas. Mudar de etapa não troca a série.
+  window.addEventListener("hashchange", lerAtalho);
+  try {
+    for (const nome of Object.keys(sessionStorage)) {
+      if (nome.startsWith(prefixo + "plano=")) lerDecisoes(nome.slice(prefixo.length));
+    }
+  } catch { memoria = false; }
   if ("ResizeObserver" in window) new ResizeObserver(grafico).observe(um("#moldura"));
   else window.addEventListener("resize", grafico);
   document.fonts?.ready.then(grafico);
-  um(".central").classList.add("pronta");
-})();
+  raiz.classList.add("pronta");
+  return acompanhar;
+}

@@ -14,6 +14,24 @@ function projeto(base, e = {}, aumento = 100) {
 }
 const rodar = (e, b = caso) => h.projetar(b, projeto(b, e))[0].balanco;
 
+test("a projeção do percurso depende da decisão da lavanderia sobre a triagem", () => {
+  for (const [lavagem, pares] of [["separada", 0], ["parcial", 2], ["integral", 4]]) {
+    const s = { ...p.inicial(), lavagem };
+    const d = p.calcular(s);
+    const b = h.ler(h.codigo(s, d));
+    assert.equal(b.pares, pares);
+    const moinho = h.projetar(b, projeto(b));
+    const rede = h.projetar(b, projeto(b, { obra: "rede" }));
+    const intermediaria = 1600 + pares * 25;
+    assert.deepEqual(moinho.map(a => a.balanco.media), [1600, 1600, intermediaria, intermediaria, 1780, 1800]);
+    assert.deepEqual(rede.map(a => a.balanco.media), [1600, 1600, 1600, 1600, 1780, 1800]);
+    for (const a of [...moinho, ...rede]) {
+      assert.equal(a.balanco.mediaRoupa, 160);
+      assert.equal(a.balanco.fila, 0);
+    }
+  }
+});
+
 test("as duas obras ocupam uma equipe e só ampliam a oferta no ano seguinte à conclusão", () => {
   const plano = projeto(normal);
   const anos = h.projetar(normal, plano);

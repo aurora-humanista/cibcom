@@ -425,24 +425,45 @@ class Achados(unittest.TestCase):
         with self.assertRaises(ValueError):
             contabilidade.Conta(1000, 1, -1, 1)
 
-    def test_central(self):
-        central = self.site["central.html"].decode()
+    def test_central_integrada(self):
+        central = self.site["passo-a-passo.html"].decode()
         leitura = Leitura(central)
         for nome in ("percurso.js", "horizonte.js", "votacao.js", "central.js", "central.css"):
             self.assertIn("assets/" + nome, leitura.links)
             self.assertIn("assets/" + nome, gerar.RECURSOS)
-        self.assertIn('href="central.html" aria-current="page"', central)
-        for nome, html in self.site.items():
-            if nome.endswith(".html") and "/" not in nome:
-                self.assertIn("central.html", Leitura(html.decode()).links, nome)
+        self.assertLess(central.index('src="assets/central.js"'), central.index('src="assets/vila.js"'))
+        self.assertEqual(central.count('id="central"'), 1)
+        self.assertLess(central.index('id="revisao"'), central.index('id="central"'))
+        self.assertLess(central.index('class="passagem interativo"'), central.index('id="central"'))
+        self.assertLess(central.index('id="central"'), central.index('<aside class="notas"'))
+        self.assertIn('<h2 id="titulo-central">Central de acompanhamento</h2>', central)
+        self.assertNotIn('target="_blank"', central)
+        self.assertNotIn('<iframe', central)
         self.assertIn('aria-labelledby="curvas-titulo curvas-desc"', central)
         self.assertEqual(re.findall(r'data-ano="([1-6])"', central), list("123456"))
         for aba in ("plano", "execucao", "historico"):
             self.assertIn(f'aria-controls="{aba}"', central)
             self.assertIn(f'id="{aba}"', central)
-        self.assertIn('id="abrir-central"', self.site["passo-a-passo.html"].decode())
-        self.assertIn("passo-a-passo.html#revisao", leitura.links)
+        self.assertIn('id="abrir-central" href="#central"', central)
+        self.assertIn("#revisao", leitura.links)
+        self.assertIn("data-retomar-etapa", central)
+        self.assertIn('id="resolver-plano"', central)
+        self.assertIn('<option value="percurso">Plano do percurso</option>', central)
         self.assertIn("<noscript>", central)
+
+    def test_atalhos_da_central(self):
+        for nome, html in self.site.items():
+            if nome.endswith(".html") and "/" not in nome:
+                links = Leitura(html.decode()).links
+                alvo = "#central" if nome == "passo-a-passo.html" else "passo-a-passo.html#central"
+                self.assertIn(alvo, links, nome)
+                self.assertFalse(any(link.startswith("central.html") for link in links), nome)
+        atalho = self.site["central.html"].decode()
+        self.assertNotIn('id="curvas"', atalho)
+        self.assertIn("passo-a-passo.html#triagem", Leitura(atalho).links)
+        self.assertIn("passo-a-passo.html#central-exemplo", Leitura(atalho).links)
+        self.assertIn("passo-a-passo.html#central-exemplo", Leitura(self.site["planejamento.html"].decode()).links)
+        self.assertIn("passo-a-passo.html#triagem", Leitura(self.site["sacci.html"].decode()).links)
 
     def test_passo_a_passo(self):
         pagina = self.site["passo-a-passo.html"].decode()
@@ -451,11 +472,12 @@ class Achados(unittest.TestCase):
                      "percurso.css", "formacao.css", "conciliacao.css", "conciliacao.js"):
             self.assertIn("assets/" + nome, leitura.links)
             self.assertIn("assets/" + nome, gerar.RECURSOS)
-        self.assertIn('href="passo-a-passo.html" aria-current="page"', pagina)
+        self.assertIn('href="#percurso" aria-current="page"', pagina)
         self.assertIn('class="conhecer" href="passo-a-passo.html"', self.home)
         for nome, html in self.site.items():
             if nome.endswith(".html") and "/" not in nome:
-                self.assertIn("passo-a-passo.html", Leitura(html.decode()).links, nome)
+                destino = "#percurso" if nome == "passo-a-passo.html" else "passo-a-passo.html"
+                self.assertIn(destino, Leitura(html.decode()).links, nome)
         self.assertEqual(pagina.count('<section class="etapa"'), 18)
         passos = ("edital", "prova", "recurso", "sorteio",
                   "diretrizes", "cestas", "procura", "minuta", "emenda", "votacao",
