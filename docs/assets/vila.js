@@ -208,6 +208,9 @@
     dar("sobra", paes(d.sobra));
     dar("vales", n(d.vales) + " VT");
     dar("revisao", paes(d.revisao));
+    const central = um("#abrir-central");
+    const cor = location.protocol === "file:" ? "?cor=" + document.documentElement.dataset.tinta : "";
+    central.href = "central.html" + cor + "#plano=" + Horizonte.codigo(s, d);
     um("#estoque-final").hidden = d.sobra > 0 || !d.oferta;
     um('[data-campo="janela"]').parentElement.hidden = d.sinal === null;
     if (d.sinal === null) {

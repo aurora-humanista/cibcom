@@ -52,6 +52,7 @@ def pagina(ativo, titulo, descricao, corpo, *, estilos=(), scripts=(), evidencia
     nav = []
     for chave, destino, rotulo in [
         ("percurso", "passo-a-passo.html", "Passo a passo"),
+        ("central", "central.html", "Central"),
         ("guia", "como-funciona.html", "Como funciona"),
         ("mesa", "index.html#mesa", "Mesa"),
         ("assembleia", "assembleia.html", "Assembleia"),
@@ -269,12 +270,20 @@ def percurso():
     return pagina("percurso", "Como nasce o plano · Passo a passo · Cibcom",
                   "Forme os conselhos técnicos, concilie pedidos de pão e de roupa limpa, vote e confira a execução do plano municipal em 18 etapas.",
                   corpo, estilos=("percurso", "formacao", "conciliacao"),
-                  scripts=("votacao", "percurso", "selecao", "mandatos", "formacao", "conciliacao", "vila"))
+                  scripts=("votacao", "percurso", "selecao", "mandatos", "formacao", "conciliacao", "horizonte", "vila"))
+
+
+def central():
+    return pagina("central", "Central de acompanhamento · Cibcom",
+                  "Simule um plano municipal de seis anos. Compare investimentos, acompanhe a produção e corrija a fila da lavanderia.",
+                  ler("central.html.in"), estilos=("central",),
+                  scripts=("votacao", "percurso", "horizonte", "central"))
 
 
 def paginas():
     return {
         "passo-a-passo.html": percurso(),
+        "central.html": central(),
         "assembleia.html": assembleia(),
         **{c.chave + ".html": capitulo(i, c) for i, c in enumerate(GUIA)},
         "glossario.html": glossario(),

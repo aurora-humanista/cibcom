@@ -303,7 +303,7 @@ class Achados(unittest.TestCase):
         self.assertEqual(set(paginas), {
             "index.html", "como-funciona.html", "democracia.html", "planejamento.html",
             "trabalho.html", "distribuicao.html", "sacci.html", "investimentos.html", "assembleia.html",
-            "passo-a-passo.html", "verificacao.html", "glossario.html", "experimentos.html", "comparacao.html",
+            "passo-a-passo.html", "central.html", "verificacao.html", "glossario.html", "experimentos.html", "comparacao.html",
         })
         for nome, conteudo in paginas.items():
             self.assertIn('<nav aria-label="Navegação principal">', conteudo, nome)
@@ -425,10 +425,29 @@ class Achados(unittest.TestCase):
         with self.assertRaises(ValueError):
             contabilidade.Conta(1000, 1, -1, 1)
 
+    def test_central(self):
+        central = self.site["central.html"].decode()
+        leitura = Leitura(central)
+        for nome in ("percurso.js", "horizonte.js", "votacao.js", "central.js", "central.css"):
+            self.assertIn("assets/" + nome, leitura.links)
+            self.assertIn("assets/" + nome, gerar.RECURSOS)
+        self.assertIn('href="central.html" aria-current="page"', central)
+        for nome, html in self.site.items():
+            if nome.endswith(".html") and "/" not in nome:
+                self.assertIn("central.html", Leitura(html.decode()).links, nome)
+        self.assertIn('aria-labelledby="curvas-titulo curvas-desc"', central)
+        self.assertEqual(re.findall(r'data-ano="([1-6])"', central), list("123456"))
+        for aba in ("plano", "execucao", "historico"):
+            self.assertIn(f'aria-controls="{aba}"', central)
+            self.assertIn(f'id="{aba}"', central)
+        self.assertIn('id="abrir-central"', self.site["passo-a-passo.html"].decode())
+        self.assertIn("passo-a-passo.html#revisao", leitura.links)
+        self.assertIn("<noscript>", central)
+
     def test_passo_a_passo(self):
         pagina = self.site["passo-a-passo.html"].decode()
         leitura = Leitura(pagina)
-        for nome in ("votacao.js", "percurso.js", "selecao.js", "mandatos.js", "formacao.js", "vila.js",
+        for nome in ("votacao.js", "percurso.js", "selecao.js", "mandatos.js", "formacao.js", "horizonte.js", "vila.js",
                      "percurso.css", "formacao.css", "conciliacao.css", "conciliacao.js"):
             self.assertIn("assets/" + nome, leitura.links)
             self.assertIn("assets/" + nome, gerar.RECURSOS)
