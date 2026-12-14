@@ -1,4 +1,4 @@
-/* As duas escalas leem o mesmo plano. Só uma ordem aprovada chega à execução. */
+/* Da formação do CDT à execução de uma ordem aprovada. */
 "use strict";
 (() => {
   const raiz = document.querySelector(".percurso");
@@ -9,7 +9,8 @@
   const atalhos = todos(".atalhos-plano a");
   const lista = todos(".lista a");
   const campos = todos("[data-campo]");
-  const primeiraLocal = atalhos.length;
+  const conselhos = todos(".atalhos-cdt a");
+  const trajetos = [...conselhos, ...atalhos, ...locais];
   const { inicial, calcular, proxima, moradores, cota, energiaComum, pedidos, quorum, lei, etapas } = Percurso;
   const formato = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
   const n = x => formato.format(x);
@@ -20,6 +21,9 @@
   const pct = (parte, total) => 100 * parte / total + "%";
   const id = nome => etapas.indexOf(nome);
   const indice = hash => id(hash.slice(1));
+  const inicioPlano = id("diretrizes");
+  const primeiraLocal = id("bairro");
+  const parte = i => i < inicioPlano ? 0 : i < primeiraLocal ? 1 : 2;
   const saidas = new Map();
   for (const el of todos("[data-dado]")) {
     const k = el.dataset.dado;
@@ -39,8 +43,9 @@
 
   let estado = inicial();
   let atual = 0;
-  let modo = "municipio mapa";
+  let modo = "formacao municipio mapa";
   let vila = "norte";
+  const formacao = montarFormacao(raiz, mostrar, anunciar, apresentar);
 
   function preparar(d) {
     const s = estado;
@@ -257,6 +262,7 @@
     }
 
     const valores = [
+      ...formacao.exibir(alvo),
       [paes(d.capacidade)], [paes(d.piso + d.pisoSul)], [paes(d.pedido)],
       [paes(minuta.total)], [paes(d.transferida)], [d.plano ? "Plano " + d.plano : "Sem quórum"],
     ];
@@ -318,23 +324,30 @@
   }
 
   function visualizar() {
+    const selecao = atual < inicioPlano;
     const local = atual >= primeiraLocal;
-    const mapa = modo === "municipio mapa";
-    um("#municipio").hidden = local || !mapa;
+    raiz.classList.toggle("em-selecao", selecao);
+    if (selecao && modo === "memoria") modo = "formacao municipio mapa";
+    const mapa = modo === "formacao municipio mapa";
+    um("#formacao").hidden = !selecao || !mapa;
+    um('.modos [aria-controls="memoria"]').hidden = selecao;
+    um(".modos button span").textContent = selecao ? "Quadro" : "Mapa";
+    um("#municipio").hidden = selecao || local || !mapa;
     um("#mapa").hidden = !local || !mapa;
     um("#lista").hidden = modo !== "lista";
     um("#memoria").hidden = modo !== "memoria";
     todos(".modos button").forEach(b => b.setAttribute("aria-pressed", String(b.getAttribute("aria-controls") === modo)));
-    todos(".escalas a").forEach((a, i) => marcar(a, Boolean(i) === local, "aria-current", "location"));
+    todos(".escalas a").forEach((a, i) => marcar(a, i === parte(atual), "aria-current", "location"));
     um(".dica-mapa").textContent = modo === "lista" ? "Valores do cenário atual." :
       modo === "memoria" ? "Selecione uma linha para refazer a conta." :
-        local ? "Escolha uma parada." : "Um dia do plano anual.";
-    lista.forEach((item, i) => { item.parentElement.hidden = (i >= primeiraLocal) !== local; });
+        selecao ? "Seleção por setor." : local ? "Escolha uma parada." : "Um dia do plano anual.";
+    lista.forEach((item, i) => { item.parentElement.hidden = parte(i) !== parte(atual); });
   }
 
   function mostrar() {
     const d = calcular(estado);
-    const limite = d.bloqueio ? id(d.bloqueio) : etapas.length - 1;
+    const trava = formacao.limite() || d.bloqueio;
+    const limite = trava ? id(trava) : etapas.length - 1;
     const bloqueado = atual > limite;
     atual = Math.min(atual, limite);
     raiz.classList.toggle("pendente", d.bloqueio === "moinho");
@@ -347,7 +360,6 @@
         opcao.setAttribute("aria-pressed", String(opcao.dataset.valor === String(valor)));
       }
     });
-    const trajetos = [...atalhos, ...locais];
     secoes.forEach((secao, i) => {
       secao.hidden = i !== atual;
       for (const alvo of [trajetos[i], lista[i]]) {
@@ -355,7 +367,7 @@
         marcar(alvo, i > limite, "aria-disabled", "true");
       }
     });
-    marcar(um('.escalas a[href="#bairro"]'), limite < primeiraLocal, "aria-disabled", "true");
+    for (const a of todos(".escalas a")) marcar(a, indice(a.hash) > limite, "aria-disabled", "true");
     for (const grupo of todos(".locais, .linha-viva, .sentidos")) {
       [...grupo.children].forEach((g, i) => g.classList.toggle("ativa", i === atual - primeiraLocal));
     }
@@ -364,9 +376,13 @@
     const acao = um("[data-acao]");
     voltar.hidden = atual === 0;
     if (atual) voltar.href = "#" + etapas[atual - 1];
-    proximo.hidden = atual === limite;
-    acao.hidden = !proximo.hidden || d.bloqueio === "assembleia";
-    if (proximo.hidden) {
+    const selecao = formacao.botao(etapas[atual]);
+    proximo.hidden = Boolean(selecao) || atual === limite;
+    acao.hidden = !proximo.hidden || (!selecao && d.bloqueio === "assembleia");
+    acao.disabled = Boolean(selecao) && formacao.ocupado();
+    if (selecao) {
+      acao.textContent = selecao;
+    } else if (proximo.hidden) {
       acao.textContent = d.bloqueio === "votacao" ? "Reabrir a minuta →" :
         d.bloqueio === "moinho" ? "Conferir a carga →" : "Nova minuta anual ↻";
     } else {
@@ -380,10 +396,23 @@
     painel(d);
     memoria(d);
     visualizar();
+    if (atual >= inicioPlano) formacao.atalho();
     return bloqueado;
   }
 
+  function apresentar(nome) {
+    modo = "formacao municipio mapa";
+    visualizar();
+    const titulo = um(`[data-quadro="${nome}"] .ficha-prova`);
+    titulo.focus({ preventScroll: true });
+    posicionar();
+  }
+
   function posicionar() {
+    if (atual < inicioPlano && innerWidth <= 800) {
+      um(".atlas").scrollIntoView({ block: "start" });
+      return;
+    }
     const area = um(".dupla").getBoundingClientRect();
     const texto = um(".leitor").getBoundingClientRect();
     const margem = 14;
@@ -396,6 +425,7 @@
 
   function ir(i, registrar = true) {
     if (i < 0) return;
+    if (modo === "lista" && (i < inicioPlano || atual < inicioPlano)) modo = "formacao municipio mapa";
     atual = i;
     const bloqueado = mostrar();
     const hash = "#" + etapas[atual];
@@ -433,7 +463,7 @@
       });
     }
   }
-  for (const entrada of todos("input[type=range]")) {
+  for (const entrada of todos("input[type=range]:not(#oferta-norte)")) {
     entrada.addEventListener("input", () => alterar(entrada.id, entrada.valueAsNumber));
   }
   um("#baixa").addEventListener("change", e => alterar("participacao", e.target.checked ? 240 : 500));
@@ -463,18 +493,21 @@
     });
   }
   function fecharNotas() {
-    modo = "municipio mapa";
+    modo = "formacao municipio mapa";
     vila = "norte";
     for (const nota of todos(".etapa details")) nota.open = false;
   }
   um("[data-reiniciar]").addEventListener("click", () => {
     estado = inicial();
+    formacao.reiniciar();
     fecharNotas();
     ir(0);
     anunciar("Simulação reiniciada.");
   });
   um("[data-acao]").addEventListener("click", () => {
-    if (etapas[atual] === "votacao") {
+    if (atual < inicioPlano) {
+      formacao.acao(etapas[atual]);
+    } else if (etapas[atual] === "votacao") {
       estado.participacao = 500;
       estado.rodada = 2;
       ir(id("emenda"));

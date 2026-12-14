@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Simule um plano municipal em 14 etapas. Mude as cestas e os recursos, proponha uma emenda, vote e acompanhe a entrega de pão até a revisão anual.">
+  <meta name="description" content="Simule a formação dos conselhos técnicos, as provas e os sorteios por setor. Em 18 etapas, acompanhe o plano municipal até a revisão anual.">
   <meta property="og:title" content="Como nasce o plano · Passo a passo · Cibcom">
-  <meta property="og:description" content="Simule um plano municipal em 14 etapas. Mude as cestas e os recursos, proponha uma emenda, vote e acompanhe a entrega de pão até a revisão anual.">
+  <meta property="og:description" content="Simule a formação dos conselhos técnicos, as provas e os sorteios por setor. Em 18 etapas, acompanhe o plano municipal até a revisão anual.">
   <meta property="og:site_name" content="Cibcom">
   <meta property="og:locale" content="pt_BR">
   <title>Como nasce o plano · Passo a passo · Cibcom</title>
   <link rel="icon" type="image/svg+xml" href="assets/sinal.svg">
   <link rel="stylesheet" href="assets/comum.css">
   <link rel="stylesheet" href="assets/percurso.css">
+  <link rel="stylesheet" href="assets/formacao.css">
   <script defer src="assets/site.js"></script>
   <script defer src="assets/votacao.js"></script>
   <script defer src="assets/percurso.js"></script>
+  <script defer src="assets/selecao.js"></script>
+  <script defer src="assets/formacao.js"></script>
   <script defer src="assets/vila.js"></script>
 </head>
 <body id="inicio" class="pagina-percurso">
@@ -45,7 +48,7 @@
   <header class="abertura">
     <div>
       <h1>Como nasce o plano</h1>
-      <p>Dois bairros dividem um moinho. Decida como repartir os recursos e acompanhe o pão até a próxima revisão.</p>
+      <p>Forme os conselhos técnicos, decida as metas de dois bairros e acompanhe o pão até a revisão do plano.</p>
     </div>
     <div class="edicao interativo">
       <span>Ciclo <b data-dado="ciclo">01</b></span>
@@ -56,11 +59,173 @@
     </div>
   </header>
   <nav class="escalas" aria-label="Partes do percurso">
-    <a href="#diretrizes"><span>01–06</span> Plano central</a>
-    <a href="#bairro"><span>07–14</span> Execução e revisão</a>
+    <a href="#edital"><span>01–04</span> Corpo técnico</a>
+    <a href="#diretrizes"><span>05–10</span> Plano central</a>
+    <a href="#bairro"><span>11–18</span> Execução e revisão</a>
   </nav>
   <div class="dupla" id="percurso">
-    <figure class="atlas" aria-label="Do plano municipal à Vila Norte">
+    <figure class="atlas" aria-label="Dos conselhos à Vila Norte">
+<div id="formacao" class="formacao">
+        <div class="quadro-setores" data-quadro="edital">
+          <div class="plenarias interativo">
+            <button type="button" data-regra="iguais" aria-pressed="false">
+              <span>Iguais por setor</span>
+              <svg role="img" viewBox="0 0 240 210" aria-labelledby="iguais-title iguais-desc">
+                <title id="iguais-title">Doze vagas iguais por setor</title>
+                <desc id="iguais-desc">As cores agrupam as vagas de cada setor, conforme a tabela abaixo.</desc>
+                <defs>
+                  <g id="assento-0">
+                    <path d="M0 0V-70" class="raio"/>
+                    <path d="M-19-92Q0-99 19-92L16-78Q0-84-16-78Z" fill="currentColor"/>
+                    <path d="M-13-70v-4q13-7 26 0v4q-13-4-26 0Z" fill="currentColor"/>
+                    <circle cy="-70" r="6.6" fill="currentColor" stroke="var(--tela)" stroke-width="2"/>
+                  </g>
+                </defs>
+                <g transform="translate(120 105)">
+                  <circle r="100" class="raio" stroke-dasharray="1.4 3"/>
+                  <circle r="56" class="raio"/>
+                  <g class="ocupantes"></g>
+                  <circle r="43" class="mesa-cdt"/>
+                  <text text-anchor="middle" y="6">12</text>
+                  <text text-anchor="middle" y="23" class="un-vaga">VAGAS</text>
+                </g>
+              </svg>
+            </button>
+            <button type="button" data-regra="proporcionais" aria-pressed="true">
+              <span>Proporcionais</span>
+              <svg role="img" viewBox="0 0 240 210" aria-labelledby="proporcionais-title proporcionais-desc">
+                <title id="proporcionais-title">Doze vagas proporcionais ao pessoal</title>
+                <desc id="proporcionais-desc">As cores agrupam as vagas de cada setor, conforme a tabela abaixo.</desc>
+                <defs>
+                  <g id="assento-1">
+                    <path d="M0 0V-70" class="raio"/>
+                    <path d="M-19-92Q0-99 19-92L16-78Q0-84-16-78Z" fill="currentColor"/>
+                    <path d="M-13-70v-4q13-7 26 0v4q-13-4-26 0Z" fill="currentColor"/>
+                    <circle cy="-70" r="6.6" fill="currentColor" stroke="var(--tela)" stroke-width="2"/>
+                  </g>
+                </defs>
+                <g transform="translate(120 105)">
+                  <circle r="100" class="raio" stroke-dasharray="1.4 3"/>
+                  <circle r="56" class="raio"/>
+                  <g class="ocupantes"></g>
+                  <circle r="43" class="mesa-cdt"/>
+                  <text text-anchor="middle" y="6">12</text>
+                  <text text-anchor="middle" y="23" class="un-vaga">VAGAS</text>
+                </g>
+              </svg>
+            </button>
+          </div>
+          <table class="quadro-vagas">
+            <caption class="somente">Trabalhadores e vagas por critério</caption>
+            <thead><tr><th scope="col">Setor</th><th scope="col">Pessoas</th><th scope="col">Iguais</th><th scope="col"><span class="nome-longo">Proporcionais</span><span class="nome-curto">Prop.</span></th></tr></thead>
+            <tbody>
+              <tr class="setor-0">
+                <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 22V5m0 4Q8 5 12 1q4 4 0 8Zm0 6Q5 15 5 8q6 1 7 7Zm0 0q7 0 7-7-6 1-7 7Zm0 6Q5 21 5 15q6 0 7 6Zm0 0q7 0 7-6-6 0-7 6Z"/></svg>Abastecimento</th>
+                <td><div class="efetivo">
+                  <button type="button" class="interativo" data-pessoas="0" data-delta="-10" aria-label="Tirar 10 pessoas de Abastecimento">−</button>
+                  <b>120</b>
+                  <button type="button" class="interativo" data-pessoas="0" data-delta="10" aria-label="Somar 10 pessoas a Abastecimento">+</button>
+                </div></td>
+                <td>3</td><td>5</td>
+              </tr>
+              <tr class="setor-1">
+                <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2 4 14h7l-1 8 10-13h-7l1-7Z"/></svg>Energia</th>
+                <td><div class="efetivo">
+                  <button type="button" class="interativo" data-pessoas="1" data-delta="-10" aria-label="Tirar 10 pessoas de Energia">−</button>
+                  <b>80</b>
+                  <button type="button" class="interativo" data-pessoas="1" data-delta="10" aria-label="Somar 10 pessoas a Energia">+</button>
+                </div></td>
+                <td>3</td><td>3</td>
+              </tr>
+              <tr class="setor-2">
+                <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M2 17V6h12v11H8m6-8h4l4 5v3h-2m-6 0h2m-8 1a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm13 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-7-5h7"/></svg>Transporte</th>
+                <td><div class="efetivo">
+                  <button type="button" class="interativo" data-pessoas="2" data-delta="-10" aria-label="Tirar 10 pessoas de Transporte">−</button>
+                  <b>60</b>
+                  <button type="button" class="interativo" data-pessoas="2" data-delta="10" aria-label="Somar 10 pessoas a Transporte">+</button>
+                </div></td>
+                <td>3</td><td>2</td>
+              </tr>
+              <tr class="setor-3">
+                <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13ZM8 15q0 4 4 4"/></svg>Lavanderia</th>
+                <td><div class="efetivo">
+                  <button type="button" class="interativo" data-pessoas="3" data-delta="-10" aria-label="Tirar 10 pessoas de Lavanderia">−</button>
+                  <b>40</b>
+                  <button type="button" class="interativo" data-pessoas="3" data-delta="10" aria-label="Somar 10 pessoas a Lavanderia">+</button>
+                </div></td>
+                <td>3</td><td>2</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="folha-prova" data-quadro="prova" hidden>
+          <div class="ficha-prova" tabindex="-1">
+            <span>Prova prática · <b data-selecao="nome">Abastecimento</b></span>
+            <span>Código P07</span>
+          </div>
+          <div class="armazem">
+            <span data-icone></span>
+            <div><span data-selecao="fonte">Farinha do moinho</span><b data-selecao="saldo">100 kg</b></div>
+          </div>
+          <div class="destino">
+            <div><strong>Vila Norte</strong><span>Pedido <b class="pedido"></b></span></div>
+            <div class="estoque" aria-hidden="true"><i></i><em></em></div>
+            <div><span class="recebe"></span><span class="minimo"></span></div>
+          </div>
+          <div class="destino">
+            <div><strong>Vila Sul</strong><span>Pedido <b class="pedido"></b></span></div>
+            <div class="estoque" aria-hidden="true"><i></i><em></em></div>
+            <div><span class="recebe"></span><span class="minimo"></span></div>
+          </div>
+          <p class="rodape-prova">A linha vertical marca o mínimo. As listras mostram a parte do pedido sem cobertura.</p>
+        </div>
+        <div class="folha-prova" data-quadro="recurso" hidden>
+          <div class="ficha-prova" tabindex="-1">
+            <span>Correção · <b data-selecao="nome"></b></span><span>Código P07</span>
+          </div>
+          <div class="laudo">
+            <p data-selecao="entrega"></p>
+            <table>
+              <caption class="somente">Corretores independentes e maioria por critério</caption>
+              <thead><tr><th scope="col">Critério</th><th scope="col">1º</th><th scope="col">2º</th><th scope="col">3º</th><th scope="col">Maioria</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Falta total</th><td></td><td></td><td></td><td></td></tr>
+                <tr><th scope="row">Distribuição</th><td></td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+            <p data-selecao="motivo"></p>
+            <p data-selecao="novaCorrecao" hidden></p>
+            <strong class="carimbo" data-selecao="parecer"></strong>
+          </div>
+        </div>
+        <div class="urna-cdt" data-quadro="sorteio" hidden>
+          <div class="ficha-prova" tabindex="-1"><span data-selecao="cabecalho"></span><span data-selecao="ocupacao"></span></div>
+          <ol class="conselhos-cdt">
+            <li class="setor-0">
+              <div><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 22V5m0 4Q8 5 12 1q4 4 0 8Zm0 6Q5 15 5 8q6 1 7 7Zm0 0q7 0 7-7-6 1-7 7Zm0 6Q5 21 5 15q6 0 7 6Zm0 0q7 0 7-6-6 0-7 6Z"/></svg><strong>Abastecimento</strong><span></span></div>
+              <p></p><small></small>
+            </li>
+            <li class="setor-1">
+              <div><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2 4 14h7l-1 8 10-13h-7l1-7Z"/></svg><strong>Energia</strong><span></span></div>
+              <p></p><small></small>
+            </li>
+            <li class="setor-2">
+              <div><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M2 17V6h12v11H8m6-8h4l4 5v3h-2m-6 0h2m-8 1a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm13 0a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Zm-7-5h7"/></svg><strong>Transporte</strong><span></span></div>
+              <p></p><small></small>
+            </li>
+            <li class="setor-3">
+              <div><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2C10 6 5 11 5 15a7 7 0 0 0 14 0c0-4-5-9-7-13ZM8 15q0 4 4 4"/></svg><strong>Lavanderia</strong><span></span></div>
+              <p></p><small></small>
+            </li>
+          </ol>
+        </div>
+        <nav class="atalhos-cdt" aria-label="Seleção do corpo técnico">
+          <a href="#edital"><b>01</b>Edital</a>
+          <a href="#prova"><b>02</b>Prova</a>
+          <a href="#recurso"><b>03</b>Recurso</a>
+          <a href="#sorteio"><b>04</b>Sorteio</a>
+        </nav>
+      </div>
       <div id="municipio" class="municipio-plano">
         <div class="prancha">
           <svg class="rede" viewBox="0 0 810 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rede-title rede-desc" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
@@ -169,12 +334,12 @@
           </div>
         </div>
         <nav class="atalhos-plano" aria-label="Elaboração do plano">
-          <a href="#diretrizes"><b>01</b>Diretrizes</a>
-          <a href="#cestas"><b>02</b>Cestas</a>
-          <a href="#procura"><b>03</b>Procura</a>
-          <a href="#minuta"><b>04</b>Minuta</a>
-          <a href="#emenda"><b>05</b>Emenda</a>
-          <a href="#votacao"><b>06</b>Voto</a>
+          <a href="#diretrizes"><b>05</b>Diretrizes</a>
+          <a href="#cestas"><b>06</b>Cestas</a>
+          <a href="#procura"><b>07</b>Procura</a>
+          <a href="#minuta"><b>08</b>Minuta</a>
+          <a href="#emenda"><b>09</b>Emenda</a>
+          <a href="#votacao"><b>10</b>Voto</a>
         </nav>
       </div>
       <div class="mapa" id="mapa">
@@ -476,32 +641,36 @@
           <span data-dado="legenda">Meta do Norte</span>
         </div>
         <nav class="paradas" aria-label="Paradas no mapa">
-          <a href="#bairro" style="left:17.407%;top:27.544%" aria-label="7. Bairro · Estimar a procura"><b>7</b><span>Bairro</span></a>
-          <a href="#conselhos" style="left:50.000%;top:27.544%" aria-label="8. Conselhos · Preparar a minuta"><b>8</b><span>Conselhos</span></a>
-          <a href="#transporte" style="left:82.593%;top:27.544%" aria-label="9. Transporte · Avaliar a emenda"><b>9</b><span>Transporte</span></a>
-          <a href="#assembleia" style="left:82.593%;top:59.825%" aria-label="10. Assembleia · Escolher o plano"><b>10</b><span>Assembleia</span></a>
-          <a href="#moinho" style="left:82.593%;top:92.105%" aria-label="11. Moinho · Conferir a entrega"><b>11</b><span>Moinho</span></a>
-          <a href="#padaria" style="left:50.000%;top:92.105%" aria-label="12. Padaria · Apurar as horas"><b>12</b><span>Padaria</span></a>
-          <a href="#retirada" style="left:17.407%;top:92.105%" aria-label="13. Retirada · Distribuir o lote"><b>13</b><span>Retirada</span></a>
-          <a href="#revisao" style="left:17.407%;top:59.825%" aria-label="14. SACCI · Rever o plano"><b>14</b><span>SACCI</span></a>
+          <a href="#bairro" style="left:17.407%;top:27.544%" aria-label="11. Bairro · Ordens do plano"><b>11</b><span>Bairro</span></a>
+          <a href="#conselhos" style="left:50.000%;top:27.544%" aria-label="12. Conselhos · Escala local"><b>12</b><span>Conselhos</span></a>
+          <a href="#transporte" style="left:82.593%;top:27.544%" aria-label="13. Transporte · Mudança de rota"><b>13</b><span>Transporte</span></a>
+          <a href="#assembleia" style="left:82.593%;top:59.825%" aria-label="14. Assembleia · Jornada da equipe"><b>14</b><span>Assembleia</span></a>
+          <a href="#moinho" style="left:82.593%;top:92.105%" aria-label="15. Moinho · Conferir a entrega"><b>15</b><span>Moinho</span></a>
+          <a href="#padaria" style="left:50.000%;top:92.105%" aria-label="16. Padaria · Apurar as horas"><b>16</b><span>Padaria</span></a>
+          <a href="#retirada" style="left:17.407%;top:92.105%" aria-label="17. Retirada · Distribuir o lote"><b>17</b><span>Retirada</span></a>
+          <a href="#revisao" style="left:17.407%;top:59.825%" aria-label="18. SACCI · Revisão do plano"><b>18</b><span>SACCI</span></a>
         </nav>
       </div>
       <nav class="lista" id="lista" aria-label="Índice das etapas" hidden>
         <ol>
-          <li><a href="#diretrizes"><b>01</b><span><strong>Diretrizes</strong><small>Prazos do plano</small></span><em></em></a></li>
-          <li><a href="#cestas"><b>02</b><span><strong>Cestas</strong><small>Piso garantido</small></span><em></em></a></li>
-          <li><a href="#procura"><b>03</b><span><strong>Procura</strong><small>Pedidos avulsos</small></span><em></em></a></li>
-          <li><a href="#minuta"><b>04</b><span><strong>Minuta</strong><small>Balanço material</small></span><em></em></a></li>
-          <li><a href="#emenda"><b>05</b><span><strong>Emenda</strong><small>Revisão pública</small></span><em></em></a></li>
-          <li><a href="#votacao"><b>06</b><span><strong>Voto</strong><small>Plano municipal</small></span><em></em></a></li>
-          <li><a href="#bairro"><b>07</b><span><strong>Bairro</strong><small>Ordens do plano</small></span><em></em></a></li>
-          <li><a href="#conselhos"><b>08</b><span><strong>Conselhos</strong><small>Escala local</small></span><em></em></a></li>
-          <li><a href="#transporte"><b>09</b><span><strong>Transporte</strong><small>Mudança de rota</small></span><em></em></a></li>
-          <li><a href="#assembleia"><b>10</b><span><strong>Assembleia</strong><small>Jornada da equipe</small></span><em></em></a></li>
-          <li><a href="#moinho"><b>11</b><span><strong>Moinho</strong><small>Conferir a entrega</small></span><em></em></a></li>
-          <li><a href="#padaria"><b>12</b><span><strong>Padaria</strong><small>Apurar as horas</small></span><em></em></a></li>
-          <li><a href="#retirada"><b>13</b><span><strong>Retirada</strong><small>Distribuir o lote</small></span><em></em></a></li>
-          <li><a href="#revisao"><b>14</b><span><strong>SACCI</strong><small>Revisão do plano</small></span><em></em></a></li>
+          <li><a href="#edital"><b>01</b><span><strong>Edital</strong><small>Vagas por setor</small></span><em></em></a></li>
+          <li><a href="#prova"><b>02</b><span><strong>Prova</strong><small>Aptidão por função</small></span><em></em></a></li>
+          <li><a href="#recurso"><b>03</b><span><strong>Recurso</strong><small>Pareceres da banca</small></span><em></em></a></li>
+          <li><a href="#sorteio"><b>04</b><span><strong>Sorteio</strong><small>Titulares e suplentes</small></span><em></em></a></li>
+          <li><a href="#diretrizes"><b>05</b><span><strong>Diretrizes</strong><small>Prazos do plano</small></span><em></em></a></li>
+          <li><a href="#cestas"><b>06</b><span><strong>Cestas</strong><small>Piso garantido</small></span><em></em></a></li>
+          <li><a href="#procura"><b>07</b><span><strong>Procura</strong><small>Pedidos avulsos</small></span><em></em></a></li>
+          <li><a href="#minuta"><b>08</b><span><strong>Minuta</strong><small>Balanço material</small></span><em></em></a></li>
+          <li><a href="#emenda"><b>09</b><span><strong>Emenda</strong><small>Revisão pública</small></span><em></em></a></li>
+          <li><a href="#votacao"><b>10</b><span><strong>Voto</strong><small>Plano municipal</small></span><em></em></a></li>
+          <li><a href="#bairro"><b>11</b><span><strong>Bairro</strong><small>Ordens do plano</small></span><em></em></a></li>
+          <li><a href="#conselhos"><b>12</b><span><strong>Conselhos</strong><small>Escala local</small></span><em></em></a></li>
+          <li><a href="#transporte"><b>13</b><span><strong>Transporte</strong><small>Mudança de rota</small></span><em></em></a></li>
+          <li><a href="#assembleia"><b>14</b><span><strong>Assembleia</strong><small>Jornada da equipe</small></span><em></em></a></li>
+          <li><a href="#moinho"><b>15</b><span><strong>Moinho</strong><small>Conferir a entrega</small></span><em></em></a></li>
+          <li><a href="#padaria"><b>16</b><span><strong>Padaria</strong><small>Apurar as horas</small></span><em></em></a></li>
+          <li><a href="#retirada"><b>17</b><span><strong>Retirada</strong><small>Distribuir o lote</small></span><em></em></a></li>
+          <li><a href="#revisao"><b>18</b><span><strong>SACCI</strong><small>Revisão do plano</small></span><em></em></a></li>
         </ol>
       </nav>
       <section id="memoria" class="memoria" aria-label="Memória de cálculo da meta" hidden>
@@ -529,19 +698,133 @@
       <figcaption>
         <span class="dica-mapa">Escolha uma etapa ou siga na ordem.</span>
         <div class="modos interativo" role="group" aria-label="Visualização do percurso">
-          <button type="button" aria-pressed="true" aria-controls="municipio mapa"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m2 5 5-3 6 3 5-3v13l-5 3-6-3-5 3ZM7 2v13m6 3V5"/></svg>Mapa</button>
+          <button type="button" aria-pressed="true" aria-controls="formacao municipio mapa"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="m2 5 5-3 6 3 5-3v13l-5 3-6-3-5 3ZM7 2v13m6 3V5"/></svg><span>Mapa</span></button>
           <button type="button" aria-pressed="false" aria-controls="memoria"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="1.5" width="14" height="17" rx="1.5"/><path d="M6 5h8M6 9h1m3 0h0m3 0h1M6 12h1m3 0h0m3 0h1M6 15h1m3 0h0m3 0h1"/></svg>Conta</button>
           <button type="button" aria-pressed="false" aria-controls="lista"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5h1m4 0h9M3 10h1m4 0h9M3 15h1m4 0h9"/></svg>Lista</button>
         </div>
       </figcaption>
     </figure>
     <div class="leitor">
-      <noscript><p>As 14 etapas abaixo mostram um ciclo de exemplo. Com JavaScript, você pode alterar as quantidades e as decisões.</p></noscript>
+      <noscript><p>As 18 etapas abaixo mostram um ciclo de exemplo. Com JavaScript, você pode alterar as quantidades e as decisões.</p></noscript>
       <div class="etapas">
+        <section class="etapa" id="edital" data-segue="Fazer a prova">
+          <p class="posicao"><span>01 / 18</span> Edital · Vagas por setor</p>
+          <h2 tabindex="-1">Quem prepara o plano?</h2>
+          <p>A população aprova as vagas por setor antes das inscrições. Quem passa na prova de aptidão entra no sorteio do seu conselho. Juntos, os conselhos formam o <strong>Corpo Deliberativo Técnico (CDT)</strong>, que elabora as propostas de plano.</p>
+          <fieldset>
+            <legend>Como repartir as 12 vagas do município?</legend>
+            <div class="escolhas interativo">
+              <button type="button" data-regra="iguais">Iguais por setor</button>
+              <button type="button" data-regra="proporcionais">Proporcionais</button>
+            </div>
+            <p>Compare duas hipóteses de edital. <span class="interativo">Use − e + na tabela para mudar o número de trabalhadores de cada setor.</span></p>
+          </fieldset>
+          <p class="resposta" data-selecao="criterio">Abastecimento reúne 120 das 300 pessoas. Pela regra proporcional, fica com 5 das 12 vagas. Pela divisão igual, fica com 3.</p>
+          <details class="saber">
+            <summary>Como se arredondam as vagas?</summary>
+            <p>Multiplique 12 pela parte de cada setor no total de trabalhadores. Distribua primeiro as partes inteiras. As vagas restantes vão para as maiores frações. Em caso de empate, vale a ordem da tabela. As duas regras são hipóteses deste exercício.</p>
+            <table class="interativo" id="quotas">
+              <caption>Divisão proporcional</caption>
+              <thead><tr><th scope="col">Setor</th><th scope="col">Cota</th><th scope="col">Inteiras</th><th scope="col">Extra</th></tr></thead>
+              <tbody><tr><th scope="row">Abastecimento</th><td></td><td></td><td></td></tr><tr><th scope="row">Energia</th><td></td><td></td><td></td></tr><tr><th scope="row">Transporte</th><td></td><td></td><td></td></tr><tr><th scope="row">Lavanderia</th><td></td><td></td><td></td></tr></tbody>
+            </table>
+            <p>As inscrições e as notas não alteram as vagas. Cada pessoa conserva um voto na decisão sobre o plano.</p>
+          </details>
+          <details class="saber">
+            <summary>Quem publica e fiscaliza o edital?</summary>
+            <p>Antes da publicação, a esfera sorteia um painel temporário de cidadãos. As células locais publicam as funções, as vagas, os mínimos por competência, a validade e os prazos aprovados. Qualquer pessoa pode apontar uma exigência indevida. O painel pode suspender a seleção e exigir reparação.</p>
+            <p>Aqui há uma função e dois suplentes por setor. O edital fixa a ordem da tabela para o sorteio. Mudar as regras inicia outra seleção fictícia.</p>
+          </details>
+        </section>
+        <section class="etapa" id="prova" data-segue="Entregar a prova">
+          <p class="posicao"><span>02 / 18</span> Prova · Aptidão por função</p>
+          <h2 tabindex="-1">Como dividir o estoque?</h2>
+          <p>Você é <strong>P07</strong>. Os dados desta prova são independentes do plano anual. Calcule a falta total e divida o estoque entre as vilas. Use tudo, respeite os dois mínimos e não exceda os pedidos.</p>
+          <div class="inscricao interativo">
+            <label for="setor-prova">Setor da prova</label>
+            <select id="setor-prova">
+              <option value="0">Abastecimento</option>
+              <option value="1">Energia</option>
+              <option value="2">Transporte</option>
+              <option value="3">Lavanderia</option>
+            </select>
+          </div>
+          <p class="enunciado" data-selecao="questao">O moinho tem 100 kg de farinha. Norte pede 70 kg e precisa de pelo menos 50 kg. Sul pede 50 kg e precisa de pelo menos 40 kg.</p>
+          <fieldset class="interativo">
+            <legend>Quanto falta para atender os dois pedidos?</legend>
+            <div class="escolhas">
+              <button type="button" data-falta="10">10 kg</button>
+              <button type="button" data-falta="20">20 kg</button>
+              <button type="button" data-falta="30">30 kg</button>
+            </div>
+          </fieldset>
+          <div class="ajuste interativo">
+            <label for="oferta-norte">Entregar ao Norte</label>
+            <output for="oferta-norte" data-selecao="aoNorte">50 kg</output>
+            <input type="range" id="oferta-norte" min="50" max="70" value="50" step="1">
+          </div>
+          <p class="resposta" data-selecao="aoSul">Com 50 kg para cada vila, faltam 20 kg no Norte e 0 kg no Sul. A prova usa um estoque fictício, separado do plano anual.</p>
+          <details class="saber">
+            <summary>Quem pode se inscrever? Quem elabora a prova?</summary>
+            <p>A inscrição é individual e dispensa indicação da chefia. A formação e a prova são gratuitas. O tempo de estudo conta como trabalho. Cada função tem sua prova. Aqui você experimenta uma questão de distribuição.</p>
+            <p>Uma banca sorteada reúne trabalhadores e especialistas de unidades distintas para elaborar a questão. Outros sorteios designam os corretores e a banca de recurso. O CDT em exercício fica fora dessas etapas.</p>
+          </details>
+        </section>
+        <section class="etapa" id="recurso" data-segue="Ver as listas">
+          <p class="posicao"><span>03 / 18</span> Recurso · Pareceres da banca</p>
+          <h2 tabindex="-1">A correção foi justa?</h2>
+          <p>Dois corretores avaliam cada critério por código, de forma independente. Se discordam, um terceiro examina só aquele ponto. Vale a maioria em cada critério.</p>
+          <fieldset class="interativo">
+            <legend>Simule a correção de P07</legend>
+            <div class="escolhas">
+              <button type="button" data-caso="regular">Acordo</button>
+              <button type="button" data-caso="divergencia">Divergência</button>
+              <button type="button" data-caso="comum">Erro comum</button>
+            </div>
+          </fieldset>
+          <p class="resposta" data-selecao="decisao">Tanto 50 e 50 kg quanto 60 e 40 kg atendem aos mínimos. P07 entra na lista. Exigir que a falta seja dividida por igual acrescentaria uma condição ao edital.</p>
+          <p class="reparacao" data-selecao="efeito" hidden></p>
+          <a class="aprofundar" href="#prova">Refazer a prova</a>
+          <details class="saber">
+            <summary>Quem julga o recurso?</summary>
+            <p>Cada pessoa recebe sua resposta e os pareceres. O recurso é gratuito e vai a uma banca independente. Se o erro for comum, ela revê todas as respostas afetadas, inclusive as de quem não recorreu. Os afetados podem recorrer de novo.</p>
+            <p>O painel cidadão confere as reparações e os comprovantes antes de fechar as listas. Só a banca decide sobre a aptidão.</p>
+          </details>
+        </section>
+        <section class="etapa" id="sorteio" data-segue="Elaborar o plano">
+          <p class="posicao"><span>04 / 18</span> Sorteio · Titulares e suplentes</p>
+          <h2 tabindex="-1">Quem entra no CDT?</h2>
+          <p>Com os recursos resolvidos, cada pessoa confere seu código. A cada extração, todos os que continuam na lista da função têm a mesma chance. A nota só decide a habilitação.</p>
+          <p class="resposta" data-selecao="sorteados">Pela divisão proporcional, entram 5 pessoas de Abastecimento, 3 de Energia, 2 de Transporte e 2 de Lavanderia. Depois vêm dois suplentes por setor, em ordem de chamada.</p>
+          <label class="checkbox interativo" id="turma-reduzida">
+            <input type="checkbox" id="poucos">
+            <span data-selecao="poucos">Simular só uma pessoa apta em Energia</span>
+          </label>
+          <p class="reparacao" data-selecao="reposicao" hidden></p>
+          <button type="button" id="novo-sorteio" class="abrir-pedido interativo" hidden>Reabrir as listas para outro sorteio</button>
+          <details class="saber">
+            <summary>Como funciona o sorteio?</summary>
+            <p>Primeiro saem os titulares de todos os setores, depois os suplentes. A ordem do edital é Abastecimento, Energia, Transporte e Lavanderia. Se D01 se habilitou nos dois primeiros, ao ocupar uma posição sai de todas as outras listas.</p>
+            <p>Na proposta, várias partes fornecem dados para uma semente pública, revelada só depois do fechamento das listas. Aqui o navegador simula as contribuições e permite conferir o resultado. Repetir o sorteio é um recurso didático.</p>
+          </details>
+          <details class="saber" id="ata" hidden>
+            <summary>Conferir listas, semente e resultado</summary>
+            <div id="extracoes"></div>
+            <button type="button" class="abrir-pedido interativo" id="reproduzir">Refazer com a mesma semente</button>
+            <p id="conferencia" role="status"></p>
+          </details>
+          <details class="saber">
+            <summary>Quanto tempo dura o mandato? E se for revogado?</summary>
+            <p>A referência é de dois anos. Na primeira formação, o sorteio também indica a metade que sai após um ano. Assim as renovações seguintes podem ser parciais.</p>
+            <p data-selecao="rotacao" hidden></p>
+            <p>Com as assinaturas exigidas, a população pode destituir uma pessoa ou todo o conselho setorial por voto pessoal, quórum e maioria simples. Na primeira hipótese, assume o primeiro suplente disponível pelo tempo restante. Na segunda, há novo sorteio sem os destituídos.</p>
+            <a href="assembleia.html#mapa-selecao">Ver o organograma da seleção</a>
+          </details>
+        </section>
         <section class="etapa" id="diretrizes" data-segue="Ouvir os bairros">
-          <p class="posicao"><span>01 / 14</span> Diretrizes · Prazos do plano</p>
+          <p class="posicao"><span>05 / 18</span> Diretrizes · Prazos do plano</p>
           <h2 tabindex="-1">O que vem antes da meta?</h2>
-          <p>Nos ciclos anteriores, os conselhos técnicos apresentaram alternativas e a população votou os limites e as obras. Mude essas escolhas para ver o que cabe no plano anual de hoje.</p>
+          <p>O CDT recém-formado recebe as decisões que a população tomou em ciclos anteriores. Experimente mudar os limites e as obras aprovadas na época para ver o que cabe no plano anual de hoje.</p>
           <fieldset>
             <legend>5 a 10 anos · Limite diário de energia para pão</legend>
             <div class="escolhas interativo" data-campo="teto">
@@ -559,13 +842,14 @@
           </fieldset>
           <p class="resposta" data-dado="capacidade">Hoje a farinha rende 1.600 pães e a energia permite 1.800. O moinho limita a produção.</p>
           <details class="saber"><summary>Quem preparou as opções?</summary>
+            <p><span data-selecao="origem">Quatro conselhos elaboram a minuta atual.</span> <a href="#sorteio">Conferir a composição</a>.</p>
             <p>A população define os compromissos gerais, como garantir a alimentação e respeitar os limites ambientais. Os conselhos técnicos de cada setor são sorteados entre pessoas habilitadas em prova de aptidão. Seus mandatos são revogáveis.</p>
             <p>Reunidos no Corpo Deliberativo Técnico (CDT), eles combinam as propostas de todos os setores. Uma obra aprovada a médio prazo só amplia a oferta quando fica pronta. Aqui comparamos dois passados possíveis, ambos com a obra escolhida já concluída.</p>
           </details>
           <a class="aprofundar" href="planejamento.html#decisoes-em-diferentes-prazos">Quais são os prazos do plano? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="cestas" data-segue="Somar os avulsos">
-          <p class="posicao"><span>02 / 14</span> Cestas · Piso garantido</p>
+          <p class="posicao"><span>06 / 18</span> Cestas · Piso garantido</p>
           <h2 tabindex="-1">De onde vêm os 800 pães?</h2>
           <p>A população aprovou uma cesta para todos. Nesta consulta, cada morador escolhe uma das duas composições. Uma inclui <strong>dois pães por dia</strong>. A outra inclui milho no lugar do pão.</p>
           <div class="ajuste interativo">
@@ -585,7 +869,7 @@
           <a class="aprofundar" href="distribuicao.html#um-piso-material-para-todos">O que o piso garante? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="procura" data-segue="Calcular a minuta">
-          <p class="posicao"><span>03 / 14</span> Procura · Pedidos avulsos</p>
+          <p class="posicao"><span>07 / 18</span> Procura · Pedidos avulsos</p>
           <h2 tabindex="-1">E quem quer levar mais?</h2>
           <p>As células de bairro informam também a procura por pães avulsos, retirados com vales. A Vila Sul registrou 200 pedidos. <span data-dado="observacao">Na Norte, saíram 100 pães avulsos na metade do expediente.</span></p>
           <fieldset class="interativo">
@@ -605,9 +889,14 @@
           <a class="aprofundar" href="sacci.html#uma-falta-que-o-total-esconde">Como estimar a procura? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="minuta" data-segue="Propor uma emenda">
-          <p class="posicao"><span>04 / 14</span> Minuta · Balanço material</p>
+          <p class="posicao"><span>08 / 18</span> Minuta · Balanço material</p>
           <h2 tabindex="-1">Os dois pedidos cabem?</h2>
-          <p>Os conselhos técnicos de setor formam o <strong>Corpo Deliberativo Técnico (CDT)</strong>. O CDT elabora o plano anual. O SACCI calcula os recursos necessários para os dois bairros.</p>
+          <p>O <a href="#sorteio">CDT</a> elabora a minuta. O SACCI calcula os recursos necessários para os dois bairros.</p>
+          <details class="saber"><summary>Quem elaborou esta minuta?</summary>
+            <p data-selecao="origem">A minuta reúne os quatro conselhos técnicos sorteados.</p>
+            <p data-selecao="composicao"></p>
+            <p>Abastecimento verifica a farinha, Energia e Lavanderia conferem o uso da eletricidade, e Transporte avalia as entregas. A população decide entre as propostas.</p>
+          </details>
           <fieldset class="interativo">
             <legend>Qual opção do CDT examinar?</legend>
             <div class="escolhas" data-campo="minuta">
@@ -635,7 +924,7 @@
           <a class="aprofundar" href="planejamento.html#da-quantidade-final-aos-insumos">Como se calculam os insumos? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="emenda" data-segue="Comparar e votar">
-          <p class="posicao"><span>05 / 14</span> Emenda · Revisão pública</p>
+          <p class="posicao"><span>09 / 18</span> Emenda · Revisão pública</p>
           <h2 tabindex="-1">Como se altera a minuta?</h2>
           <p>Em assembleia, a Vila Norte pode pedir ao CDT uma mudança na opção B. Experimente transferir parte dos avulsos do Sul para o Norte. O SACCI calcula se a proposta cabe.</p>
           <fieldset class="interativo">
@@ -661,7 +950,7 @@
           <a class="aprofundar" href="assembleia.html#organogramas">Quem elabora e fiscaliza? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="votacao" data-segue="Seguir a ordem">
-          <p class="posicao"><span>06 / 14</span> Voto · Plano municipal</p>
+          <p class="posicao"><span>10 / 18</span> Voto · Plano municipal</p>
           <h2 tabindex="-1">Qual plano o município escolhe?</h2>
           <p>Os moradores votam o plano e suas regras em conjunto. Para abrir às 8h no Norte, a padaria poupa 3 h de trabalho e o frete leva 1 h a mais. As duas equipes deram seu acordo.</p>
           <table class="eleicao">
@@ -697,7 +986,7 @@
           <a class="aprofundar" href="assembleia.html#votar">Experimentar a cédula completa <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="bairro" data-segue="Organizar a equipe">
-          <p class="posicao"><span>07 / 14</span> Bairro · Ordens do plano</p>
+          <p class="posicao"><span>11 / 18</span> Bairro · Ordens do plano</p>
           <h2 tabindex="-1">Como a meta chega à padaria?</h2>
           <p>O corpo executivo cumpre o plano <strong data-dado="plano">B</strong>. O SACCI desdobra a decisão em ordens de produção e de suprimento. Examine a parte da Vila Norte.</p>
           <div class="numeros">
@@ -718,7 +1007,7 @@
           <a class="aprofundar" href="planejamento.html#limites-que-a-conta-precisa-respeitar">O que o plano deve respeitar? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="conselhos" data-segue="Conferir a rota">
-          <p class="posicao"><span>08 / 14</span> Conselhos · Escala local</p>
+          <p class="posicao"><span>12 / 18</span> Conselhos · Escala local</p>
           <h2 tabindex="-1">Quem organiza a escala?</h2>
           <p>O conselho de trabalhadores da padaria escolhe a sequência das fornadas. O conselho do transporte organiza as rotas para que os ingredientes cheguem a tempo.</p>
           <div class="numeros">
@@ -738,7 +1027,7 @@
           <a class="aprofundar" href="trabalho.html#uma-padaria-recebe-uma-encomenda">Quem organiza a unidade? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="transporte" data-segue="Ver a decisão local">
-          <p class="posicao"><span>09 / 14</span> Transporte · Mudança de rota</p>
+          <p class="posicao"><span>13 / 18</span> Transporte · Mudança de rota</p>
           <h2 tabindex="-1">E se a estrada fechar?</h2>
           <p>O caminhão teria de tomar outra rota. O SACCI consulta as equipes disponíveis e recalcula o frete. Neste exemplo há como sair mais cedo e manter o horário de entrega.</p>
           <fieldset class="interativo">
@@ -759,7 +1048,7 @@
           <a class="aprofundar" href="sacci.html#o-que-muda-na-padaria-e-no-moinho">Quais mudanças o SACCI pode fazer? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="assembleia" data-segue="Conferir a entrega">
-          <p class="posicao"><span>10 / 14</span> Assembleia · Jornada da equipe</p>
+          <p class="posicao"><span>14 / 18</span> Assembleia · Jornada da equipe</p>
           <h2 tabindex="-1">É preciso votar outra vez?</h2>
           <p>O município já decidiu as metas. Se a nova rota exigir mais tempo ou intensidade de trabalho, cabe ao conselho da equipe afetada aceitar ou recusar a mudança.</p>
           <p class="instrucao-local" data-dado="solicitacao">A rota cabe na escala aprovada. A equipe pode executá-la dentro do mandato.</p>
@@ -775,7 +1064,7 @@
           <a class="aprofundar" href="trabalho.html#quem-pode-mudar-a-jornada">Quem pode mudar a jornada? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="moinho" data-segue="Iniciar a fornada">
-          <p class="posicao"><span>11 / 14</span> Moinho · Conferir a entrega</p>
+          <p class="posicao"><span>15 / 18</span> Moinho · Conferir a entrega</p>
           <h2 tabindex="-1">A farinha chegou?</h2>
           <p>O moinho registra a saída. A padaria pesa a carga e registra a entrada por conta própria.</p>
           <div class="remessa">
@@ -797,7 +1086,7 @@
           <a class="aprofundar" href="verificacao.html#o-moinho-e-a-padaria-contam-a-mesma-historia">Quem verifica os registros? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="padaria" data-segue="Distribuir os pães">
-          <p class="posicao"><span>12 / 14</span> Padaria · Apurar as horas</p>
+          <p class="posicao"><span>16 / 18</span> Padaria · Apurar as horas</p>
           <h2 tabindex="-1">Quanto trabalho entrou no pão?</h2>
           <p>O conselho organiza as fornadas. Na Contabilidade Social Geral, a equipe soma a parte do forno usada no lote, os insumos e o trabalho direto. O frete já entra nos insumos.</p>
           <div class="numeros parcelas">
@@ -817,7 +1106,7 @@
           <a class="aprofundar" href="trabalho.html#contabilidade-social-geral">Ver a conta das três padarias <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="retirada" data-segue="Rever a procura">
-          <p class="posicao"><span>13 / 14</span> Retirada · Distribuir o lote</p>
+          <p class="posicao"><span>17 / 18</span> Retirada · Distribuir o lote</p>
           <h2 tabindex="-1">Quem retira os pães?</h2>
           <p>As famílias recebem os <strong><span data-dado="piso">800</span> pães do piso</strong> sem gastar vales. Cada pão avulso custa 0,04 vale-trabalho (VT) neste exemplo. Os vales usados são cancelados na retirada.</p>
           <div class="ajuste interativo">
@@ -831,7 +1120,7 @@
           <a class="aprofundar" href="distribuicao.html#como-funcionam-os-vales-trabalho">Como funcionam os vales? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="revisao" data-segue="Nova minuta anual">
-          <p class="posicao"><span>14 / 14</span> SACCI · Revisão do plano</p>
+          <p class="posicao"><span>18 / 18</span> SACCI · Revisão do plano</p>
           <h2 tabindex="-1">O que volta ao plano?</h2>
           <p>O ponto de retirada envia ao SACCI apenas totais e horários. Um dia de falta pede investigação. A revisão da cesta considera um período maior.</p>
           <fieldset class="interativo" id="estoque-final">
@@ -871,8 +1160,8 @@
         </section>
       </div>
       <div class="passagem interativo">
-        <a class="anterior" rel="prev" href="#diretrizes">← Voltar</a>
-        <a class="seguinte" rel="next" href="#cestas">Ouvir os bairros →</a>
+        <a class="anterior" rel="prev" href="#edital">← Voltar</a>
+        <a class="seguinte" rel="next" href="#prova">Fazer a prova →</a>
         <button type="button" class="seguinte" data-acao hidden>Conferir a carga</button>
       </div>
       <div role="status" aria-atomic="true" class="somente" id="anuncio"></div>
@@ -883,6 +1172,9 @@
     <details>
       <summary>O que o exemplo calcula e o que fica de fora?</summary>
       <div>
+        <h2>Doze vagas, quatro setores</h2>
+        <p>As quantidades de pessoas e vagas, os dois critérios de divisão e os códigos são fictícios. Cada setor tem uma função neste exemplo. A prova usa dados próprios. Os demais candidatos já fizeram suas provas. Uma nova tentativa simula outra seleção.</p>
+        <p>O exercício acompanha a primeira composição do CDT. As minutas seguintes isolam as mudanças da procura e mantêm a composição em exibição. A renovação anual e as votações de destituição estão descritas no <a href="#sorteio">sorteio</a>. A composição não altera as receitas, a capacidade nem o peso do voto popular.</p>
         <h2>Um recorte do plano central</h2>
         <p>Acompanhamos o abastecimento de duas vilas em um dia representativo. As escolhas de longo e médio prazo simulam decisões de ciclos anteriores. Ampliar um moinho leva anos. A farinha indicada já desconta as reservas e os demais usos. Os 80 kWh correspondem à parcela da energia que os dois serviços partilham.</p>
         <p>Os demais setores, o abastecimento de milho, as condições ambientais, as horas disponíveis e as regras de distribuição são dados como viáveis e iguais nas duas opções. O exercício não resolve a matriz de toda a economia nem testa o equilíbrio entre vales e bens. A cesta com dois pães é uma convenção do exemplo.</p>

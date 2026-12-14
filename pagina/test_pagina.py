@@ -428,7 +428,8 @@ class Achados(unittest.TestCase):
     def test_passo_a_passo(self):
         pagina = self.site["passo-a-passo.html"].decode()
         leitura = Leitura(pagina)
-        for nome in ("votacao.js", "percurso.js", "vila.js", "percurso.css"):
+        for nome in ("votacao.js", "percurso.js", "selecao.js", "formacao.js", "vila.js",
+                     "percurso.css", "formacao.css"):
             self.assertIn("assets/" + nome, leitura.links)
             self.assertIn("assets/" + nome, gerar.RECURSOS)
         self.assertIn('href="passo-a-passo.html" aria-current="page"', pagina)
@@ -436,10 +437,16 @@ class Achados(unittest.TestCase):
         for nome, html in self.site.items():
             if nome.endswith(".html") and "/" not in nome:
                 self.assertIn("passo-a-passo.html", Leitura(html.decode()).links, nome)
-        self.assertEqual(pagina.count('<section class="etapa"'), 14)
-        passos = ("diretrizes", "cestas", "procura", "minuta", "emenda", "votacao",
+        self.assertEqual(pagina.count('<section class="etapa"'), 18)
+        passos = ("edital", "prova", "recurso", "sorteio",
+                  "diretrizes", "cestas", "procura", "minuta", "emenda", "votacao",
                   "bairro", "conselhos", "transporte", "assembleia", "moinho", "padaria", "retirada", "revisao")
         self.assertEqual(tuple(re.findall(r'<section class="etapa" id="([^"]+)"', pagina)), passos)
+        self.assertEqual(re.findall(r'<p class="posicao"><span>([0-9]{2}) / 18</span>', pagina),
+                         [f"{i:02d}" for i in range(1, len(passos) + 1)])
+        for regra in ("iguais", "proporcionais"):
+            self.assertIn(f'data-regra="{regra}"', pagina)
+            self.assertIn(f'aria-labelledby="{regra}-title {regra}-desc"', pagina)
         for id_ in passos:
             self.assertIn(f'<section class="etapa" id="{id_}"', pagina)
             self.assertIn("#" + id_, leitura.links)
@@ -459,6 +466,8 @@ class Achados(unittest.TestCase):
         self.assertIn("assembleia.html", Leitura(self.home).links)
         self.assertIn("assembleia.html#organogramas", Leitura(self.home).links)
         democracia = self.site["democracia.html"].decode()
+        for alvo in ("edital", "prova", "recurso", "sorteio"):
+            self.assertIn("passo-a-passo.html#" + alvo, Leitura(democracia).links)
         for alvo in ("votar", "apuracao", "mapa-selecao", "organogramas"):
             self.assertIn("assembleia.html#" + alvo, Leitura(democracia).links)
         self.assertEqual(democracia.count('name="alcance"'), 3)

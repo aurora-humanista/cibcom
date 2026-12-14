@@ -22,6 +22,8 @@ A assembleia pode pedir a revisão de uma omissão ou de um erro de cálculo. Co
 
 Cada vaga é [sorteada entre os habilitados](glossario.md#prova-de-aptidao) para a função. Quem atingiu o mínimo exigido tem a mesma chance de quem acertou a prova inteira. Os mandatos são curtos, com renovação parcial. Com as assinaturas exigidas, a população atendida pode votar a destituição de uma pessoa ou do conselho técnico de um setor inteiro. No primeiro caso, assume o suplente. No segundo, há novo sorteio.
 
+Na [formação dos conselhos](passo-a-passo.md#edital), experimente duas hipóteses para as mesmas doze vagas. Uma divide as vagas igualmente entre os setores. A outra leva em conta quantas pessoas trabalham em cada setor. Faça a [prova prática](passo-a-passo.md#prova), acompanhe um [recurso](passo-a-passo.md#recurso) e confira o [sorteio](passo-a-passo.md#sorteio).
+
 O [organograma da seleção](assembleia.md#mapa-selecao) mostra o caminho da prova ao sorteio e à revogação.
 
 ## Quem prepara e fiscaliza as provas

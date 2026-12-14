@@ -12,7 +12,8 @@ const Percurso = ((urna) => {
   const centesimosVT = 4;
   const lei = { ...urna.regras, eleitores: 600 };
   const quorum = Math.ceil(lei.eleitores * lei.quorum / 100);
-  const etapas = ["diretrizes", "cestas", "procura", "minuta", "emenda", "votacao",
+  const etapas = ["edital", "prova", "recurso", "sorteio",
+    "diretrizes", "cestas", "procura", "minuta", "emenda", "votacao",
     "bairro", "conselhos", "transporte", "assembleia", "moinho", "padaria", "retirada", "revisao"];
 
   function inicial() {

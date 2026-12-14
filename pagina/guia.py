@@ -264,9 +264,11 @@ def assembleia():
 def percurso():
     corpo = ler("passo-a-passo.html.in").replace("@@vila@@", ler("vila.html.in"))
     corpo = corpo.replace("@@rede@@", ler("municipio.html.in"))
+    corpo = corpo.replace("@@formacao@@", ler("formacao.html.in"))
     return pagina("percurso", "Como nasce o plano · Passo a passo · Cibcom",
-                  "Simule um plano municipal em 14 etapas. Mude as cestas e os recursos, proponha uma emenda, vote e acompanhe a entrega de pão até a revisão anual.",
-                  corpo, estilos=("percurso",), scripts=("votacao", "percurso", "vila"))
+                  "Simule a formação dos conselhos técnicos, as provas e os sorteios por setor. Em 18 etapas, acompanhe o plano municipal até a revisão anual.",
+                  corpo, estilos=("percurso", "formacao"),
+                  scripts=("votacao", "percurso", "selecao", "formacao", "vila"))
 
 
 def paginas():
