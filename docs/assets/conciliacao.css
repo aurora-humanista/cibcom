@@ -1,0 +1,111 @@
+/* Balanço diário das duas propostas de plano */
+.balanco-setorial{--pao:#ffc86d;--roupa:#90e7f2;font-size:clamp(.97rem,2.8cqw,1.31rem)}
+[data-tinta=carmim] .balanco-setorial{--pao:#ffbd6c;--roupa:#b6e3d6}
+[data-tinta=noite] .balanco-setorial{--pao:#ffcb81;--roupa:#bcb1ff}
+.desenho-setorial{
+  background-color:var(--tela);color:var(--desenho);position:relative;isolation:isolate;
+  background-image:linear-gradient(90deg,color-mix(in srgb,var(--planta) 14%,transparent) 1px,transparent 1px),
+    linear-gradient(color-mix(in srgb,var(--planta) 14%,transparent) 1px,transparent 1px);
+  background-size:3.6cqw 3.6cqw;background-position:center;
+}
+.desenho-setorial::after{content:"";position:absolute;inset:0;opacity:.09;mix-blend-mode:screen;pointer-events:none;background:url("grao.svg")}
+.rotulo-setorial,.linha-pedidos,.servicos{display:flex;align-items:baseline;justify-content:space-between;gap:.4em}
+.rotulo-setorial{border-bottom:1px solid var(--planta);padding:.78em 1.32em;font:500 .78em/1.36 var(--tecnica);letter-spacing:.05em;text-transform:uppercase;color:var(--visor)}
+.rotulo-setorial span+span{color:var(--luz)}
+.circuito-setorial{width:100%;margin-top:1.55cqw}
+.circuito-setorial .linha-setorial{stroke:var(--planta)}
+.circuito-setorial .lado-pao{color:var(--pao)}
+.circuito-setorial .lado-lavagem{color:var(--roupa)}
+.circuito-setorial .painel-solido{fill:var(--tela)}
+.circuito-setorial .nodo-setorial{fill:var(--centro);stroke:var(--planta)}
+.circuito-setorial .raio-setorial{fill:var(--luz);stroke:var(--tela)}
+.miolo,.agua-sabao{fill:color-mix(in srgb,currentColor 22%,var(--tela))}
+.energia-setorial{width:22%;position:absolute;left:39%;top:calc(14.25cqw + 2.29em);transform:translateY(-50%);display:grid;justify-items:center;color:var(--visor)}
+.energia-setorial b,.servicos b{font:650 4.6cqw/1.1 var(--livro);font-variant-numeric:lining-nums;letter-spacing:-.025em}
+.energia-setorial span{font:500 1.97cqw/1.2 var(--tecnica);color:var(--luz);letter-spacing:.03em;text-transform:uppercase}
+.servicos{margin:.65cqw 0 2cqw;text-align:center;color:var(--visor)}
+.servicos div{width:38%;display:grid;gap:.25em}
+.servicos span{font:500 2.65cqw/1.1 var(--tecnica);color:var(--pao)}
+.servicos div+div span{color:var(--roupa)}
+.regua-setorial{position:relative;display:flex;height:2cqw;min-height:.65rem;margin-inline:4.7%;background:var(--centro);outline:1px solid var(--planta)}
+.regua-setorial i{height:100%;background:var(--pao);transition:width .22s}
+.regua-setorial i+i{background:var(--roupa)}
+.regua-setorial i:nth-child(3){background:repeating-linear-gradient(120deg,var(--tela) 0 3px,var(--planta) 3px 4px)}
+.regua-setorial em{position:absolute;inset:0 0 0 auto;background:repeating-linear-gradient(125deg,#ff9a8d 0 4px,#541d29 4px 6px)}
+.regua-setorial em::before{content:"";position:absolute;left:-1px;top:-45%;height:190%;border-left:3px solid var(--visor);box-shadow:0 0 0 1px var(--tela)}
+.desenho-setorial p{font:500 .83em/1.4 var(--tecnica);text-align:center;color:var(--visor);padding:.72em .6em .97em}
+.ficha-atendimento{padding:.35em 1.08em .79em;border:var(--borda);border-top:0;font-size:.94em}
+.linha-pedidos{line-height:1.32;padding:.42em 0}
+.linha-pedidos strong{font-weight:610}
+.linha-pedidos span{font:500 .91em/1.3 var(--tecnica);text-align:right}
+.linha-pedidos+.linha-pedidos{border-top:var(--borda)}
+.varal{display:flex;justify-content:center;margin:.27em 0 .58em}
+.varal i{display:block;width:min(8.8%,2.68em);padding:.07em 0 .25em;position:relative;color:var(--cor)}
+.varal svg{width:86%;margin:auto;stroke:currentColor;fill:var(--mancha)}
+.varal .aguarda{color:var(--apoio)}
+.varal .aguarda svg{fill:none;stroke-dasharray:3 2}
+.varal .primeiro-par::after,.varal .segundo-par::after{content:"";position:absolute;bottom:0;left:8%;right:0;height:.22em;border-left:2px solid currentColor;border-bottom:2px solid currentColor}
+.varal .segundo-par::after{left:0;right:8%;border-left:0;border-right:2px solid currentColor}
+.ficha-atendimento p{font-size:.88em;color:var(--apoio);text-align:center}
+.trilha-mesa{display:grid;grid-template-columns:.9fr 1.22fr 1fr;margin:.84em 0;border-block:var(--borda)}
+.trilha-mesa button{font-size:.91em;line-height:1.22;color:var(--apoio);padding:.62em .1em;min-height:2.75rem;font-weight:580}
+.trilha-mesa button[aria-pressed=true],.trilha-mesa button:enabled:hover{color:var(--cor);box-shadow:inset 0 -3px currentColor}
+.trilha-mesa button[aria-pressed=true]{font-weight:690}
+.trilha-mesa button:disabled{opacity:.66;cursor:default}
+.rodada-mesa fieldset,.rodada-mesa .ajuste{margin-top:.85em}
+.rodada-mesa .escolhas{margin-top:.5em}
+.rodada-mesa .informe-setor,.informe-setor{color:var(--apoio);font-size:.92em;margin-top:.79em}
+.rodada-mesa .duas-minutas{margin-top:.8em}
+.duas-minutas th,.duas-minutas td,.eleicao th,.eleicao td{padding-block:.34em}
+.etapa tbody tr:last-child:has([data-dado="trabalhoB"]) th{font-weight:670}
+#minuta .resposta{margin-top:.78em;padding-left:.88em;border-left:3px solid var(--cor)}
+#minuta details{margin-top:.63em}
+.sem-acordo #minuta .resposta{color:var(--sinal);border-color:var(--sinal)}
+#consentir-lavagem{background:var(--mancha);padding:.84em}
+#consentir-lavagem legend{float:left;width:100%}
+#consentir-lavagem .escolhas{clear:both;padding-top:.54em}
+#consentir-lavagem button:not([aria-pressed=true]){background-color:var(--papel)}
+[data-campo=ordem]{flex-wrap:wrap}
+[data-campo=ordem] button{flex:1 1 42%}
+.percurso:not(.pronto) .rodada-mesa{margin-top:1em}
+@container (width < 490px){
+  .balanco-setorial{font-size:clamp(.82rem,3.6cqw,1rem)}
+  .rotulo-setorial{font-size:.84em;letter-spacing:0;padding-inline:.86em}
+  .servicos b{font-size:5.3cqw}
+  .servicos span{font-size:3.42cqw}
+  .energia-setorial b{font-size:4.82cqw}
+  .energia-setorial span{font-size:2.2cqw}
+  .energia-setorial{top:calc(14.25cqw + 2.46em)}
+  .circuito-setorial{stroke-width:2.62}
+  .ficha-atendimento{padding:.45em .69em .78em;font-size:1em}
+  .desenho-setorial p{font-size:.88em}
+  .varal{margin-block:.38em .72em}
+}
+@media(max-width:930px){
+  .trilha-mesa button{font-size:.83em}
+}
+@media(max-width:400px){
+  .trilha-mesa button{font-size:.77em}
+  .rodada-mesa .escolhas button{padding-inline:.21em;font-size:.83em}
+  #consentir-lavagem{padding:.66em}
+}
+@media print{
+  .rodada-mesa[hidden],.municipio-plano .prancha[hidden]{display:block!important}
+  .sem-acordo #minuta~.etapa{display:none!important}
+  .sem-acordo .rodada-mesa[data-mesa="2"]{display:none!important}
+  .percurso .trilha-mesa{display:none!important}
+}
+.placar-movel{display:none}
+.pareceres{font-size:.92em;line-height:1.38;margin-top:.72em}
+.pareceres div{border-top:var(--borda);padding:.48em 0}
+.pareceres dt{font-weight:670;color:var(--tom)}
+.pareceres dd{margin-top:.12em}
+@media screen and (max-width:800px){
+  .pronto .placar-movel{
+    display:flex;align-items:center;justify-content:space-around;gap:.3em;margin-top:.64em;
+    background:var(--tela);color:var(--visor);padding:.52em .42em;position:sticky;top:0;z-index:2;
+  }
+  .placar-movel div{text-align:center;font-size:.79em}
+  .placar-movel b{display:block;font:500 1.21em/1.42 var(--tecnica);color:var(--luz)}
+  .rodada-mesa button,.rodada-mesa input{scroll-margin-top:4.6rem}
+}

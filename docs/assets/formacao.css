@@ -77,7 +77,7 @@
 .rodape-prova{padding:1.05em 1.65em;border-top:var(--borda);font-size:.86em;color:var(--apoio)}
 .inscricao{display:flex;flex-wrap:wrap;gap:.45em;align-items:center;justify-content:space-between;margin-top:1em}
 .inscricao label{font-size:.94em;font-weight:650}
-.inscricao select{font:inherit;font-weight:590;color:var(--tom);background:var(--papel);border:1px solid var(--riscas);border-radius:3px;min-height:2.75rem;padding:.28em .68em;max-width:100%}
+.inscricao select,#mandatos select{font:inherit;font-weight:590;color:var(--tom);background:var(--papel);border:1px solid var(--riscas);border-radius:3px;min-height:2.75rem;padding:.28em .68em;max-width:100%}
 .etapa .enunciado,.etapa .reparacao{margin-top:.76em;font-size:.93em;color:var(--apoio)}
 .etapa .reparacao{border-left:3px solid var(--sinal);padding-left:.83em}
 .laudo{padding:1.4em}
@@ -100,6 +100,16 @@
 .conselhos-cdt p{display:flex;flex-wrap:wrap;gap:.09em .83em;font:500 .91em/1.55 var(--tecnica);margin-top:.29em}
 .conselhos-cdt small{color:var(--apoio);font-size:.8em}
 .conselhos-cdt mark,.conselhos-cdt .meu-codigo{background:var(--marca-mapa);box-shadow:0 0 0 2px var(--marca-mapa);color:#142443}
+#mandatos select{display:block;margin:.35em 0;width:100%}
+#mandatos label{font-weight:620}
+#mandatos label[for="alvo-mandato"],#mandatos label[for="comparecimento"]{display:block;margin-top:1em}
+#mandatos .ajuste{margin-top:.86em}
+#mandatos .barra-peticao{height:.6em;background:var(--riscas);position:relative}
+#mandatos .barra-peticao i{display:block;background:var(--cor);height:100%}
+#mandatos .barra-peticao::after{content:"";position:absolute;left:50%;inset-block:-.19em;border-left:2px solid var(--tinta)}
+#mandatos #resultado-peticao{font-weight:630;color:var(--cor);border-left:3px solid;padding-left:.8em}
+#mandatos #realizar-troca{background:var(--cor);color:var(--papel)}
+#erro-renovacao:empty{display:none}
 #extracoes{white-space:pre-line;overflow-wrap:anywhere}
 #extracoes b{display:block;color:var(--tinta)}
 #extracoes p{border-top:var(--borda);padding-top:.55em}

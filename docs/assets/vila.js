@@ -47,6 +47,8 @@
   let vila = "norte";
   const formacao = montarFormacao(raiz, mostrar, anunciar, apresentar);
 
+  const mesaSetorial = criarMesaSetorial({ um, todos, dar, regua, n, paes, h, kwh, kg });
+
   function preparar(d) {
     const s = estado;
     dar("ciclo", String(s.ciclo).padStart(2, "0"));
@@ -74,29 +76,9 @@
     dar("demanda", `${d.piso} + ${d.avulsos} = ${paes(d.demanda)}`);
     const ant = s.anterior;
     um(".anterior-ciclo").hidden = !ant;
-    if (ant) dar("anterior", `Ciclo anterior · Plano ${ant.plano}. A padaria produziu ${paes(ant.lote)} em ${h(ant.realizado)}. Saíram ${n(ant.retirados)}. ${ant.confirmado ? "A consulta renovou o pedido." : "A célula manteve o pedido anterior."}`);
+    if (ant) dar("anterior", `Ciclo anterior · Plano ${ant.plano}. A padaria produziu ${paes(ant.lote)} em ${h(ant.realizado)}. Saíram ${n(ant.retirados)}. A lavanderia previa ${n(ant.roupa)} peças e ${ant.fila} ${ant.fila === 1 ? "pedido" : "pedidos"} em espera. ${ant.confirmado ? "A consulta renovou o pedido." : "A célula manteve o pedido anterior."}`);
 
-    const A = s.minuta === "A";
-    const teto = A ? 64 : s.teto;
-    const limite = Math.min(d.porFarinha, teto * 1000 / 40);
-    dar("tituloMinuta", "Um dia do plano anual · " + s.minuta);
-    dar("farinhaPedida", kg(d.necessario.farinha));
-    dar("farinhaLimite", kg(s.moinho));
-    dar("energiaPedida", kwh(d.necessario.energia));
-    dar("energiaLimite", kwh(teto));
-    dar("pedidoTotal", n(d.pedido));
-    dar("limiteReal", n(limite));
-    const restantes = d.pedido - (A ? d.A.total : d.original.total);
-    for (const [campo, excede] of [["farinhaPedida", d.necessario.farinha > s.moinho],
-      ["energiaPedida", d.necessario.energia > teto], ["pedidoTotal", restantes > 0]]) {
-      um(`[data-dado="${campo}"]`).classList.toggle("excede", excede);
-    }
-    const prioridade = A ? "O plano A reserva pelo menos 16 kWh para a lavanderia." :
-      `O plano B pode usar até ${kwh(s.teto)} para pão.`;
-    const restricao = d.demanda > Percurso.forno.norte ? " O forno do Norte comporta até 1.000." : "";
-    dar("minuta", prioridade + (restantes ?
-      ` Faltam ${paes(restantes)}.${restricao} O CDT protege os dois pisos e atende primeiro a fila de avulsos do Sul.` :
-      " A proposta cobre os dois pedidos inteiros."));
+    mesaSetorial(s, d);
 
     dar("antesNorte", n(d.original.norte));
     dar("antesSul", n(d.original.sul));
@@ -116,8 +98,8 @@
   function voto(d) {
     dar("an", n(d.A.norte));
     dar("as", n(d.A.sul));
-    dar("la", kwh(d.A.lavanderia));
-    dar("lb", kwh(d.B.lavanderia));
+    dar("la", kwh(d.A.roupa.ciclos));
+    dar("lb", kwh(d.B.roupa.ciclos));
     dar("ha", h(d.A.horas));
     dar("hb", h(d.B.horas));
     const { A, B } = d.ata.linhas;
@@ -137,7 +119,7 @@
 
   function atender(d) {
     const s = estado;
-    const { horario, sul } = d.eleito;
+    const { horario, sul, roupa } = d.eleito;
     const base = d.plano === "A" ? 4 : 5;
     const pedidosN = d.demanda - d.lote;
     const pedidosS = d.demandaSul - sul;
@@ -151,7 +133,10 @@
     dar("instrucao", {
       padaria: `A Padaria Norte deve entregar ${paes(d.lote)} por dia, com retirada a partir das ${horario}. A cesta garantida tem prioridade.`,
       moinho: `O moinho separa ${kg(d.farinha)} para o Norte e ${kg(Percurso.insumos(sul).farinha)} para o Sul antes das fornadas. Total de ${kg(d.eleito.farinha)}.`,
-      energia: `A rede destina ${kwh(d.energia)} ao Norte e ${kwh(Percurso.insumos(sul).energia)} ao Sul. A lavanderia recebe ${kwh(d.eleito.lavanderia)}.`,
+      energia: `A rede destina ${kwh(d.energia)} ao Norte e ${kwh(Percurso.insumos(sul).energia)} ao Sul. Ficam ${kwh(d.eleito.lavanderia)} para a lavanderia, que usa ${kwh(roupa.ciclos)}.`,
+      lavanderia: `A lavanderia prevê ${roupa.pecas} peças em ${roupa.ciclos} ciclos. Atende os 8 lotes do abrigo e ${roupa.familias} ${roupa.familias === 1 ? "pedido familiar" : "pedidos familiares"}. ` +
+        (roupa.fila ? `Pedidos na fila · ${roupa.fila}. ` : "Todos os pedidos cabem. ") +
+        (roupa.pares ? `A triagem de ${roupa.pares} ${roupa.pares === 1 ? "par" : "pares"} exige ${roupa.pares * 15} min.` : "As cargas seguem separadas."),
     }[s.ordem]);
     dar("horario", horario);
     dar("freteBase", h(base));
@@ -214,6 +199,8 @@
     dar("troca", paes(d.transferida));
     dar("decisao", `${d.plano} · ${d.eleito.horario}`);
     dar("eleitoSul", paes(d.eleito.sul));
+    dar("decisaoRoupa", `${n(d.eleito.roupa.pecas)} peças`);
+    dar("filaEleita", n(d.eleito.roupa.fila));
     dar("peso", kg(d.recebido) + (s.recebimento === "corrigido" ? " após conferência" : ""));
     dar("previsto", h(d.previsto));
     dar("total", h(d.total));
@@ -239,16 +226,17 @@
     const s = estado;
     const alvo = etapas[atual];
     const comPlano = alvo === "votacao" && d.plano;
-    const minuta = s.minuta === "A" ? d.A : d.original;
+    const consulta = d.bloqueio === "minuta";
+    const minuta = s.mesa === 2 && s.minuta === "A" ? d.A : d.original;
     const comparado = comPlano ? d.eleito : alvo === "emenda" ? d.B : alvo === "minuta" ? minuta : null;
     dar("redeEnergia", comparado ? kwh(comparado.energia) : "até " + kwh(s.teto));
     dar("redeMoinho", kg(comparado ? comparado.farinha : s.moinho));
-    dar("redeLavagem", comparado ? kwh(comparado.lavanderia) : "mín. " + kwh(energiaComum - s.teto));
+    dar("redeLavagem", comparado ? kwh(comparado.roupa.ciclos) : "mín. " + kwh(energiaComum - s.teto));
     const dados = {
       diretrizes: [d.capacidade, "Limite conjunto", moradores.norte, moradores.sul, "moradores"],
       cestas: [d.piso + d.pisoSul, "Piso conjunto", d.piso, d.pisoSul, "garantidos"],
       procura: [d.pedido, "Procura total", d.demanda, d.demandaSul, "pedidos"],
-      minuta: [minuta.total, "Minuta " + s.minuta, minuta.norte, minuta.sul, "pães"],
+      minuta: [minuta.total, "Minuta " + (minuta === d.A ? "A" : "B"), minuta.norte, minuta.sul, "pães"],
       emenda: [d.B.total, "B após revisão", d.B.norte, d.B.sul, "pães"],
       votacao: comPlano ? [d.eleito.total, "Plano " + d.plano, d.eleito.norte, d.eleito.sul, "pães"] :
         [null, "Sem quórum", d.demanda, d.demandaSul, "pedidos"],
@@ -264,7 +252,7 @@
     const valores = [
       ...formacao.exibir(alvo),
       [paes(d.capacidade)], [paes(d.piso + d.pisoSul)], [paes(d.pedido)],
-      [paes(minuta.total)], [paes(d.transferida)], [d.plano ? "Plano " + d.plano : "Sem quórum"],
+      [paes(minuta.total)], [paes(d.transferida)], [d.plano ? "Plano " + d.plano : consulta ? "Em consulta" : "Sem quórum"],
     ];
     if (d.plano) valores.push(
       [paes(d.lote), "Meta do Norte"], [h(s.folga), "Folga da equipe"],
@@ -314,9 +302,10 @@
         el.style.width = pct([piso, meta - piso, falta][i], pedido);
       });
     } else {
-      dar("rMandato", "Voto sem quórum");
+      dar("rMandato", d.bloqueio === "minuta" ? "Consulta pendente" : "Voto sem quórum");
       dar("rMeta", "Em aberto");
-      dar("rSaldo", "O município precisa voltar à minuta. Nenhuma ordem foi emitida.");
+      dar("rSaldo", d.bloqueio === "minuta" ? "A equipe da lavanderia ainda precisa se manifestar." :
+        "O município precisa voltar à minuta. Nenhuma ordem foi emitida.");
     }
     for (const botao of todos("[data-vila]")) {
       botao.setAttribute("aria-pressed", String(botao.dataset.vila === vila));
@@ -326,12 +315,16 @@
   function visualizar() {
     const selecao = atual < inicioPlano;
     const local = atual >= primeiraLocal;
+    const naMesa = atual === id("minuta");
+    raiz.classList.toggle("na-mesa", naMesa);
+    um("#balanco-setorial").hidden = !naMesa;
+    um(".prancha").hidden = naMesa;
     raiz.classList.toggle("em-selecao", selecao);
     if (selecao && modo === "memoria") modo = "formacao municipio mapa";
     const mapa = modo === "formacao municipio mapa";
     um("#formacao").hidden = !selecao || !mapa;
     um('.modos [aria-controls="memoria"]').hidden = selecao;
-    um(".modos button span").textContent = selecao ? "Quadro" : "Mapa";
+    um(".modos button span").textContent = selecao ? "Quadro" : naMesa ? "Mesa" : "Mapa";
     um("#municipio").hidden = selecao || local || !mapa;
     um("#mapa").hidden = !local || !mapa;
     um("#lista").hidden = modo !== "lista";
@@ -350,6 +343,10 @@
     const limite = trava ? id(trava) : etapas.length - 1;
     const bloqueado = atual > limite;
     atual = Math.min(atual, limite);
+    const naMesa = atual === id("minuta");
+    const consulta = d.bloqueio === "minuta";
+    if (naMesa && bloqueado && consulta) estado.mesa = 1;
+    raiz.classList.toggle("sem-acordo", consulta);
     raiz.classList.toggle("pendente", d.bloqueio === "moinho");
     raiz.classList.toggle("sem-quorum", d.bloqueio === "votacao");
     raiz.classList.toggle("sem-aceite", d.bloqueio === "assembleia");
@@ -377,10 +374,14 @@
     voltar.hidden = atual === 0;
     if (atual) voltar.href = "#" + etapas[atual - 1];
     const selecao = formacao.botao(etapas[atual]);
-    proximo.hidden = Boolean(selecao) || atual === limite;
+    const passoMesa = naMesa && estado.mesa < 2;
+    proximo.hidden = Boolean(selecao) || atual === limite || passoMesa;
     acao.hidden = !proximo.hidden || (!selecao && d.bloqueio === "assembleia");
-    acao.disabled = Boolean(selecao) && formacao.ocupado();
-    if (selecao) {
+    acao.disabled = (Boolean(selecao) || etapas[atual] === "revisao") && formacao.ocupado();
+    if (passoMesa) {
+      acao.hidden = estado.mesa === 1 && consulta;
+      acao.textContent = estado.mesa === 0 ? "Conciliar pedidos →" : "Comparar propostas →";
+    } else if (selecao) {
       acao.textContent = selecao;
     } else if (proximo.hidden) {
       acao.textContent = d.bloqueio === "votacao" ? "Reabrir a minuta →" :
@@ -390,7 +391,7 @@
       proximo.href = "#" + etapas[atual + 1];
     }
     preparar(d);
-    voto(d);
+    if (!consulta) voto(d);
     if (d.plano) atender(d);
     if (!d.bloqueio) entrega(d);
     painel(d);
@@ -409,7 +410,7 @@
   }
 
   function posicionar() {
-    if (atual < inicioPlano && innerWidth <= 800) {
+    if ((atual < inicioPlano || atual === id("minuta")) && innerWidth <= 800) {
       um(".atlas").scrollIntoView({ block: "start" });
       return;
     }
@@ -426,6 +427,10 @@
   function ir(i, registrar = true) {
     if (i < 0) return;
     if (modo === "lista" && (i < inicioPlano || atual < inicioPlano)) modo = "formacao municipio mapa";
+    if (i === id("minuta")) {
+      modo = "formacao municipio mapa";
+      if (i !== atual) estado.mesa = estado.lavagem === "consulta" ? 1 : atual > i ? 2 : 0;
+    }
     atual = i;
     const bloqueado = mostrar();
     const hash = "#" + etapas[atual];
@@ -442,7 +447,11 @@
   function alterar(campo, valor) {
     if (estado[campo] === valor) return;
     estado[campo] = valor;
-    if (atual < primeiraLocal && campo !== "minuta") {
+    if (campo === "teto") estado.cotaPao = null;
+    if (campo === "familias") estado.lavagem = "separada";
+    if (campo === "mesa" || campo === "lavagem" || campo === "cotaPao") estado.minuta = "B";
+    if (atual === id("minuta")) modo = "formacao municipio mapa";
+    if (atual < primeiraLocal && !["minuta", "mesa"].includes(campo)) {
       estado.extras = null;
       estado.fim = 1;
       estado.janela = 1;
@@ -452,6 +461,10 @@
     if (campo === "extras") estado.fim = 1;
     mostrar();
     anunciar(secoes[atual].querySelector(".resposta").innerText);
+    if (campo === "mesa") {
+      um("#minuta h2").focus({ preventScroll: true });
+      posicionar();
+    }
   }
 
   for (const campo of campos) {
@@ -463,7 +476,7 @@
       });
     }
   }
-  for (const entrada of todos("input[type=range]:not(#oferta-norte)")) {
+  for (const entrada of todos("input[type=range]:not(#oferta-norte):not([data-mandato])")) {
     entrada.addEventListener("input", () => alterar(entrada.id, entrada.valueAsNumber));
   }
   um("#baixa").addEventListener("change", e => alterar("participacao", e.target.checked ? 240 : 500));
@@ -476,7 +489,9 @@
     alvo.addEventListener("click", e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       e.preventDefault();
-      ir(indice(alvo.hash));
+      if (alvo.matches(".anterior") && atual === id("minuta") && estado.mesa > 0) {
+        alterar("mesa", estado.mesa - 1);
+      } else ir(indice(alvo.hash));
     });
   }
   for (const botao of todos(".modos button")) {
@@ -504,9 +519,11 @@
     ir(0);
     anunciar("Simulação reiniciada.");
   });
-  um("[data-acao]").addEventListener("click", () => {
+  um("[data-acao]").addEventListener("click", async () => {
     if (atual < inicioPlano) {
       formacao.acao(etapas[atual]);
+    } else if (etapas[atual] === "minuta") {
+      alterar("mesa", estado.mesa + 1);
     } else if (etapas[atual] === "votacao") {
       estado.participacao = 500;
       estado.rodada = 2;
@@ -516,7 +533,9 @@
       alterar("recebimento", "corrigido");
       um("a.seguinte").focus({ preventScroll: true });
     } else {
-      estado = proxima(estado);
+      const seguinte = proxima(estado);
+      if (!await formacao.renovar()) return;
+      estado = seguinte;
       fecharNotas();
       ir(id("procura"));
       anunciar(`Ciclo ${estado.ciclo}. O bairro apresenta o pedido para a próxima minuta anual.`);

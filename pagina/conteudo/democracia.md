@@ -24,7 +24,9 @@ Cada vaga é [sorteada entre os habilitados](glossario.md#prova-de-aptidao) para
 
 Na [formação dos conselhos](passo-a-passo.md#edital), experimente duas hipóteses para as mesmas doze vagas. Uma divide as vagas igualmente entre os setores. A outra leva em conta quantas pessoas trabalham em cada setor. Faça a [prova prática](passo-a-passo.md#prova), acompanhe um [recurso](passo-a-passo.md#recurso) e confira o [sorteio](passo-a-passo.md#sorteio).
 
-O [organograma da seleção](assembleia.md#mapa-selecao) mostra o caminho da prova ao sorteio e à revogação.
+Depois do [sorteio](passo-a-passo.md#sorteio), abra **Simular uma revogação por voto popular**. Escolha um titular ou um conselho inteiro. No município fictício, 12 assinaturas abrem a votação e pelo menos 300 dos 600 eleitores precisam participar. Experimente um empate e depois mude um voto. Se houver destituição, a ata mostra quem assume e quando vence o mandato.
+
+O [organograma da seleção](assembleia.md#mapa-selecao) mostra o caminho da prova ao sorteio e à revogação. Na [revisão anual](passo-a-passo.md#revisao), veja quais seis titulares saem na próxima rodada.
 
 ## Quem prepara e fiscaliza as provas
 

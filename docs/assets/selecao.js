@@ -94,14 +94,14 @@ const Selecao = (() => {
     return fila;
   }
 
-  async function sortear(vagas, listasFinais, partes, anterior = null) {
+  async function sortear(vagas, listasFinais, partes, anterior = null, movimento = null) {
     if (vagas.length !== setores.length || listasFinais.length !== setores.length ||
         vagas.some(v => !Number.isInteger(v) || v < 0) || soma(vagas) !== cadeiras ||
         listasFinais.some(l => new Set(l).size !== l.length) ||
         partes.length !== 3 || partes.some(p => !/^[0-9a-f]{32}$/.test(p))) {
       throw new Error("Confira o edital, as listas e as contribuições.");
     }
-    const edicao = anterior ? "reposicao" : "inicial";
+    const edicao = movimento || (anterior ? "reposicao" : "inicial");
     const entradas = listasFinais.map(l => l.slice().sort());
     const resultados = setores.map((_, i) => ({
       titulares: anterior ? anterior.resultados[i].titulares.slice() : [],
@@ -127,7 +127,7 @@ const Selecao = (() => {
     // Na primeira composição, metade das cadeiras vence no primeiro ano.
     const titulares = resultados.flatMap(r => r.titulares);
     const faltam = soma(resultados.map(r => r.faltam));
-    const rotacao = faltam ? [] : (await permutar(titulares, `cdt-v1|${semente}|${edicao}|rotacao`)).slice(0, cadeiras / 2);
+    const rotacao = faltam || movimento ? [] : (await permutar(titulares, `cdt-v1|${semente}|${edicao}|rotacao`)).slice(0, cadeiras / 2);
     return { vagas: vagas.slice(), entradas, partes: partes.slice(), semente, edicao, resultados, faltam, rotacao };
   }
 

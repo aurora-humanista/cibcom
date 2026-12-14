@@ -4,7 +4,7 @@ Abra [a página inicial](../docs/index.html) no navegador ou extraia o site port
 
 ## O que há no site
 
-- O [passo a passo](../docs/passo-a-passo.html) começa com quatro etapas de formação dos conselhos técnicos. Compare a distribuição de vagas, faça uma prova, examine um recurso e sorteie os titulares e suplentes. Seguem-se seis etapas de elaboração do plano central e oito de execução e revisão. O município divide farinha e energia, protege as cestas, examina uma emenda e vota. A padaria recebe uma ordem, enfrenta mudanças de rota e presta contas. A simulação usa dados fictícios e o mesmo método de apuração da Assembleia. Sem JavaScript, as 18 etapas formam uma leitura contínua.
+- O [passo a passo](../docs/passo-a-passo.html) começa com quatro etapas de formação dos conselhos técnicos. Compare a distribuição de vagas, faça uma prova, examine um recurso e sorteie os titulares e suplentes. Seguem-se seis etapas de elaboração do plano central e oito de execução e revisão. O município divide a energia entre padarias e lavanderia, protege as cestas e as roupas do abrigo, examina uma emenda e vota. A padaria recebe uma ordem, enfrenta mudanças de rota e presta contas. A simulação usa dados fictícios e o mesmo método de apuração da Assembleia. Sem JavaScript, as 18 etapas formam uma leitura contínua.
 - A [Mesa de planejamento](../docs/index.html#mesa) apresenta sete pautas, com duas hipóteses em cada uma. A cédula é um exercício individual. Cada escolha fica na memória da página até a recarga. A cor pode ficar salva no navegador.
 - A [Assembleia do pão](../docs/assembleia.html) simula uma escolha entre planos de abastecimento. É possível [ir direto à cédula](../docs/assembleia.html#votar), [recontar o exemplo](../docs/assembleia.html#apuracao) e explorar os [organogramas de decisão e fiscalização](../docs/assembleia.html#organogramas).
 - O [guia](../docs/como-funciona.html) reúne oito capítulos escritos a partir da documentação do projeto. O [glossário](../docs/glossario.html) permite procurar termos e definições com ou sem acentos.
@@ -19,9 +19,26 @@ No [edital](../docs/passo-a-passo.html#edital), a hipótese de vagas iguais atri
 
 Após os recursos, o exemplo segue a [ordem dos sorteios por função](../Algoritmos.md#12-sorteio-dos-conselhos-técnicos-setoriais). A página simula três contribuições locais, sem participantes externos. Uma entrada direta nas etapas do plano carrega um sorteio de exemplo. A ata fica na memória da página e pode ser conferida em **Conferir listas, semente e resultado**. A conferência exige Web Crypto, disponível no site em HTTPS e em navegadores compatíveis com a versão portátil.
 
-Para reproduzir a versão `cdt-v1` fora da interface, concatene em ordem as três contribuições hexadecimais de 32 caracteres e calcule SHA-256 do texto UTF-8. Use a semente hexadecimal em minúsculas. Cada bloco é o SHA-256 de `cdt-v1|semente|edicao|setor|fase|bloco` em UTF-8. A edição é `inicial` ou `reposicao`. Os setores são `A`, `E`, `T` e `L`. Os titulares de todos os setores precedem os suplentes. As fases se chamam `titulares` e `suplentes`. A rotação dos primeiros mandatos usa `cdt-v1|semente|edicao|rotacao|bloco` depois de preenchidos os postos.
+Para reproduzir a versão `cdt-v1` fora da interface, concatene em ordem as três contribuições hexadecimais de 32 caracteres e calcule SHA-256 do texto UTF-8. Use a semente hexadecimal em minúsculas. Cada bloco é o SHA-256 de `cdt-v1|semente|edicao|setor|fase|bloco` em UTF-8. A edição começa como `inicial` e usa `reposicao` se faltar gente na primeira seleção. Os setores são `A`, `E`, `T` e `L`. Os titulares de todos os setores precedem os suplentes. As fases se chamam `titulares` e `suplentes`. A rotação dos primeiros mandatos usa `cdt-v1|semente|edicao|rotacao|bloco` depois de preenchidos os postos.
 
 Em cada permutação, ordene os códigos restantes e aplique Fisher–Yates do fim para o início. Numere os blocos a partir de zero e leia cada um como oito inteiros sem sinal de 32 bits, do byte mais significativo ao menos significativo. Para escolher entre `n` posições, descarte valores a partir de `2^32 - (2^32 mod n)` e use o resto da divisão por `n`. Na reposição, preserve os já sorteados e preencha apenas as vagas abertas.
+
+Na [simulação de revogação](../docs/passo-a-passo.html#sorteio), a petição exige 2% dos 600 eleitores. A votação exige 50% de presença. Todos os presentes dão votos válidos nessa consulta. O empate mantém a composição. Em uma troca individual, o primeiro suplente assume e o sorteio recompõe a fila de suplentes. Na coletiva, o setor refaz a seleção sem os titulares destituídos. As substituições conservam os prazos das vagas. A [revisão anual](../docs/passo-a-passo.html#revisao) renova seis titulares e todas as suplências. Supõe-se uma turma de dez novos habilitados por setor.
+
+Para reproduzir as mudanças, leia a edição indicada na ata. Ela usa `individual-N`, `coletiva-N` ou `anual-N`, em que `N` é a posição do evento, a partir de 1 e incluindo os sorteios da seleção inicial. Se a lista se esgotar, o exemplo habilita mais dez pessoas nos setores com vagas abertas e acrescenta `-complemento` à edição do mesmo evento. Os códigos com hífen identificam o setor, o evento e o número da pessoa naquela turma.
+
+## Como conferir a mesa dos conselhos
+
+Na [minuta](../docs/passo-a-passo.html#minuta), escolha 108 kg e oito famílias. Mantenha o limite de 72 kWh para os fornos. Cada família pede dez peças e o abrigo tem oito lotes de dez peças garantidos. A rede fornece 80 kWh. Os valores abaixo descrevem um dia do plano, antes da emenda.
+
+| Proposta | Pães | Peças lavadas | Famílias em espera | Horas das padarias | Horas da lavanderia | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A, cargas separadas | 1.600 | 160 | 0 | 64 | 4 | 68 |
+| B, cargas separadas | 1.700 | 120 | 4 | 63,5 | 3 | 66,5 |
+| B, dois pares | 1.700 | 140 | 2 | 63,5 | 3,8 | 67,3 |
+| B, quatro pares | 1.700 | 160 | 0 | 63,5 | 4,6 | 68,1 |
+
+Cada ciclo de máquina usa 1 kWh e incorpora 0,02 h de desgaste e 0,08 h de insumos. Cada lote atendido exige 0,15 h de trabalho direto. Cada par compatível acrescenta 0,25 h de triagem. Só se juntam pedidos familiares quando isso aumenta o atendimento. Em B, abrir mais cedo no Norte acrescenta uma hora de frete e poupa três horas de trabalho na padaria. As horas são estimativas com coeficientes fictícios. A execução acompanha o lote da padaria do Norte. A lavanderia chega à revisão como compromisso do plano escolhido.
 
 ## O que editar
 
@@ -30,8 +47,9 @@ Em cada permutação, ordene os códigos restantes e aplique Fisher–Yates do f
 | Marca Plenária (11B) e ícone da aba | [Assinatura vetorial](../docs/assets/cibcom.svg) e [ícone para tamanhos pequenos](../docs/assets/sinal.svg) |
 | Cabeçalho, menu principal e rodapé | [Modelo comum](base.html.in), [gerador do guia](guia.py), [estilo](../docs/assets/comum.css) e [navegação](../docs/assets/site.js) |
 | Apresentação e Mesa | [Página inicial](index.html.in), [cálculos e CSV](mesa.py), [interações](../docs/assets/mesa.js) e [estilo](../docs/assets/mesa.css) |
-| Formação do CDT | [Quadros e bancadas](formacao.html.in), [regras da seleção](../docs/assets/selecao.js), [interações](../docs/assets/formacao.js) e [estilo](../docs/assets/formacao.css) |
+| Formação do CDT | [Quadros e bancadas](formacao.html.in), [regras da seleção](../docs/assets/selecao.js), [revogação e renovação](../docs/assets/mandatos.js), [interações](../docs/assets/formacao.js) e [estilo](../docs/assets/formacao.css) |
 | Como nasce o plano | [Etapas](passo-a-passo.html.in), [município](municipio.html.in), [bairro](vila.html.in), [contas](../docs/assets/percurso.js), [interações](../docs/assets/vila.js) e [estilo](../docs/assets/percurso.css) |
+| Mesa dos conselhos | [Balanço de energia](balanco-setorial.html.in), [cálculos](../docs/assets/percurso.js), [interações](../docs/assets/conciliacao.js) e [estilo](../docs/assets/conciliacao.css) |
 | Assembleia do pão | [Página](assembleia.html.in), [moinho](moinho.html.in), [organogramas](organizacao.py), [apuração](../docs/assets/votacao.js), [interações](../docs/assets/assembleia.js) e [estilo](../docs/assets/assembleia.css) |
 | Contabilidade Social Geral | [Cálculos, tabelas e CSV](contabilidade.py), [controle da rota](../docs/assets/contabilidade.js) e [proposta](../Contabilidade%20Social%20Geral.md) |
 | Guia e glossário | [Capítulos em Markdown](conteudo/), [esquema do pão](fluxo.html.in), [gerador do guia](guia.py) e [estilo de leitura](../docs/assets/leitura.css) |
@@ -65,10 +83,10 @@ py -3.12 -B pagina/gerar.py --check
 py -3.12 -B -m unittest discover -s pagina -p test_pagina.py
 ```
 
-Execute também os testes de [votação](test_votacao.cjs), [seleção do CDT](test_selecao.cjs) e [planejamento e execução](test_percurso.cjs) com Node.js, sem instalar pacotes.
+Execute também os testes de [votação](test_votacao.cjs), [seleção do CDT](test_selecao.cjs), [mandatos](test_mandatos.cjs), [conciliação](test_conciliacao.cjs) e [planejamento e execução](test_percurso.cjs) com Node.js, sem instalar pacotes.
 
 ```powershell
-node --test pagina/test_votacao.cjs pagina/test_selecao.cjs pagina/test_percurso.cjs
+node --test pagina/test_votacao.cjs pagina/test_selecao.cjs pagina/test_percurso.cjs pagina/test_conciliacao.cjs pagina/test_mandatos.cjs
 ```
 
 O modo `--check` confere os arquivos gerados sem regravá-los. Os testes validam as páginas, os destinos internos, os exemplos numéricos, a planilha, o conteúdo do caderno e a lista de arquivos públicos. Se as hipóteses mudarem, revise a interpretação dos números e os valores de referência dos testes.
