@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Quando a entrega falha · Cibcom</title>
+<meta name="description" content="Produção e acesso a alimentos no Cibcom e em mercados simulados. Compare os mesmos recursos e choques nos dois sistemas.">
+<link rel="icon" href="../../../docs/assets/sinal.svg">
+<style>@@CSS@@</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir ao conteúdo</a>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="../../../docs/index.html"><img src="../../../docs/assets/sinal.svg" width="38" height="38" alt="">Cibcom</a>
+    <span class="edition">Caderno de simulação <b>02</b></span>
+    <nav aria-label="Neste caderno">
+      <a href="#comparar">Produção</a><a href="#limite">Estoques</a><a href="#resposta">Reposição</a>
+      <a href="#bairros">Bairros</a><a href="#metodo">Método</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="conteudo">
+  <noscript>Ative o JavaScript para explorar os números ou abra as <a href="medias.csv">médias por cenário</a>.</noscript>
+  <section class="opener" aria-labelledby="titulo">
+    <div>
+      <p class="eyeline">Economia simulada <span>69 bens</span> <span>900 dias</span></p>
+      <h1 id="titulo">Com o mesmo piso, qual regra de produção deixa faltar menos comida?</h1>
+      <p class="intro">Durante 60 dias, só 70% das remessas de sete alimentos chegam às lojas. O Cibcom e as empresas têm as mesmas horas, insumos e máquinas. Ambos reservam primeiro uma quantidade mínima para cada pessoa.</p>
+      <p id="lead"></p>
+      <p class="note">Este mercado tem produção mínima obrigatória. <a href="../lucro/painel.html">Ver o que muda quando cada firma pode recusar pedidos e só busca lucro.</a></p>
+    </div>
+    <figure id="opening">
+      <figcaption><b>Quanto faltou do mínimo?</b><span>Quinto de menor renda · 11 alimentos · 60 dias</span></figcaption>
+      <div class="keys"><span class="blue">Cibcom</span><span class="wine">Mercado com piso</span></div>
+      <div id="bars"></div>
+      <p class="note">A reserva é a mesma nas duas linhas. O que muda é a forma de distribuir o saldo. Ambos os sistemas reveem a produção a cada 30 dias. Selecione uma linha para examinar a comparação.</p>
+    </figure>
+  </section>
+  <aside class="definition">
+    <div class="ten" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p><strong>Se o mínimo é 10 e chegam 8, faltam 20%.</strong> Tiramos a média das faltas de cada alimento e dia entre os 20% de menor renda inicial. Sobras de um produto não cobrem a falta de outro. O mínimo é ilustrativo e vale 80% da quantidade de referência de cada alimento.</p>
+  </aside>
+  <section class="sheet" id="comparar" aria-labelledby="c-title">
+    <div class="heading"><div><p class="eyeline">01 / Produção</p><h2 id="c-title">O que muda o resultado?</h2></div>
+      <p>O Cibcom revê as encomendas em conjunto. No mercado, três fornecedores por bem disputam os recursos. A oferta posterior depende das decisões tomadas em cada sistema.</p></div>
+    <div class="inputs">
+      <label>Cenário<select id="case"></select></label>
+      <label>Comparação<select id="pair"></select></label>
+    </div>
+    <p id="scenario"></p>
+    <div id="sides" class="sides"></div>
+    <div class="split">
+      <div>
+        <h3 id="chart-title">Ao longo dos dias</h3>
+        <div class="inputs tight">
+          <label>Indicador<select id="curve"><option value="0">Falta alimentar</option><option value="1">Cesta atendida</option><option value="2">Cesta do quinto de menor renda</option><option value="3">Volume bruto retirado</option></select></label>
+          <label>Período<select id="span"><option value="near">Dias 150 a 299</option><option value="all">900 dias</option></select></label>
+        </div>
+        <div id="line" class="graph"></div>
+        <label class="slide"><span>Consultar período de 5 dias</span><input id="probe" type="range" step="1" aria-describedby="probe-read"></label>
+        <output id="probe-read" for="probe"></output>
+        <p class="note" id="series-note"></p>
+      </div>
+      <div class="focus">
+        <p class="eyeline" id="effect-label">Diferença pareada</p>
+        <div id="effect" aria-live="polite"></div>
+        <div class="note" id="interval"></div>
+        <a href="pares.csv" download>Ver todos os pares em CSV ↓</a>
+      </div>
+    </div>
+    <div class="ledger" id="score"></div>
+    <p class="note">O dia 180 abre a janela. A cesta mede a parcela atendida de uma referência comum dos 69 bens, ponderada pelo trabalho da base. Cada bem conta só até o alvo de cada grupo. O índice de trabalho incorpora estoques e remessas em trânsito. Valores menores indicam menos trabalho por cesta atendida.</p>
+    <details><summary>Comparar as duas regras nos oito cenários</summary>
+      <div id="overview"></div>
+      <p class="note">Positivo favorece a primeira regra em cada coluna. Falta menor e cesta maior são expressas em pontos percentuais. Trabalho menor é a diferença no índice por cesta atendida. As janelas de falta e cesta começam no dia 180. A tabela acompanha a comparação selecionada acima.</p>
+    </details>
+    <details id="mechanism">
+      <summary>Separar os efeitos dos choques combinados</summary>
+      <p>Repetimos o mesmo corte de 30% em quatro situações, com 30 novas sequências. O aperto produtivo inclui escassez de insumos, um limite de fabricação de automóveis e a reserva de minério. A técnica alternativa só chega depois dos 60 dias medidos aqui.</p>
+      <div class="inputs">
+        <label>Quando o corte começa<select id="timing"><option value="together">No dia da revisão</option><option value="prior">Sete dias antes da revisão</option></select></label>
+        <label>Como as lojas reagem<select id="response-type"></select></label>
+      </div>
+      <div id="factor-table"></div>
+      <p id="why-factor"></p>
+      <p class="note">Valores acima de 100% na encomenda indicam reforço sobre o fluxo de referência. O resultado compara médias por produto dos seis alimentos atingidos com prazo de 30 dias. O leite cru leva 120 dias. <a href="decomposicao.csv">Ver encomendas e resultados ↓</a></p>
+    </details>
+    <details id="adjustments">
+      <summary>Aproveitar recursos livres e considerar o prazo de entrega</summary>
+      <p>Uma segunda encomenda tenta aproveitar as horas e os materiais que sobraram após a revisão do Cibcom. Ela só atende procura observada e preserva o que já foi encomendado. Outro teste limita a velocidade de mudança nos dois sistemas. Para um produto de prazo de 120 dias, a mudança mensal é reduzida a um quarto.</p>
+      <div id="adjust-table"></div>
+      <p class="note" id="adjust-note"></p>
+      <p class="note">O cenário é o selecionado no início da seção. As variantes usam 30 sequências novas e mantêm o piso e a revisão mensal. O teste é exploratório. A regra do projeto permanece a mesma. <a href="pares_ajustes.csv">Diferenças por ajuste ↓</a></p>
+    </details>
+    <details id="product">
+      <summary>Examinar um dos 69 bens</summary>
+      <label class="single">Produto<select id="good"></select></label>
+      <div id="product-result"></div>
+      <p class="note">Uma unidade equivale ao fluxo diário de referência daquele bem. Cada uma das 30 sequências tem o mesmo peso em cada lado. Os dados detalhados estão em <a href="bens_medias.csv">médias por bem</a>.</p>
+    </details>
+    <details>
+      <summary>Ver recursos, investimento, salários e lucros</summary>
+      <div class="ledger" id="accounts"></div>
+      <p class="note">O trabalho mede uso de uma capacidade comum. Os recursos são índices de exposição a dois insumos da matriz brasileira. Os valores monetários usam unidades internas em 900 dias. Um traço indica que essa conta empresarial não se aplica. Há uma restrição de gastos agregados e poupança inicial. O emprego e a renda nacional não são previstos.</p>
+    </details>
+    <details>
+      <summary>Variar prazos, proteção, reservas e preços</summary>
+      <label class="single">Hipótese alterada<select id="stress"></select></label>
+      <div id="changed"></div>
+    </details>
+  </section>
+
+  <section class="sheet" id="limite" aria-labelledby="f-title">
+    <div class="heading"><div><p class="eyeline">02 / Estoques e prazos</p><h2 id="f-title">Quanto da falta era evitável?</h2></div>
+      <p>Voltamos ao início do corte simples. Em cada sequência, preservamos o estoque, a idade de cada lote e as encomendas já em trânsito. Depois refizemos os 60 dias com duas prioridades diferentes.</p></div>
+    <label class="single">Situação inicial da loja<select id="bound"></select></label>
+    <div id="steps" class="steps"></div>
+    <p id="bound-note"></p>
+    <details>
+      <summary>Por que há um limite físico?</summary>
+      <p>A produção nova de seis dos sete alimentos afetados chega em 30 dias. Para entregar 0,8 quando só 70% chega, basta encomendar 0,8 ÷ 0,7, cerca de 1,143. A capacidade inicial de 1,15 comporta a encomenda. As contas de trabalho e dos dois insumos também fecham. O leite cru demora 120 dias. Para ele, o corte inteiro depende do estoque e das remessas anteriores.</p>
+      <p>No primeiro mês, apenas os lotes existentes e as remessas em curso podem ajudar. Servir primeiro o mínimo com os lotes mais antigos maximiza o que pode ser aproveitado. No segundo mês, o reforço alcança o piso de todos os itens de prazo curto. O cálculo supõe prioridade absoluta aos mínimos, sem exigir a preservação da variedade, do orçamento das empresas ou das compras adicionais.</p>
+      <a href="fronteira.csv">Conferir as reconstruções por sequência ↓</a>
+    </details>
+  </section>
+
+  <section class="sheet" id="resposta" aria-labelledby="r-title">
+    <div class="heading"><div><p class="eyeline">03 / Teste de uma mudança</p><h2 id="r-title">E se a loja avisar a produção?</h2></div>
+      <p>A loja compara a quantidade que deveria chegar com a que efetivamente recebeu. A loja pode reservar o saldo para o piso. Na próxima revisão, os produtores podem encomendar o suficiente para compensar a perda observada. Os dois sistemas podem fazer isso.</p></div>
+    <div class="inputs">
+      <label>Produção<select id="side"><option value="cibcom30">Cibcom mensal</option><option value="contract">Mercado mensal com piso</option></select></label>
+      <label>Resposta ao corte<select id="action"><option value="both">Agir após a primeira perda</option><option value="confirm">Exigir duas entregas insuficientes</option></select></label>
+    </div>
+    <div class="split">
+      <div>
+        <h3>O dia da revisão faz diferença</h3>
+        <p class="keys"><span class="blue">Com a mudança</span><span class="wine">Regra habitual</span></p>
+        <div class="graph" id="phase-chart"></div>
+        <label class="slide"><span>Dias de aviso antes da revisão</span><input id="day" type="range" min="0" max="29" value="1" aria-describedby="phase-read"></label>
+        <output id="phase-read" for="day"></output>
+      </div>
+      <div class="focus"><p class="eyeline">Média das 30 datas de início</p><div id="phase-effect"></div><p id="phase-info" class="note"></p></div>
+    </div>
+    <p class="note">O corte dura 60 dias. Em zero, a primeira perda ocorre depois da decisão daquele dia. A linha reúne 30 datas distintas, cada uma ensaiada com as mesmas 30 sementes. As datas têm peso igual por escolha do experimento.</p>
+    <h3 class="sub">Quando é melhor esperar?</h3>
+    <label class="single">Duração, gravidade ou início do corte<select id="episode"></select></label>
+    <div id="test-table"></div>
+    <p id="test-read"></p>
+    <details><summary>Como o aviso muda as encomendas</summary>
+      <p>A primeira regra detecta perda superior a 5% no dia anterior. A loja suspende retiradas adicionais do produto afetado enquanto o aviso estiver ativo. A produção divide o piso pela fração que chegou e respeita o teto instalado. Na regra cautelosa, a reserva exige também que a remessa não cubra o piso. Para ampliar a ordem mensal, são necessários dois dias seguidos nessas condições.</p>
+      <p>Nos episódios acima, a falta cobre os primeiros 60 dias desde o início, inclusive se o corte durar menos ou mais. Cesta e descarte cobrem 120 dias. Uma produção excessiva pode aparecer depois da recuperação. Estas variantes surgiram após a análise inicial e foram testadas em novas sequências.</p>
+      <a href="intervencoes.csv">Resultados de cada intervenção ↓</a> · <a href="por_data.csv">Calendário completo ↓</a>
+    </details>
+  </section>
+
+  <section class="sheet" id="bairros" aria-labelledby="l-title">
+    <div class="heading"><div><p class="eyeline">04 / Duas lojas</p><h2 id="l-title">A carga chega a quem precisa?</h2></div>
+      <p>Os bairros têm o mesmo tamanho. Três quartos do quinto de menor renda moram em A. Cada loja tem seu estoque e seus preços. As retiradas locais alimentam a revisão da produção. Para desviar cargas é preciso reservar horas de trabalho.</p></div>
+    <div class="inputs">
+      <label>Condição local<select id="geo"></select></label>
+      <label>Regras da rede<select id="local-pair"></select></label>
+    </div>
+    <p id="geo-story"></p>
+    <div id="districts" class="sides"></div>
+    <div id="local-results"></div>
+    <p id="local-note" class="note"></p>
+    <details><summary>Conferir a carga com dados atrasados</summary><div id="stale"></div>
+      <p>O destino do corte muda a cada dez dias. A conferência parcial usa o manifesto da carga disponível no dia e o estoque informado uma semana antes. É um teste separado dos controles acima. O custo da equipe foi mantido igual nas três formas de informar.</p>
+      <a href="informacao.csv">Diferenças pareadas por qualidade da informação ↓</a></details>
+  </section>
+
+  <section class="sheet" id="metodo" aria-labelledby="m-title">
+    <p class="eyeline">05 / Leitura dos resultados</p><h2 id="m-title">O alcance do experimento</h2>
+    <div class="two">
+      <div><h3>O que se pode comparar</h3>
+        <p>A simulação usa a estrutura de consumo e trabalho do protótipo brasileiro de 69 bens. Os choques, prazos, estoques, perfis de renda e regras de decisão são hipóteses. As 30 sementes mudam as preferências diárias. Dentro de cada par, os dois lados enfrentam os mesmos sorteios.</p>
+        <p>O piso é financiado antes da distribuição da verba livre. Se falta um alimento protegido, ele é dividido igualmente por pessoa dentro de cada loja. Por construção, nessa situação a falta do quinto mais pobre é igual à dos demais grupos daquela loja. O acesso à parte complementar continua desigual.</p></div>
+      <div><h3>O que fica em aberto</h3>
+        <p>Uma loja pode evitar faltas e reduzir escolhas. Uma empresa pode usar mais insumos e atender melhor. Os intervalos de 95% descrevem a variação entre as sementes, sob as regras escolhidas. Diferenças pequenas ainda precisam de um critério social para justificar uma mudança.</p>
+        <p>Os preços e as quantidades simulados ainda precisam de validação externa. Tempo de espera, cuidado, efeitos ambientais e custo integral de deliberar e fiscalizar ficam de fora. Os números não medem fome no Brasil nem estabelecem superioridade geral de um sistema.</p></div>
+    </div>
+    <div class="downloads">
+      <a href="../README.md">Guia do experimento</a><a href="../METODO.md">Modelo e hipóteses</a>
+      <a href="medias.csv">Médias por cenário</a><a href="trajetorias.csv">Trajetórias</a>
+      <a href="pares.csv">Diferenças e intervalos</a><a href="bairros.csv">Bairros</a>
+      <a href="resposta.csv">Regra de reposição</a><a href="pares_calendario.csv">Calendário</a>
+      <a href="SHA256SUMS">Integridade dos arquivos</a>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><a href="../../../avaliacoes/mercado/piloto/index.html">← Etapa 1 · Dois bairros, uma entrega</a><a href="#conteudo">Voltar ao início ↑</a></div></footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

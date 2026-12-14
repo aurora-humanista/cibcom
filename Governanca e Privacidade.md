@@ -16,7 +16,7 @@ Se o SACCI é o sistema nervoso da economia, quem escreve o otimizador, escolhe 
 
 ### 1.3 Explicabilidade e contestação de ordens
 - Toda ordem emitida a um nó é **explicável**: o nó tem direito à cadeia de demandas, restrições, prioridades e valores duais que a produziu.
-- Um nó pode **contestar** uma ordem perante a esfera competente, em prazo fixo; a ordem contestada permanece vigente até decisão, salvo se violar limite físico ou de trabalho.
+- Um nó pode **contestar** uma ordem perante a esfera competente, em prazo fixo; a ordem contestada permanece vigente até decisão, salvo se violar limite físico ou de trabalho. Examina a contestação um painel sorteado na esfera, formado como os minipúblicos ([Democracia Direta Digital](Democracia%20Direta%20Digital.md) §7.4), sem membros do nó nem dos nós que recebem dele: ouve o nó e o corpo técnico e publica uma proposta de decisão fundamentada, que vigora por padrão como decisão por exceção (§7.2) e é votada por todos se a fração f_c o pedir no prazo T_c; o painel propõe, e quem decide é a esfera. O mesmo vale para a contestação de uma revisão do direito de uso ([Cooperativas](Cooperativas.md)), com uma diferença: a revisão só produz efeito depois da decisão.
 - As contestações e suas decisões são públicas e alimentam a revisão das regras.
 
 ### 1.4 Corpo técnico do SACCI

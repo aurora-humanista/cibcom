@@ -1,0 +1,4 @@
+# A conferência SHA-256 cobre os bytes gerados em qualquer plataforma.
+results/*.csv text eol=lf
+results/painel.html text eol=lf
+results/SHA256SUMS text eol=lf

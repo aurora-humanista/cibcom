@@ -25,9 +25,11 @@ O plano de curto prazo é um vetor de metas e um conjunto de restrições:
 
 ## 3. Cálculo do plano
 
-Dado o vetor de produção final y, o SACCI calcula ([Algoritmos](Algoritmos.md) §1–§3) a produção bruta necessária x pelo modelo de Leontief, x = (I − A)⁻¹ y, resolvido por métodos iterativos (Gauss–Seidel, Jacobi) que exploram a esparsidade de A, e as horas embutidas por unidade de cada bem, H = l (I − A)⁻¹, onde l é o vetor de horas diretas por unidade. Quando há escolha entre técnicas alternativas ou restrições físicas ativas, o problema é resolvido por programação linear: minimizar as horas totais (ou outra função objetivo votada) sujeito a (I − A)x ≥ y e às restrições físicas. Os multiplicadores das restrições ativas (valores duais) são publicados: eles medem o custo de oportunidade, em horas, de cada limite físico, e informam o CDT sobre onde a folga é mais valiosa.
+Dado o vetor de produção final y, o SACCI calcula ([Algoritmos](Algoritmos.md) §1–§3) a produção bruta necessária x pelo modelo de Leontief, x = (I − A)⁻¹ y, resolvido por métodos iterativos (Gauss–Seidel, Jacobi) que exploram a esparsidade de A, e as horas embutidas por unidade de cada bem, H = l (I − A)⁻¹, onde l é o vetor de horas diretas por unidade. Na parte divisível do plano, quando há escolha entre técnicas alternativas ou restrições físicas ativas, usa-se programação linear para minimizar as horas totais (ou outra função objetivo votada) sujeito a (I − A)x ≥ y e às restrições físicas. Os multiplicadores das restrições ativas (valores duais) são publicados: eles medem o efeito marginal de relaxar cada limite físico, nas unidades da função objetivo, e informam o CDT sobre onde a folga é mais valiosa.
 
 A função objetivo é um **parâmetro votado**, publicado com o plano. Opções típicas: minimizar horas totais; minimizar horas ponderadas por penosidade; minimizar emissões sujeito a nível de atendimento; combinações com pesos.
+
+As obras indivisíveis que disputam recursos são escolhidas em conjunto. O plano compara o custo dos serviços durante e depois das obras, os prazos, os usos alternativos dos meios e as opções de adiar, adaptar ou encerrar cada etapa. A previsão de carga futura pode orientar a decisão de hoje. A carga de amanhã só pode mudar a decisão depois de observada. A [regra de cálculo](Algoritmos.md#31-investimentos-em-várias-etapas) vale para o conjunto de opções com os mesmos compromissos de entrega.
 
 ## 4. Decomposição em ordens
 
@@ -53,12 +55,12 @@ O FAA reordena custos relativos — bens de alto impacto ficam mais caros, bens 
 
 ### 5.3 Custo de equilíbrio
 
-O custo efetivo Pⱼ é ajustado pelo SACCI, por regra publicada, para que o estoque do bem j gire no ritmo planejado (oferta = demanda no período). Regra: ajuste proporcional ao desvio entre demanda observada e oferta planejada, com amortecimento (ganho g e limite de variação Δ_max por período são parâmetros) para evitar oscilação; a quantidade do plano seguinte responde à razão P/P* com elasticidade η ([Algoritmos](Algoritmos.md) §4).
+O SACCI compara diariamente a procura estimada de cada bem com as entregas utilizáveis nos pontos de distribuição. Se o bem acaba, estima a procura pelo ritmo de retirada enquanto havia estoque. O plano previa 100 pães. Chegaram 70 e o último saiu na metade do expediente. Se a procura se distribui de modo uniforme, a estimativa para o dia é de 140 pães. Com ganho 0,2 e limite diário de 10%, o pedido em VT por pão sobe 10%. O consumo registrado continua em 70. Sem entrega ou sem tempo de observação, o custo fica como estava e o SACCI sinaliza a ruptura. O desvio entre entrega e encomenda continua registrado em separado ([Algoritmos](Algoritmos.md) §4).
 
-A razão Pⱼ / P*ⱼ é o **sinal para o plano seguinte**:
+A **revisão da cesta** compara mudanças de vários bens em conjunto. A razão Pⱼ/P*ⱼ continua disponível para diagnóstico. Um valor acima de um, por si só, não determina quanto produzir.
 
-- Pⱼ / P*ⱼ > 1: a população valoriza o bem acima do trabalho que ele custa → expandir a produção.
-- Pⱼ / P*ⱼ < 1: → contrair.
+- Na janela de observação, o SACCI divide os VT cancelados pelas unidades efetivamente retiradas de cada bem. Aplica o FAA vigente na comparação, estima como o pedido muda com a quantidade e busca uma cesta que respeite os mínimos, as capacidades, as horas e todos os insumos disponíveis.
+- O SACCI calcula até onde a troca traz vantagem estimada, executa a fração η desse avanço e refaz as técnicas, a normalização e o fechamento. Sem observação suficiente de um item, preserva a quantidade viável e investiga a causa. A fórmula, os prazos e o exemplo de dois usos do minério estão em [Replanejamento do Consumo](Replanejamento%20do%20Consumo.md).
 
 O sinal é usado para **replanejar**, nunca para remunerar a unidade produtiva. Os custos de equilíbrio existem apenas para bens e serviços de consumo individual. **Não há custos de troca nem preços entre unidades produtivas**: meios de produção e insumos são alocados *in natura* pelo plano.
 
@@ -77,11 +79,13 @@ A dedução social financia: reposição não embutida e ampliação dos meios d
 
 **Graus de liberdade.** Dados mᵢ, B e Qⱼ votados, o SACCI **calcula d** e o publica com o plano. Alternativamente, a população vota d (a "taxa de acumulação social") e o SACCI ajusta Qⱼ ou B. O plano submetido a voto exibe as leituras alternativas; a lei de parâmetros diz qual variável é livre.
 
-**Curto prazo.** Se Σⱼ Pⱼ·Qⱼ (custos de equilíbrio) diferir de Σⱼ P*ⱼ·Qⱼ (custos de plano) dentro do período, a diferença é absorvida pelo **fundo de reserva** e corrigida no replanejamento; a convergência é garantida pela regra P/P* com amortecimento.
+**Curto prazo.** Se Σⱼ Pⱼ·Qⱼ (custos de equilíbrio) diferir de Σⱼ P*ⱼ·Qⱼ (custos de plano) dentro do período, a diferença é absorvida pelo **fundo de reserva** e corrigida no replanejamento. A [análise de estabilidade](Replanejamento%20do%20Consumo.md#5-o-que-significa-estabilizar) examina o tempo de recuperação, as faltas e as trocas ainda vantajosas aos pedidos observados.
+
+O fundo de reserva é uma fração das horas totais do plano do período (Σᵢ hᵢ) e entra em y como uma linha da produção final (§2), paga por d e mantida em espécie ([SACCI](SACCI.md) §5); entra no fechamento por d, entre as horas dos fundos comuns, sem termo próprio na equação. Os erros do fechamento (projeção de ΔS, diferença entre P e P*) aparecem como estoque de bens de consumo acima ou abaixo do plano: a parte da reserva mantida nesses bens cobre as retiradas acima do plano, e a recomposição entra no plano seguinte. A fração da reserva é votada com cada plano; cada versão publica ao lado dela a diferença medida nos planos anteriores entre os VT gastos e o custo de plano do que foi retirado, os saques de poupança acima do previsto (o erro de ΔS) e o que a reserva cobriu. Os 3–5% são uma referência inicial. É preciso testar sua suficiência levando em conta a composição material do fundo. Em dois experimentos de estoque com orçamento do [plan-br](prototipos/plan-br/RESULTS.md), a maior diferença anual em módulo, dividida pelo total de ocupações de 2015, chega a 0,0042 com uma faixa de estoque e a 0,0222 com tratamento por classe. Essa diferença contábil não mede o saque físico da reserva. O acompanhamento consta de [Afirmações a Verificar](Afirmacoes%20a%20Verificar.md) (#17 e #19).
 
 ## 7. Replanejamento contínuo
 
-O plano aprovado não é estático. O SACCI o recomputa continuamente com os dados de produção, estoque e consumo em tempo real, e a cada choque (ver [SACCI](SACCI.md), seção 5). Regras:
+O SACCI ajusta a execução a cada choque ou mudança de disponibilidade ([SACCI](SACCI.md) §5). A revisão regular da cesta segue o calendário votado. Uma mudança operacional entre revisões preserva o último pedido de produção na medida em que ainda for viável.
 
 - Alterações **dentro** das janelas e limites do plano são despachadas automaticamente.
 - Alterações que exigem de um nó **mudança de intensidade ou tempo de trabalho** exigem aprovação do conselho do nó, com prêmio tabelado ([Verificação e Incentivos](Verificacao%20e%20Incentivos.md)).
@@ -91,3 +95,7 @@ O plano aprovado não é estático. O SACCI o recomputa continuamente com os dad
 ## 8. Publicação
 
 Cada plano é publicado com: o vetor y e as restrições; a matriz A e o vetor l usados; as horas embutidas H; os FAA e sua normalização; d, B e a equação de fechamento com seus termos; a função objetivo; os valores duais das restrições ativas; a carga de atenção prevista; as simulações de cada opção votada; e os resultados das implementações independentes.
+
+Qualquer nó, conselho ou grupo pode registrar previsões em faixas com suas probabilidades. Publicam-se a fonte, a data de corte, os interesses declarados, os critérios de combinação e a pontuação nos casos anteriores já conferidos. Uma previsão sobre o caminho executado pode ser confrontada com os registros. O que outra obra teria poupado continua sendo uma estimativa.
+
+Cada investimento tem datas de revisão e uma unidade responsável. A cada período, o SACCI atualiza as previsões e compara as combinações que ainda cabem nos recursos disponíveis. Guarda as opções, a recomendação e os fundamentos da decisão na data em que foi tomada. Depois publica as entregas, as divergências e a devolução dos meios. A independência das previsões, os casos de contestação e a revisão do direito de uso seguem [Investimento e Responsabilidade](Investimento%20e%20Responsabilidade.md).

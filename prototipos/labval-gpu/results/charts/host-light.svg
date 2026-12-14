@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="270" viewBox="0 0 900 270" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title>Where the time goes at 10 million sectors</title>
+<desc>Stacked bars of where the time goes at 10 million sectors. H: 5.6 s before, 3.0 s after. x: 22.4 s before, 4.9 s after; building A for x went from 14.5 s to 1.9 s. The GPU passes take about 1 second in every case.</desc>
+<rect width="900" height="270" rx="8" fill="#ffffff"/>
+<rect x="14" y="14" width="12" height="12" rx="3" fill="#f2a600"/>
+<text x="32.0" y="24.0" font-size="12" font-weight="400" fill="#191919" text-anchor="start" >Reading economy.bin</text>
+<rect x="175.68" y="14" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="193.7" y="24.0" font-size="12" font-weight="400" fill="#191919" text-anchor="start" >Building A (CPU)</text>
+<rect x="317.20000000000005" y="14" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="335.2" y="24.0" font-size="12" font-weight="400" fill="#191919" text-anchor="start" >GPU setup: context, compile, upload</text>
+<rect x="586.4000000000001" y="14" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="604.4" y="24.0" font-size="12" font-weight="400" fill="#191919" text-anchor="start" >GPU passes</text>
+<rect x="687.6000000000001" y="14" width="12" height="12" rx="3" fill="#c2c2c2"/>
+<text x="705.6" y="24.0" font-size="12" font-weight="400" fill="#191919" text-anchor="start" >Other</text>
+<line x1="92.0" y1="50" x2="92.0" y2="216" stroke="#e7e7e7" stroke-width="1"/>
+<text x="92.0" y="232.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle" font-variant-numeric="tabular-nums">0 s</text>
+<line x1="241.6" y1="50" x2="241.6" y2="216" stroke="#e7e7e7" stroke-width="1"/>
+<text x="241.6" y="232.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle" font-variant-numeric="tabular-nums">5 s</text>
+<line x1="391.2" y1="50" x2="391.2" y2="216" stroke="#e7e7e7" stroke-width="1"/>
+<text x="391.2" y="232.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle" font-variant-numeric="tabular-nums">10 s</text>
+<line x1="540.8" y1="50" x2="540.8" y2="216" stroke="#e7e7e7" stroke-width="1"/>
+<text x="540.8" y="232.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle" font-variant-numeric="tabular-nums">15 s</text>
+<line x1="690.4" y1="50" x2="690.4" y2="216" stroke="#e7e7e7" stroke-width="1"/>
+<text x="690.4" y="232.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle" font-variant-numeric="tabular-nums">20 s</text>
+<line x1="840.0" y1="50" x2="840.0" y2="216" stroke="#e7e7e7" stroke-width="1"/>
+<text x="840.0" y="232.0" font-size="11" font-weight="400" fill="#666666" text-anchor="middle" font-variant-numeric="tabular-nums">25 s</text>
+<text x="82.0" y="73.0" font-size="12" font-weight="400" fill="#191919" text-anchor="end" >H, before</text>
+<rect x="92.0" y="58" width="66.4" height="22" fill="#f2a600"/>
+<text x="97.0" y="73.0" font-size="11" fill="#0b0b0b" font-variant-numeric="tabular-nums">2.3 s</text>
+<rect x="160.4" y="58" width="38.6" height="22" fill="#00b894"/>
+<rect x="201.1" y="58" width="17.5" height="22" fill="#f47230"/>
+<rect x="220.5" y="58" width="29.4" height="22" fill="#257de0"/>
+<path d="M251.9,58 h4.7 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-4.7 z" fill="#c2c2c2"/>
+<text x="268.6" y="73.0" font-size="12" font-weight="400" fill="#191919" text-anchor="start" >5.6 s</text>
+<text x="82.0" y="109.0" font-size="12" font-weight="400" fill="#191919" text-anchor="end" >H, after</text>
+<rect x="92.0" y="94" width="25.7" height="22" fill="#f2a600"/>
+<rect x="119.7" y="94" width="8.6" height="22" fill="#00b894"/>
+<rect x="130.3" y="94" width="15.2" height="22" fill="#f47230"/>
+<rect x="147.5" y="94" width="27.5" height="22" fill="#257de0"/>
+<rect x="177.0" y="94" width="3.7" height="22" fill="#c2c2c2"/>
+<text x="188.8" y="109.0" font-size="12" font-weight="400" fill="#191919" text-anchor="start" >3.0 s</text>
+<text x="82.0" y="159.0" font-size="12" font-weight="400" fill="#191919" text-anchor="end" >x, before</text>
+<rect x="92.0" y="144" width="171.6" height="22" fill="#f2a600"/>
+<text x="97.0" y="159.0" font-size="11" fill="#0b0b0b" font-variant-numeric="tabular-nums">5.8 s</text>
+<rect x="265.6" y="144" width="432.0" height="22" fill="#00b894"/>
+<text x="270.6" y="159.0" font-size="11" fill="#ffffff" font-variant-numeric="tabular-nums">14.5 s</text>
+<rect x="699.6" y="144" width="19.3" height="22" fill="#f47230"/>
+<rect x="721.0" y="144" width="29.5" height="22" fill="#257de0"/>
+<path d="M752.5,144 h5.1 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-5.1 z" fill="#c2c2c2"/>
+<text x="769.5" y="159.0" font-size="12" font-weight="400" fill="#191919" text-anchor="start" >22.4 s</text>
+<text x="82.0" y="195.0" font-size="12" font-weight="400" fill="#191919" text-anchor="end" >x, after</text>
+<rect x="92.0" y="180" width="25.9" height="22" fill="#f2a600"/>
+<rect x="119.9" y="180" width="54.1" height="22" fill="#00b894"/>
+<text x="124.9" y="195.0" font-size="11" fill="#ffffff" font-variant-numeric="tabular-nums">1.9 s</text>
+<rect x="176.0" y="180" width="15.5" height="22" fill="#f47230"/>
+<rect x="193.5" y="180" width="27.5" height="22" fill="#257de0"/>
+<path d="M223.0,180 h11.2 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-11.2 z" fill="#c2c2c2"/>
+<text x="246.2" y="195.0" font-size="12" font-weight="400" fill="#191919" text-anchor="start" >4.9 s</text>
+<text x="14.0" y="260.0" font-size="11" font-weight="400" fill="#666666" text-anchor="start" >10 million sectors, time inside the program. Before: one instrumented run of the old code. After: median of 5 runs.</text>
+</svg>

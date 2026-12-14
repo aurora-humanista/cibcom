@@ -1,0 +1,85 @@
+{
+ "choices": {
+  "cibcom": "p201",
+  "firmas": "p200",
+  "leilao": "p200"
+ },
+ "control": "50472327608bd2da4a771634d7bf099bcc0851696314060ddb9fa6264b942c17",
+ "limit": 90,
+ "model": "f5facd7660f016673cb8a64b5e2daaff73470832d7662499e6a68373874c5dc6",
+ "modes": [
+  "livre",
+  "piso",
+  "fixa"
+ ],
+ "studies": {
+  "curto": [
+   900,
+   true,
+   [
+    "steady",
+    "supply_cut",
+    "harvest",
+    "demand_shift",
+    "innovation",
+    "combined",
+    "forecast",
+    "repeated"
+   ],
+   [
+    90301,
+    90302,
+    90303,
+    90304,
+    90305,
+    90306,
+    90307,
+    90308,
+    90309,
+    90310,
+    90311,
+    90312
+   ]
+  ],
+  "longo_aj": [
+   3600,
+   true,
+   [
+    "combined",
+    "repeated"
+   ],
+   [
+    90401,
+    90402,
+    90403,
+    90404,
+    90405,
+    90406,
+    90407,
+    90408,
+    90409,
+    90410
+   ]
+  ],
+  "longo_ref": [
+   3600,
+   false,
+   [
+    "combined",
+    "repeated"
+   ],
+   [
+    90401,
+    90402,
+    90403,
+    90404,
+    90405,
+    90406,
+    90407,
+    90408,
+    90409,
+    90410
+   ]
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 # Especificações Técnicas: NodeClient (Nó Produtivo)
 
-O `NodeClient` é o software operacional base do CiberCom, instalado em cada unidade de produção local (uma cooperativa têxtil, uma fazenda, uma fábrica de eletrônicos, etc.). Ele coleta os dados do chão de fábrica, mantém a **contabilidade do nó** (pública) e a **contabilidade das pessoas** (local e privada), e se comunica com o SACCI-Core para o planejamento econômico transparente e racional.
+O `NodeClient` é o software operacional base do Cibcom, instalado em cada unidade de produção local (uma cooperativa têxtil, uma fazenda, uma fábrica de eletrônicos, etc.). Ele coleta os dados do chão de fábrica, mantém a **contabilidade do nó** (pública) e a **contabilidade das pessoas** (local e privada), e se comunica com o SACCI-Core para o planejamento econômico transparente e racional.
 
 Este documento é a especificação de implementação do nó; a do planejamento central está em [SACCI-Core](SACCI-Core.md). As regras que ele implementa estão em [SACCI](SACCI.md), [Verificação e Incentivos](Verificacao%20e%20Incentivos.md), [Governança e Privacidade](Governanca%20e%20Privacidade.md) e [Tokens de Valor](tokens-valor.md).
 

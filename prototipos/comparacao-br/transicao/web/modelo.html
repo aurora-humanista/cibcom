@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="dados-sha256" content="{{ID}}">
+<title>Cibcom · O que chega à mesa enquanto a reserva se forma?</title>
+<style>{{CSS}}</style>
+</head>
+<body id="inicio">
+<a class="skip" href="#conteudo">Ir para o estudo</a>
+<div class="wrap">
+<header>
+ <a class="headmark" href="#inicio">Cibcom</a>
+ <span class="meta">Caderno de produção &nbsp;/&nbsp; 04</span>
+ <nav aria-label="Seções">
+  <a href="#familias">Famílias</a><a href="#prazos">Prazos</a><a href="#preferencias">Alimentos</a>
+  <a href="#mercados">Mercados</a><a href="#metodo">Método</a>
+ </nav>
+</header>
+<main id="conteudo">
+<noscript>Ative o JavaScript para explorar as séries. Os resultados também estão no <a href="README.md">texto do estudo</a>.</noscript>
+<section class="lead">
+ <div>
+  <p class="label">Abastecimento · Simulação de 900 dias</p>
+  <h1>O que chega à mesa enquanto a reserva se forma?</h1>
+ </div>
+ <div>
+  <p class="intro" id="leadResult">Guardar parte do leite para amanhã deixa menos na prateleira hoje. O que isso significa para as famílias com menos vales?</p>
+  <p class="note">No Cibcom, a loja entrega o básico e as famílias escolhem o restante com vales. Guardar parte do leite para amanhã deixa menos na prateleira hoje. O teste divide por igual uma parte dos novos vales enquanto a reserva se forma.</p>
+ </div>
+</section>
+<form class="controls" id="recorte" aria-label="Condições da simulação">
+ <label for="case">Cenário<select id="case"></select></label>
+ <label for="cap">Limite de horas de trabalho<select id="cap"><option value="90">90% das horas</option><option value="95">95% das horas</option><option value="100">100% das horas</option></select></label>
+ <label for="start">Quando muda a regra<select id="start"><option value="0">Dia 0 · na abertura</option><option value="180">Dia 180 · com estoque herdado</option></select></label>
+ <button type="reset" class="link">Restaurar</button>
+</form>
+<section class="story" aria-labelledby="primeiro">
+ <div class="trajectory">
+  <div class="plothead">
+   <h2 id="primeiro">A cesta do primeiro quinto</h2>
+   <div class="switch" role="group" aria-label="Período do gráfico">
+    <button type="button" data-zoom="60" aria-pressed="false">60 dias</button>
+    <button type="button" data-zoom="900" aria-pressed="true">900 dias</button>
+   </div>
+  </div>
+  <p class="note">A linha zero representa o Cibcom mensal. O gráfico mostra a diferença na cobertura para os 20% com menos vales, em pontos percentuais (p.p.).</p>
+  <figure>
+   <figcaption class="key"><span class="protected">Reserva com nova divisão</span><span class="reserve">Só reserva</span><span id="parallel" class="forever" hidden>Divisão mantida</span></figcaption>
+   <div id="plot"><svg id="chart" role="img" aria-labelledby="plotTitle plotDesc"></svg></div>
+   <label class="visually" for="day">Dia da simulação</label><input id="day" type="range" min="0" max="899" step="1" value="0">
+   <div class="time-tools"><label class="check"><input type="checkbox" id="permanent"> Comparar com a divisão permanente</label><button id="jump" class="link" type="button">Ver a retirada</button></div>
+  </figure>
+ </div>
+ <aside aria-label="Leitura do dia selecionado">
+  <div class="dateline"><p class="label">Leitura do dia</p><output for="day" id="date">Dia 0</output></div>
+  <p class="big" id="diff"></p>
+  <p id="sentence"></p>
+  <table class="reading">
+   <caption class="visually">Cobertura da cesta do primeiro quinto no dia selecionado</caption>
+   <tbody id="readings"></tbody>
+  </table>
+  <p id="current" class="note"></p>
+  <p class="note tip" id="explainChart"></p>
+ </aside>
+</section>
+<div class="narrative" aria-live="polite" aria-atomic="true">
+ <div><span class="label">Nos primeiros 60 dias</span><p id="openingText"></p></div>
+ <div><span class="label">Depois da retirada</span><p id="expiryText"></p></div>
+</div>
+<section class="sec" id="familias">
+ <div class="dual heading">
+  <div><p class="label">01 / Distribuição</p><h2>De quem sai a parcela igual?</h2></div>
+  <p>Cinco grupos com a mesma população recebem partes diferentes dos vales para compras livres. O primeiro começa com 12% da verba. Na nova emissão, cada grupo contribui na proporção da sua parcela e recebe um quinto do que foi separado.</p>
+ </div>
+ <div class="context"></div>
+ <div class="time-tools">
+  <p class="note">Mudança em relação ao Cibcom mensal, em pontos percentuais.</p>
+  <div class="switch" role="group" aria-label="Período das famílias"><button type="button" data-period="60" aria-pressed="true">Primeiros 60 dias</button><button type="button" data-period="900" aria-pressed="false">900 dias</button></div>
+ </div>
+ <p class="swipe" aria-hidden="true">Deslize para ver as demais colunas →</p>
+ <div class="scroll" tabindex="0" role="region" aria-label="Comparação dos cinco grupos">
+  <table class="wide families"><caption class="visually" id="groupTitle">Incidência por quinto</caption>
+   <thead><tr><th scope="col">Grupo de famílias</th><th scope="col">Vales antes</th><th scope="col">Vales na proposta</th><th scope="col">Volume recebido</th><th scope="col">Cesta atendida</th></tr></thead>
+   <tbody id="familyRows"></tbody>
+  </table>
+ </div>
+ <div class="dual explanation">
+  <p id="costText"></p>
+  <p class="note">O volume soma tudo que foi entregue, a pesos de trabalho. A cobertura da cesta conta cada bem até a quantidade desejada. Um litro extra de leite pode elevar o volume sem cobrir a falta de arroz. A cobertura não mede a satisfação de cada família.</p>
+ </div>
+ <details><summary>Como se calcula a parcela de cada grupo?</summary>
+  <p>O mínimo de 11 alimentos é entregue em espécie, sem gastar vales. Na abertura, a loja mede quanto falta para uma unidade de cada um dos 69 bens, ponderando pelo trabalho de referência. Conta o que pode ser entregue hoje, inclusive o básico. Uma sobra de um item não esconde a falta de outro.</p>
+  <p>Durante 240 dias, a fração igual começa em 10% da verba livre e sobe dois pontos para cada ponto em falta, até 20%. A partir daí, o limite e a fração caem juntos por 120 dias. No dia 360 após a troca, cada grupo volta à divisão inicial. Os vales antigos continuam com seus titulares.</p>
+  <p>Com 15% divididos por igual, o primeiro quinto recebe 85% da sua parte anterior mais um quinto de 15%. Sua parcela passa de 12% para 13,2%. A do quinto mais alto cai de 28% para 26,8%. O total que muda de grupo é 1,8% dos vales livres. O tamanho da parcela dependeria de uma decisão coletiva.</p>
+ </details>
+</section>
+<section class="sec" id="prazos">
+ <div class="dual heading">
+  <div><p class="label">02 / Duração</p><h2>Quanto tempo dura o ganho?</h2></div>
+  <p id="trajectoryText"></p>
+ </div>
+ <div class="context"></div>
+ <p class="swipe" aria-hidden="true">Deslize para ver as demais colunas →</p>
+ <div class="scroll" tabindex="0" role="region" aria-label="Comparação entre os oito cenários">
+  <table class="wide">
+   <caption id="calendarLabel">Variação da cobertura do primeiro quinto, em pontos percentuais</caption>
+   <thead><tr><th scope="col">Cenário</th><th scope="col">Primeiro dia</th><th scope="col">Primeiros 60 dias</th><th scope="col">Dias 180 a 239</th><th scope="col">Após a retirada</th><th scope="col">900 dias</th></tr></thead>
+   <tbody id="caseRows"></tbody>
+  </table>
+ </div>
+ <div class="dual explanation">
+  <p id="timeText"></p><p id="alwaysText" class="note"></p>
+ </div>
+ <details><summary>O que muda ao antecipar a produção ou limitar as horas?</summary><div id="hoursText"></div>
+ <p>O controle de produção rápida favorece bens que chegam antes. Outro forma a reserva aos poucos em 90 dias. Os dois mantêm a divisão antiga. No controle de horas, a proposta com nova divisão recebe como teto o trabalho usado a cada mês pelo Cibcom mensal. Esses três ensaios usam 95% das horas disponíveis.</p></details>
+</section>
+<section class="sec" id="preferencias">
+ <div class="dual heading">
+  <div><p class="label">03 / Teste de resistência</p><h2>E se a prioridade for comida?</h2></div>
+  <p>Na comparação principal, os cinco grupos desejam a mesma combinação de bens. Quando o primeiro quinto prefere alimentos, pode ter mais vales e encontrar menos do que procura. Essa perda no primeiro dia motivou uma segunda rodada.</p>
+ </div>
+ <div class="context special"></div>
+ <label class="inline" for="profile">Preferências e dotação inicial
+  <select id="profile"><option value="alimentos">Primeiro quinto prioriza alimentos</option><option value="inverso">Primeiro quinto prioriza os demais bens</option><option value="variados">Preferências variadas por produto</option><option value="comum">Mesmas preferências</option><option value="iguais">Mesmas preferências e vales iguais</option></select>
+ </label>
+ <p class="note" id="stressIntro"></p>
+ <p class="swipe" aria-hidden="true">Deslize para ver as demais colunas →</p>
+ <div class="scroll" tabindex="0" role="region" aria-label="Alternativas da segunda rodada">
+  <table class="wide">
+   <caption>Cobertura do primeiro quinto e custo da mudança</caption>
+   <thead><tr><th scope="col">Alternativa</th><th scope="col">Primeiro dia</th><th scope="col">Primeiros 60 dias</th><th scope="col">Sequências sem perda diária</th><th scope="col">Falta inicial do básico</th><th scope="col">Falta nos dias 180 a 239</th><th scope="col">Verba deslocada em 60 dias</th></tr></thead>
+   <tbody id="stressRows"></tbody>
+  </table>
+ </div>
+ <div class="dual explanation"><p id="stressResult"></p><p id="stressCost" class="note"></p></div>
+ <details><summary>O que muda na segunda rodada?</summary>
+  <p>Com mais peso em alimentos, o primeiro quinto multiplica as preferências adicionais por 1,4 para os 11 alimentos e por 0,6 para os demais itens. A ordem se inverte até o quinto mais alto. Com preferências variadas, os cinco pesos mudam de ordem a cada produto. Cada grupo dispõe de uma conta e o que procura hoje afeta a produção futura.</p>
+  <p>A regra original divide por igual de 10% a 20%. A variante de 25% aumenta a resposta à escassez. O balcão usa essa última fórmula e pode oferecer mais alimento quando há estoque acima de três dias do mínimo. A formação gradual leva 45 dias e prioriza bens de entrega rápida na primeira encomenda. O reforço divide de 10% a 35%, conservando a reserva. O mensal com reforço mede o efeito de mudar só a divisão.</p>
+  <p>O teste exige ganho médio no primeiro dia e nos primeiros 60, nenhuma perda diária nesses 60 dias em qualquer sequência e falta média do mínimo sem aumento. Cada sequência sem perda diária manteve a cobertura pelo menos no nível do mensal durante os primeiros 60 dias.</p>
+ </details>
+</section>
+<section class="sec" id="mercados">
+ <div class="dual heading">
+  <div><p class="label">04 / Comparação</p><h2>O que a reserva acrescenta?</h2></div>
+  <p>Também demos ao Cibcom mensal e aos dois mercados a possibilidade de repartir a verba. O leilão tem contratos de fornecimento. No outro mercado, as empresas decidem pelo lucro esperado e podem recusar as compras públicas.</p>
+ </div>
+ <div class="context market"></div>
+ <label class="inline" for="policy">Como dividir a verba livre
+  <select id="policy"><option value="adaptive">Mesma fórmula de 10% a 20%</option><option value="fixed">Mesma parcela de 15%</option><option value="original">Divisão inicial mantida</option></select>
+ </label>
+ <p class="swipe" aria-hidden="true">Deslize para ver as demais colunas →</p>
+ <div class="scroll" tabindex="0" role="region" aria-label="Comparação entre Cibcom e mercados">
+  <table class="wide">
+   <caption id="marketLabel">Atendimento e uso do trabalho</caption>
+   <thead><tr><th scope="col">Arranjo</th><th scope="col">1º quinto em 60 dias</th><th scope="col">Falta nos dias 180 a 239</th><th scope="col">1º quinto em 900 dias</th><th scope="col">Cesta geral em 900 dias</th><th scope="col">Trabalho por cesta</th></tr></thead>
+   <tbody id="marketRows"></tbody>
+  </table>
+ </div>
+ <div class="dual explanation"><p id="marketText"></p><p class="note" id="marketNote"></p></div>
+ <div class="follow">
+  <h3>O mesmo reforço nos dois mercados</h3>
+  <p class="note">Nesta contraprova, o primeiro quinto prioriza alimentos. As famílias disputam cada bem e podem trocar de marca nas lojas que têm preços por empresa. As firmas recebem o que cada grupo efetivamente pagou. A rodada usa 30 novas sequências e começa no dia 0.</p>
+  <div class="context contest"></div>
+  <label for="matched" class="inline">Parcela igual nesta contraprova
+   <select id="matched"><option value="strong">Reforço de 10% a 35%</option><option value="moderate">Parcela de 10% a 20%</option><option value="equal">Parcela fixa de 35%</option></select>
+  </label>
+  <p class="swipe" aria-hidden="true">Deslize para ver as demais colunas →</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Contraprova com prioridade alimentar">
+   <table class="wide">
+    <caption>Famílias com maior procura por alimentos, teto de 90% das horas</caption>
+    <thead><tr><th scope="col">Arranjo</th><th scope="col">Verba deslocada em 60 dias</th><th scope="col">1º quinto em 60 dias</th><th scope="col">Falta nos dias 180 a 239</th><th scope="col">1º quinto em 900 dias</th><th scope="col">Cesta geral em 900 dias</th><th scope="col">Trabalho por cesta</th></tr></thead>
+    <tbody id="contestRows"></tbody>
+   </table>
+  </div>
+  <div class="dual explanation"><p id="contestText"></p><p class="note" id="contestNote"></p></div>
+ </div>
+</section>
+<section class="sec" id="metodo">
+ <div class="dual heading">
+  <div><p class="label">05 / Reprodução</p><h2>O que foi medido</h2></div>
+  <p>São experimentos com hipóteses sobre oferta, consumo e comportamento das firmas. Os sorteios variam as preferências diárias no modelo. Os resultados não demonstram superioridade geral sobre economias de mercado.</p>
+ </div>
+ <div class="dual">
+  <div><h3>O calendário da mudança</h3>
+   <p>Cada linha do gráfico representa a média diária de 30 sequências. O dia 0 é a abertura da simulação. Na troca do dia 180, o Cibcom herda lojas, estoques, filas e preços do mensal. A proposta revê a produção pelo saldo, considera as encomendas a caminho e separa uma reserva de alimentos depois de servir o básico. A linha “Só reserva” inclui essa nova produção e mantém a divisão original dos vales. Produzir leva de 30 a 120 dias. A entrega de hoje já foi encomendada.</p>
+   <p>A falta é a parcela média dos 11 mínimos que o primeiro quinto deixou de receber. O trabalho por cesta desconta a variação de estoques e lotes em trânsito e divide o trabalho restante pela soma das cestas atendidas. Quanto menor o índice, menos trabalho por cesta.</p>
+  </div>
+  <div><h3>Como interpretar as diferenças</h3>
+   <p>Comparamos cada sequência com ela mesma sob regras diferentes. Os intervalos de 95% reamostram as sequências inteiras 4.000 vezes. A tabela de prazos mostra médias. As perdas diárias são contadas antes de calcular as médias.</p>
+   <p id="otherResults"></p>
+   <p class="note">O arquivo funciona offline. Os textos e dados vinculados estão na pasta do caderno. A opção abaixo salva as médias diárias da seleção principal com três casas decimais.</p>
+  </div>
+ </div>
+ <div class="files">
+  <button type="button" class="link" id="csv">Baixar série em CSV ↓</button>
+  <a href="README.md">Leitura dos resultados</a><a href="PROTOCOLO.md">Protocolo</a><a href="ADENDO.md">Segunda rodada</a><a href="CONTRAPROVA.md">Contraprova</a>
+  <a href="dados/medias.csv">Médias</a><a href="dados/pares.csv">Intervalos</a><a href="SHA256SUMS">Assinaturas</a>
+ </div>
+</section>
+</main>
+<footer><span class="headmark">Cibcom</span><span class="meta">Caderno de produção 04</span><a href="#inicio">Voltar ao início ↑</a></footer>
+</div>
+<script type="application/json" id="dados">{{JSON}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

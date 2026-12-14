@@ -53,6 +53,24 @@ sujeito a   (I − A) x ≥ y            # atende a produção final
 - Resolução por simplex esparso ou pontos interiores. Os **valores duais** das restrições ativas (custo de oportunidade, em unidades de c, de relaxar cada limite em uma unidade) são publicados com o plano.
 - Infactibilidade é resultado válido e público: indica que os mínimos e limites votados não cabem na capacidade; o CDT deve submeter opções que os relaxem ou que ampliem capacidade.
 
+### 3.1 Investimentos em várias etapas
+
+Quando uma obra é indivisível, a escolha inclui decisões discretas. Para um horizonte finito, represente por s o estado de abertura do período t, inclusive o que se sabe nessa data. O conjunto Aₜ(s) contém as combinações de ações que respeitam as entregas, as janelas e todos os limites do período. Cada ação a define o estado físico seguinte, antes da próxima observação z. O cálculo de referência para horas esperadas é
+
+```text
+V_T(s)    = custo terminal explicitado para o estado s
+Qₜ(s,a)   = horasₜ(s,a) / (1 + g)^t + Σ_z Pr(z | s,a) Vₜ₊₁(s' de s,a,z)
+Vₜ(s)     = mínimo de Qₜ(s,a) entre a ∈ Aₜ(s)
+```
+
+O primeiro período tem t = 0. As parcelas, inclusive a terminal, estão em horas trazidas a essa data. As horas de cada ação incluem a produção necessária para manter os serviços durante a obra. Se g corrige o crescimento da produtividade em coeficientes de hoje, não se reaplica esse mesmo ganho a coeficientes futuros já corrigidos. No exemplo, o horizonte termina junto com o serviço contratado e o custo terminal é zero.
+
+Só entram na soma ramos de probabilidade positiva. Um ramo obrigatório inviável tem custo infinito. Se faltar continuação admissível, a versão é inviável. A ação antecede a próxima observação, de modo que não se pode escolher uma obra diferente para dois futuros ainda indistinguíveis. Refaz-se o cálculo ao chegar informação nova.
+
+O custo adicional de impor a ação a é Qₜ(s,a) − Vₜ(s). O custo de retirar uma opção é o mínimo sem ela menos Vₜ(s). Uma comparação entre alternativas discretas requer refazer as combinações. Somar ao resultado os valores duais de recursos que já limitaram essas escolhas contaria duas vezes o mesmo sacrifício. Em problemas grandes, publicar o melhor plano viável, o limite conhecido e a diferença entre os dois quando a otimalidade ficar em aberto.
+
+A regra de revisão está em [Investimento e Responsabilidade](Investimento%20e%20Responsabilidade.md). O [experimento](prototipos/investimentos/GUIA.md) compara a recorrência com uma enumeração dos caminhos completos em instâncias pequenas.
+
 ## 4. Custos sociais
 
 **Custo de plano.** P*_j = FAA_j · H_j.
@@ -64,14 +82,14 @@ FAA_j ← λ · f_j
 ```
 Recomputado a cada replanejamento (Q muda). Propriedade: Σ_j FAA_j H_j Q_j = Σ_j H_j Q_j.
 
-**Custo de equilíbrio.** Por bem de consumo j, por período t, com demanda observada D_j(t) (VT destruídos / P_j) e oferta planejada O_j(t):
+**Custo de equilíbrio na loja.** Para cada bem e dia, A é a entrega utilizável, R a retirada efetiva, f a fração do expediente com estoque e T a parte de R registrada como substituição. Se não houver essa distinção, use T = 0 e publique a limitação. Estime a procura pelo ritmo observado, somando as substituições uma única vez. A estimativa pressupõe chegadas aproximadamente uniformes no período. Só as retiradas efetivas destroem VT.
 ```
-δ ← (D_j(t) − O_j(t)) / O_j(t)                       # desvio de giro
-Δ ← clamp(g · δ, −Δ_max, +Δ_max)                     # ganho g e limite por período
-P_j(t+1) ← P_j(t) · (1 + Δ)
-P_j(0) ← P*_j
+se f = 0 ou A = 0: manter P_j(t), sinalizar ruptura de oferta e omitir o desvio
+senão: D_est ← (R − T) / f + T
+       Δ ← clamp(g · (D_est − A) / A, −Δ_max, +Δ_max)
+       P_j(t+1) ← P_j(t) · (1 + Δ)     # P_j(0) = P*_j na entrada do item
 ```
-Sinal para o plano seguinte: ρ_j = P_j / P*_j. Regra de replanejamento: Q_j(plano+1) = Q_j(plano) · ρ_j^η, com η (elasticidade de resposta) parâmetro, sujeito às restrições de §3. O amortecimento (g < 1, Δ_max) evita oscilação; o [Programa de Verificação](Programa%20de%20Verificacao.md) mede a convergência.
+**Revisão da cesta.** O SACCI aplica a regra de [Replanejamento do Consumo](Replanejamento%20do%20Consumo.md). Por bem, divide os VT cancelados na janela pelas unidades efetivamente retiradas e pelo FAA vigente. Com as elasticidades estimadas, compara as trocas simultâneas sob as restrições de §3. Entre a cesta viável q e a candidata y, avança até a fração α em que cessa o ganho marginal estimado, no máximo até y. Aplica `Q_proposta = q + η·α·(y − q)`, resolve §3 para essa cesta e refaz a normalização e o fechamento (§5). P/P* fica como indicador. A convergência é objeto do [Programa de Verificação](Programa%20de%20Verificacao.md).
 
 ## 5. Fechamento e taxa de dedução
 
@@ -96,15 +114,15 @@ quorum ← |V| ≥ q · |E|
 adesao(o) ← primeiras(o)/|V| ≥ a  ou  duas_primeiras(o)/|V| ≥ a'
 validada(o) ← condorcet(o) ∧ quorum ∧ adesao(o)
 ```
-Há no máximo uma opção validada. Se nenhuma, não há decisão. **Mais próxima do consenso** (usada após 2R rodadas): copeland(o) = Σ_{b≠o} (pref[o][b] − pref[b][o]); vence o maior; empate resolvido por primeiras(o).
+Há no máximo uma opção validada. Se nenhuma, não há decisão. **Mais próxima do consenso** (usada após 2R rodadas): copeland(o) = Σ_{b≠o} (pref[o][b] − pref[b][o]), com b percorrendo todas as opções, inclusive o_0; vence o maior entre o_1..o_k (o_0 não concorre: sem decisão, o plano vigente já continua); empate resolvido por primeiras(o).
 
 **Delegação.** Antes da contagem, cada voto delegado no tema da cédula é substituído pelo voto do delegado. A delegação **não é transitiva**: um delegado vota com os votos que recebeu diretamente e não pode redelegá-los. Votos delegados contam em |V|. Planos, lei de parâmetros, recall e dissolução não admitem delegação.
 
 ## 7. Sorteios auditáveis
 
-Todo sorteio (minipúblicos, fila de experimentação, corpos técnicos por sorteio) usa uma semente pública verificável: hash da concatenação de contribuições publicadas com antecedência por várias partes (esferas, implementações do SACCI), revelada após o fechamento das inscrições. O sorteio é reproduzível por qualquer pessoa.
+Todo sorteio (minipúblicos, fila de experimentação e fundo geral, corpos técnicos por sorteio, auditorias por sorteio, funções com mais candidatos qualificados do que o plano pede) usa uma semente pública verificável: hash da concatenação de contribuições publicadas com antecedência por várias partes (esferas, implementações do SACCI), revelada após o fechamento das inscrições. O sorteio é reproduzível por qualquer pessoa.
 
-**Sorteio ponderado sem reposição** (fila de experimentação): pesos w_i = w_min + VT comprometidos_i; sorteia-se sequencialmente com probabilidade w_i / Σ w, removendo o sorteado.
+**Sorteio ponderado sem reposição** (fila de experimentação): pesos w_i = w_min + C_i, com C_i o compromisso em horas: VT comprometidos_i mais as horas da parte da tiragem que os nós a jusante com pedido registrado se comprometem a receber ([Inovação e Entrada](Inovacao%20e%20Entrada.md) §3, onde esse pedido equivale ao pré-compromisso e é limitado à quantidade do insumo substituído que o plano já destina ao nó no período da tiragem); sorteia-se sequencialmente com probabilidade w_i / Σ w, removendo o sorteado. Antes das extrações, os projetos seguintes de inovadores premiados aprovados nos testes recebem orçamento até a fração f_p, e o que eles não usam entra nas extrações; o fundo geral (fração f_g) faz as suas próprias extrações, pela mesma regra, entre as propostas que atravessam setores e as aprovadas que não saíram no seu setor ([Inovação e Entrada](Inovacao%20e%20Entrada.md) §§1 e 7). **Funções disputadas** ([Cooperativas](Cooperativas.md) §3.5.1): primeiro os candidatos qualificados vindos de setor que encolhe, depois os demais, cada grupo em extrações sem peso e sem reposição até preencher as vagas.
 
 ## 8. Grafo produtivo e nós críticos
 

@@ -1,0 +1,13 @@
+variant,final_use,product,category
+base,households,*,individual
+base,government,*,administration
+base,government,84002,minimos
+base,government,85911,minimos
+base,government,85921,minimos
+base,government,86911,minimos
+base,government,86921,minimos
+base,npish,*,minimos
+base,gfcf,*,investment
+base,inventories,*,investment
+private_in_minimos,households,85921,minimos
+private_in_minimos,households,86921,minimos

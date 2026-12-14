@@ -9,7 +9,7 @@ Referências: [Tokens de Valor](tokens-valor.md), [Planos de Produção](Planos%
 1. **Retirada com VT**: apresenta o catálogo com o custo de equilíbrio corrente de cada bem; ao retirar, destrói P_j VT da conta do titular (chave de consumo).
 2. **Entrega dos Mínimos**: bens e serviços dos [Mínimos Cibercomunistas](M%C3%ADnimos%20Cibercomunistas/introducao.md) são entregues **sem custo em VT**, contra o direito da pessoa (por exemplo, a cesta alimentar de referência por período); a entrega é registrada como consumo coletivo, agregada.
 3. **Serviços de consumo**: agendamento, execução e **confirmação pelo destinatário** (a destruição do VT é a confirmação); avaliação.
-4. **Estoque e giro**: recebe `SupplyOrder`s dos nós produtores; registra estoques; o giro observado alimenta o custo de equilíbrio.
+4. **Estoque e giro**. O PD confere as entregas com as `SupplyOrder`s, registra as entradas utilizáveis e mede a fração do expediente em que cada item esteve disponível.
 5. **Devoluções e garantia**: registro de devolução (VT restituídos) e de acionamento de garantia; alimentam o sinal de qualidade do produtor.
 6. **Poupança finalista**: operações de reserva de saldo com prazo, na conta do titular (a conta vive no dispositivo do titular; o PD apenas executa).
 7. **Pré-compromisso**: registro pseudônimo de vales comprometidos em propostas do catálogo ([Inovação e Entrada](Inovacao%20e%20Entrada.md) §3).
@@ -45,7 +45,7 @@ O PD opera com fila local; retiradas em partição são registradas e sincroniza
 
 ## 6. Indicadores enviados ao SACCI
 
-Por item, período e região: quantidade retirada, VT destruídos, estoque final, dias de ruptura (estoque zero), devoluções, distribuição de avaliações, entregas de Mínimos versus direitos emitidos (cobertura). São os dados do custo de equilíbrio, do sinal de qualidade, do diagnóstico de mercado informal (custo no teto + ruptura) e do monitoramento dos Mínimos (cobertura por domínio e região).
+Por item, período e região, o PD informa entregas utilizáveis, retiradas, VT destruídos, tempo de atendimento com e sem estoque, estoque final, dias de ruptura, devoluções, distribuição de avaliações e entregas dos Mínimos frente aos direitos emitidos. Quando houver indicação voluntária de substituição, registra apenas a contagem agregada por item retirado. Calcula a estimativa de procura antes de somar pontos com horários de ruptura distintos ([Algoritmos](Algoritmos.md) §4). Se faltou observação, informa a lacuna. Nenhuma estimativa cria uma retirada ou destrói VT. Valem os limiares de divulgação de [Governança e Privacidade](Governanca%20e%20Privacidade.md).
 
 ## 7. Serviços de consumo individual
 

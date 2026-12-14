@@ -1,0 +1,71 @@
+# Illustrative values, not data: product class and demand elasticity of each good, from the IBGE division (scripts/make_goods.py). Edit freely; the results change with them.
+code,name,product_class,elasticity
+01911,"Arroz, trigo e outros cereais",perishable_slow,0.5
+01912,Milho em grão,perishable_slow,0.5
+01913,"Algodão herbáceo, outras fibras da lavoura temporária",perishable_slow,0.5
+01914,Cana-de-açúcar,perishable_slow,0.5
+01915,Soja em grão,perishable_slow,0.5
+01916,Outros produtos e serviços da lavoura temporária,perishable_slow,0.5
+01917,Laranja,perishable_slow,0.5
+01918,Café em grão,perishable_slow,0.5
+01919,Outros produtos da lavoura permanente,perishable_slow,0.5
+01921,"Bovinos e outros animais vivos, produtos animal, caça e serviços",perishable_slow,0.5
+01922,Leite de vaca e de outros animais,perishable_slow,0.5
+01923,Suínos,perishable_slow,0.5
+01924,Aves e ovos,perishable_slow,0.5
+02801,Produtos da exploração florestal e da silvicultura,perishable_slow,0.5
+02802,"Pesca e aquicultura (peixe, crustáceos e moluscos)",perishable_slow,0.5
+10911,Carne de bovinos e outros produtos de carne,perishable,0.5
+10912,Carne de suíno,perishable,0.5
+10913,Carne de aves,perishable,0.5
+10914,Pescado industrializado,perishable,0.5
+10915,"Leite resfriado, esterilizado e pasteurizado",perishable,0.5
+10916,Outros produtos do laticínio,perishable,0.5
+10921,Açúcar,perishable,0.5
+10931,"Conservas de frutas, legumes, outros vegetais e sucos de frutas",perishable,0.5
+10932,Óleos e gorduras vegetais e animais,perishable,0.5
+10933,Café beneficiado,perishable,0.5
+10934,Arroz beneficiado e produtos derivados do arroz,perishable,0.5
+10935,"Produtos derivados do trigo, mandioca ou milho",perishable,0.5
+10936,Rações balanceadas para animais,perishable,0.5
+10937,Outros produtos alimentares,perishable,0.5
+11001,Bebidas,perishable,0.5
+12001,Produtos do fumo,semidurable,1.0
+13001,Fios e fibras têxteis beneficiadas,semidurable,1.0
+13002,Tecidos,semidurable,1.0
+13003,Artigos têxteis de uso doméstico e outros têxteis,semidurable,1.0
+14001,Artigos do vestuário e acessórios,semidurable,1.0
+15001,Calçados e artefatos de couro,semidurable,1.0
+16001,"Produtos de madeira, exclusive móveis",semidurable,1.0
+17002,"Papel, papelão, embalagens e artefatos de papel",semidurable,1.0
+18001,Serviços de impressão e reprodução,semidurable,1.0
+19911,Combustíveis para aviação,semidurable,1.0
+19912,Gasoálcool,semidurable,1.0
+19915,Diesel - biodiesel,semidurable,1.0
+19916,Outros produtos do refino do petróleo,semidurable,1.0
+19921,Etanol e outros biocombustíveis,semidurable,1.0
+20911,Produtos químicos inorgânicos,semidurable,1.0
+20921,Defensivos agrícolas e desinfestantes domissanitários,semidurable,1.0
+20922,Produtos químicos diversos,semidurable,1.0
+20923,"Tintas, vernizes, esmaltes e lacas",semidurable,1.0
+20931,"Perfumaria, sabões e artigos de limpeza",semidurable,1.0
+21001,Produtos farmacêuticos,semidurable,1.0
+22001,Artigos de borracha,durable,1.5
+22002,Artigos de plástico,durable,1.5
+23003,"Vidros, cerâmicos e outros produtos de minerais não metálicos",durable,1.5
+24912,"Semi acabados, laminados planos, longos e tubos de aço",durable,1.5
+24921,Produtos da metalurgia de metais não ferrosos,durable,1.5
+25001,"Produtos de metal, exclusive máquinas e equipamentos",durable,1.5
+26002,Máquinas para escritório e equipamentos de informática,durable,1.5
+26003,Material eletrônico e equipamentos de comunicações,durable,1.5
+26004,"Equipamentos de medida, teste e controle, ópticos e eletromédicos",durable,1.5
+27001,"Máquinas, aparelhos e materiais elétricos",durable,1.5
+27002,Eletrodomésticos,durable,1.5
+28001,Tratores e outras máquinas agrícolas,durable,1.5
+28003,Outras máquinas e equipamentos mecânicos,durable,1.5
+29911,"Automóveis, camionetas e utilitários",durable,1.5
+29912,"Caminhões e ônibus, inclusive cabines, carrocerias e reboques",durable,1.5
+30001,"Aeronaves, embarcações e outros equipamentos de transporte",durable,1.5
+31801,Móveis,durable,1.5
+31802,Produtos de industrias diversas,durable,1.5
+33001,"Manutenção, reparação e instalação de máquinas e equipamentos",durable,1.5

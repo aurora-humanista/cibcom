@@ -46,9 +46,9 @@ O protocolo criptográfico concreto deve ser de código aberto, auditado e escol
 3. sorteio do minipúblico (semente pública); deliberação; recomendação        [T−12 … T−2 d]
 4. votação aberta: preferência ordenada; revoto permitido; papel nas células  [T … T+T_r]
 5. consolidação do papel; apuração por todas as implementações; publicação    [T+T_r]
-6. se SemDecisão: CDT revisa opções → rodada seguinte; após R rodadas, dissolução
+6. se SemDecisão: CDT revisa opções → rodada seguinte, que repete os passos 1–5 (opção popular já na cédula continua sem novas assinaturas); após R rodadas, dissolução
 ```
-Durante a ausência de decisão sobre um novo plano, o plano vigente continua ([Quórum Mínimo](Quorum%20Minimo.md) §4).
+Durante a ausência de decisão sobre um novo plano, o plano vigente continua; o passo 1 da primeira rodada antecede o fim do seu período em R rodadas, e, passado esse fim, as ordens saem do plano de médio prazo vigente ([Quórum Mínimo](Quorum%20Minimo.md) §4).
 
 ### 4.2 Decisão por exceção
 ```
@@ -64,7 +64,7 @@ Durante a ausência de decisão sobre um novo plano, o plano vigente continua ([
 
 ### 4.4 Recall e dissolução
 - Recall: petição com assinaturas ≥ limiar → cédula de recall na esfera que escolheu o membro; maioria simples com quórum q.
-- Dissolução automática: disparada pelo sistema após R rodadas sem decisão; convoca eleição/sorteio do novo CDT na esfera.
+- Dissolução automática: disparada pelo sistema após R rodadas sem decisão; convoca eleição/sorteio do novo CDT na esfera, com prazo T_e; vencido o prazo, o sistema sorteia entre os habilitados os membros que faltam.
 
 ### 4.5 Veto na esteira de entrada
 - Veto fundamentado a uma proposta de experimentação ([Inovação e Entrada](Inovacao%20e%20Entrada.md) §2) é publicado como `DefaultDecision` invertida: o veto só se sustenta se votado; silêncio mantém o direito de uso.

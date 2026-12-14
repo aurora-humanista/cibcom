@@ -1,0 +1,191 @@
+<div class="largura">
+    <div class="bancada">
+      <article class="abertura">
+        <header>
+          <h1>O que é <span>o Cibcom?</span></h1>
+          <p>O Cibcom é um projeto aberto de planejamento econômico por democracia direta. A população vota as metas e os conselhos de trabalhadores decidem como produzir.</p>
+          <a class="conhecer" href="#projeto">Conheça a proposta <span aria-hidden="true">↓</span></a>
+        </header>
+        <noscript><p>Na Mesa, uma assembleia compara maneiras de usar os recursos comuns. Ative o JavaScript para mudar as hipóteses ou <a href="experimentos.html">leia os resultados dos sete exemplos</a>.</p></noscript>
+        <section id="pauta" aria-labelledby="assunto">
+          <h2 id="assunto"><span id="ordem"></span><span id="tema"></span></h2>
+          <p id="situacao"></p>
+          <figure id="esquema"></figure>
+          <p class="dica"><svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h10m7 0h5M3 19h5m7 0h10"/><circle cx="16.5" cy="9" r="3.5"/><circle cx="11.5" cy="19" r="3.5"/></svg><span id="experimente"></span></p>
+        </section>
+      </article>
+      <section class="maquina" id="mesa" aria-labelledby="etiqueta">
+        <i class="fixacao sup" aria-hidden="true"></i><i class="fixacao inf" aria-hidden="true"></i>
+        <header class="friso">
+          <h2 id="etiqueta"><svg viewBox="0 0 66 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5">
+        <path d="M47 4H23a18 18 0 0 0 0 36h24M48 13H23a9 9 0 0 0 0 18h25M21 22h41"/><path d="m50 8 12 14-12 14"/>
+      </svg>Mesa de planejamento</h2>
+          <span class="respiro" aria-hidden="true"></span>
+          <button type="button" id="ajuda" aria-haspopup="dialog"><i aria-hidden="true">i</i> Como usar</button>
+        </header>
+        <div class="placa">
+          <section class="monitor" aria-labelledby="questao">
+            <div class="vidro">
+              <h3 id="questao"></h3>
+              <div class="desenho">
+                <div class="figura">
+                  <svg class="planta locomotiva" viewBox="0 0 384 242" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+ <g stroke="var(--planta)" stroke-width="1.3">
+  <path d="M4 191h356m-356-9 61-50h38l51-49 43 35 29-24 26 15 23-16 75 48M80 132l49-32 17 2 42 39M204 110l21 15"/>
+  <path d="M28 177v-75h7v75m-15-75h58l-42 25m-1-34 37 9m7-4v11m-7-11v11M4 111Q66 90 130 106m146-5q36 7 87-10M83 106q84 19 171-1M11 175V67h7v108M4 66h91m-87-4 7-11 13 15m-9 29 58-29"/>
+  <path d="M284 156V61l25-15 22 16v94M284 62h47m-38 2v92m29-92v92M248 158V75l19-12 17 11m-36 1h36m-28 2v75m16-75v75M234 99l10-57h8l4 23M298 37h19l15 9m-21-9V25h10v10m-12-9V10m-13 27-43 5"/>
+  <path d="M344 148V92h23v56m-23-56 12-10 12 10M210 74l5-4 7 2m-50-18 5-4 9 2m2 10 6-3 5 1"/>
+  <path d="m44 205 10-13m17 13 10-13m17 13 10-13m17 13 10-13m17 13 10-13m17 13 10-13m17 13 10-13m17 13 10-13m17 13 10-13m17 13 10-13m17 13 10-13"/>
+  <path stroke-dasharray="2 6" d="M4 213h357M66 39v48m-10-27h21M224 15v30m-14-16h28"/>
+ </g>
+ <path stroke="currentColor" d="M11 189h343M5 205h339"/>
+ <g stroke="currentColor" fill="var(--tela)">
+  <path d="M203 116h79v46l-12 9h-54l-12-11zm84 0h64v44l-10 10h-44l-10-10z"/>
+  <path d="M208 123h66m-58 4v28m11-28v28m12-28v28m12-28v28m12-28v28m30-32h52m-43 4v28m11-28v28m11-28v28m11-28v28"/>
+  <circle cx="221" cy="179" r="8"/><circle cx="267" cy="179" r="8"/><circle cx="303" cy="179" r="8"/><circle cx="335" cy="179" r="8"/>
+  <path d="M206 172h143M79 168h117v-54l-20-7H72l-9 11-11 29v23h28z"/>
+  <path d="M176 107h20v61h-20zM45 179l7-10h148l-8 10zM71 106V96h59l5 12m-57-12 19-19 26 19m-30-19h36m-55 29h49v62H52v-26l14-31z"/>
+  <path d="M68 115h26v24H58zm33 0h15v24h-15zm26 4h40v22h-40zM60 149h57m13 0h38m-40 8h40m16-38v29"/>
+  <circle cx="77" cy="178" r="11"/><circle cx="102" cy="178" r="11"/><circle cx="152" cy="178" r="11"/><circle cx="178" cy="178" r="11"/>
+  <path d="M76 178h27m49 0h26m-48-53h34m-34 5h34m-34 6h34"/>
+ </g>
+ <g fill="var(--luz)" stroke="none"><path d="m58 151-30-8v19z" opacity=".4"/><circle cx="59" cy="152" r="4"/><path d="M60 143h56v3H60zm70 7h36v5h-36zM69 118h14l-17 16h-4zm36 0h8l-8 10z"/></g>
+</svg>
+                  <svg class="planta esquema-tela" viewBox="0 0 384 242" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" hidden></svg>
+                </div>
+                <svg class="trilho" viewBox="0 0 123 200" aria-hidden="true" fill="none" preserveAspectRatio="none">
+                <path d="M0 100H21" stroke="currentColor" stroke-width="3"/>
+                <path class="via" d="M21 100H36L84 38H120"/>
+                <path class="via" d="M21 100H36L84 162H120"/>
+                <circle cx="21" cy="100" r="7" fill="currentColor"/>
+                <circle cx="116" cy="38" r="6"/><circle cx="116" cy="162" r="6"/>
+              </svg>
+              <div class="leituras">
+                <div class="dado"><span></span><b></b></div>
+                <div class="dado"><span></span><b></b></div>
+              </div>
+            </div>
+            <div class="saida" aria-live="polite" aria-atomic="true">
+              <strong id="resposta"></strong>
+              <p id="comentario"></p>
+            </div>
+          </div>
+        </section>
+        <div class="controles">
+          <section class="medidor" aria-labelledby="que-mede">
+            <div class="moldura">
+              <div class="papel">
+                <svg viewBox="0 0 300 189" class="escala" aria-hidden="true">
+   <path d="M18 117A140 140 0 0 1 282 117" stroke="var(--marca)" stroke-width="2" fill="none"/>
+   <g stroke="var(--marca)"><path d="M150 29v16" transform="rotate(-70 150 165)" stroke-width="2.6"/><path d="M150 29v7" transform="rotate(-67.2 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-64.4 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-61.6 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-58.8 150 165)" stroke-width="1.5"/><path d="M150 29v12" transform="rotate(-56 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-53.2 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-50.4 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-47.6 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-44.8 150 165)" stroke-width="1.5"/><path d="M150 29v16" transform="rotate(-42 150 165)" stroke-width="2.6"/><path d="M150 29v7" transform="rotate(-39.2 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-36.4 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-33.6 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-30.8 150 165)" stroke-width="1.5"/><path d="M150 29v12" transform="rotate(-28 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-25.2 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-22.4 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-19.6 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-16.8 150 165)" stroke-width="1.5"/><path d="M150 29v16" transform="rotate(-14 150 165)" stroke-width="2.6"/><path d="M150 29v7" transform="rotate(-11.2 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-8.4 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-5.6 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(-2.8 150 165)" stroke-width="1.5"/><path d="M150 29v12" transform="rotate(0 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(2.8 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(5.6 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(8.4 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(11.2 150 165)" stroke-width="1.5"/><path d="M150 29v16" transform="rotate(14 150 165)" stroke-width="2.6"/><path d="M150 29v7" transform="rotate(16.8 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(19.6 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(22.4 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(25.2 150 165)" stroke-width="1.5"/><path d="M150 29v12" transform="rotate(28 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(30.8 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(33.6 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(36.4 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(39.2 150 165)" stroke-width="1.5"/><path d="M150 29v16" transform="rotate(42 150 165)" stroke-width="2.6"/><path d="M150 29v7" transform="rotate(44.8 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(47.6 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(50.4 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(53.2 150 165)" stroke-width="1.5"/><path d="M150 29v12" transform="rotate(56 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(58.8 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(61.6 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(64.4 150 165)" stroke-width="1.5"/><path d="M150 29v7" transform="rotate(67.2 150 165)" stroke-width="1.5"/><path d="M150 29v16" transform="rotate(70 150 165)" stroke-width="2.6"/></g>
+
+   <path d="M244 65Q267 87 281 117" stroke="var(--agulha)" fill="none" stroke-width="5"/>
+   <path d="M109 154h82l12 22H97z" fill="var(--marca)"/>
+   <g id="ponteiro"><path d="M147 163 149 25h2l2 138z" fill="var(--agulha)"/><path d="m145 154 3-35h4l3 35z" fill="var(--marca)"/></g>
+   <g fill="var(--marca)" font-size="14" text-anchor="middle" id="marcas"><text x="53.21" y="134.77"></text><text x="81.08" y="93.46"></text><text x="125.08" y="70.06"></text><text x="174.92" y="70.06"></text><text x="218.92" y="93.46"></text><text x="246.79" y="134.77"></text></g>
+ <circle cx="150" cy="164" r="16" fill="var(--marca)"/><circle cx="150" cy="164" r="8" fill="var(--parafuso)"/><path d="M145 166l10-4" stroke="var(--marca)" stroke-width="2"/>
+  </svg>
+                <div class="visor"><span id="que-mede"></span><output id="leitura" aria-labelledby="que-mede"></output></div>
+              </div>
+            </div>
+          </section>
+          <p id="legenda-medidor"></p>
+          <section class="comando" aria-labelledby="comando">
+            <h3 id="comando"></h3>
+            <div class="chaves" role="group" aria-labelledby="comando">
+              <button type="button" aria-pressed="true"></button>
+              <button type="button" aria-pressed="false"></button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <nav class="teclas" aria-label="Escolha uma das sete pautas">
+        <button type="button" id="ferrovia" data-pagina="0" aria-pressed="true"><svg viewBox="0 0 32 32" aria-hidden="true" class="pict" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="20" height="21" rx="5"/><path d="M7 9h18M6 16h20M16 9v7M11 24l-5 5m15-5 5 5M9 27h14M13 6h6"/><circle cx="11" cy="20" r="1"/><circle cx="21" cy="20" r="1"/></svg><span>Ferrovia</span></button>
+        <button type="button" id="minerio" data-pagina="1" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true" class="pict" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 6-12 12-4 8 11-4 11-13 2zm0 0 13 2 13-7M16 22 9 8m7 14 5-18m-5 18-4 6m4-6 9 4"/></svg><span>Minério</span></button>
+        <button type="button" id="estoque" data-pagina="2" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true" class="pict" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h26l-3 14H6zm6-2 5-7m9 7-5-7M10 18l1 5m5-5v5m6-5-1 5M2 13h28"/></svg><span>Estoque</span></button>
+        <button type="button" id="ajuste" data-pagina="3" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true" class="pict" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h4c3-15 6-15 9 0s6 15 8 0 4-9 7-2M3 25h3m18 0h5"/></svg><span>Ajuste</span></button>
+        <button type="button" id="renda" data-pagina="4" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true" class="pict" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h22v17H5zM2 5h28v5H2zm14 5v17m-7-9h3m8 0h3"/><path d="m11 21 1 2m8-2 1 2"/></svg><span>Renda</span></button>
+        <button type="button" id="previsao" data-pagina="5" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true" class="pict" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="10" r="5"/><path d="M8 27v-3a8 8 0 0 1 16 0v3zm-5-1v-4c0-3 2-6 6-6m14 0c4 0 6 3 6 6v4M6 13c-5-1-5-7 1-8m18 0c6 1 6 7 1 8"/></svg><span>Previsões</span></button>
+        <button type="button" id="escala" data-pagina="6" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true" class="pict" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="18" height="18" rx="2"/><path d="M11 3v4m5-4v4m5-4v4M3 11h4m-4 5h4m-4 5h4m18-10h4m-4 5h4m-4 5h4M11 25v4m5-4v4m5-4v4m-9-17h8v8h-8z"/></svg><span>Escala</span></button>
+      </nav>
+      </section>
+    </div>
+    <div class="registro" id="deliberacao">
+      <section class="cedula" aria-labelledby="titulo-voto">
+        <h2 id="titulo-voto">Como você votaria?</h2>
+        <p id="pergunta-voto"></p>
+        <div class="opcoes" role="group" aria-labelledby="pergunta-voto">
+          <button type="button" class="voto" aria-pressed="false"><i aria-hidden="true"></i><span></span></button>
+          <button type="button" class="voto" aria-pressed="false"><i aria-hidden="true"></i><span></span></button>
+        </div>
+        <p id="retorno" aria-live="polite"></p>
+        <p class="local">Exercício individual. A escolha fica nesta página.</p>
+        <button type="button" id="limpar" hidden>Desfazer voto</button>
+      </section>
+      <section class="memoria" aria-labelledby="titulo-conta">
+        <h2 id="titulo-conta">Por dentro da conta</h2>
+        <p id="conta"></p>
+        <p id="formula"></p>
+        <p id="criterio"></p>
+        <details id="ressalva">
+          <summary><span id="duvida"></span></summary>
+          <p id="limite"></p>
+          <p class="origem" id="fonte-atual"></p>
+        </details>
+        <p class="continuar">
+          <a id="ver-regra" href="investimentos.html"><span id="ler-regra">Guia de investimentos</span> <span aria-hidden="true">→</span></a>
+          <a id="ver-ensaio" href="experimentos.html#investimento">Explorar o experimento <span aria-hidden="true">→</span></a>
+        </p>
+      </section>
+    </div>
+    <section class="notas" id="projeto" aria-labelledby="titulo-projeto">
+      <h2 id="titulo-projeto">Uma economia decidida em comum</h2>
+      <div class="proposta">
+        <p>Como abastecer cada bairro, garantir transporte para quem mora longe e ainda construir novas escolas? Quando os projetos disputam o mesmo aço ou as mesmas horas de trabalho, a escolha de uma prioridade tem consequências para todos.</p>
+        <p>O Cibcom propõe que a terra, as máquinas e a infraestrutura sejam de propriedade social. O objetivo é organizar a produção de acordo com as necessidades que a população identifica. Para decidir entre dois planos, todos devem poder comparar o que cada um entrega, o trabalho que exige e o que ficaria para depois.</p>
+        <p>O plano deve garantir a todos um <a href="distribuicao.html#um-piso-material-para-todos">piso de bens e serviços</a>, como alimentação, moradia e saúde. Para outras escolhas de consumo, cada pessoa dispõe de vales-trabalho. Os vales são pessoais. O ponto de distribuição os cancela na retirada do bem.</p>
+        <p>Se falta pão em um bairro enquanto sobra em outro, as padarias e os pontos de retirada podem usar os registros de estoque para rever a próxima entrega. É isso que o projeto chama de <strong>planejamento cibernético</strong>. O resultado de uma decisão orienta a próxima.</p>
+        <p>O Cibcom está em desenvolvimento. O projeto reúne regras de decisão, especificações de software e simulações. A Mesa permite experimentar algumas escolhas. O funcionamento do conjunto ainda precisa ser <a href="verificacao.html#o-que-continua-em-aberto">testado na prática</a>.</p>
+      </div>
+      <figure class="ciclo">
+        <figcaption>Quem faz o quê</figcaption>
+        <ol>
+          <li><a href="democracia.html">A população</a>Vota prioridades e limites.</li>
+          <li><a href="planejamento.html">As equipes técnicas</a>Calculam o que cada plano exige.</li>
+          <li><a href="trabalho.html">Os conselhos</a>Organizam o trabalho nas unidades.</li>
+          <li><a href="sacci.html">O SACCI</a>Reúne os dados das entregas para a revisão do plano.</li>
+        </ol>
+      </figure>
+    </section>
+    <nav class="notas roteiro" aria-labelledby="titulo-guia" id="como-funciona">
+      <h2 id="titulo-guia">Guia do Cibcom</h2>
+      @@capitulos@@
+    </nav>
+    <section class="notas" id="simulacoes" aria-labelledby="titulo-simulacoes">
+      <h2 id="titulo-simulacoes">Experimentos e dados</h2>
+      <div>
+        <p><a href="experimentos.html#sintese">O que testamos e por quê?</a> Uma ferrovia e um secador de grãos disputam o mesmo aço. Acompanhe a decisão e veja o que muda quando uma oficina propõe outro caminho.</p>
+        <p>Em uma <a href="comparacao.html">comparação com mercados simulados</a>, medimos quanto da cesta chegou às famílias e quem ficou sem os alimentos básicos.</p>
+        <p class="arquivos"><a href="ensaios/investimentos/results/painel.html">A ferrovia e o secador</a><a href="ensaios/convergence-br/results/painel.html">O ajuste da produção</a></p>
+        <p id="fontes">A Mesa combina resultados já calculados com dois exemplos aritméticos. Os testes com dados brasileiros usam a matriz de insumo-produto de 2015 do IBGE. Os <a href="experimentos.html#fontes">métodos e arquivos de cada teste</a> estão disponíveis para conferência.</p>
+        <p class="arquivos"><a href="dados-da-mesa.csv" download>14 cenários da Mesa (CSV)</a><a href="dados.zip" download>Caderno de dados (ZIP)</a></p>
+      </div>
+    </section>
+    <section class="notas" id="participar" aria-labelledby="titulo-participar">
+      <h2 id="titulo-participar">Como participar</h2>
+      <div>
+        <p>Quem trabalha em uma padaria pode apontar uma restrição que falta ao exemplo do pão. Quem conhece a rede de transporte pode testar outra estimativa de carga. Para propor uma mudança, descreva a situação, a regra que você mudaria e como verificar o resultado no <a href="https://github.com/aurora-humanista/cibcom">repositório do Cibcom</a>.</p>
+      </div>
+    </section>
+  </div>
+  <dialog id="guia" aria-labelledby="como">
+    <form method="dialog"><button class="fechar" aria-label="Fechar instruções" autofocus>×</button></form>
+    <h2 id="como">Como usar a mesa</h2>
+    <ol>
+      <li><b>Escolha uma pauta.</b> As sete teclas da base trocam a questão em discussão. Leia a situação e observe o esquema que a acompanha.</li>
+      <li><b>Mude uma hipótese.</b> As duas chaves junto ao medidor alteram uma condição de cada vez. A tela mostra os valores e o ponteiro mede o que está escrito sob a escala.</li>
+      <li><b>Confira e vote.</b> Embaixo da mesa, veja como se chegou ao resultado. Marque uma escolha para examinar suas consequências. Você pode manter um voto para cada cenário até recarregar a página.</li>
+    </ol>
+    <p id="ajuda-atual"></p>
+    <form method="dialog"><button class="voltar">Voltar à mesa</button></form>
+  </dialog>

@@ -1,0 +1,4 @@
+# Conferência byte a byte, inclusive no Windows.
+dados/*.csv text eol=lf
+painel.html text eol=lf
+SHA256SUMS text eol=lf
