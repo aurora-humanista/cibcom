@@ -428,8 +428,8 @@ class Achados(unittest.TestCase):
     def test_passo_a_passo(self):
         pagina = self.site["passo-a-passo.html"].decode()
         leitura = Leitura(pagina)
-        for nome in ("votacao.js", "percurso.js", "selecao.js", "formacao.js", "vila.js",
-                     "percurso.css", "formacao.css"):
+        for nome in ("votacao.js", "percurso.js", "selecao.js", "mandatos.js", "formacao.js", "vila.js",
+                     "percurso.css", "formacao.css", "conciliacao.css", "conciliacao.js"):
             self.assertIn("assets/" + nome, leitura.links)
             self.assertIn("assets/" + nome, gerar.RECURSOS)
         self.assertIn('href="passo-a-passo.html" aria-current="page"', pagina)
@@ -452,6 +452,15 @@ class Achados(unittest.TestCase):
             self.assertIn("#" + id_, leitura.links)
         self.assertIn('aria-labelledby="municipio-title municipio-desc"', pagina)
         self.assertIn('aria-labelledby="rede-title rede-desc"', pagina)
+        self.assertIn('aria-labelledby="partilha-title partilha-desc"', pagina)
+        self.assertEqual(re.findall(r'class="rodada-mesa" data-mesa="(\d)"', pagina), ["0", "1", "2"])
+        for campo in ("mandatos", "alvo-mandato", "peticao", "comparecimento", "destituir",
+                      "realizar-troca", "proxima-rotacao", "renovacao-ciclo"):
+            self.assertEqual(pagina.count(f'id="{campo}"'), 1)
+        for campo in ("familias", "lavagem", "mesa", "minuta"):
+            self.assertIn(f'data-campo="{campo}"', pagina)
+        for dado in ("roupaA", "roupaB", "filaA", "filaB", "trabalhoA", "trabalhoB"):
+            self.assertEqual(pagina.count(f'data-dado="{dado}"'), 2)
         for trecho in ("400 × 2 = 800 pães", "800 + 200 = 1.000 pães", "102 kg", "1.600 pães",
                        "B vence por 250 a 249", "(2 + 20) + 11 = 33 h", "8 VT"):
             self.assertIn(trecho, pagina)

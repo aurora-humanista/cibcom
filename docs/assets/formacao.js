@@ -145,13 +145,121 @@ function montarFormacao(raiz, atualizar, anunciar, apresentar) {
       "A tabela mostra a correção original. O painel conferiu as reparações e o novo prazo de recurso terminou.");
   }
 
+  let composicao = null;
+  const mandato = um("#mandatos");
+  const alvo = um("#alvo-mandato");
+  const peticao = um("#peticao");
+  const presentes = um("#comparecimento");
+  const votos = um("#destituir");
+  const aplicar = um("#realizar-troca");
+
+  function movimento() {
+    const [indice, codigo] = alvo.value.split(":");
+    const setor = Number(indice);
+    const coletiva = codigo === "*";
+    return {
+      tipo: coletiva ? "coletiva" : "individual", setor,
+      alvo: coletiva ? composicao.resultados[setor].titulares.join(",") : codigo,
+      assinaturas: peticao.valueAsNumber, presentes: Number(presentes.value), sim: votos.valueAsNumber,
+    };
+  }
+
+  function contarVotos() {
+    if (!composicao) return;
+    const m = movimento();
+    const { eleitores, assinaturas, quorum } = Percurso.lei;
+    const t = Mandatos.apurar(m, Percurso.lei);
+    const faltam = t.minimo - m.assinaturas;
+    um("#apoio-peticao").textContent = m.assinaturas;
+    um("#minimo-peticao").textContent = `São necessárias ${t.minimo} assinaturas (${assinaturas}% dos ${eleitores} eleitores).`;
+    um("#voto-pessoal").hidden = faltam > 0;
+    um("#votos-destituir").textContent = m.sim;
+    um(".barra-peticao i").style.width = 100 * m.sim / m.presentes + "%";
+    um("#contagem-peticao").textContent = `${m.sim} por destituir · ${t.nao} por manter. Quórum de ${quorum}% (${t.quorum} eleitores).`;
+    const r = composicao.resultados[m.setor];
+    const fim = composicao.rotacao.includes(m.alvo) ? "deste ano" : "do próximo ano";
+    um("#prazo-mandato").textContent = m.tipo === "individual" ?
+      `O mandato de ${m.alvo} termina no fim ${fim}. ${r.suplentes[0]} é o primeiro suplente.` :
+      `Estão em votação os mandatos de ${siglas(r.titulares)}. As vagas conservam os prazos atuais.`;
+    const resultado = {
+      peticao: faltam === 1 ? "Falta uma assinatura para abrir a votação." : `Faltam ${faltam} assinaturas para abrir a votação.`,
+      quorum: `Sem quórum. Faltaram ${t.quorum - m.presentes} eleitores. A composição se mantém.`,
+      empate: "Empate. A composição se mantém.",
+      manter: "A maioria votou pela permanência. A composição se mantém.",
+      destituir: m.tipo === "individual" ?
+        `Destituição aprovada. ${r.suplentes[0]} assume o lugar de ${m.alvo} pelo tempo restante. A última suplência vai a sorteio.` :
+        `Destituição aprovada. Haverá novo sorteio só em ${setores[m.setor].nome}, sem os titulares destituídos.`,
+    };
+    um("#resultado-peticao").textContent = resultado[t.decisao];
+    aplicar.hidden = t.decisao !== "destituir";
+    for (const el of [aplicar, alvo, peticao, presentes, votos]) el.disabled = ocupado;
+  }
+
+  function zerarVotos() {
+    votos.max = presentes.value;
+    votos.value = Math.floor(Number(presentes.value) / 2);
+    contarVotos();
+  }
+
+  function novaPeticao() {
+    peticao.value = peticao.defaultValue;
+    presentes.value = "500";
+    zerarVotos();
+  }
+
+  function mostrarMandatos(r) {
+    const atual = r && !r.faltam ? r : null;
+    mandato.hidden = !atual;
+    um("#proxima-rotacao").hidden = !atual;
+    um("#erro-renovacao").textContent = falha;
+    const anual = s.atas.findLast(a => a.movimento?.tipo === "anual");
+    um("#renovacao-ciclo").hidden = !anual;
+    if (anual) escrever("mudancaAnual", `Na virada do ano, seis titulares permaneceram. Entraram ${siglas(anual.entradasCDT)}.`);
+    if (atual === composicao) {
+      contarVotos();
+      return;
+    }
+    composicao = atual;
+    mandato.open = false;
+    alvo.replaceChildren();
+    if (!atual) return;
+    escrever("saem", siglas(atual.rotacao));
+    for (const [i, setor] of setores.entries()) {
+      const grupo = document.createElement("optgroup");
+      grupo.label = setor.nome;
+      for (const codigo of atual.resultados[i].titulares) {
+        grupo.append(new Option(`${setor.nome} · ${codigo}`, i + ":" + codigo));
+      }
+      grupo.append(new Option(setor.nome + " · Conselho inteiro", i + ":*"));
+      alvo.append(grupo);
+    }
+    novaPeticao();
+  }
+
+  function descreverTroca(r) {
+    const { tipo, setor } = r.movimento;
+    const motivo = tipo === "anual" ? "Renovação anual" :
+      `Revogação ${tipo} em ${setores[setor].nome}`;
+    const saidas = r.saidas.length === 1 ? "Sai" : "Saem";
+    const entradas = r.entradasCDT.length === 1 ? "Entra" : "Entram";
+    return `${motivo}. ${saidas} ${siglas(r.saidas)}. ${entradas} ${siglas(r.entradasCDT)}.` +
+      (r.incompleta ? " Foi preciso abrir uma prova complementar e sortear as vagas restantes." : "");
+  }
+
+  alvo.addEventListener("change", novaPeticao);
+  peticao.addEventListener("input", contarVotos);
+  presentes.addEventListener("change", zerarVotos);
+  votos.addEventListener("input", contarVotos);
+  aplicar.addEventListener("click", () => executar("destituir", movimento()));
+
   function urna(p, v) {
-    if (p.pendente) return;
     const r = resultado();
+    mostrarMandatos(r);
+    if (p.pendente) return;
     const setorCurto = setores[(s.setor + 1) % setores.length].nome;
     const inscritos = r ? s.atas[0].entradas : listas(s.setor, p, s.poucos);
     const nome = setores[s.setor].nome;
-    escrever("cabecalho", r ? (s.exemplo ? "CDT de exemplo" : "Conselhos sorteados") : "Listas de habilitados");
+    escrever("cabecalho", r ? (r.movimento ? "CDT em exercício" : s.exemplo ? "CDT de exemplo" : "Conselhos sorteados") : "Listas de habilitados");
     const quantos = r ? r.resultados.reduce((a, b) => a + b.titulares.length, 0) : 0;
     escrever("ocupacao", r ? `${quantos} de 12 titulares` : "12 vagas");
     um("#poucos").disabled = ocupado;
@@ -166,12 +274,14 @@ function montarFormacao(raiz, atualizar, anunciar, apresentar) {
     const suplente = x => x.suplentes.includes(candidato);
     const falta = `P07 ficou fora da lista de ${nome} porque não cumpriu todos os critérios da prova.`;
     const saida = um('[data-selecao="reposicao"]');
-    saida.hidden = !s.poucos && !s.exemplo;
+    saida.hidden = Boolean(r?.movimento) || (!s.poucos && !s.exemplo);
     if (!r) {
       const tamanho = inscritos[s.setor].length;
       const texto = p.apto ? `P07 concorre em ${nome}. São ${tamanho} pessoas para ${v[s.setor]} ${v[s.setor] === 1 ? "vaga" : "vagas"} de titular.` : falta;
       escrever("sorteados", texto + " Primeiro saem os titulares dos quatro setores, depois dois suplentes por setor.");
       saida.textContent = `Em ${setorCurto}, a lista é curta demais para preencher todos os postos.`;
+    } else if (r.movimento) {
+      escrever("sorteados", descreverTroca(r));
     } else {
       const meu = r.resultados[s.setor];
       const status = !p.apto ? falta : titular(meu) ? `P07 entrou como titular em ${nome}.` :
@@ -204,8 +314,8 @@ function montarFormacao(raiz, atualizar, anunciar, apresentar) {
       }
     }
     um('[data-selecao="rotacao"]').hidden = !r?.rotacao.length;
-    if (r) escrever("rotacao", "Primeira renovação · " + siglas(r.rotacao));
-    escrever("origem", `${s.exemplo ? "Exemplo" : "Primeira composição"} · 12 titulares em vagas ${s.regra === "iguais" ? "iguais por setor" : "proporcionais ao número de trabalhadores"}.`);
+    if (r) escrever("rotacao", "Próxima renovação · " + siglas(r.rotacao));
+    escrever("origem", `${r?.movimento ? "Composição em exercício" : s.exemplo ? "Exemplo" : "Primeira composição"} · 12 titulares em vagas ${s.regra === "iguais" ? "iguais por setor" : "proporcionais ao número de trabalhadores"}.`);
     escrever("composicao", r ? r.resultados.map((item, i) => `${setores[i].nome} · ${siglas(item.titulares)}`).join("\n") : "");
   }
 
@@ -220,15 +330,27 @@ function montarFormacao(raiz, atualizar, anunciar, apresentar) {
       extracoes.append(p);
     }
     linha("CDT v1 · SHA-256", "A semente é o hash das três contribuições concatenadas em ordem. O sorteio parte das listas ordenadas por código. Os já escolhidos saem antes da próxima função.");
-    for (const item of s.atas) {
-      linha(item.edicao === "inicial" ? "Primeira seleção" : "Reposição", "Contribuições simuladas\n" + item.partes.join("\n"));
+    for (const item of s.atas.flatMap(a => a.incompleta ? [a.incompleta, a] : [a])) {
+      if (item.movimento) {
+        const m = item.movimento;
+        linha("Mudança no CDT", descreverTroca(item));
+        if (m.tipo !== "anual") {
+          linha("Voto pessoal", `${m.assinaturas} assinaturas · ${m.presentes} presentes · ${m.sim} por destituir · ${m.presentes - m.sim} por manter.`);
+        }
+      }
+      const nome = item.edicao === "inicial" ? "Primeira seleção" : item.edicao === "reposicao" ? "Reposição" : "Sorteio";
+      linha(nome + " · " + item.edicao, "Contribuições simuladas\n" + item.partes.join("\n"));
       linha("Semente", item.semente);
       for (const [i, setor] of setores.entries()) {
         if (!item.entradas[i].length) continue;
         const ordem = item.resultados[i].ordem;
-        linha(`${setor.nome} · ${item.vagas[i]} ${item.vagas[i] === 1 ? "titular" : "titulares"} e 2 suplentes`,
+        linha(setor.nome,
           `Lista · ${siglas(item.entradas[i])}\nOrdem para titulares · ${siglas(ordem.titulares)}\nOrdem para suplentes · ${siglas(ordem.suplentes)}`);
       }
+      linha("Resultado por setor", item.resultados.map((r, i) =>
+        `${setores[i].nome} · ${siglas(r.titulares)} · suplentes ${siglas(r.suplentes)}`).join("\n"));
+      if (item.faltam) linha("A preencher", `${item.faltam} postos`);
+      else linha("Mandatos que terminam neste ciclo", siglas(item.rotacao));
     }
   }
 
@@ -244,7 +366,7 @@ function montarFormacao(raiz, atualizar, anunciar, apresentar) {
     um("#conferencia").textContent = "";
   }
 
-  async function executar(acao) {
+  async function executar(acao, alteracao = null) {
     if (ocupado || prova().pendente) return;
     const verificar = acao === "conferir";
     const complementar = acao === "completar";
@@ -258,14 +380,23 @@ function montarFormacao(raiz, atualizar, anunciar, apresentar) {
     let aviso;
     try {
       if (verificar) {
-        let repetida = null;
+        const refeitas = [];
         for (const ata of s.atas) {
-          repetida = await sortear(ata.vagas, ata.entradas, ata.partes, repetida);
+          const repetida = ata.movimento ?
+            await Mandatos.efetivar(refeitas, ata.movimento, Percurso.lei, ata) :
+            await sortear(ata.vagas, ata.entradas, ata.partes, refeitas.at(-1));
+          refeitas.push(repetida);
           if (token !== geracao) return;
           if (JSON.stringify(repetida) !== JSON.stringify(ata)) throw new Error("A ata diverge das entradas.");
         }
-        aviso = "Conferido. A mesma semente reproduziu as listas, os titulares, os suplentes e os prazos.";
+        aviso = "Conferido. Com as sementes registradas, a simulação reproduziu os titulares, os suplentes e os prazos.";
         um("#conferencia").textContent = aviso;
+      } else if (alteracao) {
+        const nova = await Mandatos.efetivar(s.atas, alteracao, Percurso.lei);
+        if (token !== geracao) return false;
+        s.atas.push(nova);
+        s.exemplo = false;
+        registrar();
       } else {
         const v = vagas();
         const entradas = complementar ? novasListas(antiga) : listas(s.setor, prova(), s.poucos);
@@ -290,13 +421,14 @@ function montarFormacao(raiz, atualizar, anunciar, apresentar) {
         ocupado = false;
         sujo = true;
         atualizar();
-        if (acao !== "exemplo") {
+        if (acao !== "exemplo" && acao !== "renovar") {
           anunciar(aviso || um('[data-selecao="sorteados"]').textContent);
           if (!verificar && !um("#sorteio").hidden) apresentar("sorteio");
           if (verificar && !um("#sorteio").hidden) um("#reproduzir").focus({ preventScroll: true });
         }
       }
     }
+    return token === geracao && !falha;
   }
 
   function mudar(dados) {
@@ -376,6 +508,7 @@ function montarFormacao(raiz, atualizar, anunciar, apresentar) {
   return {
     exibir, limite, botao, acao,
     ocupado: () => ocupado,
+    renovar: () => executar("renovar", { tipo: "anual" }),
     atalho() {
       if (!resultado() && !s.alterado && !ocupado && !falha) executar("exemplo");
     },

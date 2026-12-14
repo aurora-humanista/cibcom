@@ -6,6 +6,9 @@ const Percurso = ((urna) => {
   const moradores = { norte: 500, sul: 300 };
   const cota = 2;
   const energiaComum = 80;
+  const abrigo = 8;
+  const pecasPorLote = 10;
+  const autorizacao = { separada: 0, consulta: 4, recusa: 0, parcial: 2, integral: 4 };
   const forno = { norte: 1000, sul: 900 };
   const sulAvulsos = 200;
   const pedidos = 200;
@@ -19,6 +22,7 @@ const Percurso = ((urna) => {
   function inicial() {
     return {
       ciclo: 1, teto: 72, moinho: 96, norte: 400, sul: 250,
+      mesa: 0, familias: 8, cotaPao: null, lavagem: "separada",
       observadas: 100, periodo: 0.5, minuta: "B", emenda: 100, voto: "BA",
       participacao: 500, maioria: "igual", rodada: 1,
       ordem: "padaria", folga: 1, desvio: 0, aceite: "", recebimento: "confere",
@@ -40,15 +44,42 @@ const Percurso = ((urna) => {
     return { desgaste, frete, insumos, direto, total };
   }
 
-  function opcao(norte, sul, cedo) {
+  // Um pedido representa dez peças. Oito lotes do abrigo têm prioridade e ciclos
+  // exclusivos. Só pedidos familiares compatíveis podem compartilhar uma máquina.
+  function lavar(disponivelWh, familias, autorizados) {
+    const ciclosDisponiveis = Math.floor(disponivelWh / 1000);
+    if (!Number.isInteger(disponivelWh) || ciclosDisponiveis < abrigo ||
+        !Number.isInteger(familias) || familias < 0 || !Number.isInteger(autorizados) ||
+        autorizados < 0 || autorizados > 4) throw new RangeError("Confira a escala da lavanderia.");
+    const comuns = ciclosDisponiveis - abrigo;
+    // Cada par acrescenta um atendimento em um ciclo existente. Forme apenas
+    // os pares necessários para o melhor atendimento possível com este saldo.
+    const pares = Math.min(autorizados, comuns, Math.max(0, familias - comuns));
+    const atendidas = Math.min(familias, comuns + pares);
+    const pedidos = abrigo + atendidas;
+    const ciclos = pedidos - pares;
+    const triagem = pares * 250;
+    const desgaste = ciclos * 20;
+    const insumos = ciclos * 80;
+    const direto = pedidos * 150 + triagem;
+    return { abrigo, familias: atendidas, fila: familias - atendidas, pares, ciclos,
+      pecas: pedidos * pecasPorLote, livre: (disponivelWh - ciclos * 1000) / 1000,
+      desgaste: desgaste / 1000, insumos: insumos / 1000, direto: direto / 1000,
+      triagem: triagem / 1000, horas: (desgaste + insumos + direto) / 1000 };
+  }
+
+  function opcao(norte, sul, cedo, familias, pares) {
     const total = norte + sul;
     const farinha = insumos(total).farinha;
     const energia = insumos(total).energia;
-    const lavanderia = (energiaComum * 1000 - total * 40) / 1000;
+    const disponivelWh = energiaComum * 1000 - total * 40;
+    const lavanderia = disponivelWh / 1000;
+    const roupa = lavar(disponivelWh, familias, pares);
     const horasNorte = conta(norte, cedo).total;
     const horasSul = conta(sul, false).total;
     const horas = Math.round((horasNorte + horasSul) * 1000) / 1000;
-    return { norte, sul, total, farinha, energia, lavanderia, horasNorte, horasSul, horas,
+    const horasConjuntas = Math.round((horas + roupa.horas) * 1000) / 1000;
+    return { norte, sul, total, farinha, energia, lavanderia, roupa, horasConjuntas, horasNorte, horasSul, horas,
       horario: cedo ? "8h" : "10h" };
   }
 
@@ -74,26 +105,34 @@ const Percurso = ((urna) => {
       throw new RangeError("Os dois pisos precisam caber antes de se oferecerem avulsos");
     }
 
-    // A protege pelo menos 16 kWh para a lavanderia. B pode usar todo o teto
-    // já autorizado para a panificação. As minutas atendem a fila do Sul primeiro.
+    const pedidoRoupa = (abrigo + s.familias) * pecasPorLote;
+    const energiaPedida = (pedido * 40 + (abrigo + s.familias) * 1000) / 1000;
+    const limiteB = Math.min(s.teto, s.cotaPao ?? s.teto);
+    if (limiteB < 60 || limiteB % 2 !== 0 || ![4, 8, 12].includes(s.familias) ||
+        !Object.hasOwn(autorizacao, s.lavagem)) throw new RangeError("Confira os dados da mesa setorial.");
+    const pares = autorizacao[s.lavagem];
+    // A preserva 16 kWh e usa ciclos separados. B respeita as diretrizes e o
+    // limite pactuado entre os setores. As duas atendem a fila do Sul primeiro.
     function minuta(limite, cedo) {
       const teto = Math.min(capacidade, limite);
       const sul = Math.min(demandaSul, forno.sul, teto - piso);
       const norte = Math.min(demanda, forno.norte, teto - sul);
-      return opcao(norte, sul, cedo);
+      return opcao(norte, sul, cedo, s.familias, cedo ? pares : 0);
     }
     const A = minuta((energiaComum - 16) * 1000 / 40, false);
-    const original = minuta(capacidade, true);
+    const original = minuta(limiteB * 1000 / 40, true);
     const transferivel = Math.min(original.sul - pisoSul, demanda - original.norte,
       forno.norte - original.norte);
     const transferida = Math.min(s.emenda, transferivel);
-    const B = opcao(original.norte + transferida, original.sul - transferida, true);
+    const B = opcao(original.norte + transferida, original.sul - transferida, true, s.familias, pares);
     return { piso, pisoSul, avulsos, demanda, demandaSul, pedido, porFarinha, porEnergia,
-      capacidade, A, original, B, transferida, transferivel, necessario: insumos(pedido) };
+      capacidade, limiteB, pedidoRoupa, energiaPedida, A, original, B, transferida, transferivel,
+      necessario: insumos(pedido) };
   }
 
   function calcular(s) {
     const geral = preparar(s);
+    if (s.lavagem === "consulta") return { ...geral, plano: null, bloqueio: "minuta" };
     const ata = apurar(s);
     const plano = ata.plano;
     const inicio = { ...geral, ata, plano };
@@ -137,13 +176,13 @@ const Percurso = ((urna) => {
     const d = calcular(s);
     if (d.bloqueio) throw new Error("Conclua a votação e a entrega antes da próxima minuta");
     return { ...inicial(), ciclo: s.ciclo + 1, teto: s.teto, moinho: s.moinho,
-      norte: s.norte, sul: s.sul, observadas: d.confirmado ? d.extras : s.observadas,
+      norte: s.norte, sul: s.sul, familias: s.familias, observadas: d.confirmado ? d.extras : s.observadas,
       periodo: d.confirmado ? d.fim : s.periodo, emenda: 0,
       anterior: { plano: d.plano, lote: d.lote, realizado: d.total, retirados: d.piso + d.extras,
-        revisao: d.revisao, confirmado: d.confirmado } };
+        roupa: d.eleito.roupa.pecas, fila: d.eleito.roupa.fila, revisao: d.revisao, confirmado: d.confirmado } };
   }
 
   return { inicial, calcular, preparar, proxima, insumos, etapas, moradores, cota, energiaComum, forno,
-    sulAvulsos, pedidos, centesimosVT, quorum, lei };
+    lavar, abrigo, pecasPorLote, sulAvulsos, pedidos, centesimosVT, quorum, lei };
 })(typeof module === "undefined" ? Votacao : require("./votacao.js"));
 if (typeof module !== "undefined") module.exports = Percurso;

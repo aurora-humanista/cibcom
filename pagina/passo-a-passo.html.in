@@ -21,6 +21,7 @@
     <figure class="atlas" aria-label="Dos conselhos à Vila Norte">
 @@formacao@@
       <div id="municipio" class="municipio-plano">
+@@balanco@@
         <div class="prancha">
           @@rede@@
           <div class="fontes">
@@ -76,7 +77,7 @@
           <li><a href="#diretrizes"><b>05</b><span><strong>Diretrizes</strong><small>Prazos do plano</small></span><em></em></a></li>
           <li><a href="#cestas"><b>06</b><span><strong>Cestas</strong><small>Piso garantido</small></span><em></em></a></li>
           <li><a href="#procura"><b>07</b><span><strong>Procura</strong><small>Pedidos avulsos</small></span><em></em></a></li>
-          <li><a href="#minuta"><b>08</b><span><strong>Minuta</strong><small>Balanço material</small></span><em></em></a></li>
+          <li><a href="#minuta"><b>08</b><span><strong>Minuta</strong><small>Mesa dos conselhos</small></span><em></em></a></li>
           <li><a href="#emenda"><b>09</b><span><strong>Emenda</strong><small>Revisão pública</small></span><em></em></a></li>
           <li><a href="#votacao"><b>10</b><span><strong>Voto</strong><small>Plano municipal</small></span><em></em></a></li>
           <li><a href="#bairro"><b>11</b><span><strong>Bairro</strong><small>Ordens do plano</small></span><em></em></a></li>
@@ -217,23 +218,55 @@
             <span data-selecao="poucos">Simular só uma pessoa apta em Energia</span>
           </label>
           <p class="reparacao" data-selecao="reposicao" hidden></p>
-          <button type="button" id="novo-sorteio" class="abrir-pedido interativo" hidden>Reabrir as listas para outro sorteio</button>
+          <button type="button" id="novo-sorteio" class="abrir-pedido interativo" hidden>Limpar a ata e reabrir as listas</button>
           <details class="saber">
             <summary>Como funciona o sorteio?</summary>
             <p>Primeiro saem os titulares de todos os setores, depois os suplentes. A ordem do edital é Abastecimento, Energia, Transporte e Lavanderia. Se D01 se habilitou nos dois primeiros, ao ocupar uma posição sai de todas as outras listas.</p>
             <p>Na proposta, várias partes fornecem dados para uma semente pública, revelada só depois do fechamento das listas. Aqui o navegador simula as contribuições e permite conferir o resultado. Repetir o sorteio é um recurso didático.</p>
           </details>
+          <details class="saber" id="mandatos" hidden>
+            <summary>Simular uma revogação por voto popular</summary>
+            <p>Escolha uma pessoa ou um conselho setorial. As assinaturas abrem a votação. A decisão cabe aos eleitores do município.</p>
+            <label for="alvo-mandato">Qual mandato está em questão?</label>
+            <select id="alvo-mandato" aria-describedby="prazo-mandato"></select>
+            <p id="prazo-mandato"></p>
+            <div class="ajuste">
+              <label for="peticao">Assinaturas na petição</label>
+              <output for="peticao" id="apoio-peticao"></output>
+              <input type="range" data-mandato id="peticao" min="0" max="24" step="1" value="11">
+            </div>
+            <p id="minimo-peticao"></p>
+            <div id="voto-pessoal" hidden>
+              <label for="comparecimento">Participação na votação</label>
+              <select id="comparecimento">
+                <option value="240">240 eleitores</option>
+                <option value="300">300 eleitores</option>
+                <option value="500" selected>500 eleitores</option>
+                <option value="600">600 eleitores</option>
+              </select>
+              <div class="ajuste">
+                <label for="destituir">Votos para destituir</label>
+                <output for="destituir" id="votos-destituir"></output>
+                <input type="range" data-mandato id="destituir" min="0" max="500" value="250" step="1">
+              </div>
+              <div class="barra-peticao" aria-hidden="true"><i></i></div>
+              <p id="contagem-peticao"></p>
+              <p>Cada pessoa vota por si. Para simplificar, todos os presentes votam a favor ou contra. A maioria simples decide e o empate mantém o mandato.</p>
+            </div>
+            <p id="resultado-peticao" role="status"></p>
+            <button type="button" class="abrir-pedido" id="realizar-troca" hidden>Aplicar o resultado à simulação</button>
+          </details>
           <details class="saber" id="ata" hidden>
             <summary>Conferir listas, semente e resultado</summary>
             <div id="extracoes"></div>
-            <button type="button" class="abrir-pedido interativo" id="reproduzir">Refazer com a mesma semente</button>
+            <button type="button" class="abrir-pedido interativo" id="reproduzir">Reproduzir os sorteios da ata</button>
             <p id="conferencia" role="status"></p>
           </details>
           <details class="saber">
             <summary>Quanto tempo dura o mandato? E se for revogado?</summary>
-            <p>A referência é de dois anos. Na primeira formação, o sorteio também indica a metade que sai após um ano. Assim as renovações seguintes podem ser parciais.</p>
+            <p>O mandato de referência é de dois anos. Na primeira formação, o sorteio também indica a metade que sai após um ano. Assim as renovações seguintes podem ser parciais.</p>
             <p data-selecao="rotacao" hidden></p>
-            <p>Com as assinaturas exigidas, a população pode destituir uma pessoa ou todo o conselho setorial por voto pessoal, quórum e maioria simples. Na primeira hipótese, assume o primeiro suplente disponível pelo tempo restante. Na segunda, há novo sorteio sem os destituídos.</p>
+            <p>Com as assinaturas exigidas, a população pode destituir uma pessoa ou todo o conselho setorial por voto pessoal, quórum e maioria simples. Na primeira hipótese, assume o primeiro suplente disponível pelo tempo restante. Na segunda, há novo sorteio sem os destituídos. Se faltarem habilitados, o exemplo simula uma prova complementar para as vagas restantes. Na virada do ano, uma nova turma concorre às vagas que vencem e às suplências.</p>
             <a href="assembleia.html#mapa-selecao">Ver o organograma da seleção</a>
           </details>
         </section>
@@ -284,7 +317,7 @@
           </div>
           <a class="aprofundar" href="distribuicao.html#um-piso-material-para-todos">O que o piso garante? <span aria-hidden="true">↗</span></a>
         </section>
-        <section class="etapa" id="procura" data-segue="Calcular a minuta">
+        <section class="etapa" id="procura" data-segue="Reunir os conselhos">
           <p class="posicao"><span>07 / 18</span> Procura · Pedidos avulsos</p>
           <h2 tabindex="-1">E quem quer levar mais?</h2>
           <p>As células de bairro informam também a procura por pães avulsos, retirados com vales. A Vila Sul registrou 200 pedidos. <span data-dado="observacao">Na Norte, saíram 100 pães avulsos na metade do expediente.</span></p>
@@ -302,42 +335,110 @@
             <p class="conta" data-dado="demanda">800 + 200 = 1.000 pães</p>
           </div>
           <p class="anterior-ciclo" data-dado="anterior" hidden></p>
+          <p class="anterior-ciclo" id="renovacao-ciclo" hidden><span data-selecao="mudancaAnual"></span> <a href="#sorteio">Ver a nova composição e conferir a ata</a>.</p>
           <a class="aprofundar" href="sacci.html#uma-falta-que-o-total-esconde">Como estimar a procura? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="minuta" data-segue="Propor uma emenda">
-          <p class="posicao"><span>08 / 18</span> Minuta · Balanço material</p>
-          <h2 tabindex="-1">Os dois pedidos cabem?</h2>
-          <p>O <a href="#sorteio">CDT</a> elabora a minuta. O SACCI calcula os recursos necessários para os dois bairros.</p>
+          <p class="posicao"><span>08 / 18</span> Minuta · Mesa dos conselhos</p>
+          <h2 tabindex="-1" data-dado="perguntaMesa">Os pedidos cabem juntos?</h2>
+          <div class="trilha-mesa interativo" data-campo="mesa" role="group" aria-label="Elaboração da minuta">
+            <button type="button" data-valor="0">1. Pedidos</button>
+            <button type="button" data-valor="1">2. Conciliação</button>
+            <button type="button" data-valor="2">3. Propostas</button>
+          </div>
+          <div class="rodada-mesa" data-mesa="0">
+            <p>O Corpo Deliberativo Técnico (CDT) reúne os conselhos de cada setor. A primeira conta verifica o que seria preciso para atender a todos.</p>
+            <fieldset>
+              <legend>Abastecimento · farinha disponível por dia</legend>
+              <div class="escolhas interativo" data-campo="moinho">
+                <button type="button" data-valor="96">96 kg</button>
+                <button type="button" data-valor="108">Ampliado · 108 kg</button>
+              </div>
+              <p data-dado="pedidoPadaria">Para 1.700 pães, as padarias pedem 102 kg de farinha e 68 kWh. A ampliação depende da decisão de investimento.</p>
+            </fieldset>
+            <fieldset>
+              <legend>Lavanderia · pedidos das famílias</legend>
+              <div class="escolhas interativo" data-campo="familias">
+                <button type="button" data-valor="4">4 famílias</button>
+                <button type="button" data-valor="8">8 famílias</button>
+                <button type="button" data-valor="12">12 famílias</button>
+              </div>
+              <p data-dado="pedidoLavagem">Os 8 lotes do abrigo e os 8 pedidos familiares somam 160 peças. Lavá-los separadamente exige 16 kWh.</p>
+            </fieldset>
+            <p class="informe-setor" data-dado="pedidosEnergia">Energia · As duas solicitações somam 84 kWh. A rede fornece 80 kWh.</p>
+          </div>
+          <div class="rodada-mesa" data-mesa="1">
+            <p>Em A, o CDT reserva 16 kWh para lavar roupa. Experimente outra divisão em B. Cada 2 kWh dão para assar 50 pães ou realizar duas lavagens.</p>
+            <div class="placar-movel interativo" aria-hidden="true">
+              <div>Pães<b data-dado="resumoPao">1.600</b></div>
+              <div>Peças lavadas<b data-dado="resumoRoupa">160</b></div>
+              <div>Na fila<b data-dado="resumoFila">0 famílias</b></div>
+            </div>
+            <div class="ajuste interativo">
+              <label for="cotaPao">Limite do pão em B</label>
+              <output for="cotaPao" data-dado="limitePao">72 kWh</output>
+              <input type="range" id="cotaPao" min="60" max="72" step="2" value="72">
+            </div>
+            <p class="informe-setor" data-dado="efeitoLimite">Os fornos usam 64 kWh. Sobram 16 kWh para a lavanderia.</p>
+            <fieldset>
+              <legend>Conselho de trabalhadores da lavanderia</legend>
+              <p>A equipe pode juntar dois pedidos compatíveis num ciclo de 1 kWh. Separar e conferir as roupas exige mais 15 minutos de trabalho por par.</p>
+              <div class="escolhas interativo" data-campo="lavagem">
+                <button type="button" data-valor="separada">Cargas separadas</button>
+                <button type="button" data-valor="consulta">Testar em pares</button>
+              </div>
+            </fieldset>
+            <fieldset id="consentir-lavagem" class="interativo" hidden>
+              <legend>Que mudança a equipe autoriza?</legend>
+              <div class="escolhas" data-campo="lavagem">
+                <button type="button" data-valor="recusa">Recusar</button>
+                <button type="button" data-valor="parcial">Até 2 pares</button>
+                <button type="button" data-valor="integral">Até 4 pares</button>
+              </div>
+              <p data-dado="parecerLavagem">O teste supõe quatro pares possíveis. A equipe ainda precisa conferir as peças e a escala.</p>
+            </fieldset>
+          </div>
+          <div class="rodada-mesa" data-mesa="2">
+            <p>O CDT apresenta duas opções. Em A, a lavanderia conserva pelo menos 16 kWh e lava as cargas separadamente. Em B, valem os ajustes negociados.</p>
+            <div class="escolhas interativo" role="group" aria-label="Exibir no quadro" data-campo="minuta">
+              <button type="button" data-valor="A">Ver A · 10h</button>
+              <button type="button" data-valor="B">Ver B · 8h</button>
+            </div>
+            <table class="duas-minutas">
+              <caption>Entregas diárias antes da emenda</caption>
+              <thead><tr><th scope="col">Serviço</th><th scope="col">A · 10h</th><th scope="col">B · 8h</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Pães</th><td data-dado="conjuntoA">1.600</td><td data-dado="conjuntoB">1.600</td></tr>
+                <tr><th scope="row">Peças lavadas</th><td data-dado="roupaA">160</td><td data-dado="roupaB">160</td></tr>
+                <tr><th scope="row">Famílias na fila</th><td data-dado="filaA">0</td><td data-dado="filaB">0</td></tr>
+                <tr><th scope="row">Horas do pão</th><td data-dado="ha">64 h</td><td data-dado="hb">62 h</td></tr>
+                <tr><th scope="row">Horas da roupa</th><td data-dado="trabalhoRoupaA">4 h</td><td data-dado="trabalhoRoupaB">4 h</td></tr>
+                <tr><th scope="row">Horas no total</th><td data-dado="trabalhoA">68 h</td><td data-dado="trabalhoB">66 h</td></tr>
+              </tbody>
+            </table>
+            <p class="informe-setor">Transporte · A equipe aceitou uma hora a mais de frete em B. A padaria do Norte abre às 8h e poupa três horas de trabalho.</p>
+          </div>
+          <p class="resposta" data-dado="minuta">Com 96 kg de farinha, faltam 100 pães e há energia para todas as lavagens. Com o moinho ampliado, atender aos dois pedidos exige mais 4 kWh.</p>
           <details class="saber"><summary>Quem elaborou esta minuta?</summary>
             <p data-selecao="origem">A minuta reúne os quatro conselhos técnicos sorteados.</p>
             <p data-selecao="composicao"></p>
-            <p>Abastecimento verifica a farinha, Energia e Lavanderia conferem o uso da eletricidade, e Transporte avalia as entregas. A população decide entre as propostas.</p>
+            <p><a href="#sorteio">Conferir o sorteio e a ata</a></p>
+            <dl class="pareceres">
+              <div><dt>Abastecimento</dt><dd data-dado="notaAbastecimento">Confere a farinha e os limites dos fornos.</dd></div>
+              <div><dt>Energia</dt><dd data-dado="notaEnergia">Verifica se as duas propostas respeitam o limite de 80 kWh.</dd></div>
+              <div><dt>Lavanderia</dt><dd data-dado="notaLavanderia">Consulta a equipe sobre a triagem de roupas.</dd></div>
+              <div><dt>Transporte</dt><dd>O frete do Norte passa de 4 h para 5 h em B. A equipe deu seu acordo antes da consulta pública.</dd></div>
+            </dl>
+            <p>As equipes decidem sobre mudanças na própria jornada. A população pode emendar a minuta e escolhe o plano pelo voto.</p>
           </details>
-          <fieldset class="interativo">
-            <legend>Qual opção do CDT examinar?</legend>
-            <div class="escolhas" data-campo="minuta">
-              <button type="button" data-valor="A">A · Lavanderia</button>
-              <button type="button" data-valor="B">B · Panificação</button>
-            </div>
-          </fieldset>
-          <div class="tabela-material">
-            <table>
-              <caption data-dado="tituloMinuta">Um dia do plano anual · B</caption>
-              <thead><tr><th scope="col">Recurso</th><th scope="col">Pedido</th><th scope="col">Limite</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Farinha</th><td data-dado="farinhaPedida">102 kg</td><td data-dado="farinhaLimite">96 kg</td></tr>
-                <tr><th scope="row">Energia</th><td data-dado="energiaPedida">68 kWh</td><td data-dado="energiaLimite">72 kWh</td></tr>
-                <tr><th scope="row">Pães</th><td data-dado="pedidoTotal">1.700</td><td data-dado="limiteReal">1.600</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="resposta" data-dado="minuta">Faltam 100 pães. O CDT protege os dois pisos e atende primeiro a fila de avulsos do Sul. B pode usar até 72 kWh para pão.</p>
           <details class="saber">
-            <summary>Conferir a conta e ajustar recursos</summary>
-            <p>Mil pães usam 60 kg de farinha e 40 kWh. A padaria do Norte comporta 1.000 pães e a do Sul, 900. A cota de energia vale para as duas juntas. A reserva pelo menos 16 kWh à lavanderia e abre o ponto do Norte às 10h. B pode usar até o teto de energia para pão e abre o ponto às 8h.</p>
-            <p><a href="#diretrizes">Mudar os limites</a> ou <a href="#cestas">rever as cestas</a>.</p>
+            <summary>Conferir as contas e os limites</summary>
+            <p>Mil pães usam 60 kg de farinha e 40 kWh. A padaria do Norte comporta 1.000 pães e a do Sul, 900. As duas propostas protegem as cestas e atendem primeiro os avulsos do Sul. Mudar o moinho aqui também altera o investimento nas <a href="#diretrizes">diretrizes</a>.</p>
+            <p>Oito lotes do abrigo exigem ciclos exclusivos. Um pedido familiar equivale a dez peças. A fila segue a ordem de inscrição. Cada lavagem usa 1 kWh e comporta um lote ou um par autorizado. O SACCI combina apenas os pares necessários para ampliar o atendimento.</p>
+            <p data-dado="contaLavagem">Na lavanderia, cada ciclo incorpora 0,02 h de desgaste e 0,08 h de insumos. Cada lote exige 0,15 h de trabalho direto e cada par acrescenta 0,25 h de triagem.</p>
+            <p>Os coeficientes e pedidos são fictícios. O exemplo supõe equipamentos, água e pessoal disponíveis para até 20 ciclos. Uma família na fila ainda precisa de atendimento. As horas somam o trabalho dos dois serviços.</p>
+            <p><a href="#cestas">Rever as cestas</a> ou consultar <a href="planejamento.html#da-quantidade-final-aos-insumos">o cálculo dos insumos</a>.</p>
           </details>
-          <a class="aprofundar" href="planejamento.html#da-quantidade-final-aos-insumos">Como se calculam os insumos? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="emenda" data-segue="Comparar e votar">
           <p class="posicao"><span>09 / 18</span> Emenda · Revisão pública</p>
@@ -359,6 +460,7 @@
               <tr><th scope="row">Após revisão</th><td data-dado="depoisNorte">1.000</td><td data-dado="depoisSul">600</td></tr>
             </tbody>
           </table>
+          <p class="informe-setor" data-dado="emendaLavagem">O total de pães permanece o mesmo. A lavanderia mantém 160 peças e atende as 8 famílias.</p>
           <p class="resposta" data-dado="parecer">O CDT acolhe os 100 pães. O Sul mantém 500 garantidos e 100 avulsos. A decisão cabe ao município.</p>
           <details class="saber"><summary>Quem pode contestar?</summary>
             <p>A assembleia registra a emenda. O SACCI refaz a conta e o CDT publica sua resposta. Um painel de cidadãos sorteados pode exigir o registro de uma omissão ou o recálculo de um erro. Uma opção com as assinaturas exigidas também pode ir à cédula por iniciativa popular.</p>
@@ -374,10 +476,15 @@
             <tbody>
               <tr><th scope="row">Pães no Norte</th><td data-dado="an">900</td><td data-dado="depoisNorte">1.000</td></tr>
               <tr><th scope="row">Pães no Sul</th><td data-dado="as">700</td><td data-dado="depoisSul">600</td></tr>
-              <tr><th scope="row">Lavanderia</th><td data-dado="la">16 kWh</td><td data-dado="lb">16 kWh</td></tr>
+              <tr><th scope="row">Energia para lavar</th><td data-dado="la">16 kWh</td><td data-dado="lb">16 kWh</td></tr>
+              <tr><th scope="row">Peças lavadas</th><td data-dado="roupaA">160</td><td data-dado="roupaB">160</td></tr>
+              <tr><th scope="row">Famílias na fila</th><td data-dado="filaA">0</td><td data-dado="filaB">0</td></tr>
               <tr><th scope="row">Horas do pão</th><td data-dado="ha">64 h</td><td data-dado="hb">62 h</td></tr>
+              <tr><th scope="row">Horas da roupa</th><td data-dado="trabalhoRoupaA">4 h</td><td data-dado="trabalhoRoupaB">4 h</td></tr>
+              <tr><th scope="row">Horas no total</th><td data-dado="trabalhoA">68 h</td><td data-dado="trabalhoB">66 h</td></tr>
             </tbody>
           </table>
+          <p class="informe-setor" data-dado="acordoVoto">Os dois planos mantêm as cargas separadas.</p>
           <fieldset class="interativo">
             <legend>Ordene as duas opções na última cédula</legend>
             <div class="escolhas" data-campo="voto">
@@ -416,6 +523,7 @@
               <button type="button" data-valor="padaria">Padaria</button>
               <button type="button" data-valor="moinho">Moinho</button>
               <button type="button" data-valor="energia">Rede elétrica</button>
+              <button type="button" data-valor="lavanderia">Lavanderia</button>
             </div>
           </fieldset>
           <p class="resposta" data-dado="instrucao">A Padaria Norte deve entregar 1.000 pães por dia, com retirada a partir das 8h. A cesta garantida tem prioridade.</p>
@@ -554,6 +662,8 @@
             </div>
           </fieldset>
           <p class="resposta" data-dado="balanco">A loja registrou 200 avulsos. Um dia isolado não muda o pedido anual de 1.000 pães por dia.</p>
+          <p id="proxima-rotacao" class="informe-setor interativo" hidden>Ao iniciar outro ciclo anual, terminam seis mandatos. Saem do CDT <span data-selecao="saem"></span>. Os outros seis titulares permanecem. <a href="#sorteio">Ver mandatos</a>.</p>
+          <p id="erro-renovacao" role="status"></p>
           <details class="balanco">
             <summary>Conferir o balanço do ciclo</summary>
             <dl>
@@ -562,6 +672,8 @@
               <div><dt><a href="#votacao">Plano eleito</a></dt><dd data-dado="decisao">B · 8h</dd></div>
               <div><dt><a href="#bairro">Lote do Norte</a></dt><dd data-dado="lote">1.000 pães</dd></div>
               <div><dt><a href="#bairro">Lote do Sul</a></dt><dd data-dado="eleitoSul">600 pães</dd></div>
+              <div><dt><a href="#minuta">Lavanderia no plano</a></dt><dd data-dado="decisaoRoupa">160 peças</dd></div>
+              <div><dt><a href="#votacao">Famílias na fila</a></dt><dd data-dado="filaEleita">0</dd></div>
               <div><dt><a href="#moinho">Farinha recebida</a></dt><dd data-dado="peso">60 kg</dd></div>
               <div><dt><a href="#padaria">Trabalho previsto</a></dt><dd data-dado="previsto">33 h</dd></div>
               <div><dt><a href="#padaria">Trabalho realizado</a></dt><dd data-dado="total">33 h</dd></div>
@@ -590,21 +702,24 @@
       <div>
         <h2>Doze vagas, quatro setores</h2>
         <p>As quantidades de pessoas e vagas, os dois critérios de divisão e os códigos são fictícios. Cada setor tem uma função neste exemplo. A prova usa dados próprios. Os demais candidatos já fizeram suas provas. Uma nova tentativa simula outra seleção.</p>
-        <p>O exercício acompanha a primeira composição do CDT. As minutas seguintes isolam as mudanças da procura e mantêm a composição em exibição. A renovação anual e as votações de destituição estão descritas no <a href="#sorteio">sorteio</a>. A composição não altera as receitas, a capacidade nem o peso do voto popular.</p>
+        <p>No <a href="#sorteio">sorteio</a>, é possível simular uma destituição. Adotamos a referência de 2% de assinaturas e quórum de 50% entre 600 eleitores. Cada nova minuta anual renova seis mandatos e as suplências. O exemplo supõe uma nova turma fictícia de dez habilitados por setor. Cada reposição preserva o vencimento da vaga. A composição não altera as receitas, a capacidade nem o peso do voto popular.</p>
         <h2>Um recorte do plano central</h2>
         <p>Acompanhamos o abastecimento de duas vilas em um dia representativo. As escolhas de longo e médio prazo simulam decisões de ciclos anteriores. Ampliar um moinho leva anos. A farinha indicada já desconta as reservas e os demais usos. Os 80 kWh correspondem à parcela da energia que os dois serviços partilham.</p>
         <p>Os demais setores, o abastecimento de milho, as condições ambientais, as horas disponíveis e as regras de distribuição são dados como viáveis e iguais nas duas opções. O exercício não resolve a matriz de toda a economia nem testa o equilíbrio entre vales e bens. A cesta com dois pães é uma convenção do exemplo.</p>
         <h2>Da consulta à votação</h2>
         <p>As unidades informam técnicas, estoques e horas. Os conselhos técnicos de setor são sorteados entre os habilitados em prova de aptidão e têm mandatos revogáveis. Juntos, elaboram a minuta. O Sistema Automatizado de Coleta e Computação de Informação (SACCI) calcula as consequências das propostas.</p>
-        <p>As assembleias podem emendar o plano. O CDT responde antes do voto. No exemplo, as duas versões iniciais atendem primeiro a fila de avulsos do Sul. A preserva ao menos 16 kWh para a lavanderia. B permite empregar todo o teto de energia aprovado para pão e garante retirada mais cedo no Norte. A emenda altera B. A <a href="democracia.html#como-se-vota">votação ordenada</a> abrange o plano e a lei de parâmetros.</p>
+        <p>As assembleias podem emendar o plano. O CDT responde antes do voto. No exemplo, as duas versões iniciais atendem primeiro a fila de avulsos do Sul. A preserva ao menos 16 kWh para a lavanderia. Em B, os conselhos ajustam a parcela da energia para o pão dentro do teto aprovado. A lavanderia pode autorizar a triagem de pares de pedidos. A emenda redistribui os pães de B entre as vilas, sem alterar o total de lavagens. A <a href="democracia.html#como-se-vota">votação ordenada</a> abrange o plano e a lei de parâmetros.</p>
         <p>Na <a href="assembleia.html">Assembleia do pão</a>, outro exemplo permite testar assinaturas, impasses e uma cédula com três opções. Nos <a href="assembleia.html#organogramas">organogramas</a>, consulte quem prepara e fiscaliza as decisões.</p>
+        <h2>Dois serviços disputam energia</h2>
+        <p>Na <a href="#minuta">mesa dos conselhos</a>, cada lote de dez peças ocupa um ciclo de 1 kWh. O abrigo tem oito ciclos exclusivos. As famílias podem compartilhar ciclos quando a equipe confirma a compatibilidade das roupas e aceita a triagem adicional. Com o moinho ampliado e os pedidos iniciais, 100 pães a mais usam 4 kWh. Em cargas individuais, quatro famílias precisam esperar.</p>
+        <p>O limite de energia das padarias é um máximo. A lavanderia pode usar a sobra. A energia que não completa uma lavagem fica livre. A contabilidade da lavanderia inclui 0,02 h de desgaste e 0,08 h de insumos por ciclo, 0,15 h de trabalho por lote e 0,25 h de triagem por par. São hipóteses didáticas. A execução acompanha o pão do Norte. Para a lavanderia, a página mostra as entregas e a fila previstas no plano aprovado.</p>
         <h2>Contar uma hora uma vez</h2>
         <p>Na <a href="trabalho.html#contabilidade-social-geral">conta da Padaria Norte</a>, o total <strong>T = (F + C) + L</strong> soma desgaste (F), insumos e serviços (C) e trabalho direto (L). Para mil pães, farinha, energia e demais ingredientes incorporam 12 h, 2 h e 1 h. Essas parcelas variam com a quantidade. O desgaste vale 2 h por lote em cada padaria.</p>
         <p>Na rota usual, são 4 h de frete e 14 h de trabalho na padaria por lote. Para oferecer pão às 8h no Norte, as equipes concordaram antes do voto com 5 h de frete e 11 h na padaria. O Sul mantém a rota usual. As horas das opções cobrem o pão dos dois bairros. A conferência posterior acompanha apenas a Padaria Norte.</p>
         <p>O desvio testa uma mudança posterior. Uma equipe de apoio tem folga e parte de uma garagem mais distante. As horas de trabalho contam o esforço das equipes, mesmo quando trabalham em paralelo. O ajuste na padaria usa a capacidade já aprovada. A taxa de 0,04 VT por pão avulso ilustra o cancelamento dos vales. A cozinha comunitária recebe as sobras.</p>
         <h2>Revisar uma previsão</h2>
         <p>A estimativa por horário supõe chegadas a ritmo constante. A loja acompanha a disponibilidade diariamente. A proposta de referência admite revisar a cesta a cada 180 dias com uma janela de 90 dias. O <a href="experimentos.html#estabilidade">experimento de ajuste</a> examina o cálculo conjunto de vários bens.</p>
-        <p>Aqui, uma consulta à comunidade pode confirmar a estimativa observada ao longo da janela. Esse pedido segue para outra minuta anual e passa de novo pelas restrições e pelo voto. A simulação conserva as escolhas estruturais e as preferências de cesta. Emenda, cédula e execução voltam a ser ilustrativas.</p>
+        <p>Aqui, uma consulta à comunidade pode confirmar a estimativa observada ao longo da janela. Esse pedido segue para outra minuta anual e passa de novo pelas restrições e pelo voto. A simulação conserva as escolhas estruturais, as preferências de cesta e os pedidos diários das famílias à lavanderia. A negociação sobre a triagem recomeça a cada minuta. A fila de um dia não é projetada como uma dívida de um ano inteiro. Emenda, cédula e execução voltam a ser ilustrativas.</p>
       </div>
     </details>
   </aside>

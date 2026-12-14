@@ -1,0 +1,75 @@
+        <div id="balanco-setorial" class="balanco-setorial interativo" hidden>
+          <div class="desenho-setorial">
+            <div class="rotulo-setorial">
+              <span data-dado="faseQuadro">Pedidos dos setores</span>
+              <span data-dado="referenciaQuadro">Um dia</span>
+            </div>
+            <svg class="circuito-setorial" role="img" aria-labelledby="partilha-title partilha-desc" viewBox="0 0 720 155" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+              <title id="partilha-title">A rede elétrica da padaria e da lavanderia</title>
+              <desc id="partilha-desc">Um circuito comum liga os fornos à esquerda e as máquinas de lavar à direita. Os dois serviços dividem oitenta quilowatts-hora por dia.</desc>
+              <defs>
+                <pattern id="trama-placa" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="currentColor" stroke-width="1"/></pattern>
+                <g id="pao-forno">
+                  <path d="M0 10C0-1 22-5 28 7Q31 13 25 13H4Q0 13 0 10Z" class="miolo"/>
+                  <path d="M9 2l4 5m4-6 4 5"/>
+                </g>
+                <g id="roupa-dobrada">
+                  <path d="M0 0H40Q51 5 40 10H0Q-10 5 0 0Z" class="painel-solido"/>
+                  <path d="M11 0V10M16 0V10M29 4H40" stroke-width="1.5"/>
+                </g>
+              </defs>
+              <g class="linha-setorial">
+                <path d="M204 84H272L295 61H425L448 84H516M220 98H277L297 78H423L443 98H495" stroke-width="1.65"/>
+                <path d="M216 35H249L261 47H289M504 35H471L459 47H431M296 107H274L257 124H223M424 107H446L463 124H497" stroke-dasharray="4 6"/>
+                <circle cx="272" cy="84" r="4"/><circle cx="448" cy="84" r="4"/>
+              </g>
+              <g class="lado-pao" transform="translate(60 7)">
+                <path d="M48 42V12H77V42M44 12V4H81V12ZM51 19H63M68 32H77M53 26H57M35 41 46 30M87 35V22H109V33" class="painel-solido"/>
+                <path d="M18 62Q74 -6 147 62V137H18ZM9 62Q79 -22 156 62H9Z" class="painel-solido"/>
+                <path d="M18 69H147M21 119H145M18 128H147M37 119V128M69 128V137M101 119V128M127 128V137M24 76V86M143 106V113M142 77V81M24 103V111" stroke-width="1.6"/>
+                <path d="M34 115V93C34 67 132 67 132 93V115ZM40 110V94C40 75 126 75 126 94V110Z"/>
+                <path d="M57 58L66 46H99L109 58M73 52H92M30 49H43M117 49H129"/>
+                <use href="#pao-forno" x="46" y="96"/><use href="#pao-forno" x="76" y="96"/>
+                <path d="M37 113H109L152 125H187V129H151L103 117H37Z" class="painel-solido"/>
+                <path d="M154 86l8-14m-1 19 15-8m-14 18h19"/>
+                <path d="M8 137H158M16 142H51M107 142H129" stroke-width="1.5"/>
+              </g>
+              <g class="lado-lavagem" transform="translate(501 6)">
+                <rect x="33" y="18" width="104" height="120" rx="4" class="painel-solido"/>
+                <path d="M137 20L149 30V138H137ZM34 45H137M34 125H136M42 138v4h17v-4m53 0v4h17v-4"/>
+                <path d="M141 31h5v97h-5z" fill="url(#trama-placa)" stroke="none"/>
+                <rect x="42" y="26" width="30" height="10" rx="1"/><path d="M53 30H62M84 32h3m5 0h3m6 0h3"/>
+                <circle cx="121" cy="32" r="7"/><path d="M121 32l3-4"/>
+                <circle cx="86" cy="85" r="32"/><circle cx="86" cy="85" r="26"/>
+                <path d="M61 82Q73 76 85 84T112 82Q110 108 86 111Q63 110 61 82Z" class="agua-sabao"/>
+                <path d="M71 91q8-6 17 0t15 0M81 100l8 1M68 77l7-8M77 74l4-6"/>
+                <circle cx="99" cy="76" r="2"/><circle cx="88" cy="69" r="3"/>
+                <use href="#roupa-dobrada" x="4" y="128"/><use href="#roupa-dobrada" x="8" y="118"/><use href="#roupa-dobrada" x="2" y="108"/>
+                <path d="M50 18V9Q50 2 57 2H107Q114 2 114 9V18M62 10H83M91 10H99M-7 138H165M1 144h37M79 144h22"/>
+              </g>
+              <rect x="281" y="29" width="158" height="102" rx="8" class="nodo-setorial"/>
+              <path d="M358 17L342 43H357L355 59L378 31H363L368 17Z" class="raio-setorial"/>
+            </svg>
+            <div class="energia-setorial"><b>80 kWh</b><span>por dia</span></div>
+            <div class="servicos">
+              <div><b data-dado="paesMesa">1.700 pães</b><span data-dado="energiaForno">68 kWh</span></div>
+              <div><b data-dado="pecasMesa">160 peças</b><span data-dado="energiaRoupa">16 kWh</span></div>
+            </div>
+            <div class="regua-setorial" aria-hidden="true"><i></i><i></i><i></i><em></em></div>
+            <p data-dado="saldoRede">84 kWh pedidos · faltam 4 kWh</p>
+          </div>
+          <div class="ficha-atendimento">
+            <div class="linha-pedidos"><strong data-dado="tituloPaes">Pães pedidos</strong><span data-dado="bairrosMesa">Norte 1.000 · Sul 700</span></div>
+            <div class="linha-pedidos"><strong data-dado="tituloRoupas">Roupa do abrigo</strong><span>8 lotes · 80 peças</span></div>
+            <div class="linha-pedidos"><strong>Famílias</strong><span data-dado="familiasMesa">8 pedidos · 80 peças</span></div>
+            <div class="varal" aria-hidden="true">
+              <template id="lote-roupa">
+                <svg viewBox="0 0 44 42" aria-hidden="true" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M15 6Q22 11 29 6L39 11 42 20 34 23 32 19V37H12V19L10 23 2 20 5 11Z"/>
+                  <path d="M15 6Q22 19 29 6M13 33H31M3 17l8 3M41 17l-8 3" fill="none"/>
+                </svg>
+              </template>
+            </div>
+            <p data-dado="legendaFila">Uma camisa representa um pedido de dez peças.</p>
+          </div>
+        </div>

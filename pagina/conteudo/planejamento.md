@@ -8,7 +8,13 @@ Se uma padaria precisa entregar mais pão, alguém terá de moer o trigo, transp
 
 O [SACCI](sacci.md) reúne essas relações numa matriz de insumos e produtos. O cálculo percorre a rede para estimar a produção necessária em cada setor. O mesmo raciocínio permite somar às horas da padaria as horas de trabalho já empregadas na farinha, na energia e no transporte. A [conta de mil pães](trabalho.md#contabilidade-social-geral) mostra como os conselhos podem conferir essas estimativas depois da entrega.
 
-No [passo a passo do plano central](passo-a-passo.md#diretrizes), mude o investimento no moinho e a energia que as padarias podem usar. Compare as [duas minutas](passo-a-passo.md#minuta) para ver o que sobra para a lavanderia.
+## Quem fica na fila quando falta energia?
+
+Na [mesa dos conselhos](passo-a-passo.md#minuta), experimente ampliar o moinho para **108 kg** e manter os pedidos de **oito famílias**. Agora há farinha para os 1.700 pães pedidos. Mas os fornos precisam de 68 kWh e a lavanderia pede 16 kWh. A rede fornece 80 kWh por dia.
+
+A proposta A reserva 16 kWh para lavar as 160 peças e deixa 100 pães por entregar. Em B, assar os 1.700 pães deixa energia para lavar 120 peças em cargas separadas. O abrigo recebe tudo. Quatro famílias ficam na fila.
+
+Em **Conciliação**, teste juntar pedidos compatíveis. Cada par poupa um ciclo de máquina e acrescenta 15 minutos de triagem. O conselho de trabalhadores da lavanderia pode recusar ou autorizar a mudança. Se aceitar quatro pares, as duas entregas cabem nos 80 kWh. Compare as horas de trabalho antes de [votar](passo-a-passo.md#votacao) ou mude o [investimento e o teto de energia](passo-a-passo.md#diretrizes).
 
 ## Duas técnicas para a mesma entrega
 
