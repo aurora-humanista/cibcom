@@ -4,7 +4,10 @@
         <header>
           <h1>O que é <span>o Cibcom?</span></h1>
           <p>O Cibcom é um projeto aberto de planejamento econômico por democracia direta. A população vota as metas e os conselhos de trabalhadores decidem como produzir.</p>
-          <a class="conhecer" href="#projeto">Conheça a proposta <span aria-hidden="true">↓</span></a>
+          <div class="entrada">
+            <a class="conhecer" href="passo-a-passo.html">Ver passo a passo <span aria-hidden="true">→</span></a>
+            <a class="conhecer" href="assembleia.html">Simule uma votação <span aria-hidden="true">→</span></a>
+          </div>
         </header>
         <noscript><p>Na Mesa, uma assembleia compara maneiras de usar os recursos comuns. Ative o JavaScript para mudar as hipóteses ou <a href="experimentos.html">leia os resultados dos sete exemplos</a>.</p></noscript>
         <section id="pauta" aria-labelledby="assunto">
@@ -119,7 +122,7 @@
           <button type="button" class="voto" aria-pressed="false"><i aria-hidden="true"></i><span></span></button>
         </div>
         <p id="retorno" aria-live="polite"></p>
-        <p class="local">Exercício individual. A escolha fica nesta página.</p>
+        <p class="local">A escolha fica nesta página. Na <a href="assembleia.html#votar">Assembleia</a>, você pode ordenar planos e conferir o resultado coletivo.</p>
         <button type="button" id="limpar" hidden>Desfazer voto</button>
       </section>
       <section class="memoria" aria-labelledby="titulo-conta">
@@ -151,10 +154,11 @@
         <figcaption>Quem faz o quê</figcaption>
         <ol>
           <li><a href="democracia.html">A população</a>Vota prioridades e limites.</li>
-          <li><a href="planejamento.html">As equipes técnicas</a>Calculam o que cada plano exige.</li>
+          <li><a href="planejamento.html">Os conselhos técnicos</a>Elaboram as opções e respondem às emendas.</li>
           <li><a href="trabalho.html">Os conselhos</a>Organizam o trabalho nas unidades.</li>
-          <li><a href="sacci.html">O SACCI</a>Reúne os dados das entregas para a revisão do plano.</li>
+          <li><a href="sacci.html">O SACCI</a>Calcula os efeitos das propostas e acompanha as entregas.</li>
         </ol>
+        <a href="assembleia.html#organogramas">Explorar os organogramas</a>
       </figure>
     </section>
     <nav class="notas roteiro" aria-labelledby="titulo-guia" id="como-funciona">

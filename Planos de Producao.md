@@ -14,9 +14,9 @@ Os planos de horizonte menor são decompostos do de horizonte maior e devem ser 
 
 ## 2. Estrutura do plano de curto prazo
 
-O plano de curto prazo é um vetor de metas e um conjunto de restrições:
+O [CDT elabora a minuta](Elaboracao%20Democratica%20do%20Plano.md) a partir das necessidades e capacidades informadas. Antes de apresentar as opções completas à votação, publica as emendas das assembleias, o efeito de cada uma na rede e a resposta fundamentada. Cada opção especifica as metas e restrições a seguir.
 
-- **Vetor de produção final** y: quantidades de cada bem e serviço destinadas ao consumo individual (Qⱼ), ao consumo coletivo gratuito (saúde, educação, cultura), ao investimento (ampliação e reposição de meios de produção), à reserva e à exportação.
+- **Vetor de produção final** y: quantidades de cada bem e serviço destinadas ao consumo individual (Qⱼ), ao consumo coletivo gratuito (saúde, educação, cultura), ao investimento (ampliação e parcela da reposição de meios de produção ainda não incluída em A), à reserva e à exportação.
 - **Restrições de mínimos**: níveis de atendimento mínimos por domínio dos [Mínimos Cibercomunistas](M%C3%ADnimos%20Cibercomunistas/introducao.md) (alimentação, moradia, saúde, educação, acesso digital, cultura, mobilidade), expressos em quantidades físicas e indicadores (por exemplo, kcal/pessoa/dia e prevalência de insegurança alimentar). Um plano que não os satisfaz é inválido; o CDT só pode submeter opções que os cumpram, e o SACCI verifica isso antes da publicação.
 - **Restrições físicas**: tetos por período de emissões, uso de água, materiais críticos, uso do solo, por esfera.
 - **Restrição de trabalho**: Σᵢ hᵢ ≤ horas socialmente disponíveis, com desagregação por qualificação e região.
@@ -99,3 +99,5 @@ Cada plano é publicado com: o vetor y e as restrições; a matriz A e o vetor l
 Qualquer nó, conselho ou grupo pode registrar previsões em faixas com suas probabilidades. Publicam-se a fonte, a data de corte, os interesses declarados, os critérios de combinação e a pontuação nos casos anteriores já conferidos. Uma previsão sobre o caminho executado pode ser confrontada com os registros. O que outra obra teria poupado continua sendo uma estimativa.
 
 Cada investimento tem datas de revisão e uma unidade responsável. A cada período, o SACCI atualiza as previsões e compara as combinações que ainda cabem nos recursos disponíveis. Guarda as opções, a recomendação e os fundamentos da decisão na data em que foi tomada. Depois publica as entregas, as divergências e a devolução dos meios. A independência das previsões, os casos de contestação e a revisão do direito de uso seguem [Investimento e Responsabilidade](Investimento%20e%20Responsabilidade.md).
+
+Na execução, a [Contabilidade Social Geral](Contabilidade%20Social%20Geral.md) liga cada versão às quantidades aceitas, às horas apuradas e às entregas no prazo. Publicam-se a cobertura, as pendências e a versão das horas usadas para avaliar os insumos. A minuta seguinte identifica quais resultados observados tomou como referência e quais premissas alterou.

@@ -1,0 +1,14 @@
+﻿Período;Registro fictício;Unidade;Pães;F (h);C com transporte (h);L (h);Total (h);Minutos por pão;Transporte adicional (h);Horas poupadas ante a minuta
+Encerrado;Plano;Norte;1000;2;18;12;32;1,92;;
+Encerrado;Apuração;Norte;1000;2;19;14;35;2,10;;
+Encerrado;Apuração;Centro;1500;3;24;15;42;1,68;;
+Encerrado;Apuração;Sul;500;1;8;4;13;1,56;;
+Encerrado;Soma das apurações;Conjunto;3000;6;51;33;90;1,80;;
+Próximo;Minuta;Norte;1000;2;19;14;35;2,10;;
+Próximo;Emenda estimada;Norte;1000;2;19;11;32;1,92;0;3
+Próximo;Emenda estimada;Norte;1000;2;20;11;33;1,98;1;2
+Próximo;Emenda estimada;Norte;1000;2;21;11;34;2,04;2;1
+Próximo;Emenda estimada;Norte;1000;2;22;11;35;2,10;3;0
+Próximo;Emenda estimada;Norte;1000;2;23;11;36;2,16;4;-1
+Próximo;Emenda estimada;Norte;1000;2;24;11;37;2,22;5;-2
+Próximo;Emenda estimada;Norte;1000;2;25;11;38;2,28;6;-3

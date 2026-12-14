@@ -2,13 +2,13 @@
 
 Modelo de planejamento econômico cibernético sob democracia direta digital, cálculo em unidades físicas e em tempo de trabalho, e distribuição por vales-trabalho.
 
-O **[site do Cibcom](docs/index.html)** apresenta a proposta e a Mesa de planejamento. O [guia em oito capítulos](docs/como-funciona.html) acompanha o percurso de uma decisão, da votação à entrega. O [glossário](docs/glossario.html) explica a terminologia. Os [experimentos](docs/experimentos.html) mostram as contas, os resultados e os limites dos testes.
+O **[site do Cibcom](docs/index.html)** apresenta a proposta e a Mesa de planejamento. Em [Como nasce o plano](docs/passo-a-passo.html), simule a escolha das metas anuais de dois bairros e acompanhe um lote de pão até a revisão do plano. Na [Assembleia do pão](docs/assembleia.html), proponha uma emenda, ordene os planos e confira o resultado. Os [organogramas](docs/assembleia.html#organogramas) mostram quem elabora, decide, executa e fiscaliza. O [guia em oito capítulos](docs/como-funciona.html) acompanha o percurso de uma decisão, da votação à entrega. O [glossário](docs/glossario.html) explica a terminologia. Os [experimentos](docs/experimentos.html) mostram as contas, os resultados e os limites dos testes.
 
 Abra `docs/index.html` no navegador para usar a versão local. Consulte o [caderno de dados](docs/dados.zip) e as [instruções de atualização e publicação](pagina/README.md).
 
 ## Proposta geral
 
-O Cibcom propõe a propriedade social dos meios de produção e a decisão democrática sobre o destino do trabalho. A população escolhe quais necessidades atender primeiro e que limites respeitar. As equipes técnicas calculam o que cabe em cada plano. Os conselhos das unidades decidem como executar as tarefas e podem propor outras técnicas.
+O Cibcom propõe a propriedade social dos meios de produção e a decisão democrática sobre o destino do trabalho. A população escolhe quais necessidades atender primeiro e que limites respeitar. Os conselhos técnicos setoriais elaboram as alternativas. Os conselhos de trabalhadores e as células territoriais podem emendar a minuta e têm direito a uma resposta pública antes da votação.
 
 Se duas obras precisam do mesmo aço, como avaliar o que se perde ao escolher uma delas? Se só a oficina conhece uma terceira opção, como ela chega a mudar o plano? Essas perguntas orientaram a primeira etapa de experimentos.
 
@@ -16,11 +16,13 @@ Se duas obras precisam do mesmo aço, como avaliar o que se perde ao escolher um
 
 ## Estrutura do modelo
 
-**O que produzir.** A população vota planos elaborados por um Corpo Deliberativo Técnico revogável, sob a regra do quórum mínimo. O plano prevê um piso comum de bens e serviços. Para as demais escolhas de consumo, cada pessoa dispõe de vales-trabalho pessoais e intransferíveis, cancelados na retirada.
+**O que produzir.** O [Corpo Deliberativo Técnico (CDT)](Elaboracao%20Democratica%20do%20Plano.md) reúne os conselhos técnicos de cada setor. Seus membros passam por [prova de aptidão e sorteio público](Provas%20de%20Aptidao.md). A população pode revogar o mandato de um integrante ou de todo o conselho setorial. O CDT apresenta pelo menos duas opções de plano para voto direto, sob a regra do quórum mínimo. Cada plano garante um piso comum de bens e serviços. Para as demais escolhas de consumo, cada pessoa dispõe de vales-trabalho pessoais e intransferíveis, cancelados na retirada.
 
 **Como produzir.** O Sistema Automatizado de Coleta e Computação de Informação (SACCI) mantém a matriz de insumos e produtos, decompõe o plano em ordens de produção e suprimento e recalcula alternativas diante de mudanças. Os conselhos organizam o trabalho nas unidades. Os [mandatos e as regras de consentimento](docs/trabalho.html) definem o que cada conselho pode decidir.
 
 **Como conferir.** O sistema cruza os registros de envio e recebimento. A qualidade de uma entrega e a capacidade que uma unidade deixou de declarar podem exigir verificação local. O [programa de verificação](Programa%20de%20Verificacao.md) explicita o que colocaria cada regra em dúvida.
+
+**Como acompanhar o plano.** A [Contabilidade Social Geral](Contabilidade%20Social%20Geral.md) permite conferir quanto trabalho entrou em cada produto, comparar o previsto com o realizado e calcular o efeito de uma emenda sobre outras unidades. Experimente [mudar a rota da farinha](docs/trabalho.html#como-emendar-o-plano).
 
 ## O que testamos e por quê
 
@@ -50,6 +52,9 @@ Encerramos a rodada de simulações sobre cálculo e conhecimento. Os [seis prot
 |---|---|
 | [Cálculo e conhecimento](Calculo%20e%20Conhecimento.md) | Fundamentos, evidência e limites das respostas sobre a comparação dos meios de produção e o conhecimento local |
 | [Democracia Direta Digital](Democracia%20Direta%20Digital.md) | Células, esferas de decisão, atribuição de esferas, corpos técnico e executivo, recall, enquadramento das opções, carga decisória (lei de parâmetros, decisão por exceção, delegação por tema, minipúblicos), segurança do voto |
+| [Elaboração democrática do plano](Elaboracao%20Democratica%20do%20Plano.md) | Conselhos técnicos setoriais, emendas de trabalhadores e bairros, comparação em horas e resposta do CDT |
+| [Contabilidade Social Geral](Contabilidade%20Social%20Geral.md) | Desgaste, insumos, trabalho direto, tempo médio social e conferência das entregas |
+| [Provas de aptidão](Provas%20de%20Aptidao.md) | Quem escreve, corrige e fiscaliza as provas, como recorrer e quem participa do sorteio |
 | [Quórum Mínimo](Quorum%20Minimo.md) | Definição formal do quórum com preferência ordenada, rodadas, dissolução e validação provisória |
 | [Planos de Produção](Planos%20de%20Producao.md) | Horizontes, estrutura e decomposição do plano, custo de plano e de equilíbrio, FAA, taxa de dedução d, equação de fechamento, fundo de reserva e [Replanejamento do Consumo](Replanejamento%20do%20Consumo.md) |
 | [Investimento e Responsabilidade](Investimento%20e%20Responsabilidade.md) | Escolha conjunta de obras, revisão por etapa, ensaios, previsões independentes e prestação de contas |

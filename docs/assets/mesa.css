@@ -302,7 +302,7 @@ dialog p{border-top:1px solid var(--friso);padding:1.1rem 0}
 .capitulos b{font-weight:540;letter-spacing:-.022em}
 .capitulos a::after{content:"→";margin-left:auto}
 .capitulos a:hover b{text-decoration:underline}
-.sem-js .registro,.sem-js .maquina,.sem-js #pauta,.sem-js .conhecer{display:none}
+.sem-js .registro,.sem-js .maquina,.sem-js #pauta{display:none}
 .sem-js .abertura{display:grid;grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));align-items:center}
 .sem-js .abertura noscript{max-width:49ch}
 @media(max-width:749px){
@@ -339,3 +339,7 @@ dialog p{border-top:1px solid var(--friso);padding:1.1rem 0}
   #projeto .ciclo{font-size:1rem;max-width:none;margin-top:.55em}
   .ciclo li{padding-bottom:.91em}
 }
+
+.entrada{display:flex;gap:0 1.3em;flex-wrap:wrap}
+.cedula .local a{color:var(--cor);font-weight:620}
+.ciclo>a{margin-top:.84em;text-decoration:underline}

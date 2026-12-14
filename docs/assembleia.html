@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR" class="sem-js" data-tinta="azul">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simule a divisão da farinha entre dois bairros. Apresente uma emenda, ordene os planos e confira cada voto.">
+  <meta property="og:title" content="Assembleia do pão · Cibcom">
+  <meta property="og:description" content="Simule a divisão da farinha entre dois bairros. Apresente uma emenda, ordene os planos e confira cada voto.">
+  <meta property="og:site_name" content="Cibcom">
+  <meta property="og:locale" content="pt_BR">
+  <title>Assembleia do pão · Cibcom</title>
+  <link rel="icon" type="image/svg+xml" href="assets/sinal.svg">
+  <link rel="stylesheet" href="assets/comum.css">
+  <link rel="stylesheet" href="assets/assembleia.css">
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/votacao.js"></script>
+  <script defer src="assets/assembleia.js"></script>
+</head>
+<body id="inicio" class="pagina-assembleia">
+  <a class="pular" href="#conteudo">Ir ao conteúdo</a>
+  <header class="expediente largura">
+    <a class="nome" href="index.html" aria-label="Cibcom, página inicial"><svg xmlns="http://www.w3.org/2000/svg" class="assinatura" role="img" aria-label="Cibcom" width="727" height="135" viewBox="0 0 727 135">
+  <title>Cibcom</title>
+  <g class="simbolo" transform="scale(1.35)" fill="currentColor" color="#184aab" fill-rule="evenodd"><g transform="translate(50 50)"><g class="bancadas"><path d="M1.65 -47.972A48 48 0 0 1 22.557 -42.37L17.853 -34.223A38.6 38.6 0 0 0 1.65 -38.565ZM25.415 -40.72A48 48 0 0 1 40.72 -25.415L32.573 -20.711A38.6 38.6 0 0 0 20.711 -32.573ZM42.37 -22.557A48 48 0 0 1 47.972 -1.65L38.565 -1.65A38.6 38.6 0 0 0 34.223 -17.853ZM47.972 1.65A48 48 0 0 1 42.37 22.557L34.223 17.853A38.6 38.6 0 0 0 38.565 1.65ZM40.72 25.415A48 48 0 0 1 25.415 40.72L20.711 32.573A38.6 38.6 0 0 0 32.573 20.711ZM22.557 42.37A48 48 0 0 1 1.65 47.972L1.65 38.565A38.6 38.6 0 0 0 17.853 34.223ZM-1.65 47.972A48 48 0 0 1 -22.557 42.37L-17.853 34.223A38.6 38.6 0 0 0 -1.65 38.565ZM-25.415 40.72A48 48 0 0 1 -40.72 25.415L-32.573 20.711A38.6 38.6 0 0 0 -20.711 32.573ZM-42.37 22.557A48 48 0 0 1 -47.972 1.65L-38.565 1.65A38.6 38.6 0 0 0 -34.223 17.853ZM-47.972 -1.65A48 48 0 0 1 -42.37 -22.557L-34.223 -17.853A38.6 38.6 0 0 0 -38.565 -1.65ZM-40.72 -25.415A48 48 0 0 1 -25.415 -40.72L-20.711 -32.573A38.6 38.6 0 0 0 -32.573 -20.711ZM-22.557 -42.37A48 48 0 0 1 -1.65 -47.972L-1.65 -38.565A38.6 38.6 0 0 0 -17.853 -34.223Z"/><path d="M-15.784 -31.239A35 35 0 0 1 15.784 -31.239L11.776 -24.297A27 27 0 0 0 -11.776 -24.297ZM19.162 -29.289A35 35 0 0 1 34.946 -1.95L26.929 -1.95A27 27 0 0 0 15.153 -22.347ZM34.946 1.95A35 35 0 0 1 19.162 29.289L15.153 22.347A27 27 0 0 0 26.929 1.95ZM15.784 31.239A35 35 0 0 1 -15.784 31.239L-11.776 24.297A27 27 0 0 0 11.776 24.297ZM-19.162 29.289A35 35 0 0 1 -34.946 1.95L-26.929 1.95A27 27 0 0 0 -15.153 22.347ZM-34.946 -1.95A35 35 0 0 1 -19.162 -29.289L-15.153 -22.347A27 27 0 0 0 -26.929 -1.95Z"/></g><g class="ligacoes"><path d="M0 0L0 -18.15M0 0L15.718 -9.075M0 0L15.718 9.075M0 0L0 18.15M0 0L-15.718 9.075M0 0L-15.718 -9.075" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="round"/></g><g class="participantes"><circle cx="0" cy="-18.15" r="5.45"/><circle cx="15.718" cy="-9.075" r="5.45"/><circle cx="15.718" cy="9.075" r="5.45"/><circle cx="0" cy="18.15" r="5.45"/><circle cx="-15.718" cy="9.075" r="5.45"/><circle cx="-15.718" cy="-9.075" r="5.45"/></g><g class="sacci"><circle cx="0" cy="0" r="7.25"/></g></g></g>
+  <path class="letreiro" transform="translate(166 17.5)" fill="#19243a" d="M102.79 60.59Q101.43 72.4 94.67 81.26Q87.92 90.12 76.87 95.06Q65.82 100 51.56 100Q36.06 100 24.47 94.26Q12.88 88.53 6.44 78.19Q0 67.85 0 54.09Q0 40.32 6.44 29.98Q12.88 19.64 24.47 13.91Q36.06 8.17 51.56 8.17Q65.82 8.17 76.87 13.11Q87.92 18.05 94.67 26.9Q101.43 35.75 102.79 47.58H75.42Q74.32 42.52 71.21 38.94Q68.11 35.35 63.15 33.45Q58.18 31.54 51.53 31.54Q44.04 31.54 38.64 34.23Q33.25 36.92 30.37 42Q27.49 47.08 27.49 54.09Q27.49 61.09 30.37 66.12Q33.25 71.15 38.64 73.89Q44.04 76.63 51.53 76.63Q58.18 76.63 63.15 74.83Q68.11 73.03 71.21 69.43Q74.32 65.84 75.42 60.59ZM110.26 29.67 123.68 32.38 137.09 29.67V97.99H110.26ZM123.64 25.19Q116.82 25.19 112.6 21.81Q108.39 18.43 108.39 12.6Q108.39 6.77 112.6 3.38Q116.82 0 123.64 0Q130.65 0 134.81 3.38Q138.96 6.77 138.96 12.6Q138.96 18.43 134.81 21.81Q130.65 25.19 123.64 25.19ZM146.96 7.84H173.8V49.22L170.42 55.98V74.36L173.8 80.5V97.99H146.96ZM165.55 64.48Q166.94 53.57 171.67 45.6Q176.4 37.63 183.9 33.25Q191.4 28.87 200.84 28.87Q210.74 28.87 218.14 33.31Q225.54 37.74 229.71 45.76Q233.88 53.78 233.88 64.48Q233.88 75.06 229.71 83.1Q225.54 91.13 218.14 95.56Q210.74 100 200.84 100Q191.31 100 183.85 95.57Q176.4 91.15 171.71 83.17Q167.03 75.18 165.55 64.48ZM206.81 64.48Q206.81 60.06 205 56.6Q203.18 53.15 199.93 51.17Q196.67 49.19 192.43 49.19Q188.1 49.19 184.11 51.17Q180.12 53.15 177.14 56.6Q174.17 60.06 172.72 64.48Q174.17 68.91 177.14 72.31Q180.12 75.72 184.11 77.7Q188.1 79.68 192.43 79.68Q196.67 79.68 199.93 77.7Q203.18 75.72 205 72.31Q206.81 68.91 206.81 64.48ZM322.96 69.07Q322.07 78.3 316.33 85.26Q310.59 92.23 301.42 96.11Q292.24 100 280.77 100Q268.17 100 258.56 95.52Q248.95 91.03 243.56 83Q238.18 74.97 238.18 64.48Q238.18 53.9 243.56 45.91Q248.95 37.93 258.56 33.4Q268.17 28.87 280.77 28.87Q292.24 28.87 301.42 32.76Q310.59 36.64 316.33 43.56Q322.07 50.48 322.96 59.82H296.38Q295.21 54.3 291.02 51.44Q286.83 48.58 280.77 48.58Q276.08 48.58 272.55 50.4Q269.01 52.21 267.13 55.76Q265.24 59.31 265.24 64.48Q265.24 69.63 267.13 73.14Q269.01 76.66 272.55 78.47Q276.08 80.29 280.77 80.29Q286.85 80.29 291.04 77.22Q295.24 74.15 296.38 69.07ZM370.71 100Q357.64 100 347.81 95.56Q337.99 91.13 332.52 83.08Q327.06 75.04 327.06 64.47Q327.06 53.78 332.52 45.76Q337.99 37.74 347.83 33.31Q357.67 28.87 370.74 28.87Q383.81 28.87 393.63 33.31Q403.46 37.74 408.92 45.75Q414.39 53.76 414.39 64.47Q414.39 75.06 408.92 83.1Q403.46 91.13 393.62 95.56Q383.78 100 370.71 100ZM370.74 80.29Q376.02 80.29 379.7 78.41Q383.39 76.54 385.36 72.97Q387.32 69.4 387.32 64.48Q387.32 59.42 385.36 55.88Q383.39 52.33 379.7 50.46Q376.02 48.58 370.74 48.58Q365.55 48.58 361.8 50.46Q358.06 52.33 356.09 55.88Q354.12 59.42 354.12 64.43Q354.12 69.45 356.09 72.99Q358.06 76.54 361.8 78.41Q365.55 80.29 370.74 80.29ZM420.74 30.88H447.57L452.11 58.6V97.99H425.28V54.51ZM474.71 28.87Q484.05 28.87 490.62 32.76Q497.19 36.64 500.64 43.7Q504.09 50.76 504.09 60.31V97.99H477.26V64.18Q477.26 57.6 474.18 54.1Q471.1 50.6 465.3 50.6Q461.2 50.6 458.21 52.43Q455.23 54.27 453.67 57.69Q452.11 61.11 452.11 65.86L444.01 61.72Q445.54 50.85 449.95 43.55Q454.36 36.24 460.79 32.56Q467.22 28.87 474.71 28.87ZM526.57 28.87Q535.91 28.87 542.54 32.76Q549.16 36.64 552.62 43.7Q556.07 50.76 556.07 60.31V97.99H529.24V64.18Q529.24 57.6 526.16 54.1Q523.08 50.6 517.28 50.6Q513.18 50.6 510.19 52.43Q507.21 54.27 505.65 57.69Q504.09 61.11 504.09 65.86L495.99 61.72Q497.51 50.85 501.88 43.55Q506.25 36.24 512.67 32.56Q519.1 28.87 526.57 28.87Z"/>
+</svg></a>
+    <nav aria-label="Navegação principal">
+      <a href="passo-a-passo.html">Passo a passo</a>
+      <a href="como-funciona.html"><span class="nome-guia">Como funciona</span><span class="guia-curto">Guia</span></a>
+      <a href="index.html#mesa">Mesa</a>
+      <a href="assembleia.html" aria-current="page">Assembleia</a>
+      <a href="experimentos.html">Experimentos</a>
+      <a href="glossario.html">Glossário</a>
+    </nav>
+    <div class="amostras" role="group" aria-label="Cores da página">
+      <span aria-hidden="true">Cores</span>
+      <button type="button" data-cor="azul" title="Azul" aria-label="Azul" aria-pressed="true"></button>
+      <button type="button" data-cor="carmim" title="Carmim" aria-label="Carmim" aria-pressed="false"></button>
+      <button type="button" data-cor="noite" title="Noturna" aria-label="Noturna" aria-pressed="false"></button>
+    </div>
+  </header>
+  <main id="conteudo">
+    <div class="assembleia largura">
+  <header class="edicao">
+    <div>
+      <h1>Assembleia do pão</h1>
+      <p>Da proposta à entrega, simule uma votação do plano de abastecimento.</p>
+    </div>
+    <div class="atalhos">
+      <a href="#organogramas">Quem faz o quê?</a>
+      <button type="button" data-acao="reiniciar" hidden>Recomeçar</button>
+    </div>
+  </header>
+  <section class="sessao" id="sessao" aria-label="Simulação de uma decisão" tabindex="-1">
+    <nav class="trilha" aria-label="Etapas da votação" hidden>
+      <ol>
+        <li><button data-ir="0">Proposta</button></li>
+        <li><button data-ir="1">Emenda</button></li>
+        <li><button data-ir="2">Opções</button></li>
+        <li id="votar"><button data-ir="3">Seu voto</button></li>
+        <li id="apuracao"><button data-ir="4">Apuração</button></li>
+        <li><button data-ir="5">Resultado</button></li>
+      </ol>
+    </nav>
+    <p class="serie" hidden></p>
+    <div id="cena">
+      <div class="dupla partida">
+        <div class="fala">
+          <h2 tabindex="-1">Como dividir a farinha?</h2>
+          <p>O moinho tem <strong>100 kg</strong>. A padaria do Norte pediu 70 kg e a do Sul, 50 kg. Faltam 20 kg. Quem vai receber menos?</p>
+          <p>O plano garante pelo menos 50 kg ao Norte e 40 kg ao Sul. Os conselhos técnicos preparam duas opções dentro desses limites.</p>
+          <p>Como a escolha afeta os dois bairros, votam os <strong>120 eleitores do município</strong>. Você ocupa um desses lugares.</p>
+          <div class="acoes" hidden>
+            <button class="principal" data-ir="1">Examinar a minuta</button>
+            <button class="texto" data-acao="atalho">Ir direto ao voto</button>
+          </div>
+        </div>
+        <figure class="moinho">
+  <svg viewBox="0 0 672 304" role="img" aria-labelledby="moinho-title moinho-desc" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <title id="moinho-title">Um moinho abastece dois bairros</title>
+    <desc id="moinho-desc">Os cem quilos disponíveis passam por uma rota comum até a divisão entre as padarias Norte e Sul.</desc>
+    <defs>
+      <pattern id="hachura" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-2 2 2-2M0 7 7 0M5 9 9 5" stroke-width="1.2" stroke="var(--planta)"/></pattern>
+      <pattern id="pontos" patternUnits="userSpaceOnUse" width="22" height="22" x="4" y="6"><circle cx="1" cy="1" r="1" fill="var(--planta)" stroke="none"/></pattern>
+      <g id="casinha">
+        <path fill="var(--tela)" d="M0 64V25L23 4l24 21v39zM47 64V25L23 4h45l19 21v39z"/>
+        <path fill="url(#hachura)" d="M47 25 23 4h45l19 21z"/>
+        <path d="M47 25h40M12 64V44h13v20M35 42v8M58 37v10m10-10v10m10-10v10M-3 25 23 1l26 24"/>
+        <circle cx="23" cy="25" r="4"/>
+      </g>
+      <g id="arvore">
+        <path fill="var(--tela)" d="M0 49C-23 49-6 0 0 0s23 49 0 49Z"/>
+        <path d="M0 26v37m0-22 5-9M0 35l-5-7"/>
+      </g>
+      <g id="padaria">
+        <path fill="var(--tela)" d="M0 81V20L15 2h78l17 18v61z"/>
+        <path fill="url(#hachura)" d="M-2 20 14 0h80l18 20z"/>
+        <path d="M-2 20h114M10 81V51h17v30M38 52h62v20H38zm32 0v20M53 52v20m32-20v20"/>
+        <path fill="var(--tela)" d="M0 32h110l5 10c-3 8-12 8-15 0-3 8-12 8-15 0-3 8-12 8-15 0-3 8-12 8-15 0-3 8-12 8-15 0-3 8-12 8-15 0-3 8-12 8-15 0-3 8-12 8-15 0z"/>
+        <path d="m13 32-3 10m17-10-2 10m16-10-1 10m15-10v10m14-10 1 10m13-10 2 10m12-10 3 10M44 26h21"/>
+      </g>
+      <g id="saco">
+        <path fill="var(--tela)" d="M-8 0H8L4 8c6 4 15 26 7 29h-22c-8-3 1-25 7-29z"/>
+        <path d="M-6 8H6M0 16v15m0-7-5-4m5 9-5-4m5-1 5-4m-5 9 5-4"/>
+      </g>
+      <g id="asa">
+        <path d="M0 0V-66"/>
+        <path fill="var(--tela)" d="M1-25h15l4-41H1z"/>
+        <path d="M1-34h15M1-44h16M1-55h17M9-26l2-40" stroke-width="1.4"/>
+      </g>
+    </defs>
+    <path d="M12 12h648v280H12z" fill="url(#pontos)" stroke="none" opacity=".33"/>
+    <g stroke="var(--planta)" stroke-width="1.45">
+      <path d="M8 152q70-58 137-26t151-16m73 15q97 19 163-11t132 11M8 171q114 10 143-8t91-18m210-7q53-21 111 9t101 7M102 180q75-70 165-24m177-8q112 0 138 40"/>
+      <path d="M38 72h94m-80-6h61m-18-5h56m370 7h92m-62-7h84M55 147l46-30m-24 32 47-29m-23 29 41-25m-24 33 43-23M530 113l32 31m-13-36 45 49m-28-52 45 46m-22-45 41 39"/>
+      <path d="M18 285h636M22 293h96m440 0h89M241 284q46-45 95-41t90 41M279 284q22-29 52-29t62 29m-89-2q28-25 56 0"/>
+      <path d="M18 188h66m490-5h82m-493 6h76m170-1h101" stroke-dasharray="2 7"/>
+      <path d="M190 60q9-5 15 4 4-9 14-8m-70 30q8-6 12 1 4-8 12-7m347 9q7-5 14 2 5-8 13-6"/>
+    </g>
+    <g>
+      <path d="M238 155h188"/>
+      <path fill="var(--tela)" d="M286 155v-36l23-25h64l18 25v36z"/>
+      <path d="M307 95h65l21 24h-86z" fill="url(#hachura)"/>
+      <path d="M325 155v-24h20v24m8-23h24v10h-24zm12 0v10m-30-11v24"/>
+      <path fill="var(--tela)" d="M258 154l15-83 16-20 18 20 14 83z"/>
+      <path d="m267 71 22-26 23 26zm8 83v-23q13-13 25 0v23m-16-45h10v11h-10zM260 145h13m25 0h19"/>
+      <g transform="translate(289 76) rotate(33)">
+        <use href="#asa"/><use href="#asa" transform="rotate(90)"/><use href="#asa" transform="rotate(180)"/><use href="#asa" transform="rotate(270)"/>
+        <circle r="6" fill="var(--luz)"/>
+      </g>
+      <use href="#saco" x="407" y="117"/><use href="#saco" x="245" y="117"/>
+      <path d="M357 72h16v12h108" stroke="var(--planta)"/>
+      <g fill="var(--luz)" stroke="none">
+        <text x="384" y="43" font-size="21" font-weight="500">Moinho</text>
+        <text x="382" y="75" font-size="33" font-weight="680">100 kg</text>
+      </g>
+    </g>
+    <g stroke="var(--luz)" stroke-width="3.5">
+      <path d="M336 156v21m0 0H142q-10 0-10 10v14m204-24h194q10 0 10 10v14M124 193l8 9 8-9m392 0 8 9 8-9"/>
+      <circle cx="336" cy="177" r="6" fill="var(--tela)"/>
+    </g>
+    <g>
+      <use href="#arvore" x="35" y="187"/><use href="#arvore" x="55" y="197"/>
+      <use href="#casinha" x="12" y="220"/>
+      <use href="#arvore" x="230" y="199"/>
+      <use href="#arvore" x="251" y="221"/>
+      <use href="#casinha" x="157" y="220"/>
+      <use href="#padaria" x="77" y="203"/>
+      <use href="#casinha" x="420" y="220"/>
+      <use href="#arvore" x="421" y="221"/>
+      <use href="#arvore" x="610" y="183"/><use href="#arvore" x="630" y="196"/>
+      <use href="#casinha" x="563" y="220"/>
+      <use href="#padaria" x="485" y="203"/>
+      <path d="M6 285h256m148 0h250"/>
+    </g>
+  </svg>
+  <figcaption>
+    <div><strong>Norte</strong><b data-quilos="norte">70 kg</b><i class="estoque" data-estoque="norte" aria-hidden="true" hidden><i></i></i><span data-pedido="norte">Pedido · mínimo de 50 kg</span></div>
+    <div><strong>Sul</strong><b data-quilos="sul">50 kg</b><i class="estoque" data-estoque="sul" aria-hidden="true" hidden><i></i></i><span data-pedido="sul">Pedido · mínimo de 40 kg</span></div>
+    <small class="leitura-barra" hidden>O contorno indica o pedido inicial. O traço marca o mínimo.</small>
+  </figcaption>
+</figure>
+      </div>
+    </div>
+    <div class="leitura-fixa">
+      <h2>Um exemplo completo</h2>
+      <p>O Corpo Deliberativo Técnico (CDT) propõe dar 60 kg ao Norte e 40 kg ao Sul ou dividir a farinha igualmente. Uma emenda acolhida muda a segunda divisão para 55 e 45 kg. Três moradores assinam uma iniciativa e a divisão igual volta à cédula.</p>
+      <p>Na ordem Norte e Sul, A propõe 60 e 40 kg, B propõe 55 e 45 kg e C propõe 50 e 50 kg. Cada eleitor ordena os planos. Dos 100 participantes, 42 preferem A, B, C nessa ordem, 35 preferem B, C, A e 23 preferem C, B, A.</p>
+      <p>B vence A por 58 a 42 e C por 77 a 23. A participação supera metade do eleitorado e B aparece em primeiro em 35% das cédulas. O plano aprovado destina 55 kg ao Norte e 45 kg ao Sul. Os dois bairros conferem as entregas.</p>
+      <p>Se faltar maioria, quórum ou adesão, o plano vigente permanece durante a revisão. Depois de três rodadas sem decisão, há novo sorteio do CDT. Ao fim de outra série sem acordo, aplica-se a regra provisória.</p>
+      <noscript>Ative o JavaScript para propor mudanças e testar sua cédula. Os organogramas abaixo funcionam como índices.</noscript>
+    </div>
+    <div class="apoio">
+      <p>Exercício com dados fictícios. Nenhum voto é enviado ou salvo.</p>
+      <details>
+        <summary>Quais regras usamos?</summary>
+        <p>O exemplo isola a divisão de um único insumo. Suponha que as demais entregas, as horas disponíveis e os limites ambientais sejam os mesmos nos planos. As respostas do CDT e as preferências dos demais eleitores são hipóteses didáticas.</p>
+        <p>O voto de plano é pessoal. A simulação usa 120 eleitores, 2% para a iniciativa, 50% de quórum e duas formas de adesão. São necessários 30% em primeiro lugar ou 50% entre os dois primeiros. Cada série permite três rodadas. A população pode mudar esses parâmetros.</p>
+        <p>Na votação proposta pelo Cibcom há sigilo, conferência da inclusão e apurações independentes. Aqui a contagem ocorre apenas neste navegador. Consulte as <a href="democracia.html#como-se-vota">regras do voto</a> e a <a href="trabalho.html#contabilidade-social-geral">conta das padarias</a>.</p>
+      </details>
+    </div>
+  </section>
+  <section class="organizacao" id="organogramas" aria-labelledby="quem">
+    <h2 id="quem">Quem faz o quê?</h2>
+    <p>Escolha uma função no organograma para conhecer suas atribuições e seus limites.</p>
+    <div class="chaves-mapa" hidden role="group" aria-label="Escolher organograma">
+      <button aria-controls="mapa-plano" aria-pressed="true">Decisão do plano</button>
+      <button aria-controls="mapa-selecao" aria-pressed="false">Seleção e fiscalização</button>
+    </div>
+    <section class="organograma" id="mapa-plano" aria-labelledby="titulo-plano">
+<h3 id="titulo-plano">Quem decide o plano</h3>
+<div class="pares">
+<figure aria-label="Quem decide o plano">
+<div class="linha-nos"><a href="#papel-assembleias"><b>Assembleias</b><span>Propõem emendas</span></a><a href="#papel-sacci"><b>SACCI</b><span>Calcula</span></a></div>
+<svg class="fios" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0v12h300V0M300 12v18m-6-7 6 7 6-7"/></svg>
+<div class="linha-nos"><a href="#papel-cdt"><b>CDT</b><span>Elabora os planos</span></a></div>
+<svg class="fios" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0v30m-6-7 6 7 6-7"/></svg>
+<div class="linha-nos"><a href="#papel-minipublico"><b>Minipúblico</b><span>Recomenda</span></a><a href="#papel-eleitores"><b>População</b><span>Vota</span></a><a href="#papel-iniciativa"><b>Iniciativa</b><span>Propõe</span></a></div>
+<svg class="fios" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true"><path d="M300 0v12H150v18M300 12h150v18M144 23l6 7 6-7m288 0 6 7 6-7"/></svg>
+<div class="linha-nos"><a href="#papel-executivo"><b>Executivo</b><span>Cumpre o mandato</span></a><a href="#papel-unidades"><b>Unidades</b><span>Organizam o trabalho</span></a></div>
+</figure>
+<div class="explica-no" aria-live="polite"><section id="papel-assembleias" tabindex="-1">
+<h4>Trabalhadores e moradores</h4>
+<p>Os conselhos das unidades informam o que conseguem produzir. Os bairros apresentam necessidades. Ambos podem emendar a minuta e exigir uma resposta pública.</p>
+<p>Os dois bairros podem propor uma divisão da farinha. A assembleia que apresenta a emenda não precisa colher assinaturas para isso.</p>
+<a href="trabalho.html#como-emendar-o-plano">Como apresentar uma emenda</a>
+</section><section id="papel-sacci" tabindex="-1">
+<h4>O sistema de cálculo</h4>
+<p>O SACCI calcula o que cada opção exige em materiais e em horas. Equipes independentes repetem os cálculos para que todos possam conferir as diferenças.</p>
+<p>Se o Norte receber 65 kg, o Sul ficará com 35 kg. O sistema aponta que faltam 5 kg para o mínimo do Sul. A escolha entre divisões viáveis cabe à população.</p>
+<a href="sacci.html">Como circula a informação</a>
+</section><section id="papel-cdt" tabindex="-1">
+<h4>Conselhos técnicos setoriais</h4>
+<p>O Corpo Deliberativo Técnico reúne os conselhos de cada setor. Concilia os recursos e prepara ao menos duas opções completas. Deve publicar os cálculos e justificar o que fez com cada emenda.</p>
+<p>Alimentação e transporte conferem se a farinha existe e se o caminhão chega aos dois bairros. O CDT responde pela minuta e pode ser destituído.</p>
+<a href="democracia.html#de-onde-vem-as-opcoes">Como se formam as opções</a>
+</section><section id="papel-minipublico" tabindex="-1">
+<h4>Cidadãos sorteados para deliberar</h4>
+<p>Um grupo sorteado ouve os proponentes, consulta as simulações e publica uma recomendação fundamentada. Seu parecer fica disponível a todo o eleitorado.</p>
+<p>O grupo pode recomendar que a falta seja dividida igualmente. Cada pessoa continua livre para escolher outra prioridade.</p>
+<a href="democracia.html#de-onde-vem-as-opcoes">Como o parecer chega à cédula</a>
+</section><section id="papel-eleitores" tabindex="-1">
+<h4>A decisão cabe à população</h4>
+<p>Vota quem pertence à menor esfera que reúne as comunidades afetadas. A escolha de um plano é pessoal. Cada votante ordena as opções e pode rever a cédula até o encerramento.</p>
+<p>Neste exemplo, o moinho atende duas células do mesmo município. Votam os 120 eleitores do município, inclusive quem não trabalha nas padarias.</p>
+<a href="democracia.html#como-se-vota">Como se vota</a>
+</section><section id="papel-iniciativa" tabindex="-1">
+<h4>Propostas de origem popular</h4>
+<p>Com as assinaturas exigidas, um grupo de cidadãos pode levar um plano próprio à votação. Tem direito às mesmas simulações que as opções da equipe técnica.</p>
+<p>Com 120 eleitores e um limite de 2%, duas assinaturas ainda são insuficientes. A terceira põe a alternativa do bairro na cédula.</p>
+<a href="democracia.html#de-onde-vem-as-opcoes">Emenda e iniciativa popular</a>
+</section><section id="papel-executivo" tabindex="-1">
+<h4>O corpo executivo</h4>
+<p>A população elege e pode destituir o Executivo. Ele cumpre o plano aprovado e presta contas das entregas. Uma mudança de meta exige nova decisão da esfera responsável.</p>
+<p>Se o plano destinou 55 kg ao Norte e 45 kg ao Sul, a equipe de execução deve garantir essas quantidades e publicar o resultado.</p>
+<a href="verificacao.html">Como fiscalizar a execução</a>
+</section><section id="papel-unidades" tabindex="-1">
+<h4>Os conselhos de trabalhadores</h4>
+<p>Cada unidade organiza as tarefas, as técnicas e os turnos dentro dos compromissos aprovados. O conselho pode contestar uma ordem e decide sobre mudanças de jornada pelas regras do plano.</p>
+<p>A equipe da padaria define a sequência das fornadas. Os bairros conferem se o pão chegou no horário e nas condições combinadas.</p>
+<a href="trabalho.html#quem-pode-mudar-a-jornada">Quem pode mudar a jornada</a>
+</section></div>
+</div>
+</section><section class="organograma" id="mapa-selecao" aria-labelledby="titulo-selecao">
+<h3 id="titulo-selecao">Como se forma o CDT</h3>
+<div class="pares">
+<figure aria-label="Como se forma o CDT">
+<div class="linha-nos"><a href="#papel-regras"><b>População</b><span>Aprova as regras</span></a><a href="#papel-edital"><b>Células</b><span>Publicam o edital</span></a></div>
+<svg class="fios" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0v12h300V0M300 12v18m-6-7 6 7 6-7"/></svg>
+<div class="linha-nos"><a href="#papel-prova"><b>Prova prática</b><span>Banca sorteada</span></a></div>
+<svg class="fios" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true"><path d="M100 30V12h400v18M300 0v30M94 23l6 7 6-7m188 0 6 7 6-7m188 0 6 7 6-7"/></svg>
+<div class="linha-nos"><a href="#papel-correcao"><b>Corretores</b><span>Avaliam</span></a><a href="#papel-recurso"><b>Banca</b><span>Julga recursos</span></a><a href="#papel-painel"><b>Painel</b><span>Fiscaliza</span></a></div>
+<svg class="fios" viewBox="0 0 600 32" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0v12h200V0M150 12v18m-6-7 6 7 6-7"/></svg>
+<div class="linha-nos"><a href="#papel-sorteio"><b>Sorteio</b><span>Entre habilitados</span></a><a href="#papel-mandato"><b>Mandato</b><span>Revogável</span></a></div>
+</figure>
+<div class="explica-no" aria-live="polite"><section id="papel-regras" tabindex="-1">
+<h4>Quem define a aptidão</h4>
+<p>A população da esfera define as funções, as competências e o mínimo exigido antes das inscrições. A formação e a prova prática são gratuitas.</p>
+<p>A prova pode exigir o cálculo da farinha disponível. Quem prefere priorizar o Sul ou o Norte tem os mesmos direitos diante dos critérios técnicos.</p>
+<a href="democracia.html#quem-ocupa-os-conselhos-tecnicos">Regras de acesso</a>
+</section><section id="papel-edital" tabindex="-1">
+<h4>Quem organiza a seleção</h4>
+<p>As células recebem inscrições, verificam requisitos objetivos e organizam sorteios públicos. A recusa de uma inscrição precisa de justificativa e admite recurso.</p>
+<p>Uma exigência de diploma que não estava na regra votada pode ser contestada antes do início das inscrições.</p>
+<a href="democracia.html#quem-prepara-e-fiscaliza-as-provas">Como fiscalizar as provas</a>
+</section><section id="papel-prova" tabindex="-1">
+<h4>Quem elabora as tarefas</h4>
+<p>Trabalhadores e especialistas de unidades distintas compõem a banca de elaboração por sorteio. Quem prepara o problema fica fora da correção e dos recursos. O CDT em exercício não escolhe a banca.</p>
+<p>O enunciado fornece pedidos, estoque e mínimos. A pessoa deve calcular a falta e demonstrar que a sua divisão respeita os limites.</p>
+<a href="democracia.html#quem-prepara-e-fiscaliza-as-provas">Exemplo de prova</a>
+</section><section id="papel-correcao" tabindex="-1">
+<h4>Quem corrige as respostas</h4>
+<p>Dois avaliadores sorteados corrigem por código, separadamente. Se discordarem, um terceiro examina a resposta segundo os critérios publicados.</p>
+<p>Destinar 60 kg ao Norte e 40 kg ao Sul é admissível. Destinar 50 kg a cada bairro também é. O corretor precisa aceitar ambas as respostas se a conta estiver completa.</p>
+<a href="democracia.html#quem-prepara-e-fiscaliza-as-provas">Critérios de avaliação</a>
+</section><section id="papel-recurso" tabindex="-1">
+<h4>Quem julga o recurso</h4>
+<p>Uma banca distinta revê decisões contestadas. Quem tomou a decisão original fica impedido de participar. Uma falha comum exige reexaminar todas as respostas atingidas.</p>
+<p>Se a correção exigiu que a falta fosse igual, a revisão alcança até quem não entrou com recurso.</p>
+<a href="democracia.html#quem-prepara-e-fiscaliza-as-provas">Como corrigir uma injustiça</a>
+</section><section id="papel-painel" tabindex="-1">
+<h4>Fiscalização por cidadãos sorteados</h4>
+<p>O painel confere o edital, os impedimentos, o sigilo e o sorteio. Pode suspender uma etapa irregular e exigir correção. A avaliação das respostas continua a cargo das bancas.</p>
+<p>O painel pode exigir uma nova correção. As bancas atribuem as notas e o sorteio define quem ocupará as vagas.</p>
+<a href="glossario.html#painel-cidadao-de-fiscalizacao">Competência do painel</a>
+</section><section id="papel-sorteio" tabindex="-1">
+<h4>Uma chance igual por função</h4>
+<p>Encerrados os recursos, fecha-se a lista de habilitados antes de conhecer a semente do sorteio. A nota só determina se a pessoa atingiu o mínimo. Sorteiam-se titulares e depois suplentes.</p>
+<p>Duas pessoas habilitadas para a mesma vaga têm a mesma chance, ainda que uma delas tenha acertado a prova inteira.</p>
+<a href="democracia.html#quem-ocupa-os-conselhos-tecnicos">Como se ocupa uma vaga</a>
+</section><section id="papel-mandato" tabindex="-1">
+<h4>Quem pode revogar o mandato</h4>
+<p>Os mandatos têm rotação. Por petição e voto pessoal, a população pode destituir um integrante ou o conselho técnico de um setor inteiro. No primeiro caso, assume o suplente. No segundo, há novo sorteio.</p>
+<p>Uma série de três rodadas sem decisão também dissolve o CDT inteiro, pelo parâmetro usado nesta simulação. É um mecanismo separado da revogação por voto.</p>
+<a href="democracia.html#quando-falta-acordo">Como se resolve o impasse</a>
+</section></div>
+</div>
+</section>
+    <div class="saidas"><a href="#sessao">Voltar à assembleia</a><a href="passo-a-passo.html">Seguir um lote de pão pelo bairro</a><a href="democracia.html">Ler o guia de democracia direta</a></div>
+  </section>
+</div>
+  </main>
+  <footer class="rodape largura">
+    <a class="marca" href="index.html">Cibcom</a>
+    <a href="https://github.com/aurora-humanista/cibcom">Repositório no GitHub <span aria-hidden="true">↗</span></a>
+    <a href="#inicio">Voltar ao topo <span aria-hidden="true">↑</span></a>
+  </footer>
+
+</body>
+</html>

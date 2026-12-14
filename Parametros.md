@@ -42,7 +42,7 @@ Todos os parâmetros quantitativos do modelo são votados de uma vez, na **lei d
 |---|---|---|---|---|
 | q | Fração mínima de participação para quórum | Votado | 0,5 | Quórum Mínimo §1 |
 | a, a' | Adesão mínima (1ª preferência; duas primeiras) | Votado | 0,3; 0,5 | Quórum Mínimo §1 |
-| R; T_e | Rodadas sem decisão até dissolução do CDT; prazo da escolha do novo CDT depois da dissolução | Votado | 3; — | Quórum Mínimo §2 |
+| R, T_e | Rodadas sem decisão por série até a dissolução do CDT e prazo para sortear a nova composição a partir da dissolução | Votado | 3 e prazo a definir na esfera | Quórum Mínimo §2 |
 | T_r | Duração da janela de votação de uma rodada | Votado | 5–10 dias | Quórum Mínimo §4 |
 | Assinaturas para opção popular / iniciativa / recall | Fração do eleitorado da esfera | Votado | 1–2% | Democracia Direta Digital §6, §4 |
 | T_c, f_c | Prazo e fração para contestar decisão por exceção | Votado | 15 dias; 2% | Democracia Direta Digital §7.2 |
@@ -97,3 +97,13 @@ Todos os parâmetros quantitativos do modelo são votados de uma vez, na **lei d
 
 Os valores da grade de [convergence-br](prototipos/convergence-br/GUIA.md) são ilustrativos.
 O ajuste diário da loja e o redespacho em caso de choque têm calendários próprios.
+
+## Elaboração do plano e conselhos técnicos setoriais
+
+| Regra | O que a esfera fixa antes do processo | Referência |
+| --- | --- | --- |
+| T_m | Duração da revisão da minuta, com prazos para emendas, complementação, resposta, contestação e correção. A janela antecede os 15 dias de preparo da cédula | [Elaboração do plano](Elaboracao%20Democratica%20do%20Plano.md#4-calendário-e-responsabilidade) |
+| Habilitação | Competências por função, mínimo por competência, critérios de experiência dos avaliadores, prazos de inscrição, impugnação e recurso, validade da lista e prazo de reposição de vagas descobertas | [Provas de aptidão](Provas%20de%20Aptidao.md) |
+| Composição | Vagas e suplências por função, ordem dos sorteios e composição das bancas. O painel cidadão segue a regra dos minipúblicos | [Sorteio por função](Algoritmos.md#12-sorteio-dos-conselhos-técnicos-setoriais) |
+
+A população vota essas regras. Os valores ainda sem referência precisam constar do calendário e do edital antes da abertura do processo correspondente. Uma alteração dos critérios de habilitação vale para a edição seguinte.

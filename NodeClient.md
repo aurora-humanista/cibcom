@@ -68,7 +68,7 @@ Capacidade declarada, por item, comparada pelo SACCI com a produção histórica
 - `Timestamp` (DateTimeOffset)
 - `InputItems` (List<{ `ItemId`, `Amount` }>)
 - `OutputItems` (List<{ `ItemId`, `Amount` }>)
-- `TotalHours` (Decimal) — **[nó]**: sincronizado.
+- `TotalHours` (Decimal) — **[nó]**. Total direto atribuído ao registro. Para a sincronização e o acesso público, aplicar a agregação descrita na seção 7.
 - `WorkerHours` (List<{ `WorkerId`, `Hours` }>) — **[pessoas]**: não sincronizado; o nó envia apenas `TotalHours` e um compromisso criptográfico de que a soma das parcelas é igual ao total.
 - `Signature`: assinatura do nó; `PreviousHash`: encadeamento dos lançamentos.
 
@@ -192,3 +192,9 @@ Com `MOCK_SIMULATION=true` na configuração, um loop no processo principal:
 - Horas por trabalhador cifradas em repouso; extrato individual acessível apenas com a chave de trabalho.
 - Nenhum endpoint do NodeClient expõe dados individuais; a API pública do nó expõe apenas a contabilidade do nó.
 - Chaves de trabalho, consumo e voto são distintas e não vinculáveis ([Governança e Privacidade](Governanca%20e%20Privacidade.md), §2.3).
+
+## 7. Apuração em horas
+
+Cada `ProductionRecord` identifica o período, a versão do plano, a ordem, as saídas aceitas e as perdas. Os lançamentos separam as baixas de insumos, o uso de meios duráveis e os serviços confirmados. Um recebimento aumenta o estoque. A baixa identifica a parcela usada no lote. A unidade indica os critérios de rateio dos custos comuns, as paradas e o trabalho em curso.
+
+No fechamento, o terminal confere os saldos e confronta a soma das horas diretas atribuídas às atividades com as jornadas locais. Gera os totais e os vínculos com os lançamentos que sustentam a [conta em horas](Contabilidade%20Social%20Geral.md#2-do-registro-ao-fechamento). Uma retificação referencia o registro anterior. O nó conserva as parcelas individuais e aplica a [regra de agregação](Governanca%20e%20Privacidade.md#21-contabilidade-dos-nós-pública) também aos dados que permitiriam inferir uma jornada por diferença.

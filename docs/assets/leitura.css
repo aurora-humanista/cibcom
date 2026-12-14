@@ -113,7 +113,86 @@
   .grupo{display:block}
   .grupo h2{font-size:2.55rem;margin-bottom:.4em}
 }
+/* Contas das padarias */
+.balanco{width:100%;margin:1.25em 0 0;border-collapse:collapse;line-height:1.35;font-size:.93em;text-align:right}
+.balanco caption{text-align:left;color:var(--tom);font-weight:630;padding-bottom:.65em}
+.balanco th,.balanco td{padding:.53em .65em}
+.balanco th{font-weight:620}
+.balanco th:first-child{text-align:left}
+.balanco thead{font-size:.91em;color:var(--apoio);border-block:1px solid var(--friso)}
+.balanco tbody th{font-weight:435}
+.balanco td{font:500 .97em/1.35 var(--tecnica);white-space:nowrap}
+.balanco tfoot{border-top:1px solid var(--cor);color:var(--tom);background:var(--mancha)}
+.memoria,.rota{border-bottom:1px solid var(--friso);margin-bottom:1.5em}
+.memoria summary{font-size:.87em;font-weight:620;padding:.85em 0;color:var(--cor)}
+.memoria summary:hover{text-decoration:underline}
+.memoria .balanco{margin:0;font-size:.89em}
+.memoria p{padding:1em 0;font-size:.9em}
+.rota{padding:1.3em 0 1em;break-inside:avoid}
+.rota fieldset{border:none;margin:0;padding:0;min-inline-size:0}
+.rota legend{font:545 1.42em/1.1 var(--livro);letter-spacing:-.02em;padding:0}
+.trajeto{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:center;margin:.8em 0 .4em;position:relative}
+.trajeto::before{content:"";position:absolute;left:7%;right:7%;top:50%;border-top:2px solid var(--riscas)}
+.trajeto label{position:relative;cursor:pointer;display:grid;place-items:center;min-height:46px}
+.trajeto input{position:absolute;margin:0;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.trajeto span{display:grid;place-items:center;font:500 .84em/1 var(--tecnica);width:3.05em;max-width:94%;aspect-ratio:1;border:1.5px solid var(--cor);border-radius:50%;background:var(--papel);color:var(--cor)}
+.trajeto input:hover+span{background:var(--mancha)}
+.trajeto input:checked+span{background:var(--cor);color:var(--papel)}
+.trajeto input:focus-visible+span{outline:2px solid var(--foco);outline-offset:3px}
+.rota .prazo{display:flex;align-items:center;gap:.67em;min-height:44px;width:fit-content;font-size:.89em;cursor:pointer}
+.prazo input{accent-color:var(--cor);width:1.24em;height:1.24em;margin:0;flex:none;cursor:pointer}
+.rota .balanco{margin-top:.72em}
+.rota [role=status]{padding:1em 0 .7em;line-height:1.45;font-size:.94em}
+.rota [role=status] strong{display:block;font:590 1.62em/1.15 var(--livro);letter-spacing:-.025em;color:var(--tom);margin-bottom:.14em}
+.rota [role=status] p{margin-top:.68em;border-left:.18em solid var(--cor);padding-left:.77em;font-weight:570}
+.rota a{font-size:.86em}
+@media(max-width:540px){
+  .balanco{font-size:.91em}
+  .balanco th,.balanco td{padding:.52em .26em}
+  .memoria .balanco{font-size:.85em}
+  .trajeto span{font-size:.79em}
+}
+@media(forced-colors:active){
+  .trajeto input:checked+span{outline:3px solid Highlight;outline-offset:-4px}
+  .trajeto input:focus-visible+span{outline:2px dashed CanvasText;outline-offset:3px}
+}
+
+/* Escala da decisão. A seleção funciona também sem JavaScript. */
+.esferas{min-inline-size:0;padding:1.15em 0;margin:1.55em 0;border:0;border-block:1px solid var(--friso)}
+.esferas legend{font:555 1.45em/1.1 var(--livro);letter-spacing:-.028em;padding:0 .56em 0 0}
+.casos{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em}
+.casos input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+.casos label{display:grid;place-items:center;cursor:pointer;border:1px solid var(--riscas);border-radius:4px;min-height:44px;text-align:center;font-size:.88em;font-weight:574;padding:.64em .31em;line-height:1.28;text-wrap:balance}
+.casos input:focus-visible+label{outline:3px solid var(--foco);outline-offset:3px}
+.casos label:hover{background:var(--mancha)}
+.casos input:checked+label{color:var(--papel);background:var(--cor);border-color:var(--cor)}
+.territorio,.celula,.celula span{border:1.5px solid var(--riscas);padding:.87em .8em;border-radius:4px;text-align:center;line-height:1.35;color:var(--apoio);background:var(--papel)}
+.territorio,.decide{grid-column:1/-1}
+.territorio{display:grid;grid-template-columns:1fr 1fr;gap:.8em;margin:.57em 0 .5em;font-size:.92em}
+.territorio>b{grid-column:1/-1}
+.territorio b{font-weight:640}
+.celula span{display:block;width:fit-content;margin:.81em auto .12em;min-width:76%;font-size:.93em;font-weight:565;padding:.61em}
+#fornadas:checked~.territorio .norte span,
+#bairro:checked~.territorio .norte,
+#farinha:checked~.territorio{color:var(--papel);background:var(--cor);border-color:var(--cor);box-shadow:inset 0 0 0 2px var(--cor)}
+.casos .decide p{display:none;margin:0;font-size:.94em}
+#fornadas:checked~.decide #escala-unidade,
+#bairro:checked~.decide #escala-bairro,
+#farinha:checked~.decide #escala-municipio{display:block}
+@media(max-width:540px){
+  .casos{gap:.35em}
+  .casos label{font-size:.82em}
+  .territorio,.celula{gap:.47em;padding:.67em .46em}
+  .celula span{margin-top:.69em;padding:.5em}
+}
 @media print{
+  .esferas{break-inside:avoid}
+  .casos label,.territorio{display:none}
+  .casos .decide p{display:block;margin-bottom:.68em}
+}
+@media(forced-colors:active){
+  .casos input:checked+label,#fornadas:checked~.territorio .norte span,#bairro:checked~.territorio .norte,#farinha:checked~.territorio{outline:3px solid Highlight;outline-offset:-3px}
+}\n\n@media print{
   .livro,.dicionario{display:block;padding-top:2rem}
   .dicionario header{position:static;margin-bottom:2rem}
   .capitulo{font-size:12pt}

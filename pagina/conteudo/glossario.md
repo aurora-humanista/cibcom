@@ -4,7 +4,7 @@
 
 **Esfera de decisão** — Conjunto de comunidades que participa de uma decisão. Em regra, escolhe-se a menor esfera que abrange todos os grupos afetados pelo território e pelos fluxos de produção.
 
-**Corpo Deliberativo Técnico (CDT)** — Grupo de especialistas escolhido pelos conselhos setoriais para preparar e apresentar alternativas à votação. Seu mandato é revogável e o grupo pode ser dissolvido se as rodadas de votação se esgotarem.
+**Corpo Deliberativo Técnico (CDT)** — Conjunto dos conselhos técnicos responsáveis por elaborar o plano, conciliar os recursos dos setores e responder às emendas. A escolha entre as opções cabe à população.
 
 **Corpo Executivo** — Equipe eleita para executar o plano dentro dos limites votados. A população pode revogar seu mandato.
 
@@ -24,7 +24,7 @@
 
 **Matriz de coeficientes técnicos (A)** — Tabela que registra quanto de cada insumo é necessário para produzir uma unidade de cada bem. Permite calcular as necessidades ao longo das cadeias produtivas.
 
-**Horas embutidas (H)** — Soma do trabalho direto aplicado ao produto e do trabalho indireto incorporado em seus insumos.
+**Horas embutidas (H)** — Trabalho direto por unidade de produto mais o trabalho incorporado nos insumos, nos serviços e na parcela de equipamento consumida.
 
 **Custo social** — O custo de plano combina as horas embutidas com o fator ambiental. O custo de equilíbrio é a quantidade de vales pedida por unidade na retirada, ajustada conforme a disponibilidade e a procura observada.
 
@@ -81,3 +81,15 @@
 **Janela de entrega** — Intervalo em que uma unidade pode entregar o pedido. Dentro desse limite, o conselho decide a sequência das tarefas e os turnos.
 
 **Programa de verificação** — Conjunto de testes destinados a pôr à prova as regras do projeto. Inclui simulações com tabelas de produção, estudos sobre o comportamento dos participantes e critérios para reconhecer falhas.
+
+**Conselho técnico setorial** — Equipe que prepara as opções de um setor, como saúde ou transporte. Seus membros são sorteados entre quem demonstrou aptidão para a função. A população atendida pode destituir uma pessoa ou o conselho inteiro.
+
+**Emenda à minuta** — Mudança que uma assembleia de trabalhadores ou de moradores propõe antes da votação. O CDT publica a conta e explica sua decisão. Veja o [exemplo da padaria](trabalho.md#como-emendar-o-plano).
+
+**Prova de aptidão** — Avaliação prática exigida para entrar no sorteio de uma vaga técnica. Todos os habilitados para a vaga têm a mesma chance. Veja [como se avaliam respostas diferentes](democracia.md#quem-prepara-e-fiscaliza-as-provas).
+
+**Painel cidadão de fiscalização** — Grupo sorteado que confere as regras da prova e pode exigir a repetição de um procedimento irregular. Atribuir notas é tarefa dos corretores.
+
+**Contabilidade Social Geral (CSG)** — Os registros de materiais, entregas e horas de trabalho permitem conferir o plano e avaliar mudanças. Veja a [conta da padaria](trabalho.md#contabilidade-social-geral).
+
+**Tempo médio social de trabalho** — Soma das horas incorporadas a produtos comparáveis, dividida pela quantidade total aceita. No [exemplo das três padarias](trabalho.md#contabilidade-social-geral), são 90 horas para 3.000 pães.

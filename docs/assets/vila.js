@@ -1,0 +1,502 @@
+/* As duas escalas leem o mesmo plano. Só uma ordem aprovada chega à execução. */
+"use strict";
+(() => {
+  const raiz = document.querySelector(".percurso");
+  const um = seletor => raiz.querySelector(seletor);
+  const todos = seletor => [...raiz.querySelectorAll(seletor)];
+  const secoes = todos(".etapa");
+  const locais = todos(".paradas a");
+  const atalhos = todos(".atalhos-plano a");
+  const lista = todos(".lista a");
+  const campos = todos("[data-campo]");
+  const primeiraLocal = atalhos.length;
+  const { inicial, calcular, proxima, moradores, cota, energiaComum, pedidos, quorum, lei, etapas } = Percurso;
+  const formato = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
+  const n = x => formato.format(x);
+  const h = x => n(x) + " h";
+  const paes = x => n(x) + " pães";
+  const kg = x => n(x) + " kg";
+  const kwh = x => n(x) + " kWh";
+  const pct = (parte, total) => 100 * parte / total + "%";
+  const id = nome => etapas.indexOf(nome);
+  const indice = hash => id(hash.slice(1));
+  const saidas = new Map();
+  for (const el of todos("[data-dado]")) {
+    const k = el.dataset.dado;
+    if (!saidas.has(k)) saidas.set(k, []);
+    saidas.get(k).push(el);
+  }
+  function dar(chave, texto) {
+    for (const el of saidas.get(chave)) el.textContent = texto;
+  }
+  function anunciar(texto) {
+    um("#anuncio").textContent = texto;
+  }
+  function regua(nome, valor, descricao) {
+    um("#" + nome).value = valor;
+    um("#" + nome).setAttribute("aria-valuetext", descricao);
+  }
+
+  let estado = inicial();
+  let atual = 0;
+  let modo = "municipio mapa";
+  let vila = "norte";
+
+  function preparar(d) {
+    const s = estado;
+    dar("ciclo", String(s.ciclo).padStart(2, "0"));
+    dar("energiaComum", `Dos ${kwh(energiaComum)} compartilhados, pelo menos ${kwh(energiaComum - s.teto)} ficam para a lavanderia.`);
+    dar("capacidade", `Hoje a farinha rende ${paes(d.porFarinha)} e a energia permite ${n(d.porEnergia)}. ` +
+      (d.porEnergia === d.porFarinha ? "Ambas impõem o mesmo limite." :
+        d.porEnergia < d.porFarinha ? "O teto de energia limita a produção." : "O moinho limita a produção."));
+
+    for (const nome of ["norte", "sul"]) {
+      const v = `${s[nome]} de ${moradores[nome]}`;
+      regua(nome, s[nome], v);
+      dar(nome === "norte" ? "moradoresNorte" : "moradoresSul", v);
+    }
+    um("#cestas h2").textContent = `De onde vêm os ${paes(d.piso)}?`;
+    dar("contaPiso", `Norte · ${s.norte} × ${cota} = ${paes(d.piso)}`);
+    const milho = moradores.norte + moradores.sul - s.norte - s.sul;
+    dar("contaSul", `No Sul, ${s.sul} × ${cota} = ${d.pisoSul}. São ${paes(d.piso + d.pisoSul)} garantidos e ${milho} cestas com milho.`);
+
+    dar("observacao", !s.periodo ? "Na Vila Norte, faltou pão avulso o dia inteiro." :
+      `Na Vila Norte, saíram ${paes(s.observadas)} avulsos. ${s.periodo === 1 ? "Havia pão até o fechamento." : "Acabaram no meio do dia."}`);
+    um(".turno").style.setProperty("--duracao", pct(s.periodo, 1));
+    dar("previsao", !s.periodo ? `Sem estoque, as retiradas não revelam a procura. Uma consulta reuniu ${pedidos} pedidos avulsos.` :
+      s.periodo === 1 ? `A observação cobre o dia inteiro. A estimativa é de ${paes(d.avulsos)} avulsos.` :
+      `Se o ritmo se mantiver, ${n(s.observadas)} retiradas em meio dia indicam ${n(d.avulsos)} avulsos no dia inteiro.`);
+    dar("demanda", `${d.piso} + ${d.avulsos} = ${paes(d.demanda)}`);
+    const ant = s.anterior;
+    um(".anterior-ciclo").hidden = !ant;
+    if (ant) dar("anterior", `Ciclo anterior · Plano ${ant.plano}. A padaria produziu ${paes(ant.lote)} em ${h(ant.realizado)}. Saíram ${n(ant.retirados)}. ${ant.confirmado ? "A consulta renovou o pedido." : "A célula manteve o pedido anterior."}`);
+
+    const A = s.minuta === "A";
+    const teto = A ? 64 : s.teto;
+    const limite = Math.min(d.porFarinha, teto * 1000 / 40);
+    dar("tituloMinuta", "Um dia do plano anual · " + s.minuta);
+    dar("farinhaPedida", kg(d.necessario.farinha));
+    dar("farinhaLimite", kg(s.moinho));
+    dar("energiaPedida", kwh(d.necessario.energia));
+    dar("energiaLimite", kwh(teto));
+    dar("pedidoTotal", n(d.pedido));
+    dar("limiteReal", n(limite));
+    const restantes = d.pedido - (A ? d.A.total : d.original.total);
+    for (const [campo, excede] of [["farinhaPedida", d.necessario.farinha > s.moinho],
+      ["energiaPedida", d.necessario.energia > teto], ["pedidoTotal", restantes > 0]]) {
+      um(`[data-dado="${campo}"]`).classList.toggle("excede", excede);
+    }
+    const prioridade = A ? "O plano A reserva pelo menos 16 kWh para a lavanderia." :
+      `O plano B pode usar até ${kwh(s.teto)} para pão.`;
+    const restricao = d.demanda > Percurso.forno.norte ? " O forno do Norte comporta até 1.000." : "";
+    dar("minuta", prioridade + (restantes ?
+      ` Faltam ${paes(restantes)}.${restricao} O CDT protege os dois pisos e atende primeiro a fila de avulsos do Sul.` :
+      " A proposta cobre os dois pedidos inteiros."));
+
+    dar("antesNorte", n(d.original.norte));
+    dar("antesSul", n(d.original.sul));
+    dar("depoisNorte", n(d.B.norte));
+    dar("depoisSul", n(d.B.sul));
+    let parecer;
+    if (!s.emenda) parecer = "A versão original segue para votação.";
+    else if (s.emenda === d.transferida) parecer = `O CDT acolhe o pedido de ${paes(s.emenda)}.`;
+    else {
+      const causa = d.B.norte === d.demanda ? "o pedido do Norte já está coberto" :
+        d.B.norte === Percurso.forno.norte ? "o forno do Norte chegou ao limite" : "o piso do Sul precisa ser preservado";
+      parecer = (d.transferida ? `O CDT adapta a emenda para ${paes(d.transferida)}` : "O CDT recusa a mudança") + ", pois " + causa + ".";
+    }
+    dar("parecer", parecer + ` O Sul mantém ${n(d.pisoSul)} garantidos e ${n(d.B.sul - d.pisoSul)} avulsos.`);
+  }
+
+  function voto(d) {
+    dar("an", n(d.A.norte));
+    dar("as", n(d.A.sul));
+    dar("la", kwh(d.A.lavanderia));
+    dar("lb", kwh(d.B.lavanderia));
+    dar("ha", h(d.A.horas));
+    dar("hb", h(d.B.horas));
+    const { A, B } = d.ata.linhas;
+    const votos = [A.contra.B, B.contra.A].sort((a, b) => b - a);
+    um("#baixa").checked = estado.participacao < quorum;
+    um("#baixa").parentElement.hidden = estado.rodada > 1;
+    dar("cedulas", `Antes da última cédula, há ${A.contra.B - Number(estado.voto === "AB")} votos por A, ${B.contra.A - Number(estado.voto === "BA")} por B e uma abstenção registrada. O quórum é de ${quorum} pessoas.`);
+    todos(".eleicao tr").forEach(linha => {
+      linha.children[1].classList.toggle("destaque", d.plano === "A");
+      linha.children[2].classList.toggle("destaque", d.plano === "B");
+    });
+    const inicio = estado.rodada > 1 ? "Segunda rodada. " : "";
+    dar("apuracao", inicio + (d.plano ?
+      `Com ${d.ata.n} participantes entre ${lei.eleitores} eleitores, ${d.plano} vence por ${votos.join(" a ")}. Uma pessoa registrou abstenção.` :
+      `Só ${d.ata.n} pessoas participaram. São necessárias ${quorum}. Sem mandato, o CDT devolve as opções à revisão antes de outra votação.`));
+  }
+
+  function atender(d) {
+    const s = estado;
+    const { horario, sul } = d.eleito;
+    const base = d.plano === "A" ? 4 : 5;
+    const pedidosN = d.demanda - d.lote;
+    const pedidosS = d.demandaSul - sul;
+    dar("plano", d.plano);
+    dar("piso", n(d.piso));
+    dar("oferta", n(d.lote - d.piso));
+    dar("lote", paes(d.lote));
+    dar("naoAtendidos", pedidosN || pedidosS ?
+      `Pedidos avulsos ainda sem cobertura · Norte ${n(pedidosN)} · Sul ${n(pedidosS)}.` :
+      "O plano cobre os dois pedidos por inteiro.");
+    dar("instrucao", {
+      padaria: `A Padaria Norte deve entregar ${paes(d.lote)} por dia, com retirada a partir das ${horario}. A cesta garantida tem prioridade.`,
+      moinho: `O moinho separa ${kg(d.farinha)} para o Norte e ${kg(Percurso.insumos(sul).farinha)} para o Sul antes das fornadas. Total de ${kg(d.eleito.farinha)}.`,
+      energia: `A rede destina ${kwh(d.energia)} ao Norte e ${kwh(Percurso.insumos(sul).energia)} ao Sul. A lavanderia recebe ${kwh(d.eleito.lavanderia)}.`,
+    }[s.ordem]);
+    dar("horario", horario);
+    dar("freteBase", h(base));
+    dar("localBase", h(d.plano === "A" ? 14 : 11));
+    dar("escala", s.folga ?
+      `A equipe pode absorver ${h(s.folga)} de trabalho sem mudar a jornada. O atendimento das outras unidades fica preservado.` :
+      "A escala já está completa. Trabalho extra exige consultar a equipe ou recorrer a outra unidade.");
+    dar("freteNovo", h(base + s.desvio));
+    dar("extra", h(d.extra));
+    dar("rota", d.extra ? `Mesmo com a folga de ${h(s.folga)}, faltam ${h(d.extra)} de trabalho. O SACCI encaminha um pedido à equipe.` :
+      s.desvio ? "A equipe consegue absorver o desvio no horário já aprovado." : "A rota está livre. Segue a ordem original.");
+    um("#aceite").hidden = !d.extra;
+    um("[data-pedido]").hidden = !!d.extra;
+    dar("solicitacao", d.extra ? `A equipe recebeu um pedido de ${h(d.extra)} além da escala.` :
+      "A rota cabe na escala aprovada. A equipe pode executá-la dentro do mandato.");
+    if (d.bloqueio === "assembleia") {
+      dar("acordo", "A nova jornada depende de aprovação. Escolha uma resposta para prosseguir.");
+      return;
+    }
+    let acordo;
+    if (d.apoio) acordo = "A equipe recusou. O SACCI encontrou outra equipe com folga. Partir da segunda garagem acrescenta 1 h de deslocamento.";
+    else if (d.acrescimo) acordo = `A equipe aceitou ${h(d.acrescimo)} com a compensação prevista no plano. O SACCI atualiza a capacidade.`;
+    else acordo = "A meta e o horário aprovados ficam mantidos.";
+    dar("acordo", acordo + ` O frete do Norte soma ${h(base + d.transporte)}.`);
+
+    dar("farinha", kg(d.farinha));
+    dar("recebido", kg(d.recebido));
+    dar("carga", {
+      confere: "Os dois registros conferem. A equipe pode iniciar a fornada.",
+      pendente: "Faltam 2 kg. A entrega fica em aberto até que as equipes confiram o caminhão e a balança.",
+      corrigido: "A equipe localizou 2 kg no caminhão. A padaria registrou o complemento e confirmou o peso total.",
+    }[s.recebimento]);
+  }
+
+  function entrega(d) {
+    const s = estado;
+    dar("insumos", h(d.insumos));
+    dar("direto", h(d.direto));
+    const ajuste = (s.jornada > 0 ? "+" : "") + h(s.jornada);
+    dar("jornada", ajuste);
+    regua("jornada", s.jornada, ajuste);
+    const desvio = d.transporte + s.jornada;
+    dar("formula", `(${n(d.desgaste)} + ${n(d.insumos)}) + ${n(d.direto)} = ${h(d.total)}`);
+    dar("realizado", desvio ?
+      `O lote ficou ${h(Math.abs(desvio))} ${desvio < 0 ? "abaixo" : "acima"} das ${h(d.previsto)} previstas. O frete consumiu ${h(d.frete)}.` :
+      `A equipe apurou ${h(d.total)} para o lote, como previsto no plano ${d.plano}.`);
+    const retirada = um("#extras");
+    retirada.max = d.oferta;
+    retirada.disabled = d.oferta === 0;
+    dar("extras", `${d.extras} de ${d.oferta}`);
+    regua("extras", d.extras, `${d.extras} de ${paes(d.oferta)} avulsos`);
+    todos(".partilha i").forEach((barra, i) => {
+      barra.style.width = pct([d.piso, d.extras, d.sobra][i], d.lote);
+    });
+    const sobra = !d.oferta ? "Todo o lote foi para o piso coletivo." :
+      d.sobra ? `A cozinha comunitária recebe os ${n(d.sobra)} que sobraram.` : "O estoque acabou.";
+    dar("distribuicao", `Saíram ${paes(d.piso + d.extras)} e foram cancelados ${n(d.vales)} VT. ${sobra}`);
+
+    dar("pedidoNorte", paes(d.demanda));
+    dar("troca", paes(d.transferida));
+    dar("decisao", `${d.plano} · ${d.eleito.horario}`);
+    dar("eleitoSul", paes(d.eleito.sul));
+    dar("peso", kg(d.recebido) + (s.recebimento === "corrigido" ? " após conferência" : ""));
+    dar("previsto", h(d.previsto));
+    dar("total", h(d.total));
+    dar("retirados", `${d.piso} + ${paes(d.extras)}`);
+    dar("sobra", paes(d.sobra));
+    dar("vales", n(d.vales) + " VT");
+    dar("revisao", paes(d.revisao));
+    um("#estoque-final").hidden = d.sobra > 0 || !d.oferta;
+    um('[data-campo="janela"]').parentElement.hidden = d.sinal === null;
+    if (d.sinal === null) {
+      dar("balanco", (d.oferta ? "Não houve retiradas avulsas." : "Não havia oferta avulsa.") +
+        ` O bairro investiga a causa e mantém o pedido de ${paes(d.demanda)} por dia para a próxima minuta.`);
+    } else {
+      const sinal = d.fim === 1 ? `A loja registrou ${n(d.extras)} avulsos durante o dia.` :
+        `Pelo ritmo observado, ${d.extras} retiradas em meio dia sugerem ${n(d.sinal)} avulsos por dia.`;
+      dar("balanco", sinal + " " + (d.confirmado ?
+        `Após 90 dias com esse padrão, a consulta confirma o pedido de ${paes(d.revisao)} por dia, incluindo o piso. O CDT precisa testar a nova minuta.` :
+        `Um dia isolado não muda o pedido de ${paes(d.demanda)} por dia.`));
+    }
+  }
+
+  function painel(d) {
+    const s = estado;
+    const alvo = etapas[atual];
+    const comPlano = alvo === "votacao" && d.plano;
+    const minuta = s.minuta === "A" ? d.A : d.original;
+    const comparado = comPlano ? d.eleito : alvo === "emenda" ? d.B : alvo === "minuta" ? minuta : null;
+    dar("redeEnergia", comparado ? kwh(comparado.energia) : "até " + kwh(s.teto));
+    dar("redeMoinho", kg(comparado ? comparado.farinha : s.moinho));
+    dar("redeLavagem", comparado ? kwh(comparado.lavanderia) : "mín. " + kwh(energiaComum - s.teto));
+    const dados = {
+      diretrizes: [d.capacidade, "Limite conjunto", moradores.norte, moradores.sul, "moradores"],
+      cestas: [d.piso + d.pisoSul, "Piso conjunto", d.piso, d.pisoSul, "garantidos"],
+      procura: [d.pedido, "Procura total", d.demanda, d.demandaSul, "pedidos"],
+      minuta: [minuta.total, "Minuta " + s.minuta, minuta.norte, minuta.sul, "pães"],
+      emenda: [d.B.total, "B após revisão", d.B.norte, d.B.sul, "pães"],
+      votacao: comPlano ? [d.eleito.total, "Plano " + d.plano, d.eleito.norte, d.eleito.sul, "pães"] :
+        [null, "Sem quórum", d.demanda, d.demandaSul, "pedidos"],
+    };
+    if (dados[alvo]) {
+      const [total, titulo, norte, sul, unidade] = dados[alvo];
+      dar("redeTotal", total === null ? "Em revisão" : paes(total));
+      dar("redeLegenda", titulo);
+      dar("redeNorte", n(norte) + " " + unidade);
+      dar("redeSul", n(sul) + " " + unidade);
+    }
+
+    const valores = [
+      [paes(d.capacidade)], [paes(d.piso + d.pisoSul)], [paes(d.pedido)],
+      [paes(minuta.total)], [paes(d.transferida)], [d.plano ? "Plano " + d.plano : "Sem quórum"],
+    ];
+    if (d.plano) valores.push(
+      [paes(d.lote), "Meta do Norte"], [h(s.folga), "Folga da equipe"],
+      [h(s.desvio), "Desvio da rota"],
+      d.bloqueio === "assembleia" ? [h(d.extra), "Em votação"] :
+        [h((d.plano === "A" ? 4 : 5) + d.transporte), "Frete final"]);
+    if (d.recebido != null) valores.push([kg(d.recebido), "Farinha recebida"]);
+    if (d.total != null) valores.push(
+      [h(d.total), "Horas do lote"], [paes(d.piso + d.extras), "Retiradas"],
+      [paes(d.revisao), "Próximo pedido"]);
+    if (atual >= primeiraLocal) {
+      dar("selo", valores[atual][0]);
+      dar("legenda", valores[atual][1]);
+    }
+    lista.forEach((el, i) => {
+      el.querySelector("em").textContent = valores[i]?.[0] ?? (d.plano ? "A conferir" : "Sem ordem");
+    });
+  }
+
+  function marcar(el, estado, atributo, valor) {
+    if (estado) el.setAttribute(atributo, valor);
+    else el.removeAttribute(atributo);
+  }
+
+  function memoria(d) {
+    const v = vila;
+    const norte = v === "norte";
+    const piso = norte ? d.piso : d.pisoSul;
+    const pedido = norte ? d.demanda : d.demandaSul;
+    const avulsos = norte ? d.avulsos : Percurso.sulAvulsos;
+    const consulta = `${n(avulsos)} pedidos`;
+    dar("rPiso", `${estado[v]} × ${cota} = ${piso}`);
+    dar("rAvulsos", norte && estado.periodo ?
+      `${estado.observadas} ÷ ${n(estado.periodo)} = ${n(avulsos)}` : consulta);
+    dar("rPedido", `${piso} + ${avulsos} = ${n(pedido)}`);
+    dar("rA", paes(d.A[v]));
+    dar("rB", `${n(d.original[v])} ${norte ? "+" : "−"} ${d.transferida} = ${n(d.B[v])}`);
+    um(".faixa-conta").hidden = !d.plano;
+    if (d.plano) {
+      const meta = d.eleito[v];
+      const falta = pedido - meta;
+      dar("rMandato", "Com o resultado " + d.plano);
+      dar("rMeta", paes(meta));
+      dar("rSaldo", `${piso} garantidos e ${meta - piso} avulsos. ` +
+        (falta ? `Ficam ${n(falta)} pedidos sem atendimento.` : "Todos os pedidos foram cobertos."));
+      todos(".faixa-conta i").forEach((el, i) => {
+        el.style.width = pct([piso, meta - piso, falta][i], pedido);
+      });
+    } else {
+      dar("rMandato", "Voto sem quórum");
+      dar("rMeta", "Em aberto");
+      dar("rSaldo", "O município precisa voltar à minuta. Nenhuma ordem foi emitida.");
+    }
+    for (const botao of todos("[data-vila]")) {
+      botao.setAttribute("aria-pressed", String(botao.dataset.vila === vila));
+    }
+  }
+
+  function visualizar() {
+    const local = atual >= primeiraLocal;
+    const mapa = modo === "municipio mapa";
+    um("#municipio").hidden = local || !mapa;
+    um("#mapa").hidden = !local || !mapa;
+    um("#lista").hidden = modo !== "lista";
+    um("#memoria").hidden = modo !== "memoria";
+    todos(".modos button").forEach(b => b.setAttribute("aria-pressed", String(b.getAttribute("aria-controls") === modo)));
+    todos(".escalas a").forEach((a, i) => marcar(a, Boolean(i) === local, "aria-current", "location"));
+    um(".dica-mapa").textContent = modo === "lista" ? "Valores do cenário atual." :
+      modo === "memoria" ? "Selecione uma linha para refazer a conta." :
+        local ? "Escolha uma parada." : "Um dia do plano anual.";
+    lista.forEach((item, i) => { item.parentElement.hidden = (i >= primeiraLocal) !== local; });
+  }
+
+  function mostrar() {
+    const d = calcular(estado);
+    const limite = d.bloqueio ? id(d.bloqueio) : etapas.length - 1;
+    const bloqueado = atual > limite;
+    atual = Math.min(atual, limite);
+    raiz.classList.toggle("pendente", d.bloqueio === "moinho");
+    raiz.classList.toggle("sem-quorum", d.bloqueio === "votacao");
+    raiz.classList.toggle("sem-aceite", d.bloqueio === "assembleia");
+    campos.forEach(campo => {
+      const nome = campo.dataset.campo;
+      const valor = nome === "recebimento" && estado.recebimento === "corrigido" ? "pendente" : estado[nome];
+      for (const opcao of campo.children) {
+        opcao.setAttribute("aria-pressed", String(opcao.dataset.valor === String(valor)));
+      }
+    });
+    const trajetos = [...atalhos, ...locais];
+    secoes.forEach((secao, i) => {
+      secao.hidden = i !== atual;
+      for (const alvo of [trajetos[i], lista[i]]) {
+        marcar(alvo, i === atual, "aria-current", "step");
+        marcar(alvo, i > limite, "aria-disabled", "true");
+      }
+    });
+    marcar(um('.escalas a[href="#bairro"]'), limite < primeiraLocal, "aria-disabled", "true");
+    for (const grupo of todos(".locais, .linha-viva, .sentidos")) {
+      [...grupo.children].forEach((g, i) => g.classList.toggle("ativa", i === atual - primeiraLocal));
+    }
+    const voltar = um(".anterior");
+    const proximo = um("a.seguinte");
+    const acao = um("[data-acao]");
+    voltar.hidden = atual === 0;
+    if (atual) voltar.href = "#" + etapas[atual - 1];
+    proximo.hidden = atual === limite;
+    acao.hidden = !proximo.hidden || d.bloqueio === "assembleia";
+    if (proximo.hidden) {
+      acao.textContent = d.bloqueio === "votacao" ? "Reabrir a minuta →" :
+        d.bloqueio === "moinho" ? "Conferir a carga →" : "Nova minuta anual ↻";
+    } else {
+      proximo.textContent = secoes[atual].dataset.segue + " →";
+      proximo.href = "#" + etapas[atual + 1];
+    }
+    preparar(d);
+    voto(d);
+    if (d.plano) atender(d);
+    if (!d.bloqueio) entrega(d);
+    painel(d);
+    memoria(d);
+    visualizar();
+    return bloqueado;
+  }
+
+  function posicionar() {
+    const area = um(".dupla").getBoundingClientRect();
+    const texto = um(".leitor").getBoundingClientRect();
+    const margem = 14;
+    if (area.top < 0 || area.bottom > innerHeight) {
+      const topo = area.height <= innerHeight - margem * 2 ? area.top :
+        Math.max(area.top, Math.min(texto.top, texto.bottom - innerHeight + margem * 2));
+      window.scrollBy(0, topo - margem);
+    }
+  }
+
+  function ir(i, registrar = true) {
+    if (i < 0) return;
+    atual = i;
+    const bloqueado = mostrar();
+    const hash = "#" + etapas[atual];
+    if (hash !== location.hash && (registrar || bloqueado)) {
+      history[registrar ? "pushState" : "replaceState"](null, "", hash);
+    }
+    const secao = secoes[atual];
+    secao.querySelector("h2").focus({ preventScroll: true });
+    anunciar(bloqueado ? secao.querySelector(".resposta").textContent :
+      `Etapa ${atual + 1} de ${etapas.length}. ${secao.querySelector(".posicao").lastChild.textContent.trim()}`);
+    posicionar();
+  }
+
+  function alterar(campo, valor) {
+    if (estado[campo] === valor) return;
+    estado[campo] = valor;
+    if (atual < primeiraLocal && campo !== "minuta") {
+      estado.extras = null;
+      estado.fim = 1;
+      estado.janela = 1;
+      estado.recebimento = "confere";
+    }
+    if (["folga", "desvio"].includes(campo)) estado.aceite = "";
+    if (campo === "extras") estado.fim = 1;
+    mostrar();
+    anunciar(secoes[atual].querySelector(".resposta").innerText);
+  }
+
+  for (const campo of campos) {
+    for (const opcao of campo.children) {
+      opcao.addEventListener("click", () => {
+        const nome = campo.dataset.campo;
+        const valor = opcao.dataset.valor;
+        alterar(nome, typeof estado[nome] === "string" ? valor : Number(valor));
+      });
+    }
+  }
+  for (const entrada of todos("input[type=range]")) {
+    entrada.addEventListener("input", () => alterar(entrada.id, entrada.valueAsNumber));
+  }
+  um("#baixa").addEventListener("change", e => alterar("participacao", e.target.checked ? 240 : 500));
+  um("[data-pedido]").addEventListener("click", () => {
+    alterar("desvio", 3);
+    um("#aceite button").focus();
+  });
+  for (const alvo of todos('a[href^="#"]')) {
+    if (indice(alvo.hash) < 0) continue;
+    alvo.addEventListener("click", e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      ir(indice(alvo.hash));
+    });
+  }
+  for (const botao of todos(".modos button")) {
+    botao.addEventListener("click", () => {
+      modo = botao.getAttribute("aria-controls");
+      visualizar();
+    });
+  }
+  for (const botao of todos("[data-vila]")) {
+    botao.addEventListener("click", () => {
+      vila = botao.dataset.vila;
+      memoria(calcular(estado));
+      anunciar(botao.textContent + ". " + um("#memoria .apurado").innerText);
+    });
+  }
+  function fecharNotas() {
+    modo = "municipio mapa";
+    vila = "norte";
+    for (const nota of todos(".etapa details")) nota.open = false;
+  }
+  um("[data-reiniciar]").addEventListener("click", () => {
+    estado = inicial();
+    fecharNotas();
+    ir(0);
+    anunciar("Simulação reiniciada.");
+  });
+  um("[data-acao]").addEventListener("click", () => {
+    if (etapas[atual] === "votacao") {
+      estado.participacao = 500;
+      estado.rodada = 2;
+      ir(id("emenda"));
+      anunciar("Segunda rodada. Reveja a emenda antes da votação.");
+    } else if (etapas[atual] === "moinho") {
+      alterar("recebimento", "corrigido");
+      um("a.seguinte").focus({ preventScroll: true });
+    } else {
+      estado = proxima(estado);
+      fecharNotas();
+      ir(id("procura"));
+      anunciar(`Ciclo ${estado.ciclo}. O bairro apresenta o pedido para a próxima minuta anual.`);
+    }
+  });
+  window.addEventListener("hashchange", () => {
+    if (!location.hash) ir(0, false);
+    else ir(indice(location.hash), false);
+  });
+  atual = Math.max(0, indice(location.hash));
+  mostrar();
+  raiz.classList.add("pronto");
+  if (indice(location.hash) >= 0) {
+    window.addEventListener("load", () => requestAnimationFrame(posicionar), { once: true });
+  }
+})();

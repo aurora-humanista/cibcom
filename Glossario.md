@@ -8,13 +8,13 @@ Termos do modelo, na ordem em que costumam aparecer. Notação matemática em [R
 
 **Esfera de decisão** — conjunto de células afetadas por uma decisão; a menor esfera que contém todas as células identificadas pelos critérios de fluxos e de território. Município, região e país são esferas territoriais.
 
-**Corpo Deliberativo Técnico (CDT)** — corpo de especialistas, escolhido por conselhos setoriais (eleição ou sorteio), que elabora as opções submetidas a voto. Não legisla; é revogável; é dissolvido automaticamente após R rodadas sem decisão.
+**Corpo Deliberativo Técnico (CDT)** — conjunto dos conselhos técnicos setoriais da esfera. Elabora as opções de plano, compatibiliza os recursos e responde pelas emendas. A população vota. Após R rodadas sem decisão, o CDT é dissolvido e recomposto por sorteio.
 
 **Corpo Executivo** — executa as decisões e planos aprovados, dentro dos limites votados; revogável.
 
 **Corpo técnico do SACCI** — mantém a infraestrutura do SACCI; sem poder sobre parâmetros; mandato curto, rotação e recall.
 
-**Recall** — destituição de um membro de corpo técnico ou executivo por voto da esfera, mediante petição.
+**Recall** — revogação do mandato de um integrante de corpo técnico ou executivo ou de um conselho técnico setorial inteiro, por petição e voto pessoal da esfera atendida.
 
 **Quórum mínimo** — regra de validação: uma opção é validada se vence todas as outras par a par (Condorcet), a participação atinge q·|E| e a adesão atinge a (primeiras preferências) ou a' (duas primeiras).
 
@@ -97,3 +97,17 @@ Termos do modelo, na ordem em que costumam aparecer. Notação matemática em [R
 **Monopólio social do comércio exterior** — toda troca externa é operada pelo Executivo dentro de um balanço votado; moeda estrangeira não circula internamente; custo do importado em horas de exportação.
 
 **Programa de verificação** — simulação com matrizes reais, simulação de agentes e experimentos, com critérios de refutação.
+
+**Conselho técnico setorial** — grupo que prepara as alternativas de um setor e integra o CDT. A população da esfera atendida pode revogar mandatos individuais ou destituir o conselho inteiro.
+
+**Conselho de trabalhadores** — assembleia ou órgão da unidade produtiva que organiza a execução local, informa a capacidade e pode propor emendas à minuta.
+
+**Emenda à minuta** — alteração específica aprovada em assembleia de trabalhadores ou de uma célula territorial. Exige registro, cálculo de efeitos e resposta pública do CDT antes da formação da cédula.
+
+**Prova de aptidão** — avaliação prática por função que habilita uma pessoa para o sorteio do conselho técnico setorial. A nota não altera a chance de um aprovado ser sorteado.
+
+**Painel cidadão de fiscalização** — grupo temporário sorteado para verificar se a seleção respeitou as regras. Pode exigir a correção de um procedimento irregular. O julgamento técnico das respostas cabe aos avaliadores.
+
+**Contabilidade Social Geral (CSG)** — registro integrado dos fluxos físicos, do desgaste, dos insumos e do trabalho direto. Permite conferir as entregas e comparar o plano, a execução e as emendas.
+
+**Tempo médio social de trabalho** — total das horas incorporadas a um mesmo produto em condições comparáveis, dividido pela quantidade total aceita, usando o mesmo período e a mesma base de cálculo.

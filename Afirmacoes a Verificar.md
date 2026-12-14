@@ -46,7 +46,7 @@ Pontos verificáveis em que dois documentos, ou duas partes do mesmo documento, 
 8. Conflitos de símbolos, que importam porque equipes independentes leem a mesma especificação:
    - ρ designa o raio espectral (`Algoritmos.md:9`). A razão P/P* é um indicador de custos ([Algoritmos](Algoritmos.md) §4).
    - E: eleitorado (`Algoritmos.md:90`, `Quorum Minimo.md:7`) e orçamento de experimentação (`Parametros.md:72`).
-   - ε: limiar de esfera (`Parametros.md:51`) e um ε não definido na parada de Jacobi (`Algoritmos.md:35`).
+   - O limiar de esfera ε (`Parametros.md:52`) e as tolerâncias numéricas ε_x e ε_H (`Parametros.md:67`) têm usos distintos.
    - m: multiplicador de renda, períodos m (`Parametros.md:73`) e vetor de níveis mínimos (`Algoritmos.md:48`).
    - r: redundância (`Parametros.md:35`) e vetor de limites (`Algoritmos.md:46`).
    - n: número de bens e número de períodos.
@@ -70,12 +70,12 @@ Pontos verificáveis em que dois documentos, ou duas partes do mesmo documento, 
 18. O orçamento de experimentação E é uma fração fixa de 3–10% (`Inovacao e Entrada.md:9`, `Parametros.md:72`) e é "a folga que o SACCI já conhece" (`Inovacao e Entrada.md:10`). Lido como "fração votada tirada da folga conhecida", só há choque quando a folga conhecida é menor que a fração. (#23)
 19. "probabilidade proporcional" (`Inovacao e Entrada.md:55`) e a extração sequencial sem reposição de `Algoritmos.md:107` (ambígua e derivada). Cada extração é proporcional a wᵢ, como diz o texto; a chance de ser financiado não é. (#45)
 20. Choques absorvidos "em poucos instantes" (`SACCI.md:66`) e T_a = 48 h com silêncio contando como recusa (`Verificacao e Incentivos.md:33`). Concordam se "poucos instantes" se refere à recomputação: o passo 3 age sem consentimento (`SACCI.md:70`), e só o silêncio custa um T_a inteiro. (#21)
-21. `VoteSystem.md:31` limita `Round` a 1..R, enquanto `Quorum Minimo.md:21` e `Algoritmos.md:99` admitem até 2R rodadas. Concordam se o contador recomeça com o novo CDT ("novamente R rodadas", `Quorum Minimo.md:21`). Menor.
+21. Na [apuração](VoteSystem.md#44-recall-e-dissolução), `Series` identifica a primeira ou a segunda série e `Round` varia de 1 a R dentro de cada uma. Verificar o reinício após a primeira dissolução e a escolha provisória depois de 2R rodadas sem decisão. Uma revisão de emendas não reinicia o contador. (#40)
 22. Delegação: `Algoritmos.md:101` ("cada voto delegado … é substituído pelo voto do delegado") e `VoteSystem.md:62` ("cada voto não emitido pelo delegante … é substituído"). (#43)
 23. Veto: `Inovacao e Entrada.md:22` ("submetido a voto por decisão por exceção") e `VoteSystem.md:70` (`DefaultDecision` invertida: "o veto só se sustenta se votado"). Concordam se a forma invertida é a pretendida, mas não fica claro quem dispara a votação.
 24. Comparação por hashes (`SACCI-Core.md:76`, `:81`) e tolerância numérica de 0,1% (`Parametros.md:59`). (#54)
 25. Ordem de iteração fixada (`SACCI-Core.md:82`) e execução em [GPU](prototipos/labval-gpu/RESULTS.md). Gauss–Seidel em GPU exige reordenar, e reduções paralelas mudam a ordem das somas. (#54)
-26. O calendário de [VoteSystem](VoteSystem.md) §4.1 prevê a repetição dos passos 1–5 a cada rodada. Com os prazos de referência de [Quórum Mínimo](Quorum%20Minimo.md), são 20–25 dias por rodada e 60–75 dias por três rodadas, mais a eleição do CDT. (#40)
+26. O calendário de [VoteSystem](VoteSystem.md) §4.1 prevê a repetição dos passos 1–5 a cada rodada. Com os prazos de referência de [Quórum Mínimo](Quorum%20Minimo.md), são 20–25 dias por rodada e 60–75 dias por três rodadas, além do tempo de revisão da minuta, eventuais retificações e recomposição por sorteio. (#40)
 27. Alcance de V_max: "por cidadão por mês na esfera" (`Algoritmos.md:126`) e "por cidadão por mês" (`Glossario.md:29`, `Parametros.md:50`). (#44)
 28. "limite superior" de P (`Algoritmos.md:118`) e "teto de variação" (`tokens-valor.md:64`). O protótipo [equilibrium-cost](prototipos/equilibrium-cost/RESULTS.md) testou as duas leituras. (#18)
 29. A conversão em poupança finalista dos saldos monetários acima do teto (`Comercio Exterior.md:21`) e o teto s_max (`tokens-valor.md:45`). Pode ser uma exceção de transição.
@@ -100,10 +100,10 @@ Cada entrada identifica a afirmação e a fonte, os valores de referência, as c
 ### Escala computacional
 
 **#02. Parada do Gauss–Seidel.** `Algoritmos.md:20`, `:22`. Gauss–Seidel com parada por incremento relativo abaixo de ε_x converge em menos de 50 iterações, e a regra de parada dá precisão suficiente.
-- Números: ε_x = ε_H = 10⁻⁶ (`Parametros.md:65`); menos de 50 iterações.
+- Números de referência em `Parametros.md:67` e `Algoritmos.md:22`. As tolerâncias ε_x e ε_H valem 10⁻⁶. Para Gauss–Seidel, a estimativa típica é de menos de 50 iterações.
 - O que depende disso: a tolerância de 0,1% entre implementações (#54) e [SACCI-Core](SACCI-Core.md) §5. Se falhar, as implementações divergem ou param longe da solução.
 - Teste (BT1): tabelas reais (MIP do IBGE; EXIOBASE, ~9,8 mil setores, com os coeficientes de depreciação que `Algoritmos.md:37` prescreve) e A sintéticas com ρ entre 0,9 e 0,99. Registrar as iterações e o resíduo verdadeiro ‖(I − A)x − y‖ contra a regra de incremento.
-- Problema (derivada): a parada por incremento limita o erro só a cerca de ε·ρ/(1 − ρ). Com ε = 10⁻⁶, o erro fica em 10⁻⁵ com ρ = 0,9 e em 10⁻⁴ com ρ = 0,99; passa de 0,1% só para ρ > 0,999. À parte, a parada de Jacobi (`Algoritmos.md:35`) usa um ε que não é definido; o mesmo símbolo é o limiar de esfera (`Parametros.md:51`).
+- Um incremento pequeno pode coexistir com erro apreciável perto do limite de produtividade. Para o cálculo de H por iteração simultânea (`Algoritmos.md:30–35`), comparar duas iterações distintas, incluir um bem de custo zero e medir o resíduo H − l − HA. Conferir também Hy = lx em redes fechadas e o erro em relação a uma solução de referência. O raio espectral por si só não fornece um limite geral para o erro relativo de cada componente.
 
 **#03. LP em escala.** `Algoritmos.md:41–53`, `SACCI-Core.md:70`, `:80`. A LP sobre milhões de bens, com duais, resolve dentro de um ciclo horário a diário, e uma vez por opção de voto em cada implementação. Ela tem técnicas alternativas, linhas de trabalho por região (L x ≤ h), limites físicos por esfera (R x ≤ r) e níveis mínimos (M x ≥ m).
 - Números: a escala ("milhões de itens, centenas de milhares de nós") e o ciclo; não há meta de tempo para a LP.
@@ -245,11 +245,11 @@ Cada entrada identifica a afirmação e a fonte, os valores de referência, as c
 - Teste: prova algébrica e teste de propriedade.
 - Problema (textual, nome contra fórmula; e derivada, exata): com ordenações completas, Σ_b (N_ob − N_bo) = 2·Borda(o) − |V|·(k − 1), com k opções. A regra é Borda, manipulável por equipes e clones. Não é Copeland, que conta vitórias par a par.
 
-**#40. Duração de um ciclo.** `Democracia Direta Digital.md:111` (também `Quorum Minimo.md:31`, "semanas, não meses"). Um ciclo de decisão com dissolução e nova eleição do CDT leva semanas.
-- Números: T_r = 5–10 dias; R = 3; o calendário de `VoteSystem.md:44–49`, de T−15 d a T+T_r.
+**#40. Duração de um ciclo.** [Democracia Direta Digital](Democracia%20Direta%20Digital.md) §10 e [Quórum Mínimo](Quorum%20Minimo.md) §4. O calendário de emendas, votação e recomposição do CDT permite concluir o ciclo a tempo do próximo plano anual?
+- Números de referência de cada rodada após a publicação oficial: T_r = 5–10 dias e R = 3, de T−15 d a T+T_r. A duração T_m da revisão e o prazo T_e do novo sorteio são votados separadamente.
 - O que depende disso: a cadência anual do plano (`Planos de Producao.md:11`).
-- Teste (BT5): linha do tempo, por eventos discretos, do fluxo das cédulas.
-- **Duração do ciclo.** Cada rodada repete os passos 1–5 de [VoteSystem](VoteSystem.md) §4.1, com 15 dias de preparo e 5–10 de votação. Com R = 3, o ciclo dura 60–75 dias, e o de 2R rodadas dura 120–150 dias, mais a eleição do CDT. Contar o preparo uma só vez daria 30–45 dias e subestimaria o prazo. A opção popular já na cédula dispensa novas assinaturas. O preparo começa R rodadas antes do fim do plano vigente. Depois do vencimento, o plano de médio prazo orienta as ordens. A opção o₀ não concorre à validação provisória (`Quorum Minimo.md:23`, `Algoritmos.md:99`). A esfera elege o novo CDT no prazo votado T_e, sem valor de referência. Vencido o prazo, um sorteio entre os habilitados completa o corpo (`Quorum Minimo.md:20`).
+- Teste (BT5): reproduzir os eventos de cada rodada e medir o tempo de espera por respostas, correções e reposição de vagas. Incluir casos em que a lista de habilitados se esgota e em que o CDT introduz um compromisso novo.
+- **Duração do ciclo.** Cada rodada repete os passos 1–5 de [VoteSystem](VoteSystem.md) §4.1. São 15 dias de preparo e 5–10 de votação. Com R = 3, as rodadas ocupam 60–75 dias por série ou 120–150 dias em duas séries. Somam-se as janelas T_m efetivamente abertas, eventuais atrasos de retificação e o tempo de recomposição entre séries. T_e limita o prazo para realizar o sorteio e não garante o preenchimento das vagas. A opção popular já na cédula dispensa novas assinaturas. A revisão inicia-se com antecedência suficiente para acomodar R rodadas antes do fim do plano vigente. Depois do vencimento, o plano de médio prazo orienta as ordens. A opção o₀ não concorre à validação provisória ([Quórum Mínimo](Quorum%20Minimo.md) §2).
 
 **#41. Pacote de parâmetros.** `Democracia Direta Digital.md:67`, `:71`. Votar todos os parâmetros "de uma vez, junto com o plano, em um pacote" reduz o número de decisões "sem devolver o poder a representantes".
 - Na versão examinada, a tabela de [Parâmetros](Parametros.md) tinha 48 linhas. A contagem chegava a 53 ao separar os símbolos em pares e a 63 ao incluir os dez parâmetros adicionais agrupados em linhas existentes.
@@ -305,7 +305,7 @@ Cada entrada identifica a afirmação e a fonte, os valores de referência, as c
 - Números: as faixas e `Algoritmos.md:82`.
 - O que depende disso: os critérios de refutação 1 e 5; [Tokens de Valor](tokens-valor.md) §3; [Planos de Produção](Planos%20de%20Producao.md) §6 (a "taxa de acumulação social" votada).
 - Teste (BT2): calculadora de fechamento a partir da MIP 2015 do IBGE, das horas da PNAD e da estrutura etária, com o consumo do governo como aproximação dos Mínimos. Varrer b, as frações dos fundos e s_max.
-- Problema (derivada, sob hipóteses): B vai a todos os N cidadãos, trabalhadores incluídos (`tokens-valor.md:32`), e é financiada por d (`Planos de Producao.md:76`). Suponha N ≈ 2 × ocupados (aproximadamente o Brasil), renda mediana ≈ média (1 VT/h, m ≈ 1) e demais fundos f ≈ 0,3 de Σmh. Se B é fração da renda mediana bruta, d ≈ 2b + f: 0,90 com b = 0,3 e 1,30 com b = 0,5, o que viola 0 ≤ d < 1 (`Algoritmos.md:84`). Se é fração da líquida, d = (2b + f)/(1 + 2b): 0,5625 e 0,65; d ≤ 0,50 exatamente quando f ≤ 0,5 − b (f ≤ 0,2 com b = 0,3). Grande parte de B volta aos próprios trabalhadores (ver [Prioridades](#prioridades)), mas as faixas de referência parecem incompatíveis entre si.
+- Problema (derivada, sob hipóteses): B vai a todos os N cidadãos, trabalhadores incluídos (`tokens-valor.md:32`), e é financiada por d (`Planos de Producao.md:76`). Suponha N ≈ 2 × ocupados (aproximadamente o Brasil), renda mediana ≈ média (1 VT/h, m ≈ 1) e demais fundos f ≈ 0,3 de Σmh. Se B é fração da renda mediana bruta, d ≈ 2b + f: 0,90 com b = 0,3 e 1,30 com b = 0,5, o que viola 0 ≤ d < 1 (`Algoritmos.md:84`). Se é fração da líquida, d = (2b + f)/(1 + 2b): 0,5625 e 0,65; d ≤ 0,50 exatamente quando f ≤ 0,5 − b (f ≤ 0,2 com b = 0,3). Grande parte de B volta aos próprios trabalhadores (ver [Questões centrais](#questões-centrais)), mas as faixas de referência parecem incompatíveis entre si.
 - Resultado: o protótipo [closure-br](prototipos/closure-br/RESULTS.md) confirmou com a MIP 2015 e as ocupações do IBGE (f = 0,406, 2,235 residentes por pessoa ocupada). d = 1,076 (bruta) e 0,644 (líquida) com b = 0,3; 1,523 e 0,719 com b = 0,5. Com todas as hipóteses que reduzem d, d líquido é 0,518 e 0,610. Com o emprego de 2015 as faixas não convivem; d só fica em 0,50 ou menos com b de 0,1, ou 0,2 nos casos mais favoráveis. Com mais gente ocupada (os investimentos, os Mínimos e a administração mantendo o tamanho de 2015 e o trabalho extra indo ao consumo individual), a estrutura de 2015 ainda dá 0,528 com 1,6 residente por pessoa ocupada; com hipóteses favoráveis, 0,471 com 1,8 e 0,436 com 1,6 (b = 0,3). Com b = 0,5, nenhum cenário fica em 0,50 ou menos.
 
 **#13. Identidade dos fundos.** `Planos de Producao.md:76` ("d · Σᵢ mᵢ·hᵢ = horas destinadas a esses fundos, inclusive B·N"; "=" também em `Cooperativas.md:89`); `Algoritmos.md:84` ("d · renda_bruta ≥ horas dos fundos comuns"). A dedução sobre a renda ponderada por prêmios iguala, ou cobre, as horas dos fundos.
@@ -403,11 +403,11 @@ Cada entrada identifica a afirmação e a fonte, os valores de referência, as c
 - Teste (BT3): medir a disponibilidade de bens sob escassez ao variar E, distinguindo a fração dos recursos do setor da fração da folga disponível.
 - Problema (derivada, sob duas leituras): se E é fração das horas e insumos do próprio setor (`Inovacao e Entrada.md:9`), aumentá-lo tira capacidade de bens já escassos, uma realimentação positiva. Se E é a folga conhecida (`Inovacao e Entrada.md:10`), um setor em escassez tem pouca folga de onde um E maior possa sair. As duas leituras formam um dilema. Ambígua: lidas como "fração votada tirada da folga conhecida", as linhas 9 e 10 só se chocam quando a folga conhecida é menor que a fração.
 
-**#24. Atualização semanal dos coeficientes.** `SACCI-Core.md:26`, `:72` (Coefficient, "de onde A é agregado (média ponderada pela produção, por item)"; ciclo de coeficientes "semanal"). Atualizações semanais a partir dos coeficientes observados mantêm H e P* estáveis e com sentido.
+**#24. Atualização semanal dos coeficientes.** `SACCI-Core.md:26`, `:74–75` (coeficientes por item, revisão semanal com as últimas contas fechadas e apuração mensal das horas). Atualizações semanais a partir dos coeficientes observados mantêm H e P* estáveis e com sentido.
 - Números: semanal.
 - O que depende disso: H e P* ([Planos de Produção](Planos%20de%20Producao.md) §5); #01, #23, #29, #33.
 - Teste (BT1): ruído de medição de 5–20% e sazonalidade. Medir a volatilidade semana a semana de H e P*, os falsos ρ ≥ 1 e os falsos sinais de "melhora".
-- Problema (ambígua): os dois tipos de coeficiente alimentam A: "derivada das Listas de Materiais e atualizada pelos coeficientes observados" (`SACCI.md:38`; também `Glossario.md:35`, `SACCI-Core.md:72`). Falta a regra que combina declarados e observados.
+- Problema (ambígua): os dois tipos de coeficiente alimentam A: "derivada das Listas de Materiais e atualizada pelos coeficientes observados" (`SACCI.md:38`; também `Glossario.md:35`, `SACCI-Core.md:74`). Cabe testar como combinar coeficientes declarados e observados quando muda a técnica entre dois fechamentos.
 
 **#31. Comércio em tempo de trabalho.** `Comercio Exterior.md:31` ("trocas contabilizadas em horas embutidas, com saldos compensados por período"). O texto afirma só que esse comércio entre economias afins reduz a dependência do mercado mundial e é compatível, no limite, com o fim do dinheiro.
 - Números: nenhum.
@@ -490,13 +490,12 @@ As linhas de [Parâmetros](Parametros.md) foram percorridas uma a uma. As que n�
 ### Constantes usadas nos documentos e ausentes de Parametros.md
 
 - De [Algoritmos](Algoritmos.md):
-  - o período de retrospecto p da capacidade (`Algoritmos.md:117`);
-  - o fator 1,5 da capacidade (`Algoritmos.md:117`);
-  - a tolerância de quantidade da partida dobrada e o prazo de confirmação (`Algoritmos.md:115`);
-  - "≥ 3 nós" (`Algoritmos.md:116`);
-  - "≥ 2 períodos" (`Algoritmos.md:118`);
-  - o ε da parada de Jacobi (`Algoritmos.md:35`).
-- [Parâmetros](Parametros.md) classifica como sujeitos a votação os valores para os quais não há referência empírica. É o caso de p_r e T_rep (reserva), J e τ_u (inovação), T_e (eleição do CDT), a_s (auditoria), T_i (inelegibilidade no nó) e da tabela de equipe por nível de cuidado ou unidade de capacidade para os serviços gratuitos. A ausência de um valor de referência, por si só, não caracteriza lacuna operacional.
+  - o período de retrospecto p da capacidade (`Algoritmos.md:135`);
+  - o fator 1,5 da capacidade (`Algoritmos.md:135`);
+  - a tolerância de quantidade da partida dobrada e o prazo de confirmação (`Algoritmos.md:133`);
+  - "≥ 3 nós" (`Algoritmos.md:134`);
+  - "≥ 2 períodos" (`Algoritmos.md:136`).
+- [Parâmetros](Parametros.md) classifica como sujeitos a votação os valores para os quais não há referência empírica. É o caso de p_r e T_rep (reserva), J e τ_u (inovação), T_e (novo sorteio do CDT), T_m (revisão da minuta), a_s (auditoria), T_i (inelegibilidade no nó) e da tabela de equipe por nível de cuidado ou unidade de capacidade para os serviços gratuitos. A ausência de um valor de referência, por si só, não caracteriza lacuna operacional.
 - Prazos que os documentos chamam de "prazo fixo" sem dar valor:
   - arbitragem de nó crítico (`Verificacao e Incentivos.md:42`);
   - reivindicação de inclusão em esfera (`Democracia Direta Digital.md:26`);

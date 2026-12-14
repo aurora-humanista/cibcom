@@ -6,7 +6,9 @@ Um plano reúne entregas, prazos e limites. Para saber se ele cabe na economia, 
 
 Se uma padaria precisa entregar mais pão, alguém terá de moer o trigo, transportar a farinha e abastecer o forno. A **lista de materiais** de cada unidade indica quanto se usa por produto, as horas de trabalho direto e as alternativas técnicas permitidas.
 
-O [SACCI](sacci.md) reúne essas relações numa matriz de insumos e produtos. O cálculo percorre a rede para estimar a produção necessária em cada setor. O mesmo raciocínio permite somar às horas da padaria as horas de trabalho já empregadas na farinha, na energia e no transporte.
+O [SACCI](sacci.md) reúne essas relações numa matriz de insumos e produtos. O cálculo percorre a rede para estimar a produção necessária em cada setor. O mesmo raciocínio permite somar às horas da padaria as horas de trabalho já empregadas na farinha, na energia e no transporte. A [conta de mil pães](trabalho.md#contabilidade-social-geral) mostra como os conselhos podem conferir essas estimativas depois da entrega.
+
+No [passo a passo do plano central](passo-a-passo.md#diretrizes), mude o investimento no moinho e a energia que as padarias podem usar. Compare as [duas minutas](passo-a-passo.md#minuta) para ver o que sobra para a lavanderia.
 
 ## Duas técnicas para a mesma entrega
 
