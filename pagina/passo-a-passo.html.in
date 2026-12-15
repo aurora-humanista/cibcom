@@ -2,7 +2,7 @@
   <header class="abertura">
     <div>
       <h1>Como nasce o plano</h1>
-      <p>Cada ciclo dura um ano. Forme os conselhos, vote as metas e <a href="#central">acompanhe os seis anos na Central ↓</a></p>
+      <p>Cada ciclo dura um ano. Forme os conselhos, vote o plano de seis anos e <a href="#central">acompanhe a execução na Central ↓</a></p>
     </div>
     <div class="edicao interativo">
       <span>Ano <b data-dado="ciclo">01</b> de 06</span>
@@ -29,9 +29,70 @@
   </nav>
   <div class="dupla" id="percurso">
     <figure class="atlas" aria-label="Dos conselhos à Vila Norte">
+      <aside class="guia-local" id="guia-percurso" aria-label="Guia do percurso" hidden>
+        <div>
+          <strong></strong>
+          <button type="button" aria-controls="dica-percurso" aria-expanded="false">Mostrar guia</button>
+        </div>
+        <p id="dica-percurso" aria-live="polite" aria-atomic="true" hidden></p>
+      </aside>
 @@formacao@@
       <div id="municipio" class="municipio-plano">
 @@balanco@@
+        <section id="alternativas-longo" class="alternativas-longo" aria-labelledby="titulo-longo" hidden>
+          <header>
+            <h3 id="titulo-longo">Duas propostas do CDT</h3>
+            <span data-dado="horasObra">2.400 h de obra por plano</span>
+          </header>
+          <div class="folhas-plano">
+            <div data-folha="M">
+              <div class="gravura-longa">
+                <svg viewBox="0 0 116 66" aria-hidden="true">
+                  <path d="M1 59h114M8 54V30l16-9 16 9v24m-28 0V32l12-7 12 7v22M24 26V8m-4 0h8M8 36h32M8 42h32M8 48h32M42 57V17L54 8l12 9v39M46 23h16m-16 4h16M54 9v15M66 30l13-8 13 8v26M70 36h18M70 41h18M70 46h18M14 20l4-3m16 3-4-3"/>
+                  <path class="masa" d="M65 54c-7-6 2-17 11-20 14-5 36 2 36 16 0 7-11 8-21 8-9 0-20 0-26-4Z"/>
+                  <path d="M73 37q8 2 9 9m1-12q8 3 9 10m1-8q7 3 8 9M67 51q18 5 39 1"/>
+                </svg>
+                <h4><b>M</b> Mais pão</h4>
+              </div>
+              <p class="ordem-longa" data-ordem>Moinho → Rede</p>
+              <div class="agenda-longa" data-agenda></div>
+            </div>
+            <div data-folha="R">
+              <div class="gravura-longa">
+                <svg viewBox="0 0 116 66" aria-hidden="true">
+                  <path d="M1 59h114M15 58 36 6l20 52M24 58 36 6l12 52M14 58l29-19H23l33 19M26 31l15-10H30l16 10H26ZM8 20h55L36 6 8 20Zm1 0v5m52-5v5M3 29h64l-13-9M4 29v6m62-6v6M6 20q-3 3-6 3m60-3q26 14 56-4"/>
+                  <rect class="masa" x="63" y="15" width="42" height="43" rx="3"/>
+                  <circle cx="84" cy="40" r="13"/><circle cx="84" cy="40" r="10"/>
+                  <path d="M64 24h40M67 20h10m15 0h2m4 0h2M74 40q4-4 10 0t10 0M75 44q4-4 9 0t9 0"/>
+                </svg>
+                <h4><b>R</b> Mais lavagens</h4>
+              </div>
+              <p class="ordem-longa" data-ordem>Rede → Moinho</p>
+              <div class="agenda-longa" data-agenda></div>
+            </div>
+          </div>
+          <div class="tempo-longo interativo" role="group" aria-label="Comparar os compromissos em cada ano">
+            <span>Ano</span>
+            <button type="button" data-ano-longo="1" aria-label="Ver ano 1">1</button>
+            <button type="button" data-ano-longo="2" aria-label="Ver ano 2">2</button>
+            <button type="button" data-ano-longo="3" aria-label="Ver ano 3">3</button>
+            <button type="button" data-ano-longo="4" aria-label="Ver ano 4">4</button>
+            <button type="button" data-ano-longo="5" aria-label="Ver ano 5">5</button>
+            <button type="button" data-ano-longo="6" aria-label="Ver ano 6">6</button>
+          </div>
+          <p class="base-longa" data-dado="pesquisa">Ano 6 · Demanda estimada de 1.800 pães por dia</p>
+          <table class="quadro-longo">
+            <caption class="somente">Compromissos por dia se o cronograma for cumprido</caption>
+            <thead><tr><th scope="col">Por dia</th><th scope="col">M · Pão</th><th scope="col">R · Lavagem</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Meta de pão</th><td data-alvo="M">1.800</td><td data-alvo="R">1.700</td></tr>
+              <tr><th scope="row">Pedidos sem pão</th><td data-deficit="M">0</td><td data-deficit="R">100</td></tr>
+              <tr><th scope="row">Para lavar</th><td data-reserva="M">16 kWh</td><td data-reserva="R">20 kWh</td></tr>
+              <tr><th scope="row">Lotes possíveis</th><td data-lotes="M">8</td><td data-lotes="R">12</td></tr>
+            </tbody>
+          </table>
+          <p class="nota-longa" data-dado="notaLonga">Os oito lotes do abrigo têm prioridade. Cada lote familiar separado usa 1 kWh.</p>
+        </section>
         <div class="prancha">
           @@rede@@
           <div class="fontes">
@@ -84,7 +145,7 @@
           <li><a href="#prova"><b>02</b><span><strong>Prova</strong><small>Aptidão por função</small></span><em></em></a></li>
           <li><a href="#recurso"><b>03</b><span><strong>Recurso</strong><small>Pareceres da banca</small></span><em></em></a></li>
           <li><a href="#sorteio"><b>04</b><span><strong>Sorteio</strong><small>Titulares e suplentes</small></span><em></em></a></li>
-          <li><a href="#diretrizes"><b>05</b><span><strong>Diretrizes</strong><small>Prazos do plano</small></span><em></em></a></li>
+          <li><a href="#diretrizes"><b>05</b><span><strong>Diretrizes</strong><small>Voto de seis anos</small></span><em></em></a></li>
           <li><a href="#cestas"><b>06</b><span><strong>Cestas</strong><small>Piso garantido</small></span><em></em></a></li>
           <li><a href="#procura"><b>07</b><span><strong>Procura</strong><small>Pedidos avulsos</small></span><em></em></a></li>
           <li><a href="#minuta"><b>08</b><span><strong>Minuta</strong><small>Mesa dos conselhos</small></span><em></em></a></li>
@@ -134,7 +195,7 @@
     </figure>
     <div class="leitor">
       <noscript><p>As 18 etapas abaixo mostram um ciclo de exemplo. Com JavaScript, você pode alterar as quantidades e as decisões.</p></noscript>
-      <p class="informe-setor" id="registro-formacao" hidden>A primeira seleção está registrada. Na etapa 4, consulte as atas ou proponha a revogação de um mandato em vigor.</p>
+      <p class="informe-setor" id="registro-formacao" hidden>A consulta registrou a composição do CDT. A etapa 4 permite consultar as atas e propor a revogação de mandatos.</p>
       <div class="etapas">
         <section class="etapa" id="edital" data-segue="Fazer a prova">
           <p class="posicao"><span>01 / 18</span> Edital · Vagas por setor</p>
@@ -283,32 +344,62 @@
           </details>
         </section>
         <section class="etapa" id="diretrizes" data-segue="Ouvir os bairros">
-          <p class="posicao"><span>05 / 18</span> Diretrizes · Prazos do plano</p>
-          <h2 tabindex="-1">O que vem antes da meta?</h2>
-          <p data-dado="origemDiretrizes">O CDT recém-formado recebe as decisões que a população tomou em ciclos anteriores. Experimente mudar os limites e as obras aprovadas na época para ver o que cabe no plano anual de hoje.</p>
-          <fieldset>
-            <legend>5 a 10 anos · Limite diário de energia para pão</legend>
-            <div class="escolhas interativo" data-campo="teto">
-              <button type="button" data-valor="64">64 kWh</button>
-              <button type="button" data-valor="72">72 kWh</button>
-            </div>
-            <p data-dado="energiaComum">Dos 80 kWh compartilhados, pelo menos 8 kWh ficam para a lavanderia.</p>
-          </fieldset>
-          <fieldset>
-            <legend>2 a 3 anos · Investimento no moinho</legend>
-            <div class="escolhas interativo" data-campo="moinho">
-              <button type="button" data-valor="96">Manter · 96 kg</button>
-              <button type="button" data-valor="108">Ampliar · 108 kg</button>
-            </div>
-          </fieldset>
-          <p class="resposta" data-dado="capacidade">Hoje a farinha rende 1.600 pães e a energia permite 1.800. O moinho limita a produção.</p>
-          <details class="saber"><summary>Quem preparou as opções?</summary>
+          <p class="posicao"><span>05 / 18</span> Diretrizes · Plano de seis anos</p>
+          <h2 tabindex="-1">Qual obra vem primeiro?</h2>
+          <p data-dado="origemDiretrizes">O corpo técnico propõe dois planos para os mesmos pedidos. No sexto ano, M prevê até 100 pães a mais por dia. R reserva energia para até quatro lotes familiares a mais. A população decide.</p>
+          <div id="urna-longa" class="interativo">
+            <fieldset>
+              <legend>Sua cédula para os seis anos</legend>
+              <div class="escolhas voto-longo">
+                <button type="button" data-cedula="M">M · Mais pão</button>
+                <button type="button" data-cedula="R">R · Mais lavagens</button>
+              </div>
+              <p data-dado="apuracaoLonga">Há 249 votos de cada lado e uma abstenção. Seu voto desempata.</p>
+            </fieldset>
+            <details class="saber" id="cenario-longo"><summary>Simular outra procura ou votação</summary>
+              <fieldset>
+                <legend>Novos pedidos diários no Sul a cada ano</legend>
+                <div class="escolhas" data-consulta="crescimentoSul">
+                  <button type="button" data-opcao="0">Estável</button>
+                  <button type="button" data-opcao="20">+20</button>
+                  <button type="button" data-opcao="40">+40</button>
+                </div>
+                <p>A pesquisa começa com 1.000 pedidos no Norte e 700 no Sul. A estimativa vale para os dois planos. Depois, as vilas atualizam seus pedidos.</p>
+              </fieldset>
+              <fieldset>
+                <legend>Farinha disponível antes do plano</legend>
+                <div class="escolhas" data-campo="moinho">
+                  <button type="button" data-valor="96">96 kg por dia</button>
+                  <button type="button" data-valor="108">Já ampliado · 108 kg</button>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Votos dos demais participantes</legend>
+                <div class="escolhas" data-consulta="maioria">
+                  <button type="button" data-opcao="M">Mais M</button>
+                  <button type="button" data-opcao="igual">Empate</button>
+                  <button type="button" data-opcao="R">Mais R</button>
+                </div>
+              </fieldset>
+              <label class="poucos-longos"><input type="checkbox" id="quorum-longo"> Simular só 240 participantes</label>
+            </details>
+          </div>
+          <noscript><p>Com 2.400 h de obra em cada plano, M amplia primeiro o moinho e R, a rede elétrica. Para uma demanda de 1.800 pães no sexto ano, M propõe 1.800 e R, 1.700. Com os fornos no limite, a lavanderia pode atender oito famílias em M e doze em R, em lotes separados.</p></noscript>
+          <div id="ata-longa" hidden>
+            <h3 data-dado="resultadoLongo">Resultado da consulta</h3>
+            <div class="faixa-longa" aria-hidden="true"><i></i></div>
+            <p data-dado="votosLongos"></p>
+            <button type="button" id="refazer-diretrizes" class="interativo">Refazer a consulta antes de fechar o ano 1</button>
+          </div>
+          <p class="resposta" data-dado="compromisso" aria-live="polite">No exemplo, M vence por 250 a 249. A meta do primeiro ano é de 1.600 pães por dia. A equipe dedica as primeiras 600 horas ao moinho.</p>
+          <details class="saber"><summary>Como o CDT fez a conta?</summary>
             <p><span data-selecao="origem">Quatro conselhos elaboram a minuta atual.</span> <a href="#sorteio">Conferir a composição</a>.</p>
-            <p>A população define os compromissos gerais, como garantir a alimentação e respeitar os limites ambientais. Os conselhos técnicos de cada setor são sorteados entre pessoas habilitadas em prova de aptidão. Seus mandatos são revogáveis.</p>
-            <p>Reunidos no Corpo Deliberativo Técnico (CDT), eles combinam as propostas de todos os setores. Uma obra aprovada a médio prazo só amplia a oferta quando fica pronta. Aqui comparamos dois passados possíveis, ambos com a obra escolhida já concluída.</p>
+            <p>Cada obra ocupa 600 horas por ano, em duas etapas. Depois da segunda, a farinha passa de 96 para 108 kg ou a rede de 80 para 88 kWh por dia. Um pão usa 60 g de farinha e 0,04 kWh.</p>
+            <p>M admite até 72 kWh para os fornos e R até 68. Ambos protegem as cestas e o abrigo. A tabela mostra o que sobra para lavar se a meta for cumprida, com lotes separados e até 20 ciclos por dia. A energia poupada nas padarias volta à lavanderia.</p>
+            <p>Com 12 kWh, sobram quatro ciclos após atender o abrigo. Para atender também oito famílias, a equipe precisa autorizar quatro pares de pedidos compatíveis. Experimente mudar de oito para doze famílias na etapa 8. O voto anual escolhe como executar o plano com os recursos disponíveis.</p>
+            <p>É preciso que pelo menos 300 dos 600 eleitores participem. A cédula coloca sua escolha em primeiro lugar. Sem quórum, o município repete a consulta.</p>
           </details>
-          <p class="saida-central"><a href="#central">Consultar o plano de seis anos ↓</a></p>
-          <a class="aprofundar" href="planejamento.html#decisoes-em-diferentes-prazos">Quais são os prazos do plano? <span aria-hidden="true">↗</span></a>
+          <p class="saida-central"><a href="#central">Consultar os seis anos na Central ↓</a></p>
         </section>
         <section class="etapa" id="cestas" data-segue="Somar os avulsos">
           <p class="posicao"><span>06 / 18</span> Cestas · Piso garantido</p>
@@ -347,6 +438,7 @@
             <p data-dado="previsao">Se o ritmo se mantiver, 100 retiradas em meio dia indicam 200 avulsos no dia inteiro.</p>
             <p class="conta" data-dado="demanda">800 + 200 = 1.000 pães</p>
           </div>
+          <p class="anterior-ciclo"><a href="#diretrizes" data-dado="metaProcura">Ver a meta votada</a></p>
           <p class="anterior-ciclo" data-dado="anterior" hidden></p>
           <p class="anterior-ciclo" id="renovacao-ciclo" hidden><span data-selecao="mudancaAnual"></span> <a href="#sorteio">Ver a nova composição e conferir a ata</a>.</p>
           <a class="aprofundar" href="sacci.html#uma-falta-que-o-total-esconde">Como estimar a procura? <span aria-hidden="true">↗</span></a>
@@ -363,10 +455,6 @@
             <p>O Corpo Deliberativo Técnico (CDT) reúne os conselhos de cada setor. A primeira conta verifica o que seria preciso para atender a todos.</p>
             <fieldset>
               <legend>Abastecimento · farinha disponível por dia</legend>
-              <div class="escolhas interativo" data-campo="moinho">
-                <button type="button" data-valor="96">96 kg</button>
-                <button type="button" data-valor="108">Ampliado · 108 kg</button>
-              </div>
               <p data-dado="pedidoPadaria">Para 1.700 pães, as padarias pedem 102 kg de farinha e 68 kWh. A ampliação depende da decisão de investimento.</p>
             </fieldset>
             <fieldset>
@@ -447,7 +535,7 @@
           </details>
           <details class="saber">
             <summary>Conferir as contas e os limites</summary>
-            <p>Mil pães usam 60 kg de farinha e 40 kWh. A padaria do Norte comporta 1.000 pães e a do Sul, 900. As duas propostas protegem as cestas e atendem primeiro os avulsos do Sul. Mudar o moinho aqui também altera o investimento nas <a href="#diretrizes">diretrizes</a>.</p>
+            <p>Mil pães usam 60 kg de farinha e 40 kWh. A padaria do Norte comporta 1.000 pães e a do Sul, 900. As duas propostas protegem as cestas e atendem primeiro os avulsos do Sul. A capacidade depende do moinho de partida e das obras concluídas. Consulte as <a href="#diretrizes">diretrizes votadas</a>.</p>
             <p>Oito lotes do abrigo exigem ciclos exclusivos. Um pedido familiar equivale a dez peças. A fila segue a ordem de inscrição. Cada lavagem usa 1 kWh e comporta um lote ou um par autorizado. O SACCI combina apenas os pares necessários para ampliar o atendimento.</p>
             <p data-dado="contaLavagem">Na lavanderia, cada ciclo incorpora 0,02 h de desgaste e 0,08 h de insumos. Cada lote exige 0,15 h de trabalho direto e cada par acrescenta 0,25 h de triagem.</p>
             <p>Os coeficientes e pedidos são fictícios. O exemplo supõe equipamentos, água e pessoal disponíveis para até 20 ciclos. Uma família na fila ainda precisa de atendimento. As horas somam o trabalho dos dois serviços.</p>
@@ -483,8 +571,8 @@
         </section>
         <section class="etapa" id="votacao" data-segue="Seguir a ordem">
           <p class="posicao"><span>10 / 18</span> Voto · Plano municipal</p>
-          <h2 tabindex="-1">Qual plano o município escolhe?</h2>
-          <p>Os moradores votam o plano e suas regras em conjunto. Para abrir às 8h no Norte, a padaria poupa 3 h de trabalho e o frete leva 1 h a mais. As duas equipes deram seu acordo.</p>
+          <h2 tabindex="-1">Como executar o plano neste ano?</h2>
+          <p>Os moradores escolhem entre A e B para este ano. <span data-dado="metaAnual"></span> Para abrir às 8h no Norte, a padaria poupa 3 h de trabalho e o frete leva 1 h a mais.</p>
           <table class="eleicao">
             <thead><tr><th scope="col">Por dia</th><th scope="col">A · 10h</th><th scope="col">B · 8h</th></tr></thead>
             <tbody>
@@ -676,6 +764,11 @@
             </div>
           </fieldset>
           <p class="resposta" data-dado="balanco">A loja registrou 200 avulsos. Um dia isolado não muda o pedido anual de 1.000 pães por dia.</p>
+          <label class="surpresa-anual interativo" for="surpresa-anual">
+            <input type="checkbox" id="surpresa-anual">
+            <span><strong>Sortear um imprevisto na Central</strong>
+            <small>A partir do dia 151, teste uma falha no moinho, uma restrição de energia ou novos pedidos de pão. Você também pode escolher o caso na Central.</small></span>
+          </label>
           <p class="saida-central interativo" data-dado="proximoAno">O ano 2 fica bloqueado até você decidir sobre o plano na Central.</p>
           <p id="proxima-rotacao" class="informe-setor interativo" hidden>Ao iniciar outro ciclo anual, terminam seis mandatos. Saem do CDT <span data-selecao="saem"></span>. Os outros seis titulares permanecem. <a href="#sorteio">Ver mandatos</a>.</p>
           <p id="erro-renovacao" role="status"></p>
@@ -706,6 +799,7 @@
         <a class="anterior" rel="prev" href="#edital">← Voltar</a>
         <a class="seguinte" rel="next" href="#prova">Fazer a prova →</a>
         <button type="button" class="seguinte" data-acao hidden>Conferir a carga</button>
+        <button type="button" class="seguinte" id="votar-diretrizes" hidden>Apurar os votos →</button>
         <button type="button" class="seguinte" id="abrir-central" aria-controls="central" hidden>Decidir na Central ↓</button>
       </div>
       <div role="status" aria-atomic="true" class="somente" id="anuncio"></div>
@@ -721,7 +815,7 @@
         <p>As quantidades de pessoas e vagas, os dois critérios de divisão e os códigos são fictícios. Cada setor tem uma função neste exemplo. A prova usa dados próprios. Os demais candidatos já fizeram suas provas. Uma nova tentativa simula outra seleção.</p>
         <p>No <a href="#sorteio">sorteio</a>, é possível simular uma destituição. Adotamos a referência de 2% de assinaturas e quórum de 50% entre 600 eleitores. Cada nova minuta anual renova seis mandatos e as suplências. O exemplo supõe uma nova turma fictícia de dez habilitados por setor. Cada reposição preserva o vencimento da vaga. A composição não altera as receitas, a capacidade nem o peso do voto popular.</p>
         <h2>Um recorte do plano central</h2>
-        <p>Acompanhamos o abastecimento de duas vilas em um dia representativo. As escolhas de longo e médio prazo simulam decisões de ciclos anteriores. Ampliar um moinho leva anos. A farinha indicada já desconta as reservas e os demais usos. Os dois serviços partilham 80 kWh por dia. A ampliação da rede eleva esse limite para 88 kWh.</p>
+        <p>Acompanhamos o abastecimento de duas vilas em um dia representativo. O CDT submete duas propostas de seis anos à população. A meta aprovada orienta as minutas anuais. No fim de cada ano, a Central permite rever a obra do próximo sem reescrever a meta nem as horas já gastas. A farinha indicada já desconta as reservas e os demais usos. Os dois serviços partilham 80 kWh por dia. A ampliação da rede eleva esse limite para 88 kWh.</p>
         <p>Os demais setores, o abastecimento de milho, as condições ambientais, as horas disponíveis e as regras de distribuição são dados como viáveis e iguais nas duas opções. O exercício não resolve a matriz de toda a economia nem testa o equilíbrio entre vales e bens. A cesta com dois pães é uma convenção do exemplo.</p>
         <h2>Da consulta à votação</h2>
         <p>As unidades informam técnicas, estoques e horas. Os conselhos técnicos de setor são sorteados entre os habilitados em prova de aptidão e têm mandatos revogáveis. Juntos, elaboram a minuta. O Sistema Automatizado de Coleta e Computação de Informação (SACCI) calcula as consequências das propostas.</p>

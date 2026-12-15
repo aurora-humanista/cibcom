@@ -1,6 +1,7 @@
   <section class="central" id="central" aria-labelledby="titulo-central" tabindex="-1">
     <span class="ancora-central" id="central-exemplo"></span>
     <span class="ancora-central" id="triagem"></span>
+    <span class="ancora-central" id="central-imprevistos"></span>
     <header class="capa-central">
       <div>
         <a class="retorno-etapa ao-vivo" href="#percurso" data-retomar-etapa>↑ Voltar à etapa atual</a>
@@ -31,11 +32,19 @@
         <div role="group" aria-label="Visões da Central">
           <button type="button" data-aba="plano" aria-controls="plano">Plano de seis anos</button>
           <button type="button" data-aba="execucao" aria-controls="execucao">Execução e ajustes</button>
+          <button type="button" data-aba="imprevistos" aria-controls="imprevistos">Imprevistos</button>
           <button type="button" data-aba="historico" aria-controls="historico">Histórico</button>
         </div>
         <span id="relogio" class="relogio"></span>
       </div>
 
+      <aside class="guia-local" id="guia-central" aria-label="Guia da Central" hidden>
+        <div>
+          <strong></strong>
+          <button type="button" aria-controls="dica-central" aria-expanded="false">Mostrar guia</button>
+        </div>
+        <p id="dica-central" aria-live="polite" aria-atomic="true" hidden></p>
+      </aside>
       <div class="efeitos-anuais" id="previa-anual" aria-live="polite" hidden></div>
       <section id="plano" class="painel-central" aria-label="Ciclos do plano de longo prazo">
         <div class="visual">
@@ -49,11 +58,13 @@
               <span id="medida">Média diária</span>
             </figcaption>
             <div class="linhas-chave">
-              <span id="chave-meta">Pedidos</span><span id="chave-entrega">Produção</span><span>Sem obras</span>
+              <div><span id="chave-demanda">Demanda</span><b id="valor-demanda"></b></div>
+              <div><span id="chave-meta">Meta votada</span><b id="valor-meta"></b></div>
+              <div><span id="chave-entrega">Produção</span><b id="valor-entrega"></b></div>
             </div>
             <div id="moldura">
               <svg id="curvas" role="img" aria-labelledby="curvas-titulo curvas-desc" viewBox="0 0 700 250">
-                <title id="curvas-titulo">Produção e pedidos em seis anos</title>
+                <title id="curvas-titulo">Demanda, meta e produção de pão em seis anos</title>
                 <desc id="curvas-desc">A tabela do histórico oferece os valores de cada ano.</desc>
                 <g id="desenho-curvas"></g>
               </svg>
@@ -85,19 +96,12 @@
 
         <div class="decisoes">
           <p class="epoca" data-central="epoca"></p>
-          <h3 id="questao-ano" tabindex="-1">O que construir primeiro?</h3>
+          <h3 id="questao-ano" tabindex="-1">Como está o plano?</h3>
           <p id="explicacao-ano"></p>
+          <p id="mandato-ano"></p>
+          <button type="button" id="aviso-imprevisto" data-ver="imprevistos" class="texto-link" hidden></button>
           <p id="aviso-previa" hidden>Prévia · as decisões e o histórico continuam intactos.</p>
           <div id="editor-anual">
-            <fieldset id="objetivo">
-              <legend>Meta de pão para o ano 6 <small>por dia</small></legend>
-              <div class="alternativas" data-escolha="aumento">
-                <button type="button" data-valor="0">1.700</button>
-                <button type="button" data-valor="100">1.800</button>
-                <button type="button" data-valor="200">1.900</button>
-              </div>
-              <p id="ritmo"></p>
-            </fieldset>
             <fieldset id="investimento">
               <legend>Para onde vai a equipe de obras?</legend>
               <div class="alternativas obras" data-escolha="obra">
@@ -208,21 +212,183 @@
         </div>
       </section>
 
+      <section id="imprevistos" class="painel-central" aria-labelledby="titulo-imprevisto" hidden>
+        <div class="visual">
+          <div class="planta-ocorrencia" id="mapa-ocorrencias">
+            <p class="rotulo-dia"><b>Diário de execução</b><span data-central="etiqueta"></span></p>
+            <ol>
+              <li>
+                <svg aria-hidden="true" viewBox="0 0 88 68">
+                  <path d="M2 62h84M7 59V27l14-9 14 9v32m-28-25h28M7 40h28M7 46h28M15 58v-7h12v7m12 1V16l14-10 14 10v42m-28-36h28M39 28h28M39 34h28M46 22v12m14-12v12M21 17V8h32M11 25l10-6 10 6"/>
+                  <path class="resalte" d="M49 58q-3-8 6-18l-2-5h10l-2 5q9 10 6 18ZM54 40h8m3 18q-2-8 4-14l-1-5h9l-2 5q8 7 6 14Zm4-14h6"/>
+                </svg>
+                <div><strong>Farinha em falta</strong><span>Quando usar a reserva do município?</span></div>
+              </li>
+              <li>
+                <svg aria-hidden="true" viewBox="0 0 88 68">
+                  <path d="M1 62h86M16 61 37 4l20 57M25 61 37 4l12 57M16 61l28-18H23l32 18M25 34l16-11H30l16 11H25ZM9 21h56L37 4 9 21Zm0 0v5m56-5v5M4 32h66l-14-11M4 32v6m66-6v6M9 25l-9 4m65-4q12 6 23-3"/>
+                  <path class="resalte" d="M73 13 61 32h10l-5 18 16-23H71l7-14Z"/>
+                </svg>
+                <div><strong>Energia limitada</strong><span>Quanto trabalho custa reduzir a fila?</span></div>
+              </li>
+              <li>
+                <svg aria-hidden="true" viewBox="0 0 88 68">
+                  <path d="M1 62h86M8 60V31l16-11 16 11v29M4 30l20-14 20 14m1 30V22L62 9l17 13v38M41 21 62 5l21 16M14 38h8v9h-8zm13 22V38h7v22m18-33h7v8h-7zm13 0h7v8h-7z"/>
+                  <path class="resalte" d="M38 55c0-21 39-22 45-3q3 9-14 9H52q-14 0-14-6Zm9-12q7 2 8 8m1-11q7 2 8 8m2-7q6 3 7 8"/>
+                </svg>
+                <div><strong>Mais pedidos no Sul</strong><span>Como repartir os pães que já cabem no plano?</span></div>
+              </li>
+            </ol>
+            <p id="reserva-atual"></p>
+          </div>
+          <div id="comparar-imprevisto" hidden>
+            <figure class="grafico-evento" aria-labelledby="indicador-evento">
+              <figcaption class="rotulo-dia"><b id="indicador-evento"></b><span id="data-evento"></span></figcaption>
+              <svg id="linhas-evento" role="img" aria-labelledby="descricao-evento"><title id="descricao-evento"></title><g></g></svg>
+              <label class="somente" for="dia-evento">Dia de operação para comparar</label>
+              <input type="range" id="dia-evento" min="1" max="300" step="1" value="151">
+              <dl class="leitura-evento">
+                <div><dt>Sem imprevisto</dt><dd></dd></div>
+                <div><dt>Sem reação</dt><dd></dd></div>
+                <div><dt>Com resposta</dt><dd></dd></div>
+              </dl>
+            </figure>
+            <div class="atalhos-evento" role="group" aria-label="Examinar um dia do ano">
+              <button type="button" data-dia="150">Véspera</button>
+              <button type="button" data-dia="151">Dia 151</button>
+              <button type="button" id="marco-evento" data-dia="156">Dia 156</button>
+              <button type="button" data-dia="300">Fim do ano</button>
+            </div>
+            <table class="contas-evento">
+              <caption>Resultado em 300 dias</caption>
+              <thead><tr><th scope="col">No ano</th><th scope="col">Sem imprevisto</th><th scope="col">Sem reação</th><th scope="col">Com resposta</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <p id="nota-evento"></p>
+          </div>
+        </div>
+        <div class="decisoes">
+          <p class="epoca" data-central="epoca"></p>
+          <h3 id="titulo-imprevisto" tabindex="-1">E se o ano mudar?</h3>
+          <fieldset id="escolher-evento">
+            <legend class="somente">Simular um imprevisto no dia 151</legend>
+            <div class="seletor-evento" data-escolha="evento">
+              <button type="button" data-valor="sortear" id="sortear-evento">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h2c5 0 8 12 13 12h3m-4-4 4 4-4 4M3 18h2q2 0 5-4m4-5q2-3 4-3h3m-4-4 4 4-4 4"/></svg>
+                Sortear
+              </button>
+              <button type="button" data-valor="farinha">Farinha</button>
+              <button type="button" data-valor="energia">Energia</button>
+              <button type="button" data-valor="procura">Procura</button>
+            </div>
+          </fieldset>
+          <p id="relato-evento"></p>
+          <button class="texto-link" type="button" data-ver="execucao" id="resolver-dia" hidden>Concluir o ajuste do dia 2 →</button>
+          <fieldset id="resposta-evento" hidden>
+            <legend>Quem decide?</legend>
+            <p id="mandato-evento"></p>
+            <div class="alternativas" data-escolha="resposta">
+              <button type="button" data-valor="manter">Manter</button>
+              <button type="button" data-valor="agir">Agir</button>
+            </div>
+          </fieldset>
+          <p id="resultado-evento" class="nota-central" role="status"></p>
+          <div data-escolha="evento" id="limpar-evento" hidden>
+            <button type="button" class="texto-link" data-valor="nenhum">Voltar ao cenário sem imprevisto</button>
+          </div>
+          <p id="bloqueio-evento"></p>
+          <a href="#revisao" id="experimentar-evento" hidden>Testar no meu plano ↑</a>
+          <div class="acoes-centrais">
+            <button type="button" class="texto-link" data-ver="plano">← Voltar ao plano</button>
+            <button type="button" class="principal" data-fechar disabled hidden>Confirmar ano 1 →</button>
+          </div>
+        </div>
+      </section>
+
       <section id="historico" aria-labelledby="titulo-historia" hidden>
         <div class="topo-diario">
           <div><p class="epoca" id="status-historia"></p><h3 id="titulo-historia" tabindex="-1">Seis anos em números</h3></div>
-          <button type="button" id="baixar">Baixar tabela em CSV ↓</button>
+          <button type="button" id="baixar">Baixar histórico anual em CSV ↓</button>
+        </div>
+        <div id="balanco-final" hidden>
+          <p id="resultado-final"></p>
+          <div class="escolha-final">
+            <label for="cenario-final">Comparar o plano com</label>
+            <select id="cenario-final" aria-describedby="hipotese-final"></select>
+            <p id="hipotese-final"></p>
+          </div>
+          <div class="comparacao-final">
+            <div>
+              <figure class="serie curva-final">
+                <figcaption>
+                  <div class="metricas" role="group" aria-label="Indicador dos seis anos">
+                    <button type="button" data-medida-final="pao">Pão</button>
+                    <button type="button" data-medida-final="fila">Fila</button>
+                    <button type="button" data-medida-final="horas">Horas</button>
+                    <button type="button" data-medida-final="moinho">Moinho</button>
+                    <button type="button" data-medida-final="rede">Rede</button>
+                  </div>
+                </figcaption>
+                <p id="unidade-final"></p>
+                <dl class="legenda-final">
+                  <div><dt>Seu plano</dt><dd id="valor-plano-final"></dd></div>
+                  <div><dt id="nome-cenario-final"></dt><dd id="valor-cenario-final"></dd></div>
+                </dl>
+                <svg id="serie-final" role="img" aria-labelledby="serie-final-titulo serie-final-desc">
+                  <title id="serie-final-titulo">Evolução ao longo dos seis anos</title>
+                  <desc id="serie-final-desc"></desc>
+                  <g id="desenho-final" aria-hidden="true"></g>
+                </svg>
+                <div class="eixo-anos" role="group" aria-label="Consultar as decisões de cada ano">
+                  <span>Ano</span>
+                  <button type="button" data-ano-final="1" aria-label="Ano 1">1</button>
+                  <button type="button" data-ano-final="2" aria-label="Ano 2">2</button>
+                  <button type="button" data-ano-final="3" aria-label="Ano 3">3</button>
+                  <button type="button" data-ano-final="4" aria-label="Ano 4">4</button>
+                  <button type="button" data-ano-final="5" aria-label="Ano 5">5</button>
+                  <button type="button" data-ano-final="6" aria-label="Ano 6">6</button>
+                </div>
+              </figure>
+              <p id="diferenca-final"></p>
+              <p class="somente" id="anuncio-final" role="status"></p>
+            </div>
+            <div class="leitura-final">
+              <p class="epoca" id="ano-selecionado"></p>
+              <h4 id="titulo-decisao-final">Decisões do ano</h4>
+              <div id="decisoes-final"></div>
+              <button type="button" class="texto-link" id="ver-registro-final"></button>
+            </div>
+          </div>
+          <div class="topo-diario">
+            <h4>O que mudou em seis anos?</h4>
+            <button type="button" class="texto-link" id="baixar-comparacao-final">Baixar comparação em CSV ↓</button>
+          </div>
+          <p id="saldo-final"></p>
+          <details class="metodo-final">
+            <summary>Como fizemos a comparação?</summary>
+            <p>Repetimos os pedidos, as metas, as decisões anuais e os imprevistos registrados. Mudamos só o que está indicado na hipótese. O simulador recalcula a produção possível, a reserva de farinha e a fila que passa de um ano para o outro. Respeita as recusas e só aplica um ajuste se as autorizações necessárias estiverem registradas.</p>
+            <p>Uma obra leva dois anos de trabalho e só amplia a capacidade no ano seguinte à conclusão. Capacidade livre não aumenta automaticamente as ordens já aprovadas. Uma nova votação poderia levar a outras escolhas.</p>
+            <p>O pão que faltou conta no dia do pedido. Na lavanderia, cada pedido entra uma vez e permanece na fila até o atendimento. As peças incluem as do abrigo. As horas de produção somam o trabalho direto, o desgaste dos equipamentos e o trabalho incorporado nos insumos das padarias e da lavanderia.</p>
+          </details>
+          <table class="totais-final">
+            <caption>Totais dos seis anos. A diferença é o valor do plano menos o da hipótese.</caption>
+            <thead>
+              <tr><th scope="col">Medida</th><th scope="col">Seu plano</th><th scope="col" id="coluna-final"></th><th scope="col">Diferença</th></tr>
+            </thead>
+            <tbody id="contas-final"></tbody>
+          </table>
+          <h4>Registro anual do plano</h4>
         </div>
         <p id="sintese"></p>
         <p id="saldo-obras"></p>
         <table class="quadro-anual">
-          <caption>Produção média por dia de operação. A fila conta pedidos pendentes ao fim do ano. As horas anuais de produção incluem as padarias e a lavanderia.</caption>
-          <thead><tr><th scope="col">Ano</th><th scope="col">Pedidos de pão</th><th scope="col">Pães feitos</th><th scope="col">Peças lavadas</th><th scope="col">Fila final</th><th scope="col">Horas de produção</th><th scope="col">Horas de obra</th></tr></thead>
+          <caption>Demanda, meta e produção em pães por dia de operação. A demanda e a produção são médias diárias. A fila conta pedidos pendentes ao fim do ano. As horas de produção incluem as padarias e a lavanderia. Os plantões da rede constam das decisões e do CSV.</caption>
+          <thead><tr><th scope="col">Ano</th><th scope="col">Demanda de pão</th><th scope="col" id="meta-historia">Meta votada</th><th scope="col">Pães feitos</th><th scope="col">Peças lavadas</th><th scope="col">Fila final</th><th scope="col">Horas de produção</th><th scope="col">Horas de obra</th></tr></thead>
           <tbody id="linhas-anuais"></tbody>
         </table>
         <details id="comparar-ordem">
           <summary>Quanto muda se invertermos a ordem das obras?</summary>
-          <p>Estas duas projeções partem do ano 1 com a meta que você escolheu. A equipe conclui uma obra antes de começar a outra, sem pausas e sem imprevistos na lavanderia. Nos anos 3 e 4, apenas a primeira obra está em uso. A segunda entra em operação no ano 5.</p>
+          <p>As duas projeções mantêm a mesma procura, as mesmas metas e a mesma divisão de energia do ano 1. Só a ordem das obras muda. A equipe conclui uma obra antes de começar a outra. A comparação isola a ordem das obras e exclui pausas, ajustes e imprevistos. Nos anos 3 e 4, apenas a primeira obra está em uso. A segunda entra em operação no ano 5.</p>
           <p id="totais-ordem"></p>
           <p id="energia-comparada" hidden><span id="energia-terceiro-ano"></span> <a href="#minuta" data-conciliar>Rever a triagem na mesa dos conselhos ↑</a></p>
           <p id="diferenca-ordem"></p>
@@ -253,29 +419,39 @@
         <h3>De onde vem o plano?</h3>
         <p>O Corpo Deliberativo Técnico (CDT) concilia as propostas dos setores. A população decide as metas e os investimentos. Aqui você pode experimentar os resultados dessas decisões. O Sistema Automatizado de Coleta e Computação de Informação (SACCI) calcula as consequências.</p>
         <p>Cada ciclo corresponde a um ano. Durante o percurso, a Central mostra uma projeção. Se faltar uma votação ou uma autorização, volte à etapa indicada para resolvê-la.</p>
-        <p>Conclua a etapa 18 para decidir sobre o investimento e eventuais ajustes. No primeiro ano, escolha também a meta de longo prazo. Ao confirmar, o balanço fica registrado e começa o próximo ciclo.</p>
-        <p class="exemplos-consulta">Exemplos para consulta · <a href="#central-exemplo">Triagem autorizada</a> · <a href="#triagem">Falha na lavanderia</a></p>
+        <p>Na etapa 5, a população escolhe as metas dos seis anos e a primeira obra. Na etapa 10, decide sobre a execução anual. Depois da etapa 18, a Central registra os ajustes do ano e a decisão de investimento para o seguinte.</p>
+        <p class="exemplos-consulta">Exemplos para consulta · <a href="#central-exemplo">Triagem autorizada</a> · <a href="#triagem">Falha na lavanderia</a> · <a href="#central-imprevistos">Queda de energia</a></p>
       </div>
       <div>
         <details>
           <summary>Como a produção pode crescer?</summary>
-          <p>O exemplo tem seis anos de 300 dias de operação. A meta representa pedidos previstos para o ano 6. O acréscimo se distribui em cinco intervalos iguais de pedidos avulsos na Vila Sul. A meta do primeiro ano fica registrada. A cada revisão, a procura do Norte incorpora a última consulta confirmada. Por isso a previsão de pedidos pode ficar acima ou abaixo da meta inicial. As cestas têm prioridade. Um pão usa 60 g de farinha e 40 Wh. O Norte pode assar até 1.000 pães e o Sul, 900.</p>
-          <p>Uma equipe tem 600 horas anuais para obras. Cada projeto requer dois anos de trabalho. O moinho passa de 96 para 108 kg por dia e a rede de 80 para 88 kWh por dia a partir do ano seguinte à conclusão. Mudar a prioridade preserva o trabalho já feito. Pausar mantém as duas obras paradas até outra decisão. As horas das obras são registradas à parte.</p>
-          <p>A linha sem obras recalcula os mesmos pedidos, incidentes e escolhas sem ampliar as instalações. É uma projeção. Os números dos anos encerrados também são resultados de uma simulação com dados fictícios. O cálculo isola esses dois serviços e supõe que os demais insumos estejam disponíveis. O exemplo com triagem parte do plano B, com limite de 72 kWh para os fornos e autorização para juntar até quatro pares de pedidos. No plano A, a lavanderia conserva pelo menos 16 kWh e lava as cargas separadamente. O plano do percurso respeita a triagem e os limites definidos na mesa dos conselhos, na etapa 8.</p>
+          <p>São seis anos de 300 dias de operação. A demanda reúne cestas e avulsos. No Sul, a pesquisa simula um acréscimo de 0, 20 ou 40 pedidos diários a cada ano. No Norte, vale a consulta mais recente. A meta votada orienta a produção e continua visível mesmo se uma obra atrasar.</p>
+          <p>Por exemplo, com 1.800 pedidos e meta de 1.700, produzir 1.700 cumpre a meta e deixa 100 pedidos sem atendimento. Com apenas 1.700 pedidos e meta de 1.800, produzir 1.700 atende a todos. As padarias respeitam os pedidos, a meta, os recursos e as cestas prioritárias. Cada pão usa 60 g de farinha e 40 Wh. O Norte pode assar até 1.000 pães e o Sul, 900.</p>
+          <p>Uma equipe tem 600 horas anuais para obras. Cada projeto requer dois anos de trabalho. O moinho passa de 96 para 108 kg por dia e a rede de 80 para 88 kWh por dia a partir do ano seguinte à conclusão. Mudar a prioridade preserva o trabalho já feito. Pausar suspende as obras por um ano. Para os anos ainda sem decisão, a projeção retoma a ordem aprovada. As horas das obras são registradas à parte.</p>
+          <p>A comparação sem obras recalcula os mesmos pedidos, incidentes e escolhas sem ampliar as instalações. É uma projeção. A marca em losango no seletor de anos indica um imprevisto. Os números dos anos encerrados também são resultados de uma simulação com dados fictícios. O cálculo isola esses dois serviços e supõe que os demais insumos estejam disponíveis. O exemplo com triagem parte do plano B, com limite de 72 kWh para os fornos e autorização para juntar até quatro pares de pedidos. No plano A, a lavanderia conserva pelo menos 16 kWh e lava as cargas separadamente. O plano do percurso respeita a triagem e os limites definidos na mesa dos conselhos, na etapa 8.</p>
           <p><a href="planejamento.html#decisoes-em-diferentes-prazos">Entender os três prazos</a> · <a href="investimentos.html">Comparar investimentos</a></p>
+        </details>
+        <details>
+          <summary>O que acontece no dia 151?</summary>
+          <p>Na etapa 18, marque o sorteio ou escolha um caso na aba <strong>Imprevistos</strong> ao entrar na Central. Há no máximo um caso por ano, além das decisões dos dias 1 e 2. Os três casos têm chances iguais no sorteio. Você pode comparar as alternativas até fechar o ano. Recarregar a página conserva o caso quando o navegador permite guardar a sessão.</p>
+          <p>O gráfico compara três versões do mesmo ano com as mesmas decisões dos primeiros 150 dias. A faixa sombreada indica o período afetado sem intervenção. Mova o marcador para consultar um dia. A coluna destacada na tabela indica a escolha em vigor. Sem resposta, as projeções usam a opção sem intervenção e o ano permanece aberto.</p>
+          <p><strong>Moinho.</strong> Uma falha reduz a oferta para 90 kg por dia durante 30 dias. O conselho de abastecimento pode cobrir a diferença com até 360 kg de reserva para os seis anos. O estoque inicial vem de antes do plano e não é reposto. O custo do insumo já entra nas horas incorporadas de cada pão.</p>
+          <p><strong>Rede elétrica.</strong> A oferta cai 8 kWh por dia. As cestas e os oito lotes do abrigo têm prioridade. A preserva 16 kWh para lavar quando os pisos permitem. B mantém as fornadas dentro da nova capacidade. Se a equipe aceitar 40 h adicionais, o reparo leva cinco dias em vez de trinta. O plantão é contado à parte da produção e das 600 h de obra. O gráfico mostra a fila. Se a fila não mudar, mostra a produção de pão. Se as entregas e a fila forem iguais, mostra a oferta de energia.</p>
+          <p><strong>Vila Sul.</strong> O bairro confirma 100 pedidos diários a mais a partir do dia 151. A votação dura 20 dias e pode transferir até 100 pães avulsos por dia do Norte para o Sul, respeitando os pisos e os fornos. O plano original continua em vigor até o dia 170. A nova procura permanece nos anos seguintes. A redistribuição termina no dia 300.</p>
+          <p>As durações, os recursos e as chances são hipóteses do exercício. A comparação mede o efeito de cada resposta nas condições simuladas. <a href="sacci.html#o-que-muda-na-padaria-e-no-moinho">Ver como o SACCI compara as respostas</a>.</p>
         </details>
         <details>
           <summary>Como a fila e as horas são apuradas?</summary>
           <p>O abrigo recebe oito lotes de dez peças em ciclos exclusivos. Cada pedido familiar tem dez peças. Um ciclo usa 1 kWh e admite um pedido ou dois compatíveis. A lavanderia pode operar até 20 ciclos. A triagem só agrupa pedidos quando amplia o atendimento. O trabalho inclui 0,02 h de desgaste e 0,08 h de insumos por ciclo, 0,15 h de trabalho direto por lote e 0,25 h de triagem por par.</p>
           <p>Cada dia traz novos pedidos. Os pedidos de roupa pendentes têm preferência, inclusive na virada do ano. Um mesmo domicílio pode fazer mais de um pedido. O pão é uma necessidade diária. O que faltou entra no balanço do dia e não se soma ao pedido seguinte.</p>
           <p>No primeiro ano vale a divisão do plano de partida. Depois, a nova minuta reserva energia para a lavanderia atender a procura diária e até dois pedidos atrasados por dia, respeitando os pisos do pão. O gráfico projeta a continuidade do plano e da triagem autorizada. A minuta que chega à mesa começa com cargas separadas. Para juntar pedidos, a equipe precisa conferir as roupas e autorizar a escala a cada ano.</p>
-          <p>No plano do percurso, a diferença apurada no frete e no turno da Padaria Norte afeta o primeiro dia. O restante do ano usa a escala usual. As horas incluem o trabalho direto e o incorporado nos meios de produção. <a href="trabalho.html#contabilidade-social-geral">Conferir a conta social</a>.</p>
+          <p>No plano do percurso, a diferença apurada no frete e no turno da Padaria Norte afeta o primeiro dia. Nos demais dias, valem a escala usual e os ajustes autorizados. As horas incluem o trabalho direto e o incorporado nos meios de produção. <a href="trabalho.html#contabilidade-social-geral">Conferir a conta social</a>.</p>
         </details>
         <details>
           <summary>Quem pode autorizar uma correção?</summary>
           <p>Neste exemplo, o plano permite remanejar por um dia a energia de até 100 pães avulsos. O SACCI preserva as cestas e o atendimento do abrigo. Se a mudança exigir mais trabalho direto ou mais pares por turno, o conselho da lavanderia decide. A recusa mantém a distribuição anterior. A capacidade do turno limita o atendimento.</p>
           <p>O CDT pode propor prolongar a mudança. Usamos como indicador a variação relativa da parcela da energia diária reservada ao pão. Acima de 5%, a proposta e as contas ficam públicas por 15 dias. Sem contestação, ela entra em vigor no dia 18. Se 12 dos 600 eleitores pedirem votação, o exemplo acrescenta 20 dias para votar. Se aprovada, vale a partir do dia 38. Durante a espera, a distribuição original volta a valer após o dia 2.</p>
-          <p>As datas, o indicador e as margens são hipóteses de demonstração. Na etapa 10, a população escolhe entre os planos A e B. A votação aqui diz respeito apenas à correção contestada.</p>
+          <p>As datas, o indicador e as margens são hipóteses de demonstração. Na etapa 10, a população escolhe entre os planos A e B. A votação em <strong>Execução e ajustes</strong> trata da correção contestada. A votação sobre os novos pedidos do Sul decide a divisão dos avulsos.</p>
         </details>
       </div>
     </aside>

@@ -1,0 +1,83 @@
+/* Leitura do plano encerrado. Os dois traçados compartilham a escala e o calendário. */
+#balanco-final{margin:1.05em 0 0}
+#resultado-final{font-size:1.07em;line-height:1.47;max-width:99ch}
+.escolha-final{display:flex;align-items:center;gap:.82em;border-block:var(--fio);padding:.72em 0;margin:1.16em 0}
+.escolha-final label{font-weight:650}
+#cenario-final{max-width:100%;min-width:0;min-height:2.85em;color:var(--tom);background:var(--papel);font-weight:600;border:1px solid var(--riscas);padding:.4em .62em}
+#hipotese-final{font-size:.94em;flex:1;color:var(--apoio);padding-left:.55em}
+.comparacao-final{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(21rem,1fr);gap:clamp(2rem,3.38vw,3.6rem);margin-bottom:1.6em}
+.curva-final{--eixo:4.9rem}
+.curva-final figcaption{justify-content:center;padding:0}
+.curva-final .metricas{width:100%;gap:0;justify-content:space-evenly}
+.curva-final .metricas button{flex:auto;padding:.45em .24em;min-height:44px}
+#unidade-final{color:var(--desenho);font:500 .9em/1.4 var(--tecnica);text-align:center;max-width:none;padding:.9em .7em 0}
+.legenda-final{display:grid;grid-template-columns:1fr 1fr;gap:.72em;padding:.65em .6em .15em}
+.legenda-final>div{display:flex;flex-direction:column;text-align:center;gap:.22em}
+.legenda-final dt{font-size:.94em;margin:auto 0}
+.legenda-final dt::before{content:"";display:inline-block;vertical-align:.06em;width:.74em;height:.74em;margin-right:.56em;border-radius:50%;background:var(--aqua)}
+.legenda-final dd{color:var(--aqua);font:500 1.58em/1.17 var(--tecnica)}
+.legenda-final>div+div dt::before{background:none;border:2px solid var(--mel);box-sizing:border-box;transform:rotate(45deg);border-radius:0}
+.legenda-final>div+div dd{color:var(--mel)}
+#serie-final{width:100%;height:auto}
+#serie-final polyline,#serie-final .anel{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#serie-final .alvo-final{fill:transparent;cursor:pointer}
+#serie-final .alvo-final:hover{fill:var(--planta);fill-opacity:.13}
+.curva-final .eixo-anos button{min-height:44px}
+.curva-final .eixo-anos button[aria-pressed=true]:focus-visible{outline-color:var(--tela)}
+#diferenca-final{color:var(--tom);font-weight:615;margin-top:.7em;font-size:.95em}
+.leitura-final .epoca{margin:.08em 0 .42em}
+#decisoes-final p{margin:.72em 0}
+#decisoes-final p:last-child{padding-top:.65em;border-top:var(--fio);font-weight:575}
+#ver-registro-final{min-height:2.6rem}
+#balanco-final .topo-diario{row-gap:.25em}
+#baixar-comparacao-final{min-height:2.7rem;font-size:.94em}
+#saldo-final,.metodo-final p{max-width:96ch;margin:.58em 0}
+.metodo-final{margin:.8em 0 1em}
+.metodo-final p{font-size:.94em}
+.totais-final{width:100%;margin:1em 0 2em;border-collapse:collapse;line-height:1.36;text-align:right;font-size:.94em}
+.totais-final caption{text-align:left;font-size:.94em;padding:.45em 0;color:var(--apoio)}
+.totais-final tr{border-bottom:var(--fio)}
+.totais-final th,.totais-final td{padding:.52em .8em}
+.totais-final th{font-weight:580}
+.totais-final th:first-child{text-align:left;width:38%}
+.totais-final td{font:500 1em/1.3 var(--tecnica);width:20.66%;font-variant-numeric:tabular-nums}
+.totais-final td:first-of-type{color:var(--tom)}
+.totais-final thead,.totais-final tr[data-total-final=horas]{background:var(--mancha);border-block:1px solid var(--tinta)}
+.totais-final tr:is([data-total-final=recebidos],[data-total-final=producao]){border-top:1px solid var(--tinta)}
+.totais-final tr:is([data-total-final=norte],[data-total-final=sul]) th{padding-left:2em;color:var(--apoio);font-weight:450}
+@media(max-width:1000px){
+  .escolha-final{flex-wrap:wrap;gap:.65em}
+  #hipotese-final{flex-basis:100%;padding:0}
+}
+@media(max-width:885px){
+  .comparacao-final{grid-template-columns:minmax(0,1fr);gap:1.25em}
+  .leitura-final{border-left:3px solid var(--cor);padding-left:1em}
+}
+@media(max-width:650px){
+  .escolha-final{display:grid;grid-template-columns:minmax(0,1fr)}
+  #resultado-final{font-size:1em}
+  .curva-final{--eixo:3.73rem}
+  #serie-final .unidade-y{font-size:.73rem}
+  #unidade-final{font-size:.8em}
+  .legenda-final dt{font-size:.87em}
+  .legenda-final dd{font-size:1.36em}
+  .totais-final,.totais-final caption,.totais-final tbody{display:block}
+  .totais-final thead{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+  .totais-final tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:.5em .16em;row-gap:.31em}
+  .totais-final tr th:first-child,.totais-final tr td{display:block;width:auto;text-align:left;padding:.14em .32em}
+  .totais-final tr th:first-child{grid-column:1/-1}
+  .totais-final tr td{font-size:clamp(.8rem,3.75vw,1rem)}
+  .totais-final tr td+td{border-left:var(--fio)}
+  .totais-final td::before{display:block;content:attr(data-rotulo);font:500 .88em/1.6 "Public Sans",sans-serif;color:var(--apoio)}
+}
+@media(max-width:370px){
+  .curva-final .metricas button{font-size:.8em;padding-inline:.12em}
+  #cenario-final{font-size:.92em;padding-inline:.2em}
+}
+@media print{
+  .escolha-final label,#cenario-final,.curva-final figcaption{display:none}
+  .escolha-final,.comparacao-final{display:block}
+  .curva-final,.leitura-final,.totais-final tr{break-inside:avoid}
+  .leitura-final{margin-top:1em}
+  .totais-final{font-size:.92em}
+}
