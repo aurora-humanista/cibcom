@@ -2,16 +2,26 @@
   <header class="abertura">
     <div>
       <h1>Como nasce o plano</h1>
-      <p>Forme os conselhos, vote as metas de dois bairros e <a href="#central">acompanhe seis anos de produção ↓</a></p>
+      <p>Cada ciclo dura um ano. Forme os conselhos, vote as metas e <a href="#central">acompanhe os seis anos na Central ↓</a></p>
     </div>
     <div class="edicao interativo">
-      <span>Ciclo <b data-dado="ciclo">01</b></span>
+      <span>Ano <b data-dado="ciclo">01</b> de 06</span>
       <button type="button" data-reiniciar>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg>
         Recomeçar
       </button>
     </div>
   </header>
+  <dialog id="reinicio-anual" aria-labelledby="titulo-reinicio">
+    <form method="dialog">
+      <h2 id="titulo-reinicio">Recomeçar no ano 1?</h2>
+      <p>O percurso, as atas e o histórico dos seis anos serão apagados nesta aba.</p>
+      <div>
+        <button type="submit" value="cancelar" autofocus>Cancelar</button>
+        <button type="submit" value="reiniciar">Recomeçar</button>
+      </div>
+    </form>
+  </dialog>
   <nav class="escalas" aria-label="Partes do percurso">
     <a href="#edital"><span>01–04</span> Corpo técnico</a>
     <a href="#diretrizes"><span>05–10</span> Plano central</a>
@@ -112,6 +122,7 @@
         <div class="faixa-conta" aria-hidden="true"><i></i><i></i><i></i></div>
         <p data-dado="rSaldo">800 garantidos e 200 avulsos. Todos os pedidos foram cobertos.</p>
       </section>
+      <div class="efeitos-anuais" id="heranca-anual" hidden></div>
       <figcaption>
         <span class="dica-mapa">Escolha uma etapa ou siga na ordem.</span>
         <div class="modos interativo" role="group" aria-label="Visualização do percurso">
@@ -123,6 +134,7 @@
     </figure>
     <div class="leitor">
       <noscript><p>As 18 etapas abaixo mostram um ciclo de exemplo. Com JavaScript, você pode alterar as quantidades e as decisões.</p></noscript>
+      <p class="informe-setor" id="registro-formacao" hidden>A primeira seleção está registrada. Na etapa 4, consulte as atas ou proponha a revogação de um mandato em vigor.</p>
       <div class="etapas">
         <section class="etapa" id="edital" data-segue="Fazer a prova">
           <p class="posicao"><span>01 / 18</span> Edital · Vagas por setor</p>
@@ -273,7 +285,7 @@
         <section class="etapa" id="diretrizes" data-segue="Ouvir os bairros">
           <p class="posicao"><span>05 / 18</span> Diretrizes · Prazos do plano</p>
           <h2 tabindex="-1">O que vem antes da meta?</h2>
-          <p>O CDT recém-formado recebe as decisões que a população tomou em ciclos anteriores. Experimente mudar os limites e as obras aprovadas na época para ver o que cabe no plano anual de hoje.</p>
+          <p data-dado="origemDiretrizes">O CDT recém-formado recebe as decisões que a população tomou em ciclos anteriores. Experimente mudar os limites e as obras aprovadas na época para ver o que cabe no plano anual de hoje.</p>
           <fieldset>
             <legend>5 a 10 anos · Limite diário de energia para pão</legend>
             <div class="escolhas interativo" data-campo="teto">
@@ -295,7 +307,7 @@
             <p>A população define os compromissos gerais, como garantir a alimentação e respeitar os limites ambientais. Os conselhos técnicos de cada setor são sorteados entre pessoas habilitadas em prova de aptidão. Seus mandatos são revogáveis.</p>
             <p>Reunidos no Corpo Deliberativo Técnico (CDT), eles combinam as propostas de todos os setores. Uma obra aprovada a médio prazo só amplia a oferta quando fica pronta. Aqui comparamos dois passados possíveis, ambos com a obra escolhida já concluída.</p>
           </details>
-          <p class="saida-central"><a href="#central">Ver os próximos seis anos na Central ↓</a></p>
+          <p class="saida-central"><a href="#central">Consultar o plano de seis anos ↓</a></p>
           <a class="aprofundar" href="planejamento.html#decisoes-em-diferentes-prazos">Quais são os prazos do plano? <span aria-hidden="true">↗</span></a>
         </section>
         <section class="etapa" id="cestas" data-segue="Somar os avulsos">
@@ -321,7 +333,7 @@
         <section class="etapa" id="procura" data-segue="Reunir os conselhos">
           <p class="posicao"><span>07 / 18</span> Procura · Pedidos avulsos</p>
           <h2 tabindex="-1">E quem quer levar mais?</h2>
-          <p>As células de bairro informam também a procura por pães avulsos, retirados com vales. A Vila Sul registrou 200 pedidos. <span data-dado="observacao">Na Norte, saíram 100 pães avulsos na metade do expediente.</span></p>
+          <p>As células de bairro informam também a procura por pães avulsos, retirados com vales. A Vila Sul registrou <span data-dado="avulsosSul">200</span> pedidos. <span data-dado="observacao">Na Norte, saíram 100 pães avulsos na metade do expediente.</span></p>
           <fieldset class="interativo">
             <legend>Quanto tempo havia pão avulso na Vila Norte?</legend>
             <div class="escolhas" data-campo="periodo">
@@ -369,17 +381,18 @@
             <p class="informe-setor" data-dado="pedidosEnergia">Energia · As duas solicitações somam 84 kWh. A rede fornece 80 kWh.</p>
           </div>
           <div class="rodada-mesa" data-mesa="1">
-            <p>Em A, o CDT reserva 16 kWh para lavar roupa. Experimente outra divisão em B. Cada 2 kWh dão para assar 50 pães ou realizar duas lavagens.</p>
+            <p>Em A, o CDT reserva pelo menos 16 kWh para lavar roupa. Experimente outra divisão em B. Cada 2 kWh dão para assar 50 pães ou realizar duas lavagens.</p>
             <div class="placar-movel interativo" aria-hidden="true">
               <div>Pães<b data-dado="resumoPao">1.600</b></div>
               <div>Peças lavadas<b data-dado="resumoRoupa">160</b></div>
-              <div>Na fila<b data-dado="resumoFila">0 famílias</b></div>
+              <div>Na fila<b data-dado="resumoFila">0 pedidos</b></div>
             </div>
             <div class="ajuste interativo">
               <label for="cotaPao">Limite do pão em B</label>
               <output for="cotaPao" data-dado="limitePao">72 kWh</output>
               <input type="range" id="cotaPao" min="60" max="72" step="2" value="72">
             </div>
+            <p class="informe-setor" data-dado="reservaAnual" hidden></p>
             <p class="informe-setor" data-dado="efeitoLimite">Os fornos usam 64 kWh. Sobram 16 kWh para a lavanderia.</p>
             <fieldset>
               <legend>Conselho de trabalhadores da lavanderia</legend>
@@ -644,7 +657,7 @@
           <p class="resposta" data-dado="distribuicao">Saíram 1.000 pães e foram cancelados 8 VT. O estoque acabou.</p>
           <a class="aprofundar" href="distribuicao.html#como-funcionam-os-vales-trabalho">Como funcionam os vales? <span aria-hidden="true">↗</span></a>
         </section>
-        <section class="etapa" id="revisao" data-segue="Nova minuta anual">
+        <section class="etapa" id="revisao" data-segue="Decidir na Central">
           <p class="posicao"><span>18 / 18</span> SACCI · Revisão do plano</p>
           <h2 tabindex="-1">O que volta ao plano?</h2>
           <p>O ponto de retirada envia ao SACCI apenas totais e horários. Um dia de falta pede investigação. A revisão da cesta considera um período maior.</p>
@@ -663,10 +676,7 @@
             </div>
           </fieldset>
           <p class="resposta" data-dado="balanco">A loja registrou 200 avulsos. Um dia isolado não muda o pedido anual de 1.000 pães por dia.</p>
-          <div class="saida-central interativo">
-            <a id="abrir-central" href="#central">Acompanhar este plano na Central ↓</a>
-            <p>O painel abaixo já usa as metas, os limites e as horas deste ciclo. Escolha as obras e acompanhe a fila ao longo dos anos.</p>
-          </div>
+          <p class="saida-central interativo" data-dado="proximoAno">O ano 2 fica bloqueado até você decidir sobre o plano na Central.</p>
           <p id="proxima-rotacao" class="informe-setor interativo" hidden>Ao iniciar outro ciclo anual, terminam seis mandatos. Saem do CDT <span data-selecao="saem"></span>. Os outros seis titulares permanecem. <a href="#sorteio">Ver mandatos</a>.</p>
           <p id="erro-renovacao" role="status"></p>
           <details class="balanco">
@@ -696,13 +706,14 @@
         <a class="anterior" rel="prev" href="#edital">← Voltar</a>
         <a class="seguinte" rel="next" href="#prova">Fazer a prova →</a>
         <button type="button" class="seguinte" data-acao hidden>Conferir a carga</button>
+        <button type="button" class="seguinte" id="abrir-central" aria-controls="central" hidden>Decidir na Central ↓</button>
       </div>
       <div role="status" aria-atomic="true" class="somente" id="anuncio"></div>
     </div>
   </div>
 @@central@@
   <aside class="notas" aria-label="Hipóteses e limites do exemplo">
-    <p>Dados fictícios. O percurso simula um ciclo anual. A Central projeta seis anos a partir das escolhas desse ciclo.</p>
+    <p>Dados fictícios. Cada ciclo representa um ano de 300 dias de operação. Na etapa 18, confira o balanço e siga para a Central. O ano seguinte começa depois que você confirma as decisões do plano.</p>
     <details>
       <summary>O que o exemplo calcula e o que fica de fora?</summary>
       <div>
@@ -710,7 +721,7 @@
         <p>As quantidades de pessoas e vagas, os dois critérios de divisão e os códigos são fictícios. Cada setor tem uma função neste exemplo. A prova usa dados próprios. Os demais candidatos já fizeram suas provas. Uma nova tentativa simula outra seleção.</p>
         <p>No <a href="#sorteio">sorteio</a>, é possível simular uma destituição. Adotamos a referência de 2% de assinaturas e quórum de 50% entre 600 eleitores. Cada nova minuta anual renova seis mandatos e as suplências. O exemplo supõe uma nova turma fictícia de dez habilitados por setor. Cada reposição preserva o vencimento da vaga. A composição não altera as receitas, a capacidade nem o peso do voto popular.</p>
         <h2>Um recorte do plano central</h2>
-        <p>Acompanhamos o abastecimento de duas vilas em um dia representativo. As escolhas de longo e médio prazo simulam decisões de ciclos anteriores. Ampliar um moinho leva anos. A farinha indicada já desconta as reservas e os demais usos. Os 80 kWh correspondem à parcela da energia que os dois serviços partilham.</p>
+        <p>Acompanhamos o abastecimento de duas vilas em um dia representativo. As escolhas de longo e médio prazo simulam decisões de ciclos anteriores. Ampliar um moinho leva anos. A farinha indicada já desconta as reservas e os demais usos. Os dois serviços partilham 80 kWh por dia. A ampliação da rede eleva esse limite para 88 kWh.</p>
         <p>Os demais setores, o abastecimento de milho, as condições ambientais, as horas disponíveis e as regras de distribuição são dados como viáveis e iguais nas duas opções. O exercício não resolve a matriz de toda a economia nem testa o equilíbrio entre vales e bens. A cesta com dois pães é uma convenção do exemplo.</p>
         <h2>Da consulta à votação</h2>
         <p>As unidades informam técnicas, estoques e horas. Os conselhos técnicos de setor são sorteados entre os habilitados em prova de aptidão e têm mandatos revogáveis. Juntos, elaboram a minuta. O Sistema Automatizado de Coleta e Computação de Informação (SACCI) calcula as consequências das propostas.</p>

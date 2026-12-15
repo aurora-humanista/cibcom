@@ -62,6 +62,7 @@ RECURSOS = (
     "assets/vila.js",
     "assets/central.css",
     "assets/horizonte.js",
+    "assets/ciclos.js",
     "assets/central.js",
     "assets/leitura.css",
     "assets/contabilidade.js",

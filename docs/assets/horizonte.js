@@ -13,7 +13,20 @@ const Horizonte = ((p, urna) => {
   const horasObra = 600;
   const mil = x => Math.round(x * 1000);
 
-  // Só quantidades agregadas viajam no fragmento. O voto individual e a ata ficam no percurso.
+  // Totais do ano observado. Os cálculos das demais etapas mantêm seus próprios dados.
+  function retrato(s, d) {
+    if (d.bloqueio || !d.eleito) throw new Error("Conclua a execução do plano.");
+    return {
+      ciclo: s.ciclo, plano: d.plano, moinho: s.moinho, rede: s.rede, teto: s.teto,
+      limite: d.plano === "B" ? s.cotaPao ?? s.teto : s.teto,
+      piso: d.piso, pisoSul: d.pisoSul, demanda: d.demanda, demandaSul: d.demandaSul,
+      norte: d.eleito.norte, sul: d.eleito.sul, familias: s.familias, fila: s.fila,
+      pares: d.plano === "B" ? p.autorizacao[s.lavagem] : 0, ajuste: mil(d.total - d.previsto) / 1000,
+      revisao: d.revisao, confirmado: d.confirmado, retirados: d.piso + d.extras,
+    };
+  }
+
+  // Leitura dos endereços com quantidades agregadas da versão anterior.
   function codigo(s, d) {
     if (d.bloqueio || !d.eleito) throw new Error("Conclua a execução do plano.");
     return [1, s.ciclo, d.plano, s.moinho, s.teto, d.plano === "B" ? d.limiteB : s.teto,
@@ -76,19 +89,18 @@ const Horizonte = ((p, urna) => {
 
   // A produção confirmada de pão é o piso mais os avulsos. Os pedidos
   // de roupa do dia anterior entram antes das novas inscrições.
-  function programa(b, ano, aumento, rede, moinho, fila) {
-    const demanda = ano === 1 ? b.demanda : b.revisao;
-    const demandaSul = b.demandaSul + (ano - 1) * aumento / (anos - 1);
+  function programa(b, ano, aumento, rede, moinho, fila, distancia) {
+    const demanda = distancia === 0 ? b.demanda : b.revisao;
+    const demandaSul = b.demandaSul + distancia * aumento / (anos - 1);
     const maximo = capacidade(b, moinho, rede);
     let { norte, sul } = b;
-    if (ano > 1) {
-      const lotes = b.familias + Math.min(fila, 2);
-      const ciclos = p.abrigo + lotes - Math.min(Math.floor(lotes / 2), b.pares);
-      const teto = Math.min(maximo, Math.max(b.piso + b.pisoSul, (rede - ciclos) * 25));
+    if (distancia > 0 || norte + sul > maximo) {
+      const reservado = p.reserva(rede, b.familias, fila, b.pares);
+      const teto = distancia > 0 ? Math.min(maximo, reservado * 25) : maximo;
       sul = Math.min(demandaSul, p.forno.sul, teto - b.piso);
       norte = Math.min(demanda, p.forno.norte, teto - sul);
     }
-    return { ano, rede, moinho, maximo, norte, sul, total: norte + sul, pedido: demanda + demandaSul,
+    return { ano, base: b, projetado: distancia > 0, rede, moinho, maximo, norte, sul, total: norte + sul, pedido: demanda + demandaSul,
       demanda, demandaSul, livre: norte + sul - b.piso - b.pisoSul, fila };
   }
 
@@ -146,7 +158,7 @@ const Horizonte = ((p, urna) => {
     const pares = escolha.incidente === "zero" ? 0 :
       escolha.incidente === "dois" ? Math.min(2, b.pares) : b.pares;
     const extras = escolha.incidente === "extras" ? 2 : 0;
-    const hoje = dia(b, a, primeiro, pares, 0, Infinity, a.ano === 1 ? b.ajuste : 0);
+    const hoje = dia(b, a, primeiro, pares, 0, Infinity, a.projetado ? 0 : b.ajuste);
     const pendencias = hoje.roupa.fila + extras;
     const entrada = pendencias + b.familias;
     const turno = mil(previsto.roupa.direto);
@@ -182,17 +194,23 @@ const Horizonte = ((p, urna) => {
   }
 
   function projetar(b, plano, semObras = false) {
-    const andamento = { moinho: b.moinho === 108 ? etapasObra : 0, rede: 0 };
+    const bases = plano.bases || [];
+    const inicio = bases[0] || b;
+    const andamento = { moinho: inicio.moinho === 108 ? etapasObra : 0, rede: 0 };
     let fila = 0;
     const resultados = [];
     for (let i = 0; i < anos; i++) {
       const e = plano.escolhas[i] || decisao(plano.escolhas.at(-1).obra);
       const moinho = andamento.moinho === etapasObra ? 108 : 96;
       const rede = p.energiaComum + (andamento.rede === etapasObra ? 8 : 0);
-      const a = programa(b, i + 1, plano.aumento, rede, moinho, fila);
+      // Anos encerrados usam a própria votação. Só a projeção dos anos
+      // futuros repete o plano atual, com o acréscimo de procura do Sul.
+      const dados = bases[i] || b;
+      const distancia = Math.max(0, i - bases.length);
+      const a = programa(dados, i + 1, plano.aumento, rede, moinho, fila, distancia);
       const ordem = e.obra === "rede" ? ["rede", "moinho"] : obras;
       const obra = !semObras && e.obra !== "pausa" && ordem.find(nome => andamento[nome] < etapasObra);
-      const balanco = executar(b, a, e);
+      const balanco = executar(dados, a, e);
       if (obra) andamento[obra]++;
       resultados.push({ ...a, obra: obra || null, etapa: obra ? andamento[obra] : 0,
         andamento: { ...andamento }, obraHoras: obra ? horasObra : 0, escolha: { ...e }, balanco });
@@ -212,7 +230,7 @@ const Horizonte = ((p, urna) => {
   }
 
   return { anos, dias, prazo, votacao, limiar, minimo, horasObra, etapasObra,
-    codigo, ler, exemplo, iniciar, valido, projetar, avancar };
+    codigo, ler, retrato, exemplo, decisao, iniciar, valido, projetar, avancar };
 })(typeof module === "undefined" ? Percurso : require("./percurso.js"),
    typeof module === "undefined" ? Votacao : require("./votacao.js"));
 if (typeof module !== "undefined") module.exports = Horizonte;

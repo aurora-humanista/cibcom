@@ -422,5 +422,13 @@
 .abertura p a{font-weight:620;text-decoration:none;color:var(--cor)}
 .abertura p a:hover{text-decoration:underline;text-underline-offset:.16em}
 .saida-central{border-block:var(--borda);margin-top:1em;padding:.83em 0}
-.saida-central a{color:var(--cor);font-weight:670}
-.saida-central p{font-size:.91em;margin-top:.32em;color:var(--apoio)}
+.etapa .saida-central{font-size:.95em;font-weight:580}
+#reinicio-anual{margin:auto;max-width:min(26rem,92vw);background:var(--papel);color:var(--tinta);border:1px solid var(--tinta);padding:1.6rem}
+#reinicio-anual::backdrop{background:rgb(14 23 39 / 58%)}
+#reinicio-anual h2{font:600 1.9rem/1.08 var(--livro)}
+#reinicio-anual p{line-height:1.5;margin:1em 0 1.4em}
+#reinicio-anual form>div{display:flex;gap:1rem;justify-content:flex-end}
+#reinicio-anual button{color:var(--cor);font-weight:620;min-height:2.7rem}
+#reinicio-anual button:last-child{color:var(--papel);background:var(--cor);padding:.5em .84em;border-radius:3px}
+.etapa .escolhas button:disabled{cursor:default}
+.etapa .escolhas button:disabled[aria-pressed=false]{color:var(--apoio);border-style:dashed}

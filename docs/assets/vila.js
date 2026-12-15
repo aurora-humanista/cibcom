@@ -11,7 +11,7 @@
   const campos = todos("[data-campo]");
   const conselhos = todos(".atalhos-cdt a");
   const trajetos = [...conselhos, ...atalhos, ...locais];
-  const { inicial, calcular, proxima, moradores, cota, energiaComum, pedidos, quorum, lei, etapas } = Percurso;
+  const { inicial, calcular, moradores, cota, pedidos, quorum, lei, etapas } = Percurso;
   const formato = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
   const n = x => formato.format(x);
   const h = x => n(x) + " h";
@@ -41,19 +41,57 @@
     um("#" + nome).setAttribute("aria-valuetext", descricao);
   }
 
-  let estado = inicial();
-  let atual = 0;
+  const chave = "cibcom-percurso-anual-v2";
+  let podeSalvar = true;
+  let salvo = null;
+  try {
+    const dados = JSON.parse(sessionStorage.getItem(chave));
+    if (dados && Ciclos.valido(dados)) salvo = dados;
+  } catch { podeSalvar = false; }
+  let estado = salvo?.estado || inicial();
+  let sequencia = salvo?.sequencia || Ciclos.iniciar();
+  let atual = salvo?.atual || 0;
   let modo = "formacao municipio mapa";
   let vila = "norte";
-  const acompanhar = montarCentral(um("#central"));
-  const formacao = montarFormacao(raiz, mostrar, anunciar, apresentar);
+  let ocupado = false;
+  const travado = () => sequencia.fase !== "percurso" || ocupado;
+  const fixo = campo => estado.ciclo > 1 && ["teto", "moinho"].includes(campo);
+  const dialogo = um("#reinicio-anual");
+  const reiniciar = () => {
+    if (ocupado) return;
+    dialogo.returnValue = "";
+    dialogo.showModal();
+  };
+  const central = montarCentral(um("#central"), {
+    alterar(campo, valor) {
+      if (ocupado || sequencia.fase !== "decisao") return;
+      sequencia = Ciclos.escolher(sequencia, campo, valor);
+      mostrar();
+    },
+    encerrar, reiniciar,
+  });
+  const formacao = montarFormacao(raiz, mostrar, anunciar, apresentar, salvo?.formacao);
+
+  function guardar() {
+    if (ocupado || formacao.ocupado() || !podeSalvar) return;
+    try {
+      sessionStorage.setItem(chave, JSON.stringify({ estado, sequencia, atual, formacao: formacao.dados() }));
+    } catch { podeSalvar = false; }
+  }
 
   const mesaSetorial = criarMesaSetorial({ um, todos, dar, regua, n, paes, h, kwh, kg });
 
   function preparar(d) {
     const s = estado;
     dar("ciclo", String(s.ciclo).padStart(2, "0"));
-    dar("energiaComum", `Dos ${kwh(energiaComum)} compartilhados, pelo menos ${kwh(energiaComum - s.teto)} ficam para a lavanderia.`);
+    dar("avulsosSul", n(d.demandaSul - d.pisoSul));
+    dar("origemDiretrizes", s.ciclo === 1 ?
+      "O CDT recebe as decisões de ciclos anteriores. Experimente mudar os limites e as obras que a população aprovou naquela época." :
+      `Ano ${s.ciclo} · O teto aprovado e as obras concluídas definem os limites deste ano. A próxima decisão sobre obras ocorre na Central, depois da etapa 18.`);
+    dar("proximoAno", s.ciclo === Horizonte.anos ?
+      "Este é o último ano. Confirme o plano na Central para concluir o balanço dos seis anos." :
+      `O ano ${s.ciclo + 1} fica bloqueado até você confirmar o plano na Central. Ao seguir, as etapas deste ano ficam encerradas.`);
+    dar("energiaComum", `Dos ${kwh(s.rede)} compartilhados, pelo menos ${kwh(s.rede - s.teto)} ficam para a lavanderia.`);
     dar("capacidade", `Hoje a farinha rende ${paes(d.porFarinha)} e a energia permite ${n(d.porEnergia)}. ` +
       (d.porEnergia === d.porFarinha ? "Ambas impõem o mesmo limite." :
         d.porEnergia < d.porFarinha ? "O teto de energia limita a produção." : "O moinho limita a produção."));
@@ -76,8 +114,12 @@
       `Se o ritmo se mantiver, ${n(s.observadas)} retiradas em meio dia indicam ${n(d.avulsos)} avulsos no dia inteiro.`);
     dar("demanda", `${d.piso} + ${d.avulsos} = ${paes(d.demanda)}`);
     const ant = s.anterior;
+    const heranca = um("#heranca-anual");
+    if (ant?.efeitos) mostrarEfeitos(heranca, ant.efeitos, true);
     um(".anterior-ciclo").hidden = !ant;
-    if (ant) dar("anterior", `Ciclo anterior · Plano ${ant.plano}. A padaria produziu ${paes(ant.lote)} em ${h(ant.realizado)}. Saíram ${n(ant.retirados)}. A lavanderia previa ${n(ant.roupa)} peças e ${ant.fila} ${ant.fila === 1 ? "pedido" : "pedidos"} em espera. ${ant.confirmado ? "A consulta renovou o pedido." : "A célula manteve o pedido anterior."}`);
+    if (ant) dar("anterior", `Ano ${s.ciclo - 1} · Plano ${ant.plano}. No dia observado, saíram ${paes(ant.retirados)} dos ${n(ant.lote)} do Norte. ` +
+      `${ant.confirmado ? "A consulta confirmou" : "O bairro manteve"} o pedido de ${paes(ant.revisao)}. ` +
+      `O acréscimo de ${n(sequencia.aumento / (Horizonte.anos - 1))} pedidos por ano no Sul vem da meta de longo prazo.`);
 
     mesaSetorial(s, d);
 
@@ -232,7 +274,7 @@
     const comparado = comPlano ? d.eleito : alvo === "emenda" ? d.B : alvo === "minuta" ? minuta : null;
     dar("redeEnergia", comparado ? kwh(comparado.energia) : "até " + kwh(s.teto));
     dar("redeMoinho", kg(comparado ? comparado.farinha : s.moinho));
-    dar("redeLavagem", comparado ? kwh(comparado.roupa.ciclos) : "mín. " + kwh(energiaComum - s.teto));
+    dar("redeLavagem", comparado ? kwh(comparado.roupa.ciclos) : "mín. " + kwh(s.rede - s.teto));
     const dados = {
       diretrizes: [d.capacidade, "Limite conjunto", moradores.norte, moradores.sul, "moradores"],
       cestas: [d.piso + d.pisoSul, "Piso conjunto", d.piso, d.pisoSul, "garantidos"],
@@ -283,7 +325,7 @@
     const norte = v === "norte";
     const piso = norte ? d.piso : d.pisoSul;
     const pedido = norte ? d.demanda : d.demandaSul;
-    const avulsos = norte ? d.avulsos : Percurso.sulAvulsos;
+    const avulsos = norte ? d.avulsos : d.demandaSul - d.pisoSul;
     const consulta = `${n(avulsos)} pedidos`;
     dar("rPiso", `${estado[v]} × ${cota} = ${piso}`);
     dar("rAvulsos", norte && estado.periodo ?
@@ -323,6 +365,7 @@
     raiz.classList.toggle("em-selecao", selecao);
     if (selecao && modo === "memoria") modo = "formacao municipio mapa";
     const mapa = modo === "formacao municipio mapa";
+    um("#heranca-anual").hidden = !estado.anterior || !["procura", "diretrizes"].includes(etapas[atual]) || !mapa;
     um("#formacao").hidden = !selecao || !mapa;
     um('.modos [aria-controls="memoria"]').hidden = selecao;
     um(".modos button span").textContent = selecao ? "Quadro" : naMesa ? "Mesa" : "Mapa";
@@ -340,6 +383,11 @@
 
   function mostrar() {
     const d = calcular(estado);
+    for (const grupo of todos(".escalas, .dupla")) {
+      grupo.hidden = travado();
+      grupo.inert = travado();
+    }
+    um("[data-reiniciar]").disabled = ocupado;
     const trava = formacao.limite() || d.bloqueio;
     const limite = trava ? id(trava) : etapas.length - 1;
     const bloqueado = atual > limite;
@@ -377,8 +425,13 @@
     const selecao = formacao.botao(etapas[atual]);
     const passoMesa = naMesa && estado.mesa < 2;
     proximo.hidden = Boolean(selecao) || atual === limite || passoMesa;
-    acao.hidden = !proximo.hidden || (!selecao && d.bloqueio === "assembleia");
-    acao.disabled = (Boolean(selecao) || etapas[atual] === "revisao") && formacao.ocupado();
+    const revisao = etapas[atual] === "revisao";
+    acao.hidden = revisao || !proximo.hidden || (!selecao && d.bloqueio === "assembleia");
+    acao.disabled = Boolean(selecao) && formacao.ocupado();
+    const decisao = um("#abrir-central");
+    decisao.hidden = !revisao || travado();
+    decisao.disabled = travado() || Boolean(trava) || formacao.ocupado() || !formacao.dados().atas.length;
+    decisao.textContent = `Decidir o ano ${estado.ciclo} na Central ↓`;
     if (passoMesa) {
       acao.hidden = estado.mesa === 1 && consulta;
       acao.textContent = estado.mesa === 0 ? "Conciliar pedidos →" : "Comparar propostas →";
@@ -386,7 +439,7 @@
       acao.textContent = selecao;
     } else if (proximo.hidden) {
       acao.textContent = d.bloqueio === "votacao" ? "Reabrir a minuta →" :
-        d.bloqueio === "moinho" ? "Conferir a carga →" : "Nova minuta anual ↻";
+        "Conferir a carga →";
     } else {
       proximo.textContent = secoes[atual].dataset.segue + " →";
       proximo.href = "#" + etapas[atual + 1];
@@ -398,13 +451,23 @@
     painel(d);
     memoria(d);
     visualizar();
-    if (atual >= inicioPlano) formacao.atalho();
+    if (!travado() && atual >= inicioPlano) formacao.atalho();
+    if (estado.ciclo === Horizonte.anos) um("#proxima-rotacao").hidden = true;
+    for (const grupo of todos('[data-campo="teto"], [data-campo="moinho"]')) {
+      for (const b of grupo.children) b.disabled = fixo(grupo.dataset.campo);
+    }
+    // A composição atual continua revogável. Refazer a primeira seleção
+    // apagaria as atas que sustentam os anos encerrados.
+    if (estado.ciclo > 1) um("#novo-sorteio").hidden = true;
+    um("#registro-formacao").hidden = estado.ciclo === 1 || atual > id("sorteio");
     const nome = secoes[atual].querySelector(".posicao").lastChild.textContent.split("·")[0].trim();
     for (const link of todos("[data-retomar-etapa]")) {
+      link.hidden = travado();
       link.href = "#" + etapas[atual];
       link.textContent = `↑ Voltar à etapa ${String(atual + 1).padStart(2, "0")} · ${nome}`;
     }
-    acompanhar(estado, d, trava, atual < id("votacao"));
+    guardar();
+    central.acompanhar(estado, d, trava, atual < id("votacao"), sequencia, ocupado, podeSalvar);
     return bloqueado;
   }
 
@@ -432,6 +495,7 @@
   }
 
   function ir(i, registrar = true, conciliar = false) {
+    if (travado()) return central.focar();
     if (i < 0) return;
     if (modo === "lista" && (i < inicioPlano || atual < inicioPlano)) modo = "formacao municipio mapa";
     if (i === id("minuta")) {
@@ -453,7 +517,7 @@
   }
 
   function alterar(campo, valor) {
-    if (estado[campo] === valor) return;
+    if (travado() || fixo(campo) || estado[campo] === valor) return;
     estado[campo] = valor;
     if (campo === "teto") estado.cotaPao = null;
     if (campo === "familias") estado.lavagem = "separada";
@@ -520,14 +584,55 @@
     vila = "norte";
     for (const nota of todos(".etapa details")) nota.open = false;
   }
-  um("[data-reiniciar]").addEventListener("click", () => {
+  um("[data-reiniciar]").addEventListener("click", reiniciar);
+  dialogo.addEventListener("close", () => {
+    if (dialogo.returnValue !== "reiniciar" || ocupado) return;
+    sequencia = Ciclos.iniciar();
     estado = inicial();
     formacao.reiniciar();
     fecharNotas();
     ir(0);
     anunciar("Simulação reiniciada.");
   });
-  um("[data-acao]").addEventListener("click", async () => {
+  um("#abrir-central").addEventListener("click", () => {
+    if (travado() || formacao.ocupado() || !formacao.dados().atas.length || etapas[atual] !== "revisao") return;
+    sequencia = Ciclos.receber(sequencia, estado, etapas[atual], formacao.limite());
+    mostrar();
+    central.focar();
+  });
+
+  async function encerrar() {
+    if (ocupado || sequencia.fase !== "decisao") return;
+    const proximo = Ciclos.encerrar(sequencia, estado);
+    if (proximo.sequencia.fase === "final") {
+      sequencia = proximo.sequencia;
+      mostrar();
+      central.focar();
+      return;
+    }
+    // O novo ano e a nova composição do CDT entram em vigor juntos.
+    ocupado = true;
+    central.erro("");
+    let renovou;
+    try {
+      renovou = await formacao.renovar();
+    } finally {
+      ocupado = false;
+    }
+    if (!renovou) {
+      mostrar();
+      central.erro("A renovação do CDT falhou. Suas decisões foram mantidas. Tente confirmar o ano novamente.");
+      return;
+    }
+    sequencia = proximo.sequencia;
+    estado = proximo.estado;
+    fecharNotas();
+    ir(id("procura"));
+    anunciar(`Ano ${estado.ciclo}. O CDT renovado recebe as decisões do ano anterior e os pedidos dos bairros.`);
+  }
+
+  um("[data-acao]").addEventListener("click", () => {
+    if (travado()) return;
     if (atual < inicioPlano) {
       formacao.acao(etapas[atual]);
     } else if (etapas[atual] === "minuta") {
@@ -540,23 +645,19 @@
     } else if (etapas[atual] === "moinho") {
       alterar("recebimento", "corrigido");
       um("a.seguinte").focus({ preventScroll: true });
-    } else {
-      const seguinte = proxima(estado);
-      if (!await formacao.renovar()) return;
-      estado = seguinte;
-      fecharNotas();
-      ir(id("procura"));
-      anunciar(`Ciclo ${estado.ciclo}. O bairro apresenta o pedido para a próxima minuta anual.`);
     }
   });
   window.addEventListener("hashchange", () => {
+    if (travado()) return central.focar();
     if (!location.hash) ir(0, false);
-    else ir(indice(location.hash), false);
+    else if (indice(location.hash) >= 0) ir(indice(location.hash), false);
   });
-  atual = Math.max(0, indice(location.hash));
+  if (!travado() && indice(location.hash) >= 0) atual = indice(location.hash);
   mostrar();
   raiz.classList.add("pronto");
-  if (indice(location.hash) >= 0) {
+  if (travado()) {
+    window.addEventListener("load", () => requestAnimationFrame(central.focar), { once: true });
+  } else if (indice(location.hash) >= 0) {
     window.addEventListener("load", () => requestAnimationFrame(posicionar), { once: true });
   }
 })();

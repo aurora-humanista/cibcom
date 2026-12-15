@@ -1,7 +1,51 @@
-/* Painel do percurso. Cada conjunto de metas e limites tem sua própria série de seis anos. */
+/* A Central consulta o percurso e entrega as decisões ao mesmo calendário anual. */
 "use strict";
-function montarCentral(raiz) {
+// A mesma comparação acompanha a decisão e a chegada da nova minuta.
+function mostrarEfeitos(painel, dados, confirmado, meta = true, obra = true) {
+  const n = x => x.toLocaleString("pt-BR");
+  const { ano, fila, moinho, rede, norte, sul } = dados;
+  const titulo = document.createElement("p");
+  titulo.textContent = `Ano ${ano} → ${ano + 1} · ${confirmado ? "Decisões da Central" : "Prévia da próxima minuta"}`;
+  const lista = document.createElement("dl");
+  function comparar(titulo, valores, certo = true) {
+    const item = document.createElement("div");
+    const nome = document.createElement("dt");
+    const valor = document.createElement("dd");
+    const destino = document.createElement("b");
+    nome.textContent = titulo;
+    destino.textContent = certo ? n(valores[1]) : "—";
+    destino.classList.toggle("mudou", certo && valores[0] !== valores[1]);
+    valor.append(n(valores[0]) + " → ", destino);
+    item.append(nome, valor);
+    lista.append(item);
+  }
+  comparar("Pedido Norte", norte);
+  comparar("Pedido Sul", sul, meta);
+  comparar("Fila inicial", fila);
+  comparar("Moinho · kg", moinho, obra);
+  comparar("Rede · kWh", rede, obra);
+  const nota = document.createElement("p");
+  const etapas = dados.obra === "moinho" ? "Moinho" : "Rede";
+  const progresso = !obra ? "Escolha o destino da equipe." : !dados.obra ?
+    (rede[0] === 88 && moinho[0] === 108 ? "Obras concluídas." : "Obras em pausa.") :
+    dados.etapa === 2 ? (dados.obra === "moinho" ? "Moinho ampliado." : "Rede ampliada.") :
+      etapas + " na primeira de duas etapas.";
+  const plano = meta && obra ?
+    ` A minuta B começa com até ${dados.limite} kWh para os fornos e prevê ${n(dados.paes)} pães por dia.` :
+    " Os traços aguardam uma escolha.";
+  const diferenca = meta && obra && dados.paes !== dados.projecao ?
+    ` Mantido o plano anterior, seriam ${n(dados.projecao)}. ` +
+    (dados.pares ? "A nova minuta usa cargas separadas até a equipe autorizar os pares." :
+      "A mesa revê a divisão da energia a cada ano.") : "";
+  const ajuste = dados.corte ? `No dia 2, ${n(dados.corte * 0.04)} kWh passaram do pão para a lavanderia. ` :
+    dados.equipe === "nao" ? "Com a recusa, a divisão de energia foi mantida. " : "";
+  nota.textContent = ajuste + progresso + plano + diferenca;
+  painel.replaceChildren(titulo, lista, nota);
+}
+
+function montarCentral(raiz, acoes) {
   const h = Horizonte;
+  const estreito = matchMedia("(max-width: 885px)");
   const um = seletor => raiz.querySelector(seletor);
   const todos = seletor => [...raiz.querySelectorAll(seletor)];
   const escrever = (id, texto) => { um("#" + id).textContent = texto; };
@@ -23,8 +67,6 @@ function montarCentral(raiz) {
   const abas = ["plano", "execucao", "historico"];
   const titulos = ["questao-ano", "titulo-dia", "titulo-historia"];
   const fontes = { municipio: h.exemplo(), triagem: h.exemplo(true) };
-  const cenarios = new Map();
-  const enderecos = { percurso: "#central", municipio: "#central-exemplo", triagem: "#triagem" };
   const pendencias = {
     recurso: "A banca precisa concluir a revisão da prova.",
     sorteio: "O sorteio precisa preencher as vagas dos conselhos.",
@@ -33,19 +75,17 @@ function montarCentral(raiz) {
     assembleia: "A equipe precisa decidir se aceita a mudança de jornada.",
     moinho: "A entrega de farinha ainda não confere com a ordem.",
   };
-  let fonte, ativo, codigo, bloqueio, antesDoVoto, prioridades;
+  let fonte, sequencia, percurso, bloqueio, antesDoVoto, ocupado;
   let aba = "plano";
   let serie = "pao";
   let ano = 1;
   let plano, base, anos, referencia;
-  let memoria = true;
   const aberto = () => Math.min(h.anos, plano.fechados + 1);
-  const editavel = () => !previa && ano === plano.fechados + 1;
-  const seletor = um("#cenario");
-  const prefixo = "cibcom-central-v1-";
-  const chave = () => prefixo + ativo;
+  const editavel = () => fonte === "percurso" && plano.fase === "decisao" &&
+    !ocupado && !previa && ano === aberto();
   const pendente = () => plano.fechados < h.anos && anos[plano.fechados].balanco.regra.pendente;
-  const situacao = i => i <= plano.fechados ? "Encerrado" : i === aberto() ? "Em curso" : "Projeção";
+  const situacao = i => i <= plano.fechados ? "Encerrado" :
+    i !== aberto() || fonte !== "percurso" ? "Projeção" : plano.fase === "decisao" ? "Em decisão" : "Em curso";
 
   let previa = false;
   let timer = null;
@@ -67,7 +107,7 @@ function montarCentral(raiz) {
     um("#reproduzir-anos").classList.toggle("pausa", Boolean(timer));
     um("#sair-previa").hidden = !previa;
     um("#aviso-previa").hidden = !previa;
-    um("#retomar").hidden = previa || plano.fechados === h.anos;
+    um("#retomar").hidden = previa || ano === aberto() || plano.fechados === h.anos;
     um("#plano .acoes-centrais").hidden = previa;
   }
 
@@ -108,48 +148,25 @@ function montarCentral(raiz) {
   window.addEventListener("pagehide", deter);
   window.addEventListener("pageshow", () => { if (previa) controles(); });
 
-  function lerDecisoes(nome) {
-    if (cenarios.has(nome)) return cenarios.get(nome);
-    try {
-      const dado = JSON.parse(sessionStorage.getItem(prefixo + nome));
-      if (h.valido(dado)) {
-        cenarios.set(nome, dado);
-        return dado;
-      }
-    } catch { memoria = false; }
-  }
-
-  function salvar() {
-    cenarios.set(ativo, plano);
-    try { sessionStorage.setItem(chave(), JSON.stringify(plano)); }
-    catch { memoria = false; }
-  }
-
-  // Só os planos com anos fechados entram na lista. Arrastar um controle
-  // de demanda não cria uma lista de cada valor intermediário.
-  function anteriores() {
-    seletor.querySelector("optgroup")?.remove();
-    const grupo = document.createElement("optgroup");
-    grupo.label = "Outros planos desta aba";
-    const nomes = new Set();
-    for (const [nome, dado] of cenarios) {
-      if (nome === codigo || !nome.startsWith("plano=") || (!dado.fechados && fonte !== nome)) continue;
-      const b = h.ler(nome.slice(6));
-      if (!b) continue;
-      const titulo = `Ciclo ${b.ciclo} · ${b.plano} · ${n(b.norte + b.sul)} pães`;
-      let rotulo = titulo;
-      for (let i = 2; nomes.has(rotulo); i++) rotulo = titulo + " (" + i + ")";
-      nomes.add(rotulo);
-      grupo.append(new Option(rotulo, nome));
-    }
-    if (grupo.children.length) seletor.append(grupo);
-    seletor.value = fonte;
-  }
-
   function descrever() {
-    const espera = fonte === "percurso" && Boolean(bloqueio);
+    const exemplo = fonte !== "percurso";
+    const espera = !exemplo && Boolean(bloqueio);
+    const decidir = sequencia.fase === "decisao";
+    const fim = sequencia.fase === "final";
+    const ciclo = Math.min(h.anos, sequencia.fechados + 1);
+    raiz.classList.toggle("em-decisao", decidir);
+    um("#meu-plano").hidden = !exemplo;
+    um(".exemplos-consulta").hidden = decidir || fim;
+    um("#novo-plano").hidden = !fim;
+    um(".balanco-percurso").hidden = !decidir && !fim;
     um("#simulador-central").hidden = espera;
     um("#aguardando-plano").hidden = !espera;
+    escrever("situacao-central", exemplo ? "Exemplo · somente leitura" : fim ? "Plano concluído" :
+      decidir ? (ciclo < h.anos ? `Ano ${ciclo + 1} bloqueado` : "Última decisão") : "Somente leitura");
+    escrever("orientacao-central", exemplo ? "Este exemplo não altera o seu percurso." :
+      fim ? "Os seis balanços estão no histórico." :
+      decidir ? (ciclo < h.anos ? `Confirme o plano do ano ${ciclo} para avançar.` : "Confirme o ano 6 para ver o balanço.") :
+      `Conclua a etapa 18 do ano ${ciclo} para decidir sobre o plano.`);
     if (espera) {
       escrever("origem-plano", "A projeção aguarda uma decisão do percurso.");
       escrever("motivo-espera", pendencias[bloqueio]);
@@ -158,61 +175,62 @@ function montarCentral(raiz) {
       link.textContent = `Resolver na etapa ${Percurso.etapas.indexOf(bloqueio) + 1} ↑`;
       return;
     }
-    const b = fonte === "percurso" ? fontes.percurso : base;
-    const origem = fonte === "percurso" ?
-      `Ciclo ${b.ciclo} · ${antesDoVoto ? "Projeção com o plano" : "Plano"} ${b.plano}` :
-      fonte === "municipio" ? "Exemplo independente · Triagem autorizada" :
-      fonte === "triagem" ? "Exemplo independente · Falha na triagem" :
-      `Plano guardado · Ciclo ${b.ciclo} · ${b.plano}`;
-    const triagem = b.pares ? `até ${b.pares} pares de pedidos por dia` : "cargas separadas";
-    escrever("origem-plano", `${origem} · ${n(b.norte + b.sul)} pães no primeiro dia · ${triagem}.`);
+    const origem = !exemplo ?
+      `Ano ${ciclo} · ${antesDoVoto ? "Projeção com o plano" : "Plano"} ${base.plano}` :
+      fonte === "municipio" ? "Exemplo · Triagem autorizada" :
+      fonte === "triagem" ? "Exemplo · Falha na triagem" : `Plano recebido · ${base.plano}`;
+    const triagem = base.pares ? `até ${base.pares} pares de pedidos por dia` : "cargas separadas";
+    escrever("origem-plano", `${origem} · Norte ${n(base.norte)} + Sul ${n(base.sul)} = ${n(base.norte + base.sul)} pães no dia 1 · ${triagem}.`);
+    if (decidir || fim) {
+      const ajuste = base.ajuste === 0 ? "O trabalho da padaria coincidiu com a previsão." :
+        `O frete e o turno da padaria somaram ${horas(Math.abs(base.ajuste))} a ${base.ajuste > 0 ? "mais" : "menos"} no dia 1.`;
+      escrever("resumo-percurso", `No dia observado, a Vila Norte retirou ${n(base.retirados)} dos ${n(base.norte)} pães. ` +
+        `A Vila Sul recebeu ${n(base.sul)}. ${base.confirmado ? "A consulta confirmou" : "O bairro manteve"} ` +
+        `o pedido de ${n(base.revisao)} pães por dia no Norte. ${ajuste} ` +
+        (base.fila ? `A lavanderia começou o ano com ${pedidos(base.fila)} na fila.` : "A lavanderia começou o ano sem fila."));
+    }
   }
 
-  function carregar(valor) {
-    const mudou = fonte !== valor;
-    fonte = valor;
-    const nome = fonte === "percurso" ? codigo : fonte;
-    if (nome !== ativo || mudou) {
+  // As referências externas permitem conferir outros resultados sem
+  // abrir, fechar ou editar um ano do percurso desta aba.
+  function carregar(valor, novaFase = false) {
+    const mudou = fonte !== valor || novaFase;
+    if (mudou) {
       parar();
-      ativo = nome;
-      base = fonte.startsWith("plano=") ? h.ler(nome.slice(6)) : fontes[fonte];
-      if (base) {
-        const salvo = lerDecisoes(ativo);
-        plano = salvo || h.iniciar(base, fonte === "triagem");
-        // Na primeira projeção preserve a meta adicional e a escolha de obra.
-        // Incidentes, autorizações e votações pertencem ao plano de origem.
-        if (!salvo && fonte === "percurso" && prioridades?.ciclo === base.ciclo) {
-          plano.aumento = prioridades.aumento;
-          plano.escolhas[0].obra = prioridades.obra;
-        }
-        if (fonte.startsWith("plano=")) cenarios.set(ativo, plano);
-        ano = aberto();
-        aba = plano.fechados === h.anos ? "historico" : fonte === "triagem" ? "execucao" : "plano";
-        serie = "pao";
-      } else {
-        plano = anos = referencia = null;
-      }
-      anteriores();
-      descrever();
-      if (base) renderizar(false);
-    } else {
-      descrever();
+      um(".balanco-percurso").open = false;
+      um("#erro-anual").hidden = true;
     }
+    fonte = valor;
+    base = fonte.startsWith("plano=") ? h.ler(fonte.slice(6)) : fontes[fonte];
+    plano = fonte === "percurso" ? sequencia : h.iniciar(base, fonte === "triagem");
+    if (mudou) {
+      ano = aberto();
+      aba = plano.fase === "final" ? "historico" : fonte === "triagem" ? "execucao" : "plano";
+      serie = "pao";
+    }
+    descrever();
+    if (!base) {
+      anos = referencia = null;
+      parar();
+      return;
+    }
+    anos = h.projetar(base, plano);
+    referencia = h.projetar(base, plano, true);
+    mostrar();
   }
 
   function lerAtalho() {
     const hash = location.hash;
     const aviso = um("#aviso-origem");
     aviso.hidden = true;
+    if (sequencia.fase !== "percurso") return;
     if (hash.startsWith("#plano=")) {
       const nome = hash.slice(1);
       if (!h.ler(nome.slice(6))) {
         aviso.hidden = false;
         aviso.textContent = "Os valores recebidos não formam um plano válido. Abrimos o exemplo com triagem.";
         carregar("municipio");
-      } else carregar(nome === codigo ? "percurso" : nome);
-      // O fragmento com totais não tem uma âncora HTML. Na primeira
-      // abertura, espere o percurso ocultar as etapas inativas antes de rolar.
+      } else carregar(nome);
       const alinhar = () => {
         if (location.hash === hash) raiz.scrollIntoView({ block: "start" });
       };
@@ -220,29 +238,39 @@ function montarCentral(raiz) {
       else window.addEventListener("load", () => requestAnimationFrame(alinhar), { once: true });
       return;
     }
-    const destino = Object.keys(enderecos).find(nome => enderecos[nome] === hash);
-    if (destino || !fonte) carregar(destino || "percurso");
+    if (hash === "#triagem") carregar("triagem");
+    else if (hash === "#central-exemplo") carregar("municipio");
+    else if (hash === "#central" || !fonte) carregar("percurso");
   }
 
-  function trocar(valor) {
-    const hash = enderecos[valor] || "#" + valor;
-    const passo = Percurso.etapas.includes(location.hash.slice(1));
-    history[passo ? "pushState" : "replaceState"](null, "", hash);
-    lerAtalho();
-  }
-
-  function acompanhar(estado, calculo, trava, antecipado) {
-    const anterior = codigo;
+  function acompanhar(estado, calculo, trava, antecipado, ciclo, processando, memoria) {
+    const mudou = sequencia && (sequencia.fase !== ciclo.fase || sequencia.fechados !== ciclo.fechados);
+    sequencia = ciclo;
+    percurso = estado;
+    ocupado = processando;
     bloqueio = trava;
     antesDoVoto = antecipado;
-    codigo = trava ? null : "plano=" + h.codigo(estado, calculo);
-    if (codigo !== anterior) fontes.percurso = codigo ? h.ler(codigo.slice(6)) : null;
-    if (!fonte) lerAtalho();
-    else if (fonte === "percurso") carregar("percurso");
-    else if (anterior !== codigo) {
-      if (fonte === codigo) carregar("percurso");
-      else anteriores();
-    }
+    fontes.percurso = ciclo.atual || (ciclo.fase === "final" ? ciclo.bases.at(-1) :
+      trava ? null : h.retrato(estado, calculo));
+    escrever("sessao", memoria ? "O progresso fica nesta aba até ela ser fechada." :
+      "Armazenamento indisponível. O progresso só fica nesta página até você sair.");
+    if (mudou || ciclo.fase !== "percurso") {
+      um("#aviso-origem").hidden = true;
+      carregar("percurso", mudou);
+    } else if (!fonte) lerAtalho();
+    else carregar("percurso");
+  }
+
+  function focar() {
+    if (location.hash !== "#central") history.replaceState(null, "", "#central");
+    raiz.focus({ preventScroll: true });
+    raiz.scrollIntoView({ block: "start" });
+  }
+
+  function erro(mensagem) {
+    escrever("erro-anual", mensagem);
+    um("#erro-anual").hidden = !mensagem;
+    if (mensagem) focar();
   }
 
   function ficha(id, pares) {
@@ -278,7 +306,7 @@ function montarCentral(raiz) {
 
   function meta(a) {
     if (serie === "fila") return 0;
-    if (serie === "roupa") return (base.familias + Percurso.abrigo) * Percurso.pecasPorLote;
+    if (serie === "roupa") return (a.base.familias + Percurso.abrigo) * Percurso.pecasPorLote;
     return a.pedido;
   }
 
@@ -407,7 +435,7 @@ function montarCentral(raiz) {
     const encerrado = plano.fechados === h.anos;
     const moinho = a.moinho < 108;
     const rede = a.rede < 88;
-    const reservado = fonte === "percurso" ? `Plano ${base.plano} do ciclo ${base.ciclo}. ` :
+    const reservado = fonte === "percurso" ? "" :
       fonte === "triagem" ? "Cenário com falha de triagem. " : "";
     escrever("questao-ano", atual ?
       (moinho || rede ? ano === 1 ? "O que construir primeiro?" : "Qual obra avança?" : "As metas estão cobertas?") :
@@ -416,32 +444,46 @@ function montarCentral(raiz) {
     um("#editor-anual").hidden = !atual;
     um("#inspecao").hidden = atual;
     um("#objetivo").hidden = ano !== 1;
-    um("#investimento").hidden = !moinho && !rede;
+    const pausa = um('[data-valor="pausa"]');
+    pausa.textContent = moinho || rede ? "Pausar" : "Manter as instalações";
+    for (const nome of ["moinho", "rede"]) um(`[data-valor="${nome}"]`).hidden = !moinho && !rede;
+    um("#investimento legend").textContent = moinho || rede ? "Para onde vai a equipe de obras?" : "As duas obras estão prontas. Como seguir?";
     for (const el of todos('[data-escolha="aumento"] button')) {
       el.textContent = n(base.revisao + base.demandaSul + Number(el.dataset.valor));
     }
-    botaoAtual("aumento", plano.aumento);
-    escrever("ritmo", plano.aumento ?
+    botaoAtual("aumento", plano.metaEscolhida ? plano.aumento : "");
+    escrever("ritmo", !plano.metaEscolhida ? "Os valores incluem a última consulta do Norte. Escolha um deles para o ano 6." : plano.aumento ?
       `A projeção acrescenta ${plano.aumento / 5} pedidos diários por ano no Sul. A meta fica fixada ao fechar o ano 1.` :
       "A projeção mantém os pedidos da consulta. A meta fica fixada ao fechar o ano 1.");
     const obra = a.obra || "pausa";
-    botaoAtual("obra", obra);
+    botaoAtual("obra", plano.obraEscolhida ? obra : "");
     um('[data-valor="moinho"]').disabled = !moinho;
     um('[data-valor="rede"]').disabled = !rede;
-    escrever("previsao-obra", obraTexto(a));
+    escrever("previsao-obra", plano.obraEscolhida ? obraTexto(a) :
+      moinho || rede ? "Cada obra exige dois anos de trabalho. Pausar preserva o que já foi feito." :
+        "Manter a capacidade atual dispensa novas horas de obra.");
+    escrever("pendencia-ano", Ciclos.pendencia(plano));
+    um("#pendencia-ano").hidden = !Ciclos.pendencia(plano);
+    const inicial = anos[0].base;
+    const metaInicial = inicial.revisao + inicial.demandaSul + plano.aumento;
+    const referenciaMeta = plano.metaEscolhida && metaInicial !== fim.pedido ?
+      ` A meta inicial era ${n(metaInicial)}. A procura mudou.` : "";
     const pendencia = fim.balanco.fila ? `Lavanderia com ${pedidos(fim.balanco.fila)} na fila.` : "Lavanderia sem fila.";
     const ganho = saldoObras(anos);
     const comparacao = ganho === 0 ? "Em seis anos, a produção equivale à projeção sem obras." :
       `Em seis anos, ${n(Math.abs(ganho))} pães a ${ganho > 0 ? "mais" : "menos"} que na projeção sem obras.`;
-    escrever("parecer-obra", pendente() ? "Há uma decisão em aberto. Resolva o ajuste na execução antes de fechar o ano." :
-      `Ano 6 · ${n(fim.balanco.media)} de ${n(fim.pedido)} pães por dia. ${comparacao} ${pendencia}`);
+    escrever("parecer-obra", pendente() ? "Falta resolver o ajuste na execução." :
+      !plano.obraEscolhida || !plano.metaEscolhida ?
+        `O gráfico simula ${n(metaInicial)} pedidos por dia no ano 6, ` +
+        (a.obra ? `com prioridade para ${a.obra === "rede" ? "a rede" : "o moinho"}.` : "sem novas obras.") :
+        `Ano 6 · ${n(fim.balanco.media)} de ${n(fim.pedido)} pães por dia.${referenciaMeta} ${comparacao} ${pendencia}`);
     if (!atual) {
       ficha("dados-ano", [["Pães por dia", n(b.media)], ["Peças por dia", n(b.mediaRoupa)],
         ["Fila inicial", pedidos(a.fila)], ["Fila final", pedidos(b.fila)],
         ["Horas anuais de produção", n(b.horas)], ["Obra", a.obra ? nomes[a.obra] : "—"]]);
       escrever("parecer-ano", encerrado && ano === h.anos ?
         `Do primeiro ao último ano, a média passou de ${n(anos[0].balanco.media)} para ${n(b.media)} pães por dia. ${comparacao} ${pendencia}` :
-        (ano > plano.fechados ? "Projeção se as decisões atuais continuarem. " : "Ano encerrado. ") + obraTexto(a));
+        (ano > plano.fechados ? "Projeção se as decisões atuais continuarem. " : "Ano encerrado. ") + obraTexto(a) + referenciaMeta);
     }
     controles();
     escrever("retomar", `Voltar ao ano ${aberto()} →`);
@@ -482,7 +524,9 @@ function montarCentral(raiz) {
     const acumula = falta > 0 && r.fila === a.fila + h.dias * falta && !g.inicio && !r.amanha.corte;
     escrever("acumulo", acumula ?
       `${a.fila ? n(a.fila) + " anteriores + " : ""}${pedidos(falta)} por dia × ${h.dias} dias de operação = ${pedidos(r.fila)} em espera. A fila conta pedidos acumulados. Uma família pode aparecer mais de uma vez.` :
-      `Em ${h.dias} dias de operação, a lavanderia recebe ${n(r.recebidos - a.fila)} pedidos familiares além de ${n(a.fila)} anteriores. O saldo passa ao ano seguinte.`);
+      `Em ${h.dias} dias de operação, a lavanderia recebe ${n(r.recebidos - a.fila)} pedidos familiares` +
+        (a.fila ? ` além de ${n(a.fila)} anteriores.` : ".") +
+        (r.fila && a.ano < h.anos ? " A fila passa ao ano seguinte." : ""));
     escrever("resultado-dia", alerta + recusa + voto + inicio +
       `Fila após o dia 2 · ${pedidos(fila)}. ${g.pendente ? "Sem nova autorização" : "No fim do ano"} · ${pedidos(r.fila)}.`);
   }
@@ -508,12 +552,13 @@ function montarCentral(raiz) {
       ["Lavanderia · previsto → realizado", horas(p.roupa.horas) + " → " + horas(d.roupa.horas)],
       ["Triagem incluída no trabalho direto", horas(d.roupa.triagem)]]);
     escrever("formula-dia", `Lavanderia · desgaste (${n(d.roupa.desgaste)} h) + insumos (${n(d.roupa.insumos)} h) + trabalho direto (${n(d.roupa.direto)} h) = ${n(d.roupa.horas)} h.`);
-    escrever("hipotese-dia", `O abrigo tem oito lotes garantidos. A lavanderia recebe ${pedidos(base.familias)} por dia, além dos que já esperam. Juntar dois pedidos compatíveis poupa um ciclo e exige 15 minutos de triagem.`);
+    escrever("hipotese-dia", `O plano ${a.base.plano} garante oito lotes ao abrigo. A lavanderia recebe ${pedidos(a.base.familias)} por dia, além dos que já esperam. Juntar dois pedidos compatíveis poupa um ciclo e exige 15 minutos de triagem.`);
     botaoAtual("incidente", e.incidente);
     um('[data-valor="dois"]').hidden = p.roupa.pares <= 2;
     um('[data-valor="zero"]').hidden = !p.roupa.pares;
-    escrever("efeito-dia", eventos[e.incidente] + ` A previsão era de ${p.roupa.pares} pares. A equipe formou ${d.roupa.pares}.`);
-    escrever("pedidos-dia", `${r.pendencias} na fila + ${base.familias} novos = ${pedidos(r.entrada)}. ` +
+    escrever("efeito-dia", eventos[e.incidente] + (p.roupa.pares ?
+      ` Pares previstos · ${p.roupa.pares}. Formados · ${d.roupa.pares}.` : ""));
+    escrever("pedidos-dia", `${n(r.pendencias)} na fila + ${a.base.familias} novos = ${pedidos(r.entrada)}. ` +
       (editavel() ? "Escolha quanto destinar a cada serviço." : "Divisão em destaque."));
     const t = r.alternativa;
     for (const botao of todos(".opcoes-dia button")) {
@@ -528,7 +573,6 @@ function montarCentral(raiz) {
     botaoAtual("corte", t.corte);
     escrever("energia-dia", `Proposta · ${n(t.wh / 1000)} kWh para o pão e ${t.roupa.ciclos} kWh para lavar. Ficam livres ${n(t.roupa.livre)} kWh.`);
     autorizacao(a);
-    for (const el of todos("#execucao fieldset, .opcoes-dia button")) el.disabled = !editavel();
   }
 
   function resumo(a) {
@@ -551,6 +595,7 @@ function montarCentral(raiz) {
   }
 
   function compararOrdem() {
+    const base = plano.bases?.[0] || anos[0].base;
     const comparar = um("#comparar-ordem");
     comparar.hidden = base.moinho === 108;
     if (comparar.hidden) return;
@@ -572,7 +617,7 @@ function montarCentral(raiz) {
     const a = m.terceiro;
     const dia = a.balanco.previsto;
     const energia = a.rede - dia.roupa.ciclos;
-    const explicar = fonte === "percurso" && base.plano === "B" && dia.wh === energia * 1000 &&
+    const explicar = plano.fase === "percurso" && !plano.fechados && base.plano === "B" && dia.wh === energia * 1000 &&
       energia < base.limite && dia.total < a.pedido && a.total < a.maximo;
     um("#energia-comparada").hidden = !explicar;
     if (explicar) {
@@ -635,7 +680,7 @@ function montarCentral(raiz) {
       if (a.ano <= aberto()) {
         const item = document.createElement("details");
         const titulo = document.createElement("summary");
-        titulo.textContent = `Ano ${a.ano} · ${situacao(a.ano)} · ${a.moinho} kg de farinha e ${a.rede} kWh por dia`;
+        titulo.textContent = `Ano ${a.ano} · ${situacao(a.ano)} · Plano ${a.base.plano} · ${a.moinho} kg de farinha e ${a.rede} kWh por dia`;
         const texto = document.createElement("p");
         texto.textContent = resumo(a);
         const saldo = document.createElement("p");
@@ -644,22 +689,29 @@ function montarCentral(raiz) {
           (r.pico ? ` A fila chegou a ${pedidos(r.pico)}.` : "");
         item.open = a.ano === (plano.fechados || 1);
         item.append(titulo, texto, saldo);
+        if (a.ano <= plano.fechados && a.ano < h.anos) {
+          const proximo = anos[a.ano];
+          const passagem = document.createElement("p");
+          passagem.textContent = `Ao abrir o ano ${a.ano + 1} · pedido do Norte de ${n(a.base.revisao)} pães por dia, ` +
+            `${pedidos(r.fila)} na fila, ${proximo.moinho} kg de farinha e ${proximo.rede} kWh por dia.`;
+          item.append(passagem);
+        }
         registro.append(item);
       }
     }
-    um("#desfazer").hidden = plano.fechados === 0;
   }
 
   function baixar() {
     const linhas = [["Ano", "Estado", "Meta de pão por dia", "Pães por dia", "Pães sem obras por dia",
       "Pães no ano", "Pães em falta no ano", "Peças no ano", "Fila inicial", "Pedidos familiares recebidos no ano",
       "Fila final", "Horas de produção", "Horas de obras", "Farinha kg/dia", "Energia kWh/dia",
-      "Horas previstas dia 1", "Horas apuradas dia 1", "Decisões"]];
+      "Horas previstas dia 1", "Horas apuradas dia 1", "Decisões", "Plano", "Pães no Norte dia 1",
+      "Pães no Sul dia 1", "Pedido revisto do Norte", "Procura de pão no Sul"]];
     for (const [i, a] of anos.entries()) {
       const r = a.balanco;
       linhas.push([a.ano, situacao(a.ano), a.pedido, r.media, referencia[i].balanco.media,
         r.soma, r.semPao, r.pecas, a.fila, r.recebidos - a.fila, r.fila, r.horas, a.obraHoras, a.moinho, a.rede,
-        r.previsto.horas, r.hoje.horas, resumo(a)]);
+        r.previsto.horas, r.hoje.horas, resumo(a), a.base.plano, a.norte, a.sul, a.base.revisao, a.demandaSul]);
     }
     const formatar = campo => typeof campo === "number" ?
       String(Math.round(campo * 1000) / 1000).replace(".", ",") : '"' + campo.replaceAll('"', '""') + '"';
@@ -672,6 +724,14 @@ function montarCentral(raiz) {
     setTimeout(() => URL.revokeObjectURL(destino), 1000);
   }
 
+  function posicionarPrevia() {
+    const painel = um("#previa-anual");
+    if (painel.hidden) return;
+    const destino = um("#" + aba + (estreito.matches ? " .decisoes" : " .visual"));
+    if (painel.parentElement !== destino) destino.insertBefore(painel, destino.querySelector(".acoes-centrais"));
+  }
+  estreito.addEventListener("change", posicionarPrevia);
+
   function mostrar() {
     const a = anos[ano - 1];
     const fim = plano.fechados === h.anos;
@@ -679,31 +739,30 @@ function montarCentral(raiz) {
     marcar(".faixas-central", "data-aba", aba);
     escrever("relogio", fim ? "6 anos encerrados" : `Ano ${aberto()} de 6`);
     for (const el of todos('[data-central="epoca"]')) {
-      el.textContent = `Ano ${ano} · ${situacao(ano)} · Plano ${base.plano}`;
+      el.textContent = `Ano ${ano} · ${situacao(ano)} · Plano ${a.base.plano}`;
     }
     for (const el of todos('[data-central="etiqueta"]')) el.textContent = `Ano ${ano} / 6`;
-    for (const b of todos("[data-fechar]")) {
-      b.textContent = fim ? "Ver balanço →" : !editavel() ? "Voltar ao ano " + aberto() :
-        pendente() ? "Resolver ajuste →" : `Fechar ano ${ano} →`;
-      b.disabled = editavel() && pendente() && b.closest("#execucao") !== null;
+    const edita = editavel();
+    const painel = um("#previa-anual");
+    painel.hidden = !edita || ano === h.anos || aba === "historico";
+    if (!painel.hidden) {
+      const minuta = Ciclos.minuta(plano, percurso, anos);
+      mostrarEfeitos(painel, minuta.anterior.efeitos, false, plano.metaEscolhida, plano.obraEscolhida);
+      posicionarPrevia();
     }
-    um("#confirmar").hidden = true;
-    um("#reiniciar").hidden = false;
+    for (const el of todos("fieldset, .opcoes-dia button")) el.disabled = !edita;
+    for (const b of todos("[data-fechar]")) {
+      const execucao = b.closest("#execucao") !== null;
+      b.hidden = !edita && !ocupado;
+      b.textContent = ocupado ? "Renovando o conselho…" : pendente() && !execucao ? "Resolver ajuste →" :
+        ano === h.anos ? "Concluir os seis anos →" : `Fechar ano ${ano} e iniciar o ${ano + 1} →`;
+      b.disabled = !edita || (pendente() ? execucao : Boolean(Ciclos.pendencia(plano)));
+    }
+    um('#execucao [data-ver="plano"]').textContent = edita && Ciclos.pendencia(plano) ?
+      "← Decidir sobre o plano" : "← Ver o plano";
     if (aba === "plano") planejar(a);
     if (aba === "execucao") executar(a);
     if (aba === "historico") historico();
-  }
-
-  function renderizar(gravar = true) {
-    anos = h.projetar(base, plano);
-    referencia = h.projetar(base, plano, true);
-    if (fonte === "percurso") {
-      prioridades = plano.fechados ? null : { ciclo: base.ciclo, aumento: plano.aumento, obra: plano.escolhas[0].obra };
-    }
-    if (gravar) salvar();
-    escrever("sessao", memoria ? "Os cenários ficam nesta aba até ela ser fechada." :
-      "Armazenamento indisponível. Os cenários ficam nesta página até você sair.");
-    mostrar();
   }
 
   function orientar() {
@@ -726,43 +785,17 @@ function montarCentral(raiz) {
 
   function alterar(campo, valor) {
     if (!editavel()) return;
-    const e = plano.escolhas.at(-1);
-    if (campo === "aumento") {
-      if (ano !== 1) return;
-      plano.aumento = Number(valor);
-    } else if (campo === "obra") {
-      e.obra = valor;
-    } else if (campo === "incidente" || campo === "corte") {
-      if (e[campo] === (campo === "corte" ? Number(valor) : valor)) return;
-      if (campo === "incidente") e.incidente = valor;
-      e.corte = campo === "corte" ? Number(valor) : 0;
-      e.equipe = "";
-      e.repetir = false;
-      e.recurso = "";
-    } else if (campo === "equipe" || campo === "repetir") {
-      if (campo === "equipe") e.equipe = valor;
-      e.repetir = campo === "repetir" && valor === "ano";
-      e.recurso = "";
-    } else if (campo === "peticao" || campo === "recurso") {
-      e.recurso = valor;
-    }
-    renderizar();
+    acoes.alterar(campo, valor);
     escrever("anuncio-central", aba === "plano" ?
       um("#previsao-obra").textContent + " " + um("#parecer-obra").textContent :
       um("#equilibrio").textContent + " " + um("#despacho").textContent);
   }
 
   function fechar() {
-    if (plano.fechados === h.anos) return ir("historico");
-    if (!editavel()) return ir("plano", aberto());
+    if (!editavel()) return;
     if (pendente()) return ir("execucao");
-    plano = h.avancar(base, plano);
-    ano = aberto();
-    aba = plano.fechados === h.anos ? "historico" : "plano";
-    renderizar();
-    orientar();
-    escrever("anuncio-central", `Ano ${plano.fechados} encerrado. ` +
-      (aba === "historico" ? "Balanço dos seis anos disponível." : obraTexto(anos[ano - 1])));
+    if (Ciclos.pendencia(plano)) return ir("plano");
+    acoes.encerrar();
   }
 
   raiz.addEventListener("click", ev => {
@@ -784,51 +817,16 @@ function montarCentral(raiz) {
     else if (d.fechar !== undefined) fechar();
   });
 
-  seletor.addEventListener("change", () => trocar(seletor.value));
+  um("#novo-plano").addEventListener("click", acoes.reiniciar);
   um("#retomar").addEventListener("click", () => ir("plano", aberto()));
   um("#baixar").addEventListener("click", baixar);
   window.addEventListener("beforeprint", () => {
     if (base && aba !== "historico") historico();
   });
-  um("#desfazer").addEventListener("click", () => {
-    if (!plano.fechados) return;
-    plano.fechados--;
-    plano.escolhas.length = plano.fechados + 1;
-    ano = aberto();
-    aba = "plano";
-    renderizar();
-    orientar();
-  });
-  um("#reiniciar").addEventListener("click", () => {
-    if (previa) { parar(); mostrar(); }
-    um("#reiniciar").hidden = true;
-    um("#confirmar").hidden = false;
-    um("#manter").focus();
-  });
-  um("#manter").addEventListener("click", () => {
-    um("#confirmar").hidden = true;
-    um("#reiniciar").hidden = false;
-    um("#reiniciar").focus();
-  });
-  um("#zerar").addEventListener("click", () => {
-    parar();
-    plano = h.iniciar(base, fonte === "triagem");
-    ano = 1;
-    aba = fonte === "triagem" ? "execucao" : "plano";
-    serie = "pao";
-    renderizar();
-    orientar();
-  });
-  // O percurso controla as âncoras das etapas. Mudar de etapa não troca a série.
   window.addEventListener("hashchange", lerAtalho);
-  try {
-    for (const nome of Object.keys(sessionStorage)) {
-      if (nome.startsWith(prefixo + "plano=")) lerDecisoes(nome.slice(prefixo.length));
-    }
-  } catch { memoria = false; }
   if ("ResizeObserver" in window) new ResizeObserver(grafico).observe(um("#moldura"));
   else window.addEventListener("resize", grafico);
   document.fonts?.ready.then(grafico);
   raiz.classList.add("pronta");
-  return acompanhar;
+  return { acompanhar, focar, erro };
 }
