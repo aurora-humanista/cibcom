@@ -1,6 +1,6 @@
 /* O edital, a prova e a ata pertencem à mesma seleção fictícia. */
 "use strict";
-function montarFormacao(raiz, atualizar, anunciar, apresentar) {
+function montarFormacao(raiz, atualizar, anunciar, apresentar, salvo = null) {
   const { setores, candidato, distribuir, avaliar, listas, novasListas, contribuir, sortear } = Selecao;
   const um = seletor => raiz.querySelector(seletor);
   const todos = seletor => [...raiz.querySelectorAll(seletor)];
@@ -34,7 +34,7 @@ function montarFormacao(raiz, atualizar, anunciar, apresentar) {
       poucos: false, atas: [], exemplo: false, alterado: false,
     };
   }
-  let s = inicial();
+  let s = salvo || inicial();
   let ocupado = false;
   let geracao = 0;
   let sujo = true;
@@ -474,6 +474,11 @@ function montarFormacao(raiz, atualizar, anunciar, apresentar) {
       edital(d);
       tarefa(p);
       urna(p, d[s.regra]);
+      const renovado = s.atas.some(a => a.movimento?.tipo === "anual");
+      for (const campo of todos("[data-regra], #setor-prova, [data-falta], #oferta-norte, [data-caso], #poucos")) {
+        campo.disabled = renovado || (campo.id === "poucos" && ocupado);
+      }
+      if (renovado) for (const b of todos("[data-pessoas]")) b.disabled = true;
       sujo = false;
     }
     const p = prova();
@@ -487,7 +492,7 @@ function montarFormacao(raiz, atualizar, anunciar, apresentar) {
 
   function limite() {
     if (prova().pendente) return "recurso";
-    if (resultado()?.faltam || (!resultado() && s.alterado)) return "sorteio";
+    if (resultado()?.faltam || (!resultado() && (s.alterado || falha))) return "sorteio";
     return null;
   }
 
@@ -505,8 +510,10 @@ function montarFormacao(raiz, atualizar, anunciar, apresentar) {
     } else executar(resultado()?.faltam ? "completar" : "sortear");
   }
 
+  if (resultado()) registrar();
   return {
     exibir, limite, botao, acao,
+    dados: () => s,
     ocupado: () => ocupado,
     renovar: () => executar("renovar", { tipo: "anual" }),
     atalho() {

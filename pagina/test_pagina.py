@@ -428,7 +428,7 @@ class Achados(unittest.TestCase):
     def test_central_integrada(self):
         central = self.site["passo-a-passo.html"].decode()
         leitura = Leitura(central)
-        for nome in ("percurso.js", "horizonte.js", "votacao.js", "central.js", "central.css"):
+        for nome in ("percurso.js", "horizonte.js", "ciclos.js", "votacao.js", "central.js", "central.css"):
             self.assertIn("assets/" + nome, leitura.links)
             self.assertIn("assets/" + nome, gerar.RECURSOS)
         self.assertLess(central.index('src="assets/central.js"'), central.index('src="assets/vila.js"'))
@@ -444,11 +444,18 @@ class Achados(unittest.TestCase):
         for aba in ("plano", "execucao", "historico"):
             self.assertIn(f'aria-controls="{aba}"', central)
             self.assertIn(f'id="{aba}"', central)
-        self.assertIn('id="abrir-central" href="#central"', central)
+        self.assertIn('id="abrir-central" aria-controls="central"', central)
+        self.assertIn('id="situacao-central">Somente leitura', central)
+        self.assertEqual(central.count("data-fechar disabled hidden"), 2)
+        self.assertNotIn("Nova minuta anual", central)
+        self.assertNotIn("Reabrir último ano", central)
+        self.assertIn('id="previa-anual"', central)
+        self.assertIn('id="heranca-anual"', central)
+        self.assertIn('class="energia-setorial"><b data-dado="redeMesa"', central)
         self.assertIn("#revisao", leitura.links)
         self.assertIn("data-retomar-etapa", central)
         self.assertIn('id="resolver-plano"', central)
-        self.assertIn('<option value="percurso">Plano do percurso</option>', central)
+        self.assertIn('id="meu-plano" hidden', central)
         self.assertIn("<noscript>", central)
 
     def test_atalhos_da_central(self):

@@ -1,7 +1,7 @@
 /* A mesa mostra os pedidos brutos, o ajuste de B e a comparação anterior à emenda. */
 "use strict";
 function criarMesaSetorial({ um, todos, dar, regua, n, paes, h, kwh, kg }) {
-  const { abrigo, pecasPorLote, energiaComum, forno } = Percurso;
+  const { abrigo, pecasPorLote, forno } = Percurso;
   const varal = um(".varal");
   const camisa = um("#lote-roupa").content.firstElementChild;
   const etiquetas = Array.from({ length: 12 }, () => {
@@ -11,24 +11,25 @@ function criarMesaSetorial({ um, todos, dar, regua, n, paes, h, kwh, kg }) {
     return pedido;
   });
   const pecas = x => `${n(x)} peças`;
-  const familias = x => `${n(x)} ${x === 1 ? "família" : "famílias"}`;
+  const familias = x => `${n(x)} ${x === 1 ? "pedido" : "pedidos"}`;
   const duplas = x => `${n(x)} ${x === 1 ? "par" : "pares"}`;
   const titulos = ["Os pedidos cabem juntos?", "Como repartir a energia?", "O que muda de A para B?"];
-  const espera = x => x ? `${familias(x)} na fila` : "todas as famílias atendidas";
+  const espera = x => x ? `${familias(x)} de roupa na fila` : "todos os pedidos de roupa atendidos";
 
   function quadro(s, d, oferta) {
     const bruto = s.mesa === 0;
     const l = oferta.roupa;
     const energiaPao = bruto ? d.necessario.energia : oferta.energia;
-    const energiaRoupa = bruto ? abrigo + s.familias : l.ciclos;
+    const energiaRoupa = bruto ? abrigo + d.pedidosLavagem : l.ciclos;
     const soma = Math.round((energiaPao + energiaRoupa) * 1000) / 1000;
-    const escala = Math.max(energiaComum, soma);
-    const diferenca = Math.round((soma - energiaComum) * 1000) / 1000;
+    const escala = Math.max(s.rede, soma);
+    const diferenca = Math.round((soma - s.rede) * 1000) / 1000;
     dar("faseQuadro", bruto ? "Pedidos dos setores" : s.mesa === 1 ?
       (s.lavagem === "consulta" ? "Sem aprovação" : "Ajuste de B") : `Proposta ${s.minuta}`);
     dar("referenciaQuadro", bruto ? "Sem ajustes" : `Norte às ${oferta.horario}`);
     dar("paesMesa", paes(bruto ? d.pedido : oferta.total));
     dar("pecasMesa", pecas(bruto ? d.pedidoRoupa : l.pecas));
+    dar("redeMesa", kwh(s.rede));
     dar("energiaForno", kwh(energiaPao));
     dar("energiaRoupa", kwh(energiaRoupa));
     const valores = [energiaPao, energiaRoupa, escala - soma];
@@ -43,25 +44,27 @@ function criarMesaSetorial({ um, todos, dar, regua, n, paes, h, kwh, kg }) {
     dar("tituloPaes", bruto ? "Pães pedidos" : "Pães em falta");
     dar("bairrosMesa", `Norte ${n(bruto ? d.demanda : d.demanda - oferta.norte)} · Sul ${n(bruto ? d.demandaSul : d.demandaSul - oferta.sul)}`);
     dar("tituloRoupas", "Abrigo");
-    dar("familiasMesa", bruto ? `${s.familias} pedidos · ${pecas(s.familias * pecasPorLote)}` :
-      `${l.familias} de ${s.familias} atendidas`);
+    dar("familiasMesa", bruto ? `${n(d.pedidosLavagem)} pedidos · ${pecas(d.pedidosLavagem * pecasPorLote)}` :
+      `${l.familias} de ${n(d.pedidosLavagem)} atendidos`);
     const fila = bruto ? 0 : l.fila;
     const pares = bruto ? 0 : l.pares;
     etiquetas.forEach((pedido, i) => {
-      pedido.hidden = i >= s.familias;
-      pedido.classList.toggle("aguarda", i >= s.familias - fila);
+      pedido.hidden = i >= d.pedidosLavagem;
+      pedido.classList.toggle("aguarda", i >= d.pedidosLavagem - fila);
       pedido.classList.toggle("primeiro-par", i < 2 * pares && i % 2 === 0);
       pedido.classList.toggle("segundo-par", i < 2 * pares && i % 2 === 1);
     });
-    dar("legendaFila", bruto ? "Cada camisa representa um pedido familiar de dez peças." :
-      (fila ? `Em espera · ${familias(fila)}, ${pecas(fila * pecasPorLote)}.` : "Todas as famílias serão atendidas.") +
-      (pares ? ` Os traços indicam ${duplas(pares)}.` : ""));
+    const amostra = d.pedidosLavagem > etiquetas.length ? "O desenho mostra os 12 primeiros pedidos. " : "";
+    dar("legendaFila", amostra + (bruto ? "Cada camisa representa um pedido familiar de dez peças." :
+      (fila ? `Em espera · ${familias(fila)}, ${pecas(fila * pecasPorLote)}.` : "Todos os pedidos serão atendidos.") +
+      (pares ? ` Os traços indicam ${duplas(pares)}.` : "")));
   }
 
   function pedidos(s, d) {
-    dar("pedidoPadaria", `Para ${paes(d.pedido)}, as padarias pedem ${kg(d.necessario.farinha)} de farinha e ${kwh(d.necessario.energia)}. A escolha do moinho também muda as diretrizes.`);
-    dar("pedidoLavagem", `Os ${abrigo} lotes do abrigo e os ${s.familias} pedidos familiares somam ${pecas(d.pedidoRoupa)}. Lavá-los separadamente exige ${kwh(abrigo + s.familias)}.`);
-    dar("pedidosEnergia", `Energia · ${kwh(d.necessario.energia)} + ${kwh(abrigo + s.familias)} = ${kwh(d.energiaPedida)}. A rede fornece ${kwh(energiaComum)}.`);
+    dar("pedidoPadaria", `Para ${paes(d.pedido)}, as padarias pedem ${kg(d.necessario.farinha)} de farinha e ${kwh(d.necessario.energia)}.` +
+      (s.ciclo === 1 ? " A escolha do moinho também muda as diretrizes." : ` O moinho fornece ${kg(s.moinho)} por dia.`));
+    dar("pedidoLavagem", (s.fila ? `${n(s.fila)} da fila + ${s.familias} novos. ` : "") + `Os ${abrigo} lotes do abrigo e os ${n(d.pedidosLavagem)} pedidos familiares somam ${pecas(d.pedidoRoupa)}. Lavá-los separadamente exige ${kwh(abrigo + d.pedidosLavagem)}.`);
+    dar("pedidosEnergia", `Energia · ${kwh(d.necessario.energia)} + ${kwh(abrigo + d.pedidosLavagem)} = ${kwh(d.energiaPedida)}. A rede fornece ${kwh(s.rede)}.`);
     const pendentes = d.pedido - d.capacidade;
     const farinha = d.porFarinha < d.pedido && d.porFarinha <= d.porEnergia;
     const fornoCheio = d.demanda > forno.norte;
@@ -73,8 +76,8 @@ function criarMesaSetorial({ um, todos, dar, regua, n, paes, h, kwh, kg }) {
         " Teste a ampliação para 108 kg." : fornoCheio ? " O Norte assa até 1.000 por dia." : "";
       return `${motivo}. Faltam pelo menos ${paes(resto)}.${ajuste}`;
     }
-    if (d.energiaPedida > energiaComum) {
-      return `Há farinha suficiente. Faltam ${kwh(d.energiaPedida - energiaComum)} para atender a todos com cargas separadas. O que pode mudar?`;
+    if (d.energiaPedida > s.rede) {
+      return `Há farinha suficiente. Faltam ${kwh(d.energiaPedida - s.rede)} para atender a todos com cargas separadas. O que pode mudar?`;
     }
     return "Os dois pedidos cabem nos recursos disponíveis. Experimente aumentar a procura da lavanderia.";
   }
@@ -87,6 +90,16 @@ function criarMesaSetorial({ um, todos, dar, regua, n, paes, h, kwh, kg }) {
     limite.max = s.teto;
     regua("cotaPao", d.limiteB, `${kwh(d.limiteB)} para o pão, até ${kwh(s.teto)}`);
     dar("limitePao", kwh(d.limiteB));
+    um('[data-dado="reservaAnual"]').hidden = s.ciclo === 1;
+    if (s.anterior) {
+      const incluir = Math.min(2, s.fila);
+      const inicial = s.anterior.efeitos.limite;
+      dar("reservaAnual", (s.fila ? `A lavanderia recebeu ${familias(s.fila)} do ano anterior. ` : "A lavanderia começou o ano sem fila. ") +
+        "A minuta inicial considerou os pedidos do dia" +
+        (incluir ? ` e até ${familias(incluir)} em atraso` : "") +
+        `. O limite inicial dos fornos é de ${kwh(inicial)}.` +
+        (inicial === d.limiteB ? "" : ` Nova proposta · ${kwh(d.limiteB)}.`));
+    }
     dar("resumoPao", n(b.total));
     dar("resumoRoupa", n(l.pecas));
     dar("resumoFila", familias(l.fila));
@@ -141,7 +154,7 @@ function criarMesaSetorial({ um, todos, dar, regua, n, paes, h, kwh, kg }) {
     dar("notaAbastecimento", `Há ${kg(s.moinho)} disponíveis. A usa ${kg(d.A.farinha)} e B usa ${kg(d.original.farinha)} para atender primeiro as cestas e depois a fila de avulsos do Sul.`);
     dar("notaEnergia", `O teto para o pão é ${kwh(s.teto)}. Após os dois serviços, ficam livres ${kwh(d.A.roupa.livre)} em A e ${kwh(d.original.roupa.livre)} em B.`);
     dar("notaLavanderia", bloqueada ? "Falta a confirmação da equipe antes de levar B à consulta pública." :
-      `Com ${d.original.roupa.ciclos} ciclos e ${duplas(d.original.roupa.pares)} em B, o abrigo recebe as 80 peças. Das ${s.familias} famílias, ${d.original.roupa.familias} serão atendidas.`);
+      `Com ${d.original.roupa.ciclos} ciclos e ${duplas(d.original.roupa.pares)} em B, o abrigo recebe as 80 peças. Dos ${n(d.pedidosLavagem)} pedidos, ${d.original.roupa.familias} serão atendidos.`);
     dar("minuta", etapa[s.mesa]);
     for (const [codigo, plano] of [["A", d.A], ["B", d.original]]) {
       dar("conjunto" + codigo, n(plano.total));

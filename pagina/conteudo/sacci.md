@@ -20,7 +20,9 @@ Se faltar um insumo, o sistema pode propor o uso das reservas, de substitutos au
 
 Na [falha da lavanderia](passo-a-passo.md#triagem), as equipes previram 1.700 pães e 160 peças lavadas em 68 h 06 min. Ao separar as roupas, só encontraram dois pares de pedidos compatíveis. O balanço indica 67 h 18 min de trabalho. Vinte peças ficaram por lavar. Comparar apenas as horas esconderia a perda de atendimento.
 
-As duas famílias voltam à fila antes dos oito pedidos do dia seguinte. O CDT calcula três distribuições de energia. Em **Execução e ajustes**, selecione uma alternativa e veja o que o SACCI pode reordenar de imediato. Prolongar uma mudança acima da margem votada abre um prazo de contestação. Se a nova escala exigir mais trabalho, a equipe precisa aceitá-la.
+As duas famílias voltam à fila antes dos oito pedidos do dia seguinte. O CDT calcula três distribuições de energia. Para testar essas decisões no seu plano, conclua a [etapa 18](passo-a-passo.md#revisao) e abra **Execução e ajustes** na Central. Prolongar uma mudança acima da margem votada abre um prazo de contestação. Se a nova escala exigir mais trabalho, a equipe precisa aceitá-la.
+
+Com os valores iniciais do percurso, experimente **Dois pedidos tardios**. No dia 2, proponha reduzir o lote de 1.600 para 1.550 pães. Os 2 kWh liberados permitem lavar mais vinte peças se a equipe aceitar o trabalho adicional. Com o aceite, a fila zera e a próxima minuta volta a prever 1.600 pães por dia. Com a recusa, os dois pedidos atravessam a virada do ano. A minuta B reserva energia para eles e começa com 1.550 pães. Os conselhos podem renegociar essa divisão.
 
 ## Onde os dados ficam
 

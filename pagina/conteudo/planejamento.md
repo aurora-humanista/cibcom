@@ -30,7 +30,11 @@ Uma comunidade pode precisar de uma entrega já no próximo mês e de um novo mo
 
 ## Qual obra vem primeiro?
 
-A [Central de acompanhamento](passo-a-passo.md#central) fica abaixo das etapas e usa as escolhas do percurso. Uma só equipe pode ampliar o moinho ou reforçar a rede elétrica. Cada obra ocupa dois anos. Para comparar as duas ordens, abra o [exemplo com triagem](passo-a-passo.md#central-exemplo) e escolha a meta de 1.800 pães por dia no ano 6. Use **Ver evolução** para acompanhar a projeção. Ao fechar um ano, a Central registra as decisões e conserva as entregas daquele período.
+Cada ciclo dura um ano. A [Central de acompanhamento](passo-a-passo.md#central) fica abaixo das etapas. Durante o percurso, você pode consultar os gráficos e o histórico. A votação define as entregas das duas vilas. A conferência do trabalho e das retiradas informa o balanço do primeiro dia.
+
+Na [etapa 18](passo-a-passo.md#revisao), confira a procura e siga para a Central. No primeiro ano, escolha a meta para o sexto. A cada ano, decida se a equipe amplia o moinho, reforça a rede ou pausa as obras. Cada obra leva dois anos. Antes de confirmar, compare a fila, os pedidos e a capacidade das instalações com os da próxima minuta. A confirmação registra o resultado, renova metade do CDT e abre o próximo ciclo. Depois do sexto ano, você pode conferir o balanço completo.
+
+O [exemplo com triagem](passo-a-passo.md#central-exemplo) projeta a meta de 1.800 pães por dia no sexto ano. Use **Ver evolução** para acompanhar a produção. Em **Histórico**, compare a ordem das obras.
 
 Se o moinho vier primeiro, a farinha adicional começa a chegar no terceiro ano. Nessa altura, os pedidos já somam 1.740 pães por dia. A energia permite produzir 1.700 sem deixar roupa na fila. Se a rede vier primeiro, ainda faltará farinha e o município produzirá 1.600. As duas sequências chegam à mesma capacidade no quinto ano, mas os moradores receberam quantidades diferentes até lá.
 

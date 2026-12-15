@@ -5,7 +5,7 @@ Abra [a página inicial](../docs/index.html) no navegador ou extraia o site port
 ## O que há no site
 
 - O [passo a passo](../docs/passo-a-passo.html) começa com quatro etapas de formação dos conselhos técnicos. Compare a distribuição de vagas, faça uma prova, examine um recurso e sorteie os titulares e suplentes. Seguem-se seis etapas de elaboração do plano central e oito de execução e revisão. O município divide a energia entre padarias e lavanderia, protege as cestas e as roupas do abrigo, examina uma emenda e vota. A padaria recebe uma ordem, enfrenta mudanças de rota e presta contas. A simulação usa dados fictícios e o mesmo método de apuração da Assembleia. Sem JavaScript, as 18 etapas formam uma leitura contínua.
-- A [Central de acompanhamento](../docs/passo-a-passo.html#central) fica sob a etapa em exibição. Ela compara os seis anos do plano, o que já foi executado e uma projeção sem obras. Cada ano tem uma revisão, uma simulação diária e um registro exportável. O [caso da lavanderia](../docs/passo-a-passo.html#triagem) abre diretamente a conferência de horas e entregas.
+- A [Central de acompanhamento](../docs/passo-a-passo.html#central) fica sob a etapa em exibição. Cada ciclo do percurso dura um ano. O painel fica em modo de consulta até o fim da etapa 18. Depois, recebe o balanço, calcula os efeitos das decisões e devolve a minuta que abre o ano seguinte. O [caso da lavanderia](../docs/passo-a-passo.html#triagem) abre diretamente a conferência de horas e entregas.
 - A [Mesa de planejamento](../docs/index.html#mesa) apresenta sete pautas, com duas hipóteses em cada uma. A cédula é um exercício individual. Cada escolha fica na memória da página até a recarga. A cor pode ficar salva no navegador.
 - A [Assembleia do pão](../docs/assembleia.html) simula uma escolha entre planos de abastecimento. É possível [ir direto à cédula](../docs/assembleia.html#votar), [recontar o exemplo](../docs/assembleia.html#apuracao) e explorar os [organogramas de decisão e fiscalização](../docs/assembleia.html#organogramas).
 - O [guia](../docs/como-funciona.html) reúne oito capítulos escritos a partir da documentação do projeto. O [glossário](../docs/glossario.html) permite procurar termos e definições com ou sem acentos.
@@ -53,9 +53,13 @@ No [exemplo com triagem](../docs/passo-a-passo.html#central-exemplo), o Norte pe
 | Rede | 1.600 | 1.600 | 1.600 | 1.600 | 1.780 | 1.800 | 2.994.000 |
 | Sem obras | 1.600 | 1.600 | 1.600 | 1.600 | 1.600 | 1.600 | 2.880.000 |
 
-Em **Plano do percurso**, a projeção acompanha as escolhas das 18 etapas. O painel recebe os totais das duas vilas, os limites, as horas e a revisão da demanda. Antes do voto, exibe uma projeção com a cédula simulada. Uma pendência interrompe a projeção e oferece um atalho à etapa que precisa de decisão. A [revisão do ciclo](../docs/passo-a-passo.html#revisao) e os gráficos ficam na mesma página. No início do percurso, a lavanderia usa cargas separadas. As duas ordens de obra mantêm a produção em 1.600 pães diários até o quarto ano. Para reproduzir a tabela acima, selecione **Exemplo com triagem**.
+A Central acompanha as 18 etapas. Antes do voto, a projeção usa a cédula simulada. A falta de quórum, uma entrega divergente ou uma autorização pendente interrompe a projeção e indica a etapa a resolver. O gráfico, o histórico e o CSV permitem consultar os anos sem avançar o calendário. Os exemplos com triagem também são de consulta.
 
-Ao trocar de plano, o seletor conserva os cenários com anos encerrados. Na primeira projeção do mesmo ciclo, o painel mantém o acréscimo de pedidos e a prioridade das obras ao recalcular o cenário. Cada plano tem seus próprios ajustes e autorizações. A Central valida os dados agregados e não recebe cédulas ou nomes. Cada cenário conserva na sessão da aba as decisões usadas para recalcular as séries. Se o navegador bloquear esse recurso, o estado fica em memória até a recarga. O CSV, com vírgula decimal e campos separados por ponto e vírgula, distingue os anos encerrados dos que continuam em simulação.
+Ao concluir a [revisão](../docs/passo-a-passo.html#revisao), siga para a Central. As escolhas do percurso ficam fixas enquanto você decide o investimento, a meta de longo prazo no primeiro ano e eventuais ajustes na execução. A prévia compara os pedidos das duas vilas, a fila e as instalações com os valores que entrarão na minuta seguinte. Confirmar o ano registra o balanço e renova seis mandatos. O CDT recebe a nova minuta na etapa 7. A distribuição de recursos volta à mesa e ao voto. Depois do ano 6, o histórico reúne os seis resultados.
+
+O gráfico projeta os anos futuros mantendo as hipóteses atuais sobre a triagem e a prioridade das obras. Já a minuta que chega à mesa começa com cargas separadas até que a equipe decida sobre os pares. A comparação sem obras recalcula o mesmo percurso sem ampliar as instalações. A meta escolhida no primeiro ano serve de referência quando a procura muda.
+
+A sessão da aba guarda o percurso, as atas fictícias e as decisões anuais. Se o navegador impedir o armazenamento, o progresso dura até a recarga. Recomeçar exige confirmação e apaga o conjunto. O CSV usa vírgula decimal, separa os campos por ponto e vírgula e distingue os anos encerrados das projeções.
 
 A lavanderia leva a fila de cada dia para o próximo, inclusive entre anos. Pedidos de pão sem atendimento são contabilizados no dia em que faltaram. A partir do segundo ano, a minuta considera a procura confirmada do Norte e reserva energia para os pedidos regulares de roupa e até dois pedidos atrasados por dia, respeitando as cestas. O teto dos fornos, a capacidade do moinho e a demanda ainda limitam a produção.
 
@@ -71,7 +75,7 @@ No [caso da triagem](../docs/passo-a-passo.html#triagem), compare o atendimento 
 | Formação do CDT | [Quadros e bancadas](formacao.html.in), [regras da seleção](../docs/assets/selecao.js), [revogação e renovação](../docs/assets/mandatos.js), [interações](../docs/assets/formacao.js) e [estilo](../docs/assets/formacao.css) |
 | Como nasce o plano | [Etapas](passo-a-passo.html.in), [município](municipio.html.in), [bairro](vila.html.in), [contas](../docs/assets/percurso.js), [interações](../docs/assets/vila.js) e [estilo](../docs/assets/percurso.css) |
 | Mesa dos conselhos | [Balanço de energia](balanco-setorial.html.in), [cálculos](../docs/assets/percurso.js), [interações](../docs/assets/conciliacao.js) e [estilo](../docs/assets/conciliacao.css) |
-| Central de acompanhamento | [Painel](central.html.in), [plano de seis anos](../docs/assets/horizonte.js), [interações e gráfico](../docs/assets/central.js) e [estilo](../docs/assets/central.css) |
+| Central de acompanhamento | [Painel](central.html.in), [plano de seis anos](../docs/assets/horizonte.js), [passagem de ano](../docs/assets/ciclos.js), [interações e gráfico](../docs/assets/central.js) e [estilo](../docs/assets/central.css) |
 | Assembleia do pão | [Página](assembleia.html.in), [moinho](moinho.html.in), [organogramas](organizacao.py), [apuração](../docs/assets/votacao.js), [interações](../docs/assets/assembleia.js) e [estilo](../docs/assets/assembleia.css) |
 | Contabilidade Social Geral | [Cálculos, tabelas e CSV](contabilidade.py), [controle da rota](../docs/assets/contabilidade.js) e [proposta](../Contabilidade%20Social%20Geral.md) |
 | Guia e glossário | [Capítulos em Markdown](conteudo/), [esquema do pão](fluxo.html.in), [gerador do guia](guia.py) e [estilo de leitura](../docs/assets/leitura.css) |
@@ -105,10 +109,10 @@ py -3.12 -B pagina/gerar.py --check
 py -3.12 -B -m unittest discover -s pagina -p test_pagina.py
 ```
 
-Execute também os testes de [votação](test_votacao.cjs), [seleção do CDT](test_selecao.cjs), [mandatos](test_mandatos.cjs), [conciliação](test_conciliacao.cjs), [planejamento e execução](test_percurso.cjs) e [plano de seis anos](test_horizonte.cjs) com Node.js, sem instalar pacotes.
+Execute também os testes de [votação](test_votacao.cjs), [seleção do CDT](test_selecao.cjs), [mandatos](test_mandatos.cjs), [conciliação](test_conciliacao.cjs), [planejamento e execução](test_percurso.cjs), [plano de seis anos](test_horizonte.cjs) e [ciclos anuais](test_ciclos.cjs) com Node.js, sem instalar pacotes.
 
 ```powershell
-node --test pagina/test_votacao.cjs pagina/test_selecao.cjs pagina/test_percurso.cjs pagina/test_conciliacao.cjs pagina/test_mandatos.cjs pagina/test_horizonte.cjs
+node --test pagina/test_votacao.cjs pagina/test_selecao.cjs pagina/test_percurso.cjs pagina/test_conciliacao.cjs pagina/test_mandatos.cjs pagina/test_horizonte.cjs pagina/test_ciclos.cjs
 ```
 
 O modo `--check` confere os arquivos gerados sem regravá-los. Os testes validam as páginas, os destinos internos, os exemplos numéricos, a planilha, o conteúdo do caderno e a lista de arquivos públicos. Se as hipóteses mudarem, revise a interpretação dos números e os valores de referência dos testes.
@@ -122,6 +126,7 @@ py -3.12 -B pagina/gerar.py --check --zip ../Cibcom-GitHub-Pages.zip
 ### Conferência no navegador
 
 - No passo a passo, mude a capacidade do moinho de 96 kg para 108 kg com o teto de 72 kWh. No cenário inicial a capacidade passa de 1.600 para 1.800 pães. Teste a falta de quórum, uma recusa de horas adicionais, a conferência do peso e o retorno à minuta com 90 dias de observação.
+- Na etapa 18 do primeiro ano, mantenha os valores iniciais. Siga para a Central e escolha a meta de 1.800 e o moinho. Em **Execução e ajustes**, simule dois pedidos tardios. Selecione 1.550 pães no dia 2. Sem a resposta da equipe, o ano 2 continua bloqueado. A recusa deixa dois pedidos na fila e uma nova minuta de 1.550 pães por dia. O aceite zera a fila e permite 1.600. Confira a passagem para a etapa 7 e a divisão da energia na etapa 8.
 - Na Mesa, troque a previsão da ferrovia. A indicação deve passar de esperar para concluir. Experimente os votos e os links para o guia e para cada resultado.
 - Na Assembleia, distribua 55 e 45 kg e varie entre duas e três assinaturas. Ordene B, C, A com os três planos. Confira os resultados de 58 a 42 e 77 a 23 e simule a falta de 2 kg na entrega.
 - Teste “Um voto pode decidir” com A em primeiro e depois com B. Em “Maiorias em círculo”, use o exemplo B, C, A e repita o cenário. Na terceira rodada, muda o CDT. Na sexta, B recebe um mandato provisório.

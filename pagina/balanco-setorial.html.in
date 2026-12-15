@@ -50,7 +50,7 @@
               <rect x="281" y="29" width="158" height="102" rx="8" class="nodo-setorial"/>
               <path d="M358 17L342 43H357L355 59L378 31H363L368 17Z" class="raio-setorial"/>
             </svg>
-            <div class="energia-setorial"><b>80 kWh</b><span>por dia</span></div>
+            <div class="energia-setorial"><b data-dado="redeMesa">80 kWh</b><span>por dia</span></div>
             <div class="servicos">
               <div><b data-dado="paesMesa">1.700 pães</b><span data-dado="energiaForno">68 kWh</span></div>
               <div><b data-dado="pecasMesa">160 peças</b><span data-dado="energiaRoupa">16 kWh</span></div>
@@ -61,7 +61,7 @@
           <div class="ficha-atendimento">
             <div class="linha-pedidos"><strong data-dado="tituloPaes">Pães pedidos</strong><span data-dado="bairrosMesa">Norte 1.000 · Sul 700</span></div>
             <div class="linha-pedidos"><strong data-dado="tituloRoupas">Roupa do abrigo</strong><span>8 lotes · 80 peças</span></div>
-            <div class="linha-pedidos"><strong>Famílias</strong><span data-dado="familiasMesa">8 pedidos · 80 peças</span></div>
+            <div class="linha-pedidos"><strong>Pedidos familiares</strong><span data-dado="familiasMesa">8 pedidos · 80 peças</span></div>
             <div class="varal" aria-hidden="true">
               <template id="lote-roupa">
                 <svg viewBox="0 0 44 42" aria-hidden="true" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
