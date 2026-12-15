@@ -428,7 +428,8 @@ class Achados(unittest.TestCase):
     def test_central_integrada(self):
         central = self.site["passo-a-passo.html"].decode()
         leitura = Leitura(central)
-        for nome in ("percurso.js", "horizonte.js", "ciclos.js", "votacao.js", "central.js", "central.css"):
+        for nome in ("percurso.js", "horizonte.js", "ciclos.js", "votacao.js", "central.js", "central.css", "imprevistos.js", "imprevistos.css",
+                     "balanco.js", "balanco.css"):
             self.assertIn("assets/" + nome, leitura.links)
             self.assertIn("assets/" + nome, gerar.RECURSOS)
         self.assertLess(central.index('src="assets/central.js"'), central.index('src="assets/vila.js"'))
@@ -440,13 +441,23 @@ class Achados(unittest.TestCase):
         self.assertNotIn('target="_blank"', central)
         self.assertNotIn('<iframe', central)
         self.assertIn('aria-labelledby="curvas-titulo curvas-desc"', central)
+        self.assertIn('aria-labelledby="serie-final-titulo serie-final-desc"', central)
+        self.assertEqual(central.count('id="balanco-final"'), 1)
+        self.assertLess(central.index('src="assets/balanco.js"'), central.index('src="assets/central.js"'))
+        self.assertEqual(re.findall(r'data-ano-final="([1-6])"', central), list("123456"))
         self.assertEqual(re.findall(r'data-ano="([1-6])"', central), list("123456"))
-        for aba in ("plano", "execucao", "historico"):
+        for aba in ("plano", "execucao", "imprevistos", "historico"):
             self.assertIn(f'aria-controls="{aba}"', central)
             self.assertIn(f'id="{aba}"', central)
         self.assertIn('id="abrir-central" aria-controls="central"', central)
         self.assertIn('id="situacao-central">Somente leitura', central)
-        self.assertEqual(central.count("data-fechar disabled hidden"), 2)
+        self.assertEqual(central.count("data-fechar disabled hidden"), 3)
+        self.assertIn('href="#central-imprevistos"', central)
+        self.assertEqual(central.count('id="central-imprevistos"'), 1)
+        self.assertEqual(central.count('id="experimentar-evento"'), 1)
+        self.assertLess(central.index('src="assets/imprevistos.js"'), central.index('src="assets/central.js"'))
+        for campo in ("dia-evento", "surpresa-anual", "sortear-evento", "resposta-evento", "resultado-evento"):
+            self.assertEqual(central.count(f'id="{campo}"'), 1)
         self.assertNotIn("Nova minuta anual", central)
         self.assertNotIn("Reabrir último ano", central)
         self.assertIn('id="previa-anual"', central)
@@ -485,6 +496,13 @@ class Achados(unittest.TestCase):
             if nome.endswith(".html") and "/" not in nome:
                 destino = "#percurso" if nome == "passo-a-passo.html" else "passo-a-passo.html"
                 self.assertIn(destino, Leitura(html.decode()).links, nome)
+        self.assertIn("assets/dicas.js", leitura.links)
+        self.assertIn("assets/dicas.js", gerar.RECURSOS)
+        self.assertLess(pagina.index('src="assets/dicas.js"'), pagina.index('src="assets/vila.js"'))
+        for area in ("percurso", "central"):
+            self.assertEqual(pagina.count(f'id="guia-{area}"'), 1)
+            self.assertEqual(pagina.count(f'aria-controls="dica-{area}"'), 1)
+            self.assertEqual(pagina.count(f'id="dica-{area}"'), 1)
         self.assertEqual(pagina.count('<section class="etapa"'), 18)
         passos = ("edital", "prova", "recurso", "sorteio",
                   "diretrizes", "cestas", "procura", "minuta", "emenda", "votacao",
@@ -512,6 +530,24 @@ class Achados(unittest.TestCase):
         for trecho in ("400 × 2 = 800 pães", "800 + 200 = 1.000 pães", "102 kg", "1.600 pães",
                        "B vence por 250 a 249", "(2 + 20) + 11 = 33 h", "8 VT"):
             self.assertIn(trecho, pagina)
+
+    def test_voto_de_seis_anos_e_resultados_da_central(self):
+        pagina = self.site["passo-a-passo.html"].decode()
+        self.assertLess(pagina.index('id="sorteio"'), pagina.index('id="diretrizes"'))
+        self.assertLess(pagina.index('id="diretrizes"'), pagina.index('id="cestas"'))
+        self.assertEqual(re.findall(r'data-cedula="([MR])"', pagina), ["M", "R"])
+        self.assertEqual(re.findall(r'data-ano-longo="(\d)"', pagina), list("123456"))
+        self.assertEqual(pagina.count('data-campo="moinho"'), 1)
+        self.assertNotIn('data-campo="teto"', pagina)
+        self.assertNotIn('data-escolha="aumento"', pagina)
+        for nome in ("alternativas-longo", "votar-diretrizes", "ata-longa",
+                     "quorum-longo", "investimento", "meta-historia"):
+            self.assertEqual(pagina.count(f'id="{nome}"'), 1)
+        for serie in ("demanda", "meta", "entrega"):
+            for prefixo in ("valor", "chave"):
+                self.assertEqual(pagina.count(f'id="{prefixo}-{serie}"'), 1)
+        guia = self.site["planejamento.html"].decode()
+        self.assertIn("passo-a-passo.html#diretrizes", Leitura(guia).links)
 
     def test_assembleia_e_organogramas(self):
         pagina = self.site["assembleia.html"].decode()

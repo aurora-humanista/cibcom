@@ -272,8 +272,8 @@ def percurso():
     corpo = corpo.replace("@@central@@", ler("central.html.in"))
     return pagina("percurso", "Como nasce o plano · Passo a passo · Cibcom",
                   "Forme os conselhos, vote o plano municipal em 18 etapas e acompanhe seis anos de produção, obras e filas na mesma página.",
-                  corpo, estilos=("percurso", "formacao", "conciliacao", "central"),
-                  scripts=("votacao", "percurso", "selecao", "mandatos", "formacao", "conciliacao", "horizonte", "ciclos", "central", "vila"))
+                  corpo, estilos=("percurso", "formacao", "conciliacao", "central", "imprevistos", "balanco"),
+                  scripts=("votacao", "percurso", "selecao", "mandatos", "formacao", "conciliacao", "horizonte", "ciclos", "imprevistos", "dicas", "balanco", "central", "vila"))
 
 
 def atalho_central():

@@ -41,7 +41,7 @@
     um("#" + nome).setAttribute("aria-valuetext", descricao);
   }
 
-  const chave = "cibcom-percurso-anual-v2";
+  const chave = "cibcom-percurso-anual-v3";
   let podeSalvar = true;
   let salvo = null;
   try {
@@ -55,14 +55,16 @@
   let vila = "norte";
   let ocupado = false;
   const travado = () => sequencia.fase !== "percurso" || ocupado;
-  const fixo = campo => estado.ciclo > 1 && ["teto", "moinho"].includes(campo);
+  const fixo = campo => campo === "moinho" && Boolean(sequencia.ata);
   const dialogo = um("#reinicio-anual");
   const reiniciar = () => {
     if (ocupado) return;
     dialogo.returnValue = "";
     dialogo.showModal();
   };
+  const guia = Dicas.montar(raiz);
   const central = montarCentral(um("#central"), {
+    orientar: guia.central,
     alterar(campo, valor) {
       if (ocupado || sequencia.fase !== "decisao") return;
       sequencia = Ciclos.escolher(sequencia, campo, valor);
@@ -81,21 +83,163 @@
 
   const mesaSetorial = criarMesaSetorial({ um, todos, dar, regua, n, paes, h, kwh, kg });
 
+  // A consulta parte do mesmo levantamento para as duas alternativas. As
+  // etapas 6 e 7 atualizam os pedidos sem alterar o compromisso da votação.
+  let anoComparado = Horizonte.anos;
+  let cedula = "";
+  let maioria = sequencia.ata?.maioria || "igual";
+  let participacao = 500;
+  let destino = inicioPlano + 1;
+
+  function orientarEtapa(d = calcular(estado)) {
+    guia.percurso(etapas[atual], estado, d, {
+      formacao: formacao.dados(), sorteando: formacao.ocupado(),
+      sequencia, modo, cedula, anoComparado, participacao,
+    });
+  }
+
+  function compararPlanos() {
+    const { crescimentoSul, diretriz, ata } = sequencia;
+    const i = anoComparado - 1;
+    const demanda = 1700 + i * crescimentoSul;
+    const moinho = sequencia.bases[0]?.moinho ?? estado.moinho;
+    const pronto = moinho === 108;
+    const planos = ["M", "R"].map(id => Horizonte.proposta(id, moinho));
+    dar("horasObra", `${h(planos[0].horas)} de obra por plano`);
+    dar("pesquisa", `Ano ${anoComparado} · Demanda estimada de ${paes(demanda)} por dia`);
+    for (const b of todos("[data-ano-longo]")) {
+      b.setAttribute("aria-pressed", String(Number(b.dataset.anoLongo) === anoComparado));
+    }
+    for (const plano of planos) {
+      const { id, metas, calendario, rede } = plano;
+      const folha = um(`[data-folha="${id}"]`);
+      folha.classList.toggle("assinalada", id === (diretriz || cedula));
+      folha.querySelector("[data-ordem]").textContent = pronto ? "Só a rede elétrica" :
+        id === "M" ? "Moinho → Rede" : "Rede → Moinho";
+      const agenda = folha.querySelector("[data-agenda]");
+      agenda.replaceChildren();
+      for (let j = 0; j < Horizonte.anos; j += Horizonte.etapasObra) {
+        const bloco = document.createElement("span");
+        const nome = calendario[j];
+        bloco.className = nome || "sem-obra";
+        const texto = nome === "rede" ? "Rede" : nome === "moinho" ? "Moinho" : "Sem obra";
+        bloco.textContent = `${j + 1}–${j + 2}`;
+        const b = document.createElement("b");
+        b.textContent = texto;
+        bloco.append(b);
+        bloco.classList.toggle("consultado", j <= i && i < j + Horizonte.etapasObra);
+        agenda.append(bloco);
+      }
+      const livre = rede[i] - metas[i] / 25;
+      const falta = demanda - metas[i];
+      um(`[data-alvo="${id}"]`).textContent = n(metas[i]);
+      um(`[data-deficit="${id}"]`).textContent = n(Math.max(0, falta));
+      um(`[data-reserva="${id}"]`).textContent = kwh(livre);
+      um(`[data-lotes="${id}"]`).textContent = n(Math.min(20, livre) - Percurso.abrigo);
+    }
+    const m = planos[0];
+    const aviso = m.rede[i] - m.metas[i] / 25 < 16 ?
+      `Para atender oito famílias ${pronto ? "em M ou R" : "em M"}, a equipe precisa autorizar quatro pares compatíveis.` :
+      "Cada lote familiar separado usa 1 kWh. A entrega depende dos pedidos.";
+    dar("notaLonga", `A tabela desconta os oito ciclos do abrigo e supõe a meta cumprida. ${aviso}` +
+      (demanda < m.metas[i] ? " As padarias só produzem o que foi pedido." : ""));
+    dar("origemDiretrizes", pronto ?
+      "O moinho já foi ampliado. Os dois planos reforçam a rede. A população decide como repartir a energia adicional entre os fornos e a lavanderia." :
+      `O Corpo Deliberativo Técnico (CDT) propõe dois planos com a mesma equipe e ${h(m.horas)} de obra. No ano 6, M prevê até 100 pães a mais por dia. R reserva energia para até quatro lotes familiares a mais. A população decide.`);
+    um("#diretrizes h2").textContent = pronto ? "Como repartir a energia?" : "Qual obra vem primeiro?";
+    um("#urna-longa").hidden = Boolean(diretriz);
+    um("#ata-longa").hidden = !ata;
+    um("#refazer-diretrizes").hidden = !diretriz || estado.ciclo > 1;
+    if (ata) {
+      dar("resultadoLongo", diretriz ?
+        `Plano ${diretriz} aprovado · ${planos.find(p => p.id === diretriz).titulo}` :
+        `Sem quórum · ${ata.participacao} de ${quorum} necessários`);
+      dar("votosLongos", `${ata.rodada}ª rodada · M ${ata.M} × ${ata.R} R · 1 abstenção · Você votou em ${ata.voto}.`);
+      um(".faixa-longa i").style.width = pct(ata.M, ata.M + ata.R);
+    }
+    const botao = um("#votar-diretrizes");
+    botao.hidden = Boolean(diretriz) || travado();
+    if (diretriz) {
+      const obra = sequencia.escolhas.at(-1).obra;
+      const acao = obra === "pausa" ? "Sem obra neste ano." :
+        `${h(Horizonte.horasObra)} de obra ${obra === "rede" ? "na rede" : "no moinho"}.`;
+      dar("compromisso", `Ano ${estado.ciclo} · Meta de ${paes(estado.meta)} por dia. Teto de ${kwh(estado.teto)} para os fornos. ${acao} A votação anual vem na etapa 10.`);
+      return;
+    }
+    const disponivel = formacao.dados().atas.length && !formacao.ocupado() && !formacao.limite();
+    botao.disabled = !cedula || !disponivel;
+    botao.textContent = ata ? "Apurar a 2ª rodada →" : "Apurar os votos →";
+    for (const b of todos("[data-cedula]")) b.setAttribute("aria-pressed", String(b.dataset.cedula === cedula));
+    um("#quorum-longo").checked = participacao < quorum;
+    um("#quorum-longo").parentElement.hidden = Boolean(ata);
+    for (const b of todos("[data-consulta] button")) {
+      const ritmo = b.parentElement.dataset.consulta === "crescimentoSul";
+      b.disabled = ritmo && Boolean(ata);
+      b.setAttribute("aria-pressed", String(b.dataset.opcao === String(ritmo ? crescimentoSul : maioria)));
+    }
+    const previa = Horizonte.apurarDiretrizes("M", maioria, participacao, ata ? 2 : 1);
+    dar("apuracaoLonga", `Antes do seu voto, M tem ${previa.M - 1} e R tem ${previa.R}. Há uma abstenção. Quórum mínimo de ${quorum} pessoas.`);
+    dar("compromisso", !disponivel ? "Aguarde a formação do CDT." : ata ?
+      "O município convocou outra consulta. Escolha sua cédula entre 500 participantes." :
+      cedula ? `Sua escolha é ${cedula}. A apuração define o plano de seis anos e a primeira obra.` :
+        "Escolha M ou R para participar da votação.");
+  }
+
+  for (const b of todos("[data-ano-longo]")) b.addEventListener("click", () => {
+    anoComparado = Number(b.dataset.anoLongo);
+    compararPlanos();
+    orientarEtapa();
+    anunciar([um(".base-longa"), ...todos(".quadro-longo tr")].map(el => el.innerText).join(". "));
+  });
+  for (const b of todos("[data-cedula]")) b.addEventListener("click", () => {
+    if (travado() || sequencia.diretriz) return;
+    cedula = b.dataset.cedula;
+    compararPlanos();
+    orientarEtapa();
+  });
+  for (const b of todos("[data-consulta] button")) b.addEventListener("click", () => {
+    if (travado() || sequencia.diretriz) return;
+    if (b.parentElement.dataset.consulta === "maioria") maioria = b.dataset.opcao;
+    else sequencia.crescimentoSul = Number(b.dataset.opcao);
+    mostrar();
+  });
+  um("#quorum-longo").addEventListener("change", e => {
+    participacao = e.target.checked ? 240 : 500;
+    compararPlanos();
+    orientarEtapa();
+  });
+  um("#votar-diretrizes").addEventListener("click", () => {
+    if (travado() || !cedula || sequencia.diretriz || atual !== inicioPlano ||
+        formacao.ocupado() || formacao.limite() || !formacao.dados().atas.length) return;
+    ({ estado, sequencia } = Ciclos.votar(sequencia, estado, cedula, maioria, participacao, sequencia.crescimentoSul));
+    cedula = "";
+    participacao = 500;
+    um("#cenario-longo").open = false;
+    mostrar();
+    um(sequencia.diretriz ? "a.seguinte" : "[data-cedula]").focus({ preventScroll: true });
+    anunciar(um("#ata-longa").innerText);
+    if (innerWidth <= 800) um("#diretrizes").scrollIntoView({ block: "start" });
+    else posicionar();
+  });
+  um("#refazer-diretrizes").addEventListener("click", () => {
+    if (travado() || sequencia.fechados) return;
+    sequencia = { ...Ciclos.iniciar(), crescimentoSul: sequencia.crescimentoSul };
+    estado = { ...estado, meta: null, teto: inicial().teto, cotaPao: null };
+    destino = inicioPlano + 1;
+    mostrar();
+    um("[data-cedula]").focus();
+  });
+
   function preparar(d) {
     const s = estado;
     dar("ciclo", String(s.ciclo).padStart(2, "0"));
+    um("#surpresa-anual").checked = Boolean(s.surpresa);
     dar("avulsosSul", n(d.demandaSul - d.pisoSul));
-    dar("origemDiretrizes", s.ciclo === 1 ?
-      "O CDT recebe as decisões de ciclos anteriores. Experimente mudar os limites e as obras que a população aprovou naquela época." :
-      `Ano ${s.ciclo} · O teto aprovado e as obras concluídas definem os limites deste ano. A próxima decisão sobre obras ocorre na Central, depois da etapa 18.`);
+    dar("metaProcura", s.meta ? `Plano ${sequencia.diretriz} · Meta de ${paes(s.meta)} por dia. Os bairros pedem ${n(d.pedido)}.` : "Ver a meta do plano");
+    dar("metaAnual", s.meta ? `A meta de ${paes(s.meta)} por dia do plano ${sequencia.diretriz} continua valendo.` : "");
     dar("proximoAno", s.ciclo === Horizonte.anos ?
       "Este é o último ano. Confirme o plano na Central para concluir o balanço dos seis anos." :
       `O ano ${s.ciclo + 1} fica bloqueado até você confirmar o plano na Central. Ao seguir, as etapas deste ano ficam encerradas.`);
-    dar("energiaComum", `Dos ${kwh(s.rede)} compartilhados, pelo menos ${kwh(s.rede - s.teto)} ficam para a lavanderia.`);
-    dar("capacidade", `Hoje a farinha rende ${paes(d.porFarinha)} e a energia permite ${n(d.porEnergia)}. ` +
-      (d.porEnergia === d.porFarinha ? "Ambas impõem o mesmo limite." :
-        d.porEnergia < d.porFarinha ? "O teto de energia limita a produção." : "O moinho limita a produção."));
-
     for (const nome of ["norte", "sul"]) {
       const v = `${s[nome]} de ${moradores[nome]}`;
       regua(nome, s[nome], v);
@@ -116,10 +260,12 @@
     const ant = s.anterior;
     const heranca = um("#heranca-anual");
     if (ant?.efeitos) mostrarEfeitos(heranca, ant.efeitos, true);
-    um(".anterior-ciclo").hidden = !ant;
+    um('[data-dado="anterior"]').hidden = !ant;
     if (ant) dar("anterior", `Ano ${s.ciclo - 1} · Plano ${ant.plano}. No dia observado, saíram ${paes(ant.retirados)} dos ${n(ant.lote)} do Norte. ` +
       `${ant.confirmado ? "A consulta confirmou" : "O bairro manteve"} o pedido de ${paes(ant.revisao)}. ` +
-      `O acréscimo de ${n(sequencia.aumento / (Horizonte.anos - 1))} pedidos por ano no Sul vem da meta de longo prazo.`);
+      (ant.efeitos?.novosSul ? `O Sul confirmou mais ${n(ant.efeitos.novosSul)} por dia no ano passado. ` : "") +
+      (sequencia.crescimentoSul ? `A pesquisa do Sul estima mais ${n(sequencia.crescimentoSul)} pedidos diários a cada ano.` :
+        "A pesquisa do Sul prevê procura estável."));
 
     mesaSetorial(s, d);
 
@@ -293,8 +439,8 @@
     }
 
     const valores = [
-      ...formacao.exibir(alvo),
-      [paes(d.capacidade)], [paes(d.piso + d.pisoSul)], [paes(d.pedido)],
+      ...formacao.exibir(alvo, Boolean(sequencia.ata)),
+      [sequencia.diretriz ? "Plano " + sequencia.diretriz : "A votar"], [paes(d.piso + d.pisoSul)], [paes(d.pedido)],
       [paes(minuta.total)], [paes(d.transferida)], [d.plano ? "Plano " + d.plano : consulta ? "Em consulta" : "Sem quórum"],
     ];
     if (d.plano) valores.push(
@@ -361,14 +507,16 @@
     const naMesa = atual === id("minuta");
     raiz.classList.toggle("na-mesa", naMesa);
     um("#balanco-setorial").hidden = !naMesa;
-    um(".prancha").hidden = naMesa;
+    const diretrizes = atual === inicioPlano;
+    um("#alternativas-longo").hidden = !diretrizes;
+    um(".prancha").hidden = naMesa || diretrizes;
     raiz.classList.toggle("em-selecao", selecao);
     if (selecao && modo === "memoria") modo = "formacao municipio mapa";
     const mapa = modo === "formacao municipio mapa";
     um("#heranca-anual").hidden = !estado.anterior || !["procura", "diretrizes"].includes(etapas[atual]) || !mapa;
     um("#formacao").hidden = !selecao || !mapa;
     um('.modos [aria-controls="memoria"]').hidden = selecao;
-    um(".modos button span").textContent = selecao ? "Quadro" : naMesa ? "Mesa" : "Mapa";
+    um(".modos button span").textContent = selecao ? "Quadro" : naMesa ? "Mesa" : diretrizes ? "Planos" : "Mapa";
     um("#municipio").hidden = selecao || local || !mapa;
     um("#mapa").hidden = !local || !mapa;
     um("#lista").hidden = modo !== "lista";
@@ -377,7 +525,7 @@
     todos(".escalas a").forEach((a, i) => marcar(a, i === parte(atual), "aria-current", "location"));
     um(".dica-mapa").textContent = modo === "lista" ? "Valores do cenário atual." :
       modo === "memoria" ? "Selecione uma linha para refazer a conta." :
-        selecao ? "Seleção por setor." : local ? "Escolha uma parada." : "Um dia do plano anual.";
+        selecao ? "Seleção por setor." : local ? "Escolha uma parada." : diretrizes ? "Escolha um ano para comparar." : "Um dia do plano anual.";
     lista.forEach((item, i) => { item.parentElement.hidden = parte(i) !== parte(atual); });
   }
 
@@ -388,7 +536,11 @@
       grupo.inert = travado();
     }
     um("[data-reiniciar]").disabled = ocupado;
-    const trava = formacao.limite() || d.bloqueio;
+    const trava = formacao.limite() || (!sequencia.diretriz ? "diretrizes" : d.bloqueio);
+    if (trava === "diretrizes" && atual > inicioPlano) {
+      destino = atual;
+      modo = "formacao municipio mapa";
+    }
     const limite = trava ? id(trava) : etapas.length - 1;
     const bloqueado = atual > limite;
     atual = Math.min(atual, limite);
@@ -426,7 +578,7 @@
     const passoMesa = naMesa && estado.mesa < 2;
     proximo.hidden = Boolean(selecao) || atual === limite || passoMesa;
     const revisao = etapas[atual] === "revisao";
-    acao.hidden = revisao || !proximo.hidden || (!selecao && d.bloqueio === "assembleia");
+    acao.hidden = revisao || atual === inicioPlano || !proximo.hidden || (!selecao && d.bloqueio === "assembleia");
     acao.disabled = Boolean(selecao) && formacao.ocupado();
     const decisao = um("#abrir-central");
     decisao.hidden = !revisao || travado();
@@ -444,6 +596,10 @@
       proximo.textContent = secoes[atual].dataset.segue + " →";
       proximo.href = "#" + etapas[atual + 1];
     }
+    if (atual === inicioPlano && destino > inicioPlano + 1 && destino <= limite) {
+      proximo.textContent = `Ir à etapa ${destino + 1} →`;
+      proximo.href = "#" + etapas[destino];
+    }
     preparar(d);
     if (!consulta) voto(d);
     if (d.plano) atender(d);
@@ -452,20 +608,23 @@
     memoria(d);
     visualizar();
     if (!travado() && atual >= inicioPlano) formacao.atalho();
+    if (atual === inicioPlano) compararPlanos();
+    else um("#votar-diretrizes").hidden = true;
     if (estado.ciclo === Horizonte.anos) um("#proxima-rotacao").hidden = true;
-    for (const grupo of todos('[data-campo="teto"], [data-campo="moinho"]')) {
+    for (const grupo of todos('[data-campo="moinho"]')) {
       for (const b of grupo.children) b.disabled = fixo(grupo.dataset.campo);
     }
     // A composição atual continua revogável. Refazer a primeira seleção
     // apagaria as atas que sustentam os anos encerrados.
-    if (estado.ciclo > 1) um("#novo-sorteio").hidden = true;
-    um("#registro-formacao").hidden = estado.ciclo === 1 || atual > id("sorteio");
+    if (sequencia.ata) um("#novo-sorteio").hidden = true;
+    um("#registro-formacao").hidden = !sequencia.ata || atual > id("sorteio");
     const nome = secoes[atual].querySelector(".posicao").lastChild.textContent.split("·")[0].trim();
     for (const link of todos("[data-retomar-etapa]")) {
       link.hidden = travado();
       link.href = "#" + etapas[atual];
       link.textContent = `↑ Voltar à etapa ${String(atual + 1).padStart(2, "0")} · ${nome}`;
     }
+    orientarEtapa(d);
     guardar();
     central.acompanhar(estado, d, trava, atual < id("votacao"), sequencia, ocupado, podeSalvar);
     return bloqueado;
@@ -480,7 +639,7 @@
   }
 
   function posicionar() {
-    if ((atual < inicioPlano || atual === id("minuta")) && innerWidth <= 800) {
+    if ((atual <= inicioPlano || atual === id("minuta")) && innerWidth <= 800) {
       um(".atlas").scrollIntoView({ block: "start" });
       return;
     }
@@ -497,7 +656,9 @@
   function ir(i, registrar = true, conciliar = false) {
     if (travado()) return central.focar();
     if (i < 0) return;
-    if (modo === "lista" && (i < inicioPlano || atual < inicioPlano)) modo = "formacao municipio mapa";
+    if (i !== inicioPlano && sequencia.diretriz) destino = inicioPlano + 1;
+    if (i === inicioPlano && estado.ciclo > 1) anoComparado = estado.ciclo;
+    if (i === inicioPlano || (modo === "lista" && (i < inicioPlano || atual < inicioPlano))) modo = "formacao municipio mapa";
     if (i === id("minuta")) {
       modo = "formacao municipio mapa";
       if (conciliar || estado.lavagem === "consulta") estado.mesa = 1;
@@ -519,7 +680,6 @@
   function alterar(campo, valor) {
     if (travado() || fixo(campo) || estado[campo] === valor) return;
     estado[campo] = valor;
-    if (campo === "teto") estado.cotaPao = null;
     if (campo === "familias") estado.lavagem = "separada";
     if (campo === "mesa" || campo === "lavagem" || campo === "cotaPao") estado.minuta = "B";
     if (atual === id("minuta")) modo = "formacao municipio mapa";
@@ -548,7 +708,7 @@
       });
     }
   }
-  for (const entrada of todos("input[type=range]:not(#oferta-norte):not([data-mandato])")) {
+  for (const entrada of todos(".dupla input[type=range]:not(#oferta-norte):not([data-mandato])")) {
     entrada.addEventListener("input", () => alterar(entrada.id, entrada.valueAsNumber));
   }
   um("#baixa").addEventListener("change", e => alterar("participacao", e.target.checked ? 240 : 500));
@@ -570,6 +730,7 @@
     botao.addEventListener("click", () => {
       modo = botao.getAttribute("aria-controls");
       visualizar();
+      orientarEtapa();
     });
   }
   for (const botao of todos("[data-vila]")) {
@@ -588,15 +749,27 @@
   dialogo.addEventListener("close", () => {
     if (dialogo.returnValue !== "reiniciar" || ocupado) return;
     sequencia = Ciclos.iniciar();
+    cedula = "";
+    maioria = "igual";
+    participacao = 500;
+    anoComparado = Horizonte.anos;
+    destino = inicioPlano + 1;
     estado = inicial();
     formacao.reiniciar();
+    guia.reiniciar();
     fecharNotas();
     ir(0);
     anunciar("Simulação reiniciada.");
   });
+  um("#surpresa-anual").addEventListener("change", e => {
+    if (travado()) return;
+    estado.surpresa = e.target.checked;
+    orientarEtapa();
+    guardar();
+  });
   um("#abrir-central").addEventListener("click", () => {
-    if (travado() || formacao.ocupado() || !formacao.dados().atas.length || etapas[atual] !== "revisao") return;
-    sequencia = Ciclos.receber(sequencia, estado, etapas[atual], formacao.limite());
+    if (travado() || !sequencia.diretriz || formacao.ocupado() || !formacao.dados().atas.length || etapas[atual] !== "revisao") return;
+    sequencia = Ciclos.receber(sequencia, estado, etapas[atual], formacao.limite(), estado.surpresa);
     mostrar();
     central.focar();
   });
@@ -653,7 +826,7 @@
     else if (indice(location.hash) >= 0) ir(indice(location.hash), false);
   });
   if (!travado() && indice(location.hash) >= 0) atual = indice(location.hash);
-  mostrar();
+  if (mostrar() && indice(location.hash) >= 0) history.replaceState(null, "", "#" + etapas[atual]);
   raiz.classList.add("pronto");
   if (travado()) {
     window.addEventListener("load", () => requestAnimationFrame(central.focar), { once: true });

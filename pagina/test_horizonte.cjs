@@ -6,9 +6,9 @@ const p = require("../docs/assets/percurso.js");
 const normal = h.exemplo();
 const caso = h.exemplo(true);
 
-function projeto(base, e = {}, aumento = 100) {
+function projeto(base, e = {}, crescimentoSul = 20) {
   const plano = h.iniciar(base);
-  plano.aumento = aumento;
+  plano.crescimentoSul = crescimentoSul;
   Object.assign(plano.escolhas[0], e);
   return plano;
 }
@@ -61,7 +61,7 @@ test("capacidade adicional não cria demanda e uma meta pode ficar descoberta", 
   const estavel = h.projetar(normal, projeto(normal, {}, 0)).at(-1);
   assert.equal(estavel.maximo, 1800);
   assert.equal(estavel.balanco.media, 1700);
-  const alta = h.projetar(normal, projeto(normal, {}, 200)).at(-1);
+  const alta = h.projetar(normal, projeto(normal, {}, 40)).at(-1);
   assert.equal(alta.pedido, 1900);
   assert.equal(alta.balanco.semPao, 100 * h.dias);
   assert.equal(h.projetar(caso, projeto(caso))[0].obra, "rede");
@@ -138,8 +138,16 @@ test("só um plano executado e entradas agregadas válidas podem abrir a Central
   for (const codigo of [null, "", "2.B", "1." + "1".repeat(300), "1.1.B.96.72.72.800.500.1000.700.1000.700.8.4.0.1000"]) {
     assert.equal(h.ler(codigo), null);
   }
-  assert.equal(h.valido({ fechados: 8, aumento: 100, escolhas: [] }), false);
+  assert.equal(h.valido({ fechados: 8, crescimentoSul: 20, escolhas: [] }), false);
   assert.equal(h.valido(projeto(normal, { corte: -50 })), false);
+});
+
+test("um plano recebido com limite de 68 kWh mantém a meta e a primeira obra de R", () => {
+  const s = { ...p.inicial(), teto: 68 };
+  const b = h.ler(h.codigo(s, p.calcular(s)));
+  const anos = h.projetar(b, h.iniciar(b));
+  assert.equal(anos[0].obra, "rede");
+  assert.deepEqual(anos.map(a => a.meta), h.proposta("R", 96).metas);
 });
 
 test("o primeiro dia reproduz os pisos, o resultado da votação e as horas do percurso", () => {
@@ -161,7 +169,7 @@ test("o primeiro dia reproduz os pisos, o resultado da votação e as horas do p
 
 test("os saldos de pão, energia e roupa fecham em programas de seis anos", () => {
   let programas = 0;
-  for (const voto of ["AB", "BA"]) for (const moinho of [96, 108]) for (const teto of [64, 72]) {
+  for (const voto of ["AB", "BA"]) for (const moinho of [96, 108]) for (const teto of [64, 68, 72]) {
     for (const familias of [4, 8, 12]) for (const lavagem of ["separada", "parcial", "integral"]) {
       for (const incidente of ["normal", "dois", "zero", "extras"]) {
         const s = { ...p.inicial(), voto, moinho, teto, familias, lavagem,
@@ -171,7 +179,7 @@ test("os saldos de pão, energia e roupa fecham em programas de seis anos", () =
           ...h.iniciar(b).escolhas[0], obra: ["moinho", "pausa", "rede"][i % 3],
           corte: [0, 50, 100][i % 3], incidente, repetir: i % 2 === 0, equipe: "sim", recurso: "prazo",
         }));
-        const plano = { aumento: 200, escolhas, fechados: 6 };
+        const plano = { crescimentoSul: 40, escolhas, fechados: 6 };
         assert.ok(h.valido(plano));
         let pendentes = 0;
         const caminho = h.projetar(b, plano);
@@ -181,6 +189,7 @@ test("os saldos de pão, energia e roupa fecham em programas de seis anos", () =
           assert.equal(r.recebidos, pendentes + h.dias * familias + r.extras);
           assert.equal(r.pecas / 10 - h.dias * p.abrigo + r.fila, r.recebidos);
           assert.equal(r.soma + r.semPao, a.pedido * h.dias);
+          assert.equal(r.soma - r.saldoMeta, a.meta * h.dias);
           assert.ok(r.soma >= (b.piso + b.pisoSul) * h.dias);
           assert.ok(r.soma <= a.maximo * h.dias && r.semPao >= 0);
           assert.ok(r.fila >= 0 && r.pico >= r.fila);
@@ -198,5 +207,5 @@ test("os saldos de pão, energia e roupa fecham em programas de seis anos", () =
       }
     }
   }
-  assert.equal(programas, 288);
+  assert.equal(programas, 432);
 });

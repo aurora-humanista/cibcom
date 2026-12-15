@@ -81,11 +81,17 @@
 .metricas{gap:.4em}
 .metricas button{min-height:3.1em;padding:.35em .87em;font-size:.94em}
 .metricas [aria-pressed=true],.metricas button:hover{box-shadow:inset 0 -3px var(--aqua);color:var(--aqua)}
-.linhas-chave{font-size:.85em;gap:1.48em;padding:.94em 1.36em .18em;justify-content:center}
-.linhas-chave span{display:flex;align-items:center;gap:.55em}
-.linhas-chave span::before{content:"";width:1.68em;border-top:3px dotted var(--desenho)}
-.linhas-chave span:first-child::before{border-top:2px dashed var(--mel)}
-.linhas-chave span:nth-child(2)::before{border-top:3px solid var(--aqua)}
+.linhas-chave{font-size:.91em;gap:.7em;padding:.79em .45em 0;justify-content:space-evenly}
+.linhas-chave>div{display:grid;justify-items:center;gap:.26em;color:var(--desenho)}
+.linhas-chave>div:first-child{color:var(--mel)}
+.linhas-chave>div:last-child{color:var(--aqua)}
+.linhas-chave span{display:flex;align-items:center;gap:.53em;color:var(--visor)}
+.linhas-chave b{font:500 1.35em/1.1 var(--tecnica)}
+.linhas-chave span::before{content:"";box-sizing:border-box}
+#chave-demanda::before{width:.65em;height:.65em;border:2px solid var(--mel);transform:rotate(45deg)}
+#chave-meta::before{width:1.5em;border-top:3px dotted var(--desenho)}
+.com-meta #chave-meta::before{width:.79em;height:.79em;border:2px solid var(--desenho)}
+#chave-entrega::before{width:.82em;height:.82em;border:2px solid var(--aqua);border-radius:50%}
 #curvas{width:100%;overflow:visible}
 #curvas polyline{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .ano-em-foco{fill:var(--planta);opacity:.16}
@@ -93,11 +99,13 @@
 .guia-x{stroke-opacity:.26}
 .unidade-y,.rotulo-ponto{font:500 clamp(.77rem,1vw,1rem) var(--tecnica);fill:var(--desenho)}
 .rotulo-ponto{fill:var(--visor);paint-order:stroke;stroke:var(--tela);stroke-width:4;stroke-linejoin:round}
-.traco-meta{stroke:var(--mel);stroke-width:2.1;stroke-dasharray:7 5}
+.traco-demanda{stroke:var(--mel);stroke-width:2.3;stroke-dasharray:7 5}
+.traco-meta{stroke:var(--desenho);stroke-width:2.3;stroke-dasharray:2 5}
 .traco-base{stroke:var(--desenho);stroke-width:2.5;stroke-dasharray:1 7}
 .traco-producao{stroke:var(--aqua);stroke-width:3.5}
 .traco-producao.futuro{stroke-dasharray:10 7}
-.ponto-meta{fill:var(--mel)}
+.ponto-demanda{fill:var(--tela);stroke:var(--mel);stroke-width:2}
+.ponto-meta{stroke:var(--desenho);fill:none;stroke-width:1.8}
 .ponto,.anel{stroke:var(--aqua);stroke-width:2.4;fill:var(--tela)}
 .anel{stroke:var(--visor);stroke-width:1.5}
 .ponto.passado{fill:var(--aqua)}
@@ -121,6 +129,7 @@
 .leitura-ano p{font-weight:565}
 .leitura-ano .texto-link{font-size:.93em;padding:.46em 0}
 .decisoes p{line-height:1.44}
+#mandato-ano{font-size:.93em;color:var(--apoio);margin-top:.6em}
 .decisoes{display:flex;flex-direction:column}
 .decisoes h3{margin:.44em 0 .29em}
 .decisoes h4{margin:.7em 0 .35em}
@@ -251,7 +260,8 @@
   .metricas{width:100%;justify-content:space-around;gap:.1em}
   .metricas button{font-size:.87em;min-height:2.7rem}
   .linhas-chave{font-size:clamp(.71rem,3.05vw,.85rem);gap:.83em;padding:.96em .3em .24em}
-  .linhas-chave span::before{width:1.18em}
+  .linhas-chave span{gap:.37em}
+  .linhas-chave b{font-size:1.23em}
   .unidade-y,.rotulo-ponto{font-size:11.5px}
   .eixo-anos span,.eixo-anos button,.obra span,.obra b{font-size:.78em;min-height:2.27rem}
   .eixo-anos .encerrado::after{display:none}

@@ -1,0 +1,114 @@
+/* Uma ocorrência no calendário anual, com as três trajetórias na mesma escala. */
+.surpresa-anual{display:flex;align-items:flex-start;gap:.75em;margin-top:1.15em;padding:.86em .94em;background:var(--mancha);border-left:3px solid var(--cor);cursor:pointer}
+.surpresa-anual input{margin:.2em 0 0;accent-color:var(--cor);width:1.13em;height:1.13em;flex:none}
+.surpresa-anual strong{color:var(--tom);line-height:1.28}
+.surpresa-anual small{display:block;margin-top:.19em;font-size:.88em;line-height:1.41}
+#aviso-imprevisto,.central #limpar-evento,.central #resolver-dia{margin-top:.76em;font-size:.94em}
+#aviso-imprevisto{align-self:flex-start}
+.ano-com-evento::before{content:"";width:.4em;height:.4em;background:var(--mel);position:absolute;left:10%;bottom:18%;transform:rotate(45deg)}
+.ano-com-evento[aria-pressed=true]::before{background:var(--tela)}
+#imprevistos .visual{container-type:inline-size}
+#imprevistos .rotulo-dia{color:var(--desenho);border-bottom:1px solid var(--planta);padding:.8em 1.12em;gap:.8em;justify-content:space-between;background:var(--centro)}
+#imprevistos .rotulo-dia b{color:var(--visor)}
+#imprevistos .rotulo-dia span{white-space:nowrap;color:var(--aqua)}
+.planta-ocorrencia,.grafico-evento{
+  color:var(--visor);background-color:var(--tela);
+  background-image:linear-gradient(90deg,#ffffff09 1px,transparent 1px),linear-gradient(#ffffff09 1px,transparent 1px);
+  background-size:1.28em 1.28em;border:1px solid var(--planta)
+}
+.planta-ocorrencia ol{list-style:none;padding:.36em 1.1em}
+.planta-ocorrencia li{display:flex;align-items:center;gap:1.25em;padding:1.1em .6em}
+.planta-ocorrencia li+li{border-top:1px solid var(--planta)}
+.planta-ocorrencia svg{stroke:var(--desenho);stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none;width:clamp(3.75rem,17cqw,7.1rem)}
+.planta-ocorrencia svg .resalte{fill:var(--centro);stroke:var(--aqua)}
+.planta-ocorrencia strong{font:600 1.57em/1.16 var(--livro);letter-spacing:-.018em}
+.planta-ocorrencia span{display:block;font-size:.96em;color:var(--desenho);margin-top:.18em}
+#reserva-atual{padding:.91em 1.15em;font:500 .89em/1.48 var(--tecnica);border-top:1px solid var(--planta);color:var(--aqua)}
+#linhas-evento{width:100%;overflow:visible}
+#linhas-evento .janela-evento{fill:var(--mel);opacity:.135}
+#linhas-evento path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#linhas-evento .caminho-0{stroke:var(--desenho);stroke-width:3;stroke-dasharray:1 6}
+#linhas-evento .caminho-1{stroke:var(--mel);stroke-width:2.55}
+#linhas-evento .caminho-2{stroke:var(--aqua);stroke-width:3.2;stroke-dasharray:9 6}
+.marcador-dia{stroke:var(--visor);stroke-width:1.6}
+#dia-evento{display:block;box-sizing:border-box;width:100%;margin:.12em 0;accent-color:var(--aqua);height:1.78rem}
+#dia-evento:focus-visible{outline-color:var(--aqua);outline-offset:-3px}
+.leitura-evento{border-top:1px solid var(--planta);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--centro);color:var(--desenho);text-align:center}
+.leitura-evento div{padding:.6em .2em .69em}
+.leitura-evento div+div{border-left:1px solid var(--planta);color:var(--mel)}
+.leitura-evento div:last-child{color:var(--aqua)}
+.leitura-evento dt{font-weight:595;font-size:.9em}
+.leitura-evento dt::before{display:inline-block;content:"";width:1.32em;border-top:3px dotted;margin-right:.4em;vertical-align:middle}
+.leitura-evento div:nth-child(2) dt::before{border-top-style:solid}
+.leitura-evento div:last-child dt::before{border-top-style:dashed}
+.leitura-evento dd{font:500 1.39em/1.1 var(--tecnica);margin-top:.24em}
+.atalhos-evento{display:grid;grid-template-columns:repeat(4,1fr);border:var(--fio);border-top:0}
+.atalhos-evento button{font-size:.91em;min-height:2.65rem;color:var(--tom);padding:.35em .13em}
+.atalhos-evento button+button{border-left:var(--fio)}
+.atalhos-evento button:hover,.atalhos-evento button[aria-pressed=true]{background:var(--mancha);box-shadow:inset 0 -3px var(--cor)}
+.atalhos-evento button:focus-visible{outline-offset:-3px}
+.contas-evento{width:100%;border-collapse:collapse;line-height:1.34;margin-top:1.14em;font-variant-numeric:tabular-nums;font-size:.92em}
+.contas-evento caption{font:500 .92em/1.28 var(--tecnica);color:var(--apoio);text-transform:uppercase;text-align:left;letter-spacing:.04em;margin-bottom:.6em}
+.contas-evento tr{border-bottom:var(--fio)}
+.contas-evento th,.contas-evento td{padding:.45em .53em;text-align:right}
+.contas-evento th:first-child{text-align:left;width:31%}
+.contas-evento thead th{font-weight:650;color:var(--tom);border-block:1px solid var(--riscas)}
+.contas-evento tbody th{font-weight:470}
+.contas-evento td{font-weight:580}
+.contas-evento .eleita{background:var(--mancha);color:var(--tom);font-weight:740}
+#nota-evento,#bloqueio-evento{font-size:.88em;color:var(--apoio);margin-top:.73em;line-height:1.41}
+#escolher-evento{margin:.33em 0 1em}
+.seletor-evento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.36em}
+.seletor-evento button{min-height:2.65rem;border:1px solid var(--riscas);border-radius:3px;padding:.5em .16em;font-size:.9em;color:var(--tom)}
+.seletor-evento button:enabled:hover{background:var(--mancha);border-color:var(--cor)}
+.seletor-evento button[aria-pressed=true],.seletor-evento button[aria-pressed=true]:enabled:hover{background:var(--cor);border-color:var(--cor);color:var(--papel)}
+#sortear-evento{display:flex;align-items:center;justify-content:center;gap:.32em;border-style:dashed}
+#sortear-evento svg{width:1.24em;flex:none}
+#resposta-evento{border-top:var(--fio);padding-top:.58em}
+#resposta-evento legend{padding-right:.71em}
+#mandato-evento{font-size:.94em;color:var(--apoio)}
+#resposta-evento button:disabled{opacity:.63}
+#registro [data-ano-evento]{font-size:.95em;margin-top:.52em}
+@container (max-width:510px){
+  .contas-evento{font-size:clamp(.82rem,3.39cqw,.91rem);table-layout:fixed}
+  .contas-evento th:first-child{width:30%}
+  .contas-evento th,.contas-evento td{padding:.47em .23em}
+  .contas-evento thead th{font-size:.95em}
+  .leitura-evento dt{font-size:clamp(.78rem,3.31cqw,.87rem)}
+  .leitura-evento dt::before{display:block;margin:.13em auto .48em}
+  .leitura-evento dd{font-size:1.18em}
+  .atalhos-evento button{font-size:clamp(.79rem,3.63cqw,.92rem)}
+  .planta-ocorrencia li{padding:.92em 0;gap:.71em}
+  .planta-ocorrencia strong{font-size:1.37em}
+  .planta-ocorrencia span{font-size:.9em}
+  #imprevistos .rotulo-dia{font-size:.76em}
+}
+@media(max-width:885px){
+  #imprevistos .decisoes>.visual{margin-top:1em}
+}
+@media(max-width:760px){
+  .faixas-central>div{gap:.72em}
+  .relogio{display:none}
+}
+@media(max-width:570px){
+  .faixas-central>div{display:grid;grid-template-columns:1fr 1fr;gap:0;width:100%}
+  .faixas-central button{font-size:.91em;min-height:2.8rem}
+  .faixas-central button:nth-child(odd){border-right:var(--fio)}
+  .faixas-central button:nth-child(n+3){border-top:var(--fio)}
+}
+@media(max-width:400px),(min-width:886px) and (max-width:1050px){
+  .seletor-evento button{font-size:.83em}
+  #sortear-evento svg{display:none}
+}
+@container (max-width:360px){
+  .contas-evento{font-size:.76rem}
+  .contas-evento thead th{font-size:.95em}
+  .leitura-evento dt{font-size:.75em}
+}
+@media print{
+  #escolher-evento,#resposta-evento,#limpar-evento,.atalhos-evento,#dia-evento{display:none}
+  .grafico-evento,.planta-ocorrencia{print-color-adjust:exact}
+}
+#experimentar-evento{margin-top:1em;align-self:flex-start}
+#aviso-imprevisto.ocorreu{border-left:3px solid var(--cor);padding:.46em .72em;background:var(--mancha)}
+#imprevistos .acoes-centrais .principal{margin-left:auto}

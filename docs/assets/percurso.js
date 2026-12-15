@@ -21,7 +21,7 @@ const Percurso = ((urna) => {
 
   function inicial() {
     return {
-      ciclo: 1, teto: 72, moinho: 96, rede: energiaComum, fila: 0, adicionalSul: 0, norte: 400, sul: 250,
+      ciclo: 1, teto: 72, moinho: 96, rede: energiaComum, fila: 0, adicionalSul: 0, meta: null, norte: 400, sul: 250,
       mesa: 0, familias: 8, cotaPao: null, lavagem: "separada",
       observadas: 100, periodo: 0.5, minuta: "B", emenda: 100, voto: "BA",
       participacao: 500, maioria: "igual", rodada: 1,
@@ -108,7 +108,7 @@ const Percurso = ((urna) => {
     const pedido = demanda + demandaSul;
     const porFarinha = Math.floor(s.moinho * 1000 / 60);
     const porEnergia = Math.floor(s.teto * 1000 / 40);
-    const capacidade = Math.min(porFarinha, porEnergia);
+    const capacidade = Math.min(porFarinha, porEnergia, s.meta ?? Infinity);
     if (piso > forno.norte || pisoSul > forno.sul || piso + pisoSul > capacidade) {
       throw new RangeError("Os dois pisos precisam caber antes de se oferecerem avulsos");
     }

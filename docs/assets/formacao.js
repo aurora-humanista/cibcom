@@ -466,7 +466,12 @@ function montarFormacao(raiz, atualizar, anunciar, apresentar, salvo = null) {
   });
   um("#reproduzir").addEventListener("click", () => executar("conferir"));
 
-  function exibir(nome) {
+  let formada = false;
+  function exibir(nome, registrada) {
+    if (formada !== registrada) {
+      formada = registrada;
+      sujo = true;
+    }
     for (const quadro of todos("[data-quadro]")) quadro.hidden = quadro.dataset.quadro !== nome;
     if (sujo) {
       const d = distribuir(s.pessoas);
@@ -474,7 +479,7 @@ function montarFormacao(raiz, atualizar, anunciar, apresentar, salvo = null) {
       edital(d);
       tarefa(p);
       urna(p, d[s.regra]);
-      const renovado = s.atas.some(a => a.movimento?.tipo === "anual");
+      const renovado = formada || s.atas.some(a => a.movimento?.tipo === "anual");
       for (const campo of todos("[data-regra], #setor-prova, [data-falta], #oferta-norte, [data-caso], #poucos")) {
         campo.disabled = renovado || (campo.id === "poucos" && ocupado);
       }

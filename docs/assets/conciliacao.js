@@ -60,21 +60,37 @@ function criarMesaSetorial({ um, todos, dar, regua, n, paes, h, kwh, kg }) {
       (pares ? ` Os traços indicam ${duplas(pares)}.` : "")));
   }
 
+  function limitesDosFornos(d, entrega = forno) {
+    const avisos = [];
+    if (d.demanda > forno.norte && entrega.norte === forno.norte) {
+      avisos.push(`O forno do Norte atende até ${n(forno.norte)} dos ${n(d.demanda)} pedidos diários.`);
+    }
+    if (d.demandaSul > forno.sul && entrega.sul === forno.sul) {
+      avisos.push(`O forno do Sul atende até ${n(forno.sul)} dos ${n(d.demandaSul)} pedidos diários.`);
+    }
+    return avisos;
+  }
+
   function pedidos(s, d) {
     dar("pedidoPadaria", `Para ${paes(d.pedido)}, as padarias pedem ${kg(d.necessario.farinha)} de farinha e ${kwh(d.necessario.energia)}.` +
-      (s.ciclo === 1 ? " A escolha do moinho também muda as diretrizes." : ` O moinho fornece ${kg(s.moinho)} por dia.`));
+      ` O moinho fornece ${kg(s.moinho)} por dia. A meta votada é de ${paes(s.meta ?? d.capacidade)}.`);
     dar("pedidoLavagem", (s.fila ? `${n(s.fila)} da fila + ${s.familias} novos. ` : "") + `Os ${abrigo} lotes do abrigo e os ${n(d.pedidosLavagem)} pedidos familiares somam ${pecas(d.pedidoRoupa)}. Lavá-los separadamente exige ${kwh(abrigo + d.pedidosLavagem)}.`);
     dar("pedidosEnergia", `Energia · ${kwh(d.necessario.energia)} + ${kwh(abrigo + d.pedidosLavagem)} = ${kwh(d.energiaPedida)}. A rede fornece ${kwh(s.rede)}.`);
-    const pendentes = d.pedido - d.capacidade;
-    const farinha = d.porFarinha < d.pedido && d.porFarinha <= d.porEnergia;
-    const fornoCheio = d.demanda > forno.norte;
-    if (pendentes > 0 || fornoCheio) {
-      const motivo = farinha ? "A farinha limita o lote" : pendentes > 0 ? "O teto de energia limita o lote" :
-        "O forno do Norte limita a produção";
-      const resto = d.pedido - Math.min(d.capacidade, Math.min(forno.norte, d.demanda) + Math.min(forno.sul, d.demandaSul));
-      const ajuste = farinha && s.moinho === 96 && d.porEnergia > d.porFarinha && !fornoCheio ?
-        " Teste a ampliação para 108 kg." : fornoCheio ? " O Norte assa até 1.000 por dia." : "";
-      return `${motivo}. Faltam pelo menos ${paes(resto)}.${ajuste}`;
+    // Desconte o que excede cada forno antes de aplicar o limite comum.
+    const nosFornos = Math.min(d.demanda, forno.norte) + Math.min(d.demandaSul, forno.sul);
+    const faltam = d.pedido - Math.min(nosFornos, d.capacidade);
+    if (faltam > 0) {
+      const avisos = limitesDosFornos(d);
+      if (d.capacidade < nosFornos) {
+        const farinha = d.capacidade === d.porFarinha;
+        avisos.push(farinha ? "A farinha limita o lote." :
+          d.capacidade < d.porEnergia ? "A meta votada limita o lote." : "O teto de energia limita o lote.");
+        if (farinha && s.moinho === 96 && d.porEnergia > d.porFarinha) {
+          avisos.push("O moinho só fornece 108 kg depois das duas etapas da obra.");
+        }
+      }
+      avisos.push(`Faltam pelo menos ${paes(faltam)} por dia.`);
+      return avisos.join(" ");
     }
     if (d.energiaPedida > s.rede) {
       return `Há farinha suficiente. Faltam ${kwh(d.energiaPedida - s.rede)} para atender a todos com cargas separadas. O que pode mudar?`;
@@ -103,9 +119,9 @@ function criarMesaSetorial({ um, todos, dar, regua, n, paes, h, kwh, kg }) {
     dar("resumoPao", n(b.total));
     dar("resumoRoupa", n(l.pecas));
     dar("resumoFila", familias(l.fila));
-    const motivo = b.total < d.pedido && b.total === d.porFarinha ? " O moinho limita o pão." :
-      b.total < d.pedido && b.norte === forno.norte ? " O forno do Norte está cheio." : "";
-    dar("efeitoLimite", `Os fornos usam ${kwh(b.energia)}. Ficam ${kwh(b.lavanderia)} para a lavanderia.${motivo}`);
+    const limites = limitesDosFornos(d, b);
+    if (b.total < d.pedido && b.total === d.porFarinha) limites.push("O moinho limita o pão.");
+    dar("efeitoLimite", [`Os fornos usam ${kwh(b.energia)}. Ficam ${kwh(b.lavanderia)} para a lavanderia.`, ...limites].join(" "));
     const consultada = s.lavagem !== "separada";
     um("#consentir-lavagem").hidden = !consultada;
     const teste = um('[data-valor="consulta"]');
